@@ -74,3 +74,17 @@ changes, and because the capture run read P8 copies after #406, W59 joins
 3. A candidate row that is not on #550's audit list (32 rows plus W74, W36, R123), not in
    `GP2_HELD` / `GP2_UNTOUCHED_P8_RUN` / held / withdrawn, and not a P8-built gate (W50, W53-W56,
    the bond gates) gets steps A and B and the same decision rule.
+
+**Amendment to step C.2 (before any step C run; 23:2x UTC).** A dry look at the static
+intersection (no data read) flags nearly every capture module: shared readers (`snaps`, `p8sub`,
+`macro`, `long_x`, ...) gained guard and label lines since the capture commits, so the
+intersection cannot separate a changed data path from an added guard. Replaced by the run-time
+check itself, which is cheap (hook-replay-1's re-captures took 206 s in all): **step A for every
+kept row of gate-power-2 and -3 not already audited** (#550's list, W56 by p8-slip-2, W59 here),
+grouped by capture module (all kept rows of the module's lane passed as `--gates`), on the as-run
+tree of the capture (`5c810d8e` for gate-power-2's captures and for gate-power-3's rows taken from
+them: W114, R64, R106; `02cc8680` for gate-power-3's own captures, with each capture's stored
+argv), under `p8audit.py`. A row is clean when its true fit is found among the recorded calls of
+a run that the hook either never stopped or stopped only after it (the hook stops the run at the
+first P8-origin open or listing; a run that exits 3 but continues past a swallowed refusal is
+checked by hand). A row not found before a P8 stop goes to step B and the decision rule.
