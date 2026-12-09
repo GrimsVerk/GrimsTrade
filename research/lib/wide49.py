@@ -42,7 +42,7 @@ from wide28 import Spec, build, fit  # noqa: E402
 from wide32 import parse_vintages  # noqa: E402
 from wide46 import acf1_of, drop_rows, first_day, passes_pos, pos_rank, rho_k  # noqa: E402
 from wide48 import detrend  # noqa: E402
-from wide49_fetch import FRENCH_DIR, P8_DIR, P8V_DIR, REVOLSL_DIR, month_end  # noqa: E402
+from wide49_fetch import CREDIT_DIR, FRENCH_DIR, P8_DIR, P8V_DIR, month_end  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
@@ -203,7 +203,7 @@ def repro() -> None:  # pragma: no cover - needs the cache
     import wide32 as w
 
     mkt, daily = load_market()
-    vint = load_vintages(REVOLSL_DIR, w.SID)
+    vint = load_vintages(CREDIT_DIR, w.SID)
     first = vint[w.month_end(w.FIRST_E)]
     dose = w.reindex(w.dose_asknown(vint, first, mi(1968, 1), w.LAST))
     spec = Spec(h=12, lags=12, first=w.ROW_FIRST - 1, last=w.ROW_LAST - 1)

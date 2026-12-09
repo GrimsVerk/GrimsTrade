@@ -29,11 +29,11 @@ SHEET: list[list[object]] = [
     ["", "Long", "Monthly", "Real", ""],
     ["", "Interest", "Total", "Total", ""],
     ["", "Rate", "Bond", "Bond", ""],
-    ["Date", "Rate GS10", "Returns", "Returns", ""],
+    ["Date", "Rate 10y", "Returns", "Returns", ""],
     [1871.01, 5.32, 1.004, 100.0, ""],
     [1871.1, 5.33, 0.99, 99.0, ""],
     [1871.11, 5.34, "", "", "note"],
-    ["", "Sept GS10 is Sept 1st value", "", "", ""],
+    ["", "Sept 10y rate is Sept 1st value", "", "", ""],
 ]
 
 

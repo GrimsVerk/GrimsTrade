@@ -57,7 +57,8 @@ USER_AGENT = "grimstrade-research/0.1"
 MIN_DELAY = 4.0  # seconds between requests to one host, more if robots.txt asks
 BULK = "https://data.bis.org/static/bulk/{flow}_csv_flat.zip"
 # label -> BIS dataflow: the small named list the house reads (p8-resource-2, data-wide-3,
-# long-macro, policy-rate-xc-1)
+# long-macro, policy-rate-xc-1; US-dollar exchange rates added by cycle-fx-modern-1, whose gate
+# reads the monthly end-of-period series, FREQ M and COLLECTION E)
 FLOWS: dict[str, str] = {
     "total credit": "WS_TC",
     "selected residential property prices": "WS_SPP",
@@ -65,6 +66,7 @@ FLOWS: dict[str, str] = {
     "central-bank policy rates": "WS_CBPOL",
     "debt service ratios": "WS_DSR",
     "credit-to-GDP gaps": "WS_CREDIT_GAP",
+    "US-dollar exchange rates": "WS_XRU",
 }
 ROBOTS = {
     "data.bis.org": "https://data.bis.org/robots.txt",
