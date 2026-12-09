@@ -165,6 +165,7 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
     js["edges"] = {t: m["edges"] for t, m in mt.items()}
     js["record_rho"] = record_rho()
     js["prep"] = prep_info()
+    js["check_E_iso3"] = check_e_iso3()
     tups = {t: {k: np.asarray(v) for k, v in m["tuples"].items()} for t, m in mt.items()}
     rng = np.random.default_rng([tj.SEED, 3])
     tups["random"] = {k: (np.arange(n) if k in ("F5", "W125") else rng.permutation(n))
@@ -247,6 +248,23 @@ def record_rho() -> dict[str, float]:  # pragma: no cover - needs the cache
             for x, y in ((a, b), (b, a)):
                 out[f"{x}~{y}"] = float(v["rho"])
     return {f"{a}~{b}": out.get(f"{a}~{b}", math.nan) for a, b in tj.EDGES_CARD}
+
+
+def check_e_iso3() -> dict[str, Any]:  # pragma: no cover - needs the cache
+    """Found at the check (post hoc): tally-9's check E keyed the five's markets by ISO2 (only
+    US / JP mapped), so monthly gates met the five on US / Japan cells only. The same pairs on
+    every common market (ISO3), with tally-9's aggregation (main variant)."""
+    ds = tj.real_dose_dicts()
+    out: dict[str, Any] = {}
+    for m in ("R111", "R117", "W121"):
+        mq = t9.to_period(ds[m], 3, 3)
+        for f in t2.JOINT:
+            fx = {tj.ISO2_3.get(c, c): v for c, v in ds[f].items()}
+            rho, nn = t3.dict_corr(mq, fx)
+            r0, n0 = t3.dict_corr(mq, ds[f])
+            out[f"{m}~{f}"] = {"rho": rho, "n": nn, "how": t9.combine_e(rho, nn), "rho_t9": r0,
+                               "n_t9": n0, "how_t9": t9.combine_e(r0, n0)}  # fmt: skip
+    return out
 
 
 def prep_info() -> dict[str, tuple[int, float]]:  # pragma: no cover - needs the cache
@@ -334,4 +352,12 @@ def check_md(js: Mapping[str, Any], prep: Mapping[str, Any]) -> str:  # pragma: 
                  f"{s['mean']:+.3f} | {js['t_corr'][k]:+.3f} |")  # fmt: skip
     L += ["", "## Check M: marginal fail curve from the tuples against the stored curve (max abs "
           "gap)", "", ", ".join(f"{k} {v:.1e}" for k, v in js["check_M"].items()), ""]  # fmt: skip
+    L += ["## Found at the check (post hoc): monthly gates against the five on every common "
+          "market", "", "tally-9's check E keyed the five's markets by ISO2 (only US and JP "
+          "mapped to ISO3), so a monthly gate met the five on US / Japan cells only.", "",
+          "| Pair | rho (all markets) | cells | combination | tally-9 rho | cells | tally-9 "
+          "combination |", "|---|---:|---:|---|---:|---:|---|"]  # fmt: skip
+    for k, v in js["check_E_iso3"].items():
+        L.append(f"| {k} | {v['rho']:+.3f} | {v['n']} | {v['how']} | {v['rho_t9']:+.3f} | "
+                 f"{v['n_t9']} | {v['how_t9']} |")  # fmt: skip
     return "\n".join(L) + "\n"
