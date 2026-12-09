@@ -837,7 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 ideas-hunt-6: hunt for new daily/event-level open-signal mechanisms with N_eff in the thousands (record, sketch rows, no card, no gate); branch ideas-hunt-6
+- DONE ideas-hunt-6 (branch ideas-hunt-6; `research/ideas-hunt-6.md`): daily and event-level doses. On the annual-IR yardstick a daily
+  dose's N_eff counts unit-years, not days: power at IR 0.15 needs a country-dated dose across many markets (N_eff about 530 for 50%).
+  Two new by channel, both blocked until the lead rules: `fsr-tone-xc` (counting vs W105; a data lane over 30-35 central-bank hosts first)
+  and `flu-xc` (counting vs W30; international data terms unread, CoS item). Re-test designs for the lead: W31 mood via cloud cover,
+  W123 via GDELT tone, both on JKP daily. No card, no gate, counts unchanged.
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
