@@ -32,8 +32,10 @@ sha256 in `GRANDFATHERED` with the category "synthetic" and say so in the PR; ne
    public; kept until the clean-up stage 3). A new or edited line has no excuse but `allow_runs`.
    The registry's `patterns` are matched as written. Every research key the record would take from
    the tree (`ledger.tree_research_keys`: rows of `research/tries.md` and of the register, ideas of
-   `research/ideas.md`) is checked the same way wherever its row sits (register-redact-2); a key
-   listed in `ledger.REDACTED_KEYS` is skipped, since the record keeps only its opaque id.
+   `research/ideas.md`) is checked the same way wherever its row sits (register-redact-2), with
+   the `patterns` in any case too (the record keeps keys in lower case); a key listed in
+   `ledger.REDACTED_KEYS` is skipped, since the record keeps only its opaque id, and so is an idea
+   listed in `ledger.REDACTED_IDEAS` (its `idea-` id; register-redact-3).
 """
 
 import gzip
@@ -276,6 +278,13 @@ def name_patterns(registry: dict[str, Any]) -> list[tuple[str, re.Pattern[str]]]
     return pats
 
 
+def key_patterns(registry: dict[str, Any]) -> list[tuple[str, re.Pattern[str]]]:
+    """`name_patterns` for research keys: the record keeps a key in lower case, so the registry's
+    `patterns` match it without regard to case too (a pattern written with capitals would
+    otherwise never hit a key; register-redact-3)."""
+    return [(t, p if t else re.compile(p.pattern, re.I)) for t, p in name_patterns(registry)]
+
+
 @dataclass(frozen=True)
 class Excuses:
     """What excuses a hit (registry `[guard]`): `allow_runs` (the whole ASCII run of letters and
@@ -363,20 +372,27 @@ def named(
     return found
 
 
+# Exactly an opaque id, nothing after it: a key that only starts like one is checked as text.
+OPAQUE_ID = re.compile(re.escape(ledger.OPAQUE_PREFIX) + "[0-9a-f]{12}")
+IDEA_ID = re.compile(re.escape(ledger.IDEA_PREFIX) + "[0-9a-f]{12}")
+
+
 def named_keys(
     keys: dict[str, list[tuple[str, str]]],
     pats: list[tuple[str, re.Pattern[str]]],
     ex: Excuses = NO_EXCUSES,
 ) -> list[str]:
     """`path row n` for each research key (idea, variant) that matches a private name; an opaque
-    id (`ledger.OPAQUE_PREFIX`) is what the record keeps for a listed key and is not checked."""
+    id (`ledger.OPAQUE_PREFIX` for a variant, `ledger.IDEA_PREFIX` for an idea; register-redact-3)
+    is what the record keeps for a listed key and is not checked."""
     found = []
     for rel, rows in keys.items():
         for n, (idea, variant) in enumerate(rows, 1):
             if key_key(idea, variant) in ex.lines:
                 continue
-            text = "" if variant.startswith(ledger.OPAQUE_PREFIX) else variant
-            if hits(idea, pats, ex) or hits(text, pats, ex):
+            text = "" if OPAQUE_ID.fullmatch(variant) else variant
+            name = "" if IDEA_ID.fullmatch(idea) else idea
+            if hits(name, pats, ex) or hits(text, pats, ex):
                 found.append(f"{rel} row {n}")
     return found
 
@@ -433,7 +449,7 @@ def test_no_private_source_in_research_keys() -> None:
     """Every research key the record would take from this tree, wherever its row sits, matched as
     the record keeps it (lower case) with the same matcher (register-redact-2, names-ids-4)."""
     reg = private_registry()
-    bad = named_keys(ledger.tree_research_keys(ROOT), name_patterns(reg), excuses(reg))
+    bad = named_keys(ledger.tree_research_keys(ROOT), key_patterns(reg), excuses(reg))
     assert not bad, (
         "research keys naming a private source (the record keeps them in lower case; reword the "
         "row, or list its key in ledger.REDACTED_KEYS by hash): " + ", ".join(bad)
@@ -483,9 +499,44 @@ def test_every_register_line_and_every_research_key_is_checked(tmp_path: Path) -
     # An opaque id is what the record keeps for a listed key: not checked.
     keys[ledger.RESEARCH_TRIES][0] = ("idea a", ledger.OPAQUE_PREFIX + "0" * 12)
     assert f"{ledger.RESEARCH_TRIES} row 1" not in named_keys(keys, name_patterns(reg))
+    # So is an idea's opaque id (register-redact-3).
+    keys[ledger.RESEARCH_IDEAS][0] = (ledger.IDEA_PREFIX + "0" * 12, "")
+    assert f"{ledger.RESEARCH_IDEAS} row 1" not in named_keys(keys, name_patterns(reg))
+    keys[ledger.RESEARCH_IDEAS][0] = ("zqx carry", "")
     # A dated key note excuses an existing key, not a new one.
     reg["guard"]["existing"] = {"keys": [key_key("idea c", "from acme data")]}
     bad = named_keys(keys, name_patterns(reg), excuses(reg))
     assert (
         f"{ledger.RESEARCH_REGISTER} row 1" not in bad and f"{ledger.RESEARCH_IDEAS} row 1" in bad
     )
+
+
+def test_research_keys_match_names_as_substrings() -> None:
+    """register-redact-3: a name joined to other words by `_`, `-`, digits or a case change still
+    counts in a research key (idea or variant); only an allowed whole run (never the name in
+    capitals) or a digest excuses it; an opaque id is skipped. Made-up names."""
+    reg = {
+        "P0": {"url": "https://feed.example-vendor.test/v2/bars"},
+        "guard": {
+            "words": ["Acme Data"],
+            "case_words": ["ZQX", "LEND", "BEEF"],
+            "patterns": [r"\bq\d{4}\b"],
+            "allow_runs": ["lending", "lend"],
+        },
+    }
+    pats, ex = key_patterns(reg), excuses(reg)
+
+    def hit(s: str) -> bool:
+        return bool(named_keys({"k": [("idea", s)]}, pats, ex))
+
+    assert hit("zqx30 h=4w") and hit("load_zqx") and hit("pre-zqx@spy") and hit("zqxy rule")
+    assert hit("loadZqx") and hit("acme_data rule") and hit("acmedata") and hit("Q1234 rule")
+    assert hit("from feed.example-vendor.test") and hit("the LEND series") and hit("lend30")
+    assert not hit("bank lending rose") and not hit("they lend") and not hit("plain rule")
+    assert not hit("digest 0a1b2beef3c4d5") and hit("beef30") and hit("beef_rate")
+    assert named_keys({"k": [("zqx-call-1", "")]}, pats, ex)  # an idea name too
+    assert not named_keys({"k": [(ledger.IDEA_PREFIX + "0a1b2c3d4e5f", "")]}, pats, ex)
+    assert not named_keys({"k": [("idea", ledger.OPAQUE_PREFIX + "0a1b2c3d4e5f")]}, pats, ex)
+    # only exactly an id is skipped: one followed by text is checked as text
+    assert named_keys({"k": [(ledger.IDEA_PREFIX + "0a1b2c3d4e5f zqx", "")]}, pats, ex)
+    assert named_keys({"k": [("idea", ledger.OPAQUE_PREFIX + "0a1b2c3d4e5f zqx")]}, pats, ex)

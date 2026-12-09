@@ -2,6 +2,21 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (lane `register-redact-3`, CoS rulings 08:00, 08:33 and 08:36 UTC, extends the two
+  entries below): **stage 3 is the last stage of the hash-listed research keys; it adds idea-level
+  ids and cleans the old rows of the append-only logs once.** Stage 3 of `ledger.REDACTED_KEYS`
+  (hashes only): 77 keys on 77 register rows, found with names-pass-4's substring matcher and the
+  private registry's `allow_runs`. `ledger.REDACTED_IDEAS`: an idea whose own name holds a private
+  name is kept as `idea-` + 12 hex of its SHA-256 (a prefix of its own, so the `idea` field never
+  holds a variant id) on every record line of it, in the register and in the keys read from any
+  branch; same migration, same corrections line (with an idea count), stages only in full and in
+  order. One-off exception to the append-only `research/tries.md`: the 141 rows whose key the
+  record keeps as an id show that id (Variant, and Idea for a listed idea), every other character
+  unchanged, pinned by line and hash before and after (`redactions.LOG_ROWS`); a cleaned row keeps
+  its old register id, so N does not move. Ruled the last stage: a new row naming a private source
+  fails the guard's key check (substring matcher) before it is pushed and is reworded; a source
+  ruled private later is a CoS call. Counts and the held-commit steps in
+  `research/register-redact-3.md`.
 - 2026-12-09 (lead's rule after ideas-triage-3, #510, confirmed by the CoS; recorded by
   summary-31, #513): **re-test rule for a dead mechanism.** A mechanism already dead may be
   re-tested only if its card shows, computed and pushed before any outcome number (commit order

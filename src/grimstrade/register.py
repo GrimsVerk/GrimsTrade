@@ -51,7 +51,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from statistics import NormalDist
 
-from grimstrade import ledger, returnstore, stats, tryshape
+from grimstrade import ledger, redactions, returnstore, stats, tryshape
 
 TRIES_MD = ledger.RESEARCH_TRIES
 REGISTER = Path(ledger.RESEARCH_REGISTER)
@@ -177,8 +177,71 @@ def parse(line: str, occurrence: int) -> Try | None:
     if sharpe is not None and not math.isfinite(sharpe):
         sharpe = None
     time, idea, variant, kind, period, start, end = row[:7]
-    ident = f"{line_hash(line)}-{occurrence}"
+    # A cleaned row of the one-off clean-up keeps the id of the line it replaced (`LOG_ALIASES`).
+    base = LOG_ALIASES.get(hashlib.sha256(line.encode()).hexdigest(), line_hash(line))
+    ident = f"{base}-{occurrence}"
     return Try(ident, line, time, idea, variant, kind, period, start, end, sharpe)
+
+
+# --- the one-off clean-up of `research/tries.md` (register-redact-3; docs/DECISIONS.md) ---
+# The rows of the append-only log whose key the record keeps as a listed opaque id show that id
+# in place of the old text: the Variant cell becomes the variant's id and, for a listed idea, the
+# Idea cell the idea's id; every other byte of the line stays. `redactions.LOG_ROWS` pins each
+# row by line number with the SHA-256 of the stripped line before and after. A cleaned line keeps
+# the register id of the line it replaces (its "before" hash), so the register and the census of
+# branches that still hold the old line see one try, not two.
+LOG_ALIASES = {after: before[:16] for _, before, after in redactions.LOG_ROWS}
+
+
+def clean_line(line: str) -> str:
+    """`line` (a stripped `research/tries.md` row whose key is listed) with its Variant cell set
+    to the key's opaque id and its Idea cell to the idea's id if listed; every other character
+    kept. Raises RegisterError if the row's key is not listed."""
+    parts = line.split("|")  # parts[0] is "" before the first bar; cells are parts[1:-1]
+    t = parse(line, 1)
+    if t is None or misshapen(line):
+        raise RegisterError("clean_line: not a well-formed tries.md row")
+    key = hashlib.sha256(ledger.register_key_variant(line, t.variant).encode()).hexdigest()
+    listed = ledger._LISTED.get(key)
+    if listed is None:
+        raise RegisterError("clean_line: the row's key is not listed in ledger.REDACTED_KEYS")
+
+    def swap(cell: str, new: str) -> str:
+        lead = len(cell) - len(cell.lstrip())
+        trail = len(cell) - len(cell.rstrip())
+        return cell[:lead] + new + cell[len(cell) - trail :]
+
+    parts[3] = swap(parts[3], listed.id)
+    idea = ledger.opaque_idea(t.idea.strip().lower())
+    if idea != t.idea.strip().lower():
+        parts[2] = swap(parts[2], idea)
+    return "|".join(parts)
+
+
+def clean_log(repo: Path) -> int:
+    """Apply the one-off clean-up to `repo`'s `research/tries.md` (`redactions.LOG_ROWS`): each
+    listed line, found in its old form, is replaced by `clean_line` of it, which must hash to the
+    pinned "after" value. Returns how many lines changed (0 if already clean). Raises
+    RegisterError on a listed line in neither form: no guess."""
+    path = repo / TRIES_MD
+    lines = path.read_text().split("\n")
+    changed = 0
+    for n, before, after in redactions.LOG_ROWS:
+        raw = lines[n - 1]
+        line = raw.strip()
+        digest = hashlib.sha256(line.encode()).hexdigest()
+        if digest == after:
+            continue
+        if digest != before:
+            raise RegisterError(f"{TRIES_MD}:{n}: listed row in neither its old nor its new form")
+        new = clean_line(line)
+        if hashlib.sha256(new.encode()).hexdigest() != after:
+            raise RegisterError(f"{TRIES_MD}:{n}: cleaned row does not match the pinned hash")
+        lines[n - 1] = raw.replace(line, new, 1)
+        changed += 1
+    if changed:
+        path.write_text("\n".join(lines))
+    return changed
 
 
 def _show(repo: Path, ref: str, rel: str) -> str:
@@ -217,20 +280,26 @@ REDACTED_TAIL = ("-", "-", "-")  # Return, MaxDD, Turnover/yr of a redacted row'
 def redact(t: Try) -> Try:
     """`t` as the register keeps it. A row listed in `ledger.REDACTED_KEYS` (by its id) keeps its
     id, time, idea, kind, period, dates and Sharpe; its Variant becomes the opaque id the record
-    uses for the same key, and its line is rebuilt from those eleven cells (the last three `-`),
-    so no cell of the old text is left. Any other row, or one already redacted, is unchanged.
-    Raises RegisterError if the listed key or the redacted line's hash does not match: the list
-    and the row must agree, never a guess."""
+    uses for the same key, its Idea the idea's id if `ledger.REDACTED_IDEAS` lists it, and its
+    line is rebuilt from those eleven cells (the last three `-`), so no cell of the old text is
+    left. Any other row, or one already redacted, is unchanged. Raises RegisterError if the
+    listed key or the redacted line's hash does not match, or if an unlisted row has a listed
+    idea: the list and the row must agree, never a guess."""
     r = REDACTIONS.get(t.id)
+    idea = ledger.opaque_idea(t.idea.strip().lower())
+    if r is None and idea != t.idea.strip().lower():
+        raise RegisterError(f"register row {t.id}: its idea is listed but the row is not")
     if r is None or t.variant == r.id:
         return t
     key = ledger.register_key_variant(t.line, t.variant)
     if hashlib.sha256(key.encode()).hexdigest() != r.key:
         raise RegisterError(f"register row {t.id}: its key does not match the redaction list")
+    if idea == t.idea.strip().lower():
+        idea = t.idea  # not listed: kept as written
     sharpe_cell = cells(t.line)[7]
-    row = [t.time, t.idea, r.id, t.kind, t.period, t.start, t.end, sharpe_cell, *REDACTED_TAIL]
+    row = [t.time, idea, r.id, t.kind, t.period, t.start, t.end, sharpe_cell, *REDACTED_TAIL]
     line = "| " + " | ".join(row) + " |"
-    new = Try(t.id, line, t.time, t.idea, r.id, t.kind, t.period, t.start, t.end, t.sharpe)
+    new = Try(t.id, line, t.time, idea, r.id, t.kind, t.period, t.start, t.end, t.sharpe)
     if hashlib.sha256(new.to_json().encode()).hexdigest() != r.redacted:
         raise RegisterError(f"register row {t.id}: redacted line does not match the list's hash")
     return new
@@ -814,7 +883,14 @@ def regenerate(repo: Path) -> Summary:
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
     p.add_argument("--repo", type=Path, default=Path("."), help="code checkout (fetched)")
+    p.add_argument(
+        "--clean-log",
+        action="store_true",
+        help="first apply the one-off clean-up of research/tries.md (register-redact-3)",
+    )
     args = p.parse_args(argv)
+    if args.clean_log:
+        print(f"{TRIES_MD}: {clean_log(args.repo)} listed rows cleaned")
     s = regenerate(args.repo)
     print(
         f"{REGISTER.as_posix()}: {s.tries:,} tries ({s.selectable:,} selectable, "
