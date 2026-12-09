@@ -42,7 +42,8 @@ ISO2_3 = {
     "AT": "AUT", "AU": "AUS", "BE": "BEL", "CA": "CAN", "CH": "CHE", "DE": "DEU", "DK": "DNK",
     "ES": "ESP", "FI": "FIN", "FR": "FRA", "GB": "GBR", "UK": "GBR", "IE": "IRL", "IT": "ITA",
     "JP": "JPN", "NL": "NLD", "NO": "NOR", "NZ": "NZL", "PT": "PRT", "SE": "SWE", "US": "USA",
-    "KR": "KOR", "GR": "GRC", "LU": "LUX", "IS": "ISL",
+    "KR": "KOR", "GR": "GRC", "LU": "LUX", "IS": "ISL", "HK": "HKG", "SG": "SGP", "ZA": "ZAF",
+    "IL": "ISR", "MX": "MEX", "BR": "BRA", "CN": "CHN", "IN": "IND", "TW": "TWN", "PL": "POL",
 }  # fmt: skip
 
 # calendar class of each gate's dose: M monthly (month index), Q quarterly, A annual (JST cell)
@@ -443,6 +444,7 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         import tally10joint_report as rj
 
         md, js = rj.report()
+        (RESULTS / "tally-10-joint-check.md").write_text(rj.check_md(js, js["prep"]))
         (RESULTS / "tally-10-joint.md").write_text(md)
         (RESULTS / "tally-10-joint.json").write_text(json.dumps(js, indent=1, default=float))
         print(md)
