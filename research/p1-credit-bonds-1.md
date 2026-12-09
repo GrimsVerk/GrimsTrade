@@ -25,16 +25,18 @@ nothing here weakens or strengthens the sovereign finding (#399, #456).
 - **The pool.** Sterling corporate bonds quoted per 100 nominal (1,163 of 1,284 securities after
   amendment A1; 93% of the rows are railway bonds), one chained-median index per country of the
   borrower's operations: 40 segments in 23 countries, 7,704 country-months 1870-1926.
-- **Why so few falls.** A country index here is the median of many lines (USA 54 securities,
-  ARG 86, BRA 77, CAN 132, GBR 517), so single-company defaults are diluted: at 25% the pool has
+- **Why so few falls.** A country index here is the median of many lines (USA 50 securities,
+  ARG 77, BRA 59, CAN 120, GBR 498, after A1), so single-company defaults are diluted: at 25% the pool has
   6 falls (2 countries), at 15% (the card's rung, the largest with at least 10 linked clusters)
-  19 falls in 11 clusters in 7 countries. **Russia has 11 of the 19 falls and 7 of the 11
-  clusters** (its railway bonds after the 1917-18 repudiation, 1918-1925). The US railroad
+  19 falls in 11 clusters in 7 countries. **Russia has 11 of the 19 falls and is in 8 of the
+  11 clusters (6 Russia-only)**; 9 of its 11 falls are 1918-1925 (its railway bonds after the
+  1917-18 repudiation), the other two 1875-77 and 1916-18. The US railroad
   defaults of the 1870s and 1890s and the Baring crisis for Argentina and Brazil do not reach 15%
   in these medians; Uruguay 1890-92 and 1896-97 do.
 - **The card's rule.** In 5 of the 11 clusters the rule held through the fall (I = 0: fast falls
   of 1-5 months, four of them Russian 1922-1925), so only 6 clusters have I != 0, under the
-  card's 8: "Too few falls". In the 6 it lost less every time (sign p 0.016).
+  card's 8: "Too few falls". In the 6 it lost less every time (sign p 0.016;
+  description).
 
 | Run | d | Falls / clusters | Clusters I > 0 (of all) | Falls I > 0 / ties | S rule / fixed / random | Gap G | p AR1 / BB (worlds) | Card verdict |
 |---|---:|---|---|---|---|---:|---|---|
@@ -150,3 +152,11 @@ counts unchanged: 150 mechanisms / 30 tested by a strategy / 132 gates / ten kil
 the fill the index equals `p1bonds1.country_levels` for every income mode; the two-month-gap fill
 keeps the first month flat and puts the whole two-month move (with two months of coupon) in the
 second; longer gaps break the series; the A1 per-100 screen; the sovereign-overlap counts.
+
+## Corrections
+
+- 2026-12-09 23:00 UTC (review of #565): text only, no number of the tables changes. Russia is in
+  8 of the 11 clusters (6 Russia-only), not 7; 9 of its 11 falls are 1918-1925 (the other two
+  1875-77 and 1916-18); the securities per country in "Why so few falls" are now the post-A1
+  counts of the segment table (USA 50, ARG 77, BRA 59, CAN 120, GBR 498; they were the pre-A1
+  counts); the cluster sign p is marked as description.
