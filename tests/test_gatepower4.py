@@ -55,13 +55,17 @@ def _synthetic(sep: bool = False) -> tuple[g4.RowCall, list[g4.RowCall]]:
         for p in range(40, 80):
             if (p + i) % 11 == 0:
                 continue  # unbalanced
-            dt = p - 1 - (1 if sep and c == "B" and p >= 60 else 0)
+            dt = p - 1 + (5 if sep and c == "B" and p >= 60 else 0)
             rows.append(
                 (c, p, float(rng.standard_normal() + 0.1 * i), dt, float(rng.standard_normal()))
             )
 
     def call(k: int, idx: int) -> g4.RowCall:
-        rr = [r for r in rows if (r[3] - k) in dose[r[0]] and not (k and r[1] % 7 == 0)]
+        rr = [
+            r
+            for r in rows
+            if r[3] in dose[r[0]] and (r[3] - k) in dose[r[0]] and not (k and r[1] % 7 == 0)
+        ]
         m = np.array([r[0] for r in rr])
         p = np.array([r[1] for r in rr], dtype=np.int64)
         y = np.array([r[2] for r in rr])
