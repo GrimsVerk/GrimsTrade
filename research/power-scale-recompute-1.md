@@ -1,15 +1,15 @@
-# power-scale-recompute-1: the power tables' IR columns were already on the pooled per-period scale; at the bar and on that scale the kept gates had a median power of about 16% at IR 0.30 (5% at 0.15), and against each design's own null critical value about 5% (1%)
+# power-scale-recompute-1: the power tables' IR columns were already on the pooled per-period scale; at the bar and on that scale the kept gates had a median power of about 16% at IR 0.30 (5% at 0.15), and against each design's own null critical value about 5% (1%); on the lower of the mean-t and direct-Sharpe readings (the lead's clarification of R1) 13% (4%) and 3% (1%)
 
 Methods lane `power-scale-recompute-1`, 2026-12-09 (UTC). Branch from `main` e5ebb488, PR #578.
 Card [`cards/power-scale-recompute-1.md`](cards/power-scale-recompute-1.md), pushed before any
 number (216b4de2). **Post hoc by construction** (every row is a past gate): no gate, no verdict,
 nothing re-scored, **no count change** (150 mechanisms, 132 gates, ten kill-only passes; bar
 0.10 / 150, z 3.209), no download. CPU: 3 worker processes, one BLAS thread each, under the
-audit hook. Context: power-calib-1 (PR #575, not merged; read with `git show`, nothing copied)
-and the CoS ruling R1 of 2026-12-09 (about 19:58 UTC; its DECISIONS entry is on #575): the guard is stated on the pooled per-period
+audit hook. Context: power-calib-1 (PR #575, merged 2026-12-09 23:10 UTC while this lane ran; read before its merge with `git show`, nothing copied)
+and the CoS ruling R1 of 2026-12-09 (about 19:58 UTC; `docs/DECISIONS.md`, with the lead's dated note on the direct Sharpe below it, added by this lane): the guard is stated on the pooled per-period
 portfolio scale, and each card reports its design's own simulated null critical value.
 
-- Code: `research/lib/powerscale1.py`; tests `tests/test_powerscale1.py` (6, offline).
+- Code: `research/lib/powerscale1.py`; tests `tests/test_powerscale1.py` (8, offline).
 - Numbers: [`results/power-scale-recompute-1.md`](results/power-scale-recompute-1.md) / `.json`.
   Per-draw t's in `<cache>/power-scale-recompute-1/` (not committed).
 
@@ -31,9 +31,14 @@ portfolio scale, and each card reports its design's own simulated null critical 
    3.99, range 2.42-10.68): under no effect the DK t reaches 3.209 in a median 0.5% of draws (8 x
    the nominal 0.067%); summed over the 67 rows, about 1.1 false passes at the bar against 0.04
    nominal. Short panels are worse (under 25 years of periods: median c_own 4.24, size 0.95%).
-4. **Guards passed on the per-row scale fail on the pooled one** (W125 0.558, W126 0.058,
+4. **Direct Sharpe (card amendment, the lead's clarification of R1):** read on the per-period
+   Sharpe of the portfolio each statistic implies (equal weight per period) and taking, per row,
+   the LOWER of the two powers, the medians at pooled IR 0.30 are **12.8%** at the bar and
+   **2.6%** against the own critical value (IR 0.15: **4.1%** and **0.7%**); expected passes at
+   IR 0.30 9.8 and 5.2. No row reaches 50% at the bar on the lower reading (section 2b).
+5. **Guards passed on the per-row scale fail on the pooled one** (W125 0.558, W126 0.058,
    W128 0.469, carbon-xc-1 0.036-0.088 at IR 0.30); the stopped step-1 guards still fail. Results stand, counts unchanged (section 4).
-5. Plainly: the record's "0 real passes in 132 gates" says even less about small effects than
+6. Plainly: the record's "0 real passes in 132 gates" says even less about small effects than
    gate-power-2 said. At a realistic live pooled IR of 0.15 a typical gate had about a 1-5%
    chance of clearing the bar. Nothing is re-scored and no count changes.
 
@@ -63,7 +68,7 @@ real outcome as noise, planted r = 0, 0.25, 0.5, 1, 2, 4, 8, 16%; true-position 
 DK fit; W79 its own Newey-West). Pooled IR per r = mean planted shift / sqrt(years). (a) share
 with t >= 3.209; (b) share with t >= c_own, the (1 - 0.10/150) quantile of the 20,000 null t's.
 Power at pooled IR 0.15 / 0.30 by linear interpolation in IR. In the terms of CoS ruling R1
-(the DECISIONS entry on #575's branch, head c9900280, read before its merge), c_own is the **real-null
+(`docs/DECISIONS.md`), c_own is the **real-null
 critical value** (real outcome, the gate's own dose, 20,000 >= 15,000 surrogates); R1's synthetic
 design value (`powercalib1.design_power`, 100,000 draws) is a **floor** under it and a gate is
 judged against the larger of the two. The floor is not computed here, so (b) can only fall if it
@@ -102,6 +107,31 @@ Reading (post hoc): the old columns measured the gates' kill-only rule at |t| >=
 gate could turn into a project pass; at the bar that a pass would be read at, and with the
 design's own null, a median kept gate had about a 1-in-20 chance at an in-sample paper-size
 pooled IR of 0.30, and about 1-in-100 at a realistic live 0.15.
+
+## 2b. Card amendment: the direct Sharpe of the implied portfolio (post hoc to the first recompute)
+
+The lead's clarification of R1 (now a dated note under R1 in `docs/DECISIONS.md`): the pooled IR is
+the per-period Sharpe of the tradable portfolio the statistic implies (equal weight per period);
+where period sizes are uneven, mean t / sqrt(T) and that Sharpe differ, and the guard takes the
+lower of the two powers. Amendment pushed before any direct number (60d48378). On the same draws:
+per period P_t = sum x~ (y + beta w) / sum |x~| (x~ the dose residualised on the design's controls
+and dummies, predicted side; single series: x~ (y + beta w)); direct IR(r) = mean over draws of
+Sharpe(P(r)) - Sharpe(P(0)), annualised by periods per year. Rules (a) / (b) unchanged.
+
+| all 67 rows | pooled IR | (a) bar: mean-t / direct / **lower** (expected, lower) | (b) own c: mean-t / direct / **lower** (expected, lower) |
+|---|---:|---|---|
+| median | 0.15 | 5.2 / 4.9 / **4.1%** (3.7) | 1.2 / 1.3 / **0.7%** (1.2) |
+| median | 0.30 | 15.9 / 13.4 / **12.8%** (9.8) | 5.0 / 4.3 / **2.6%** (5.2) |
+
+(Direct medians over the 61 rows whose direct grid reaches 0.30; "lower" over all 67, the mean-t
+figure where the direct grid does not reach the target: W62, W65, W68, W69, W71, W87.) Rows with
+50% at IR 0.30 on the lower reading: none at the bar, one against the own critical value (W35,
+68.0%). Where the two scales part most (direct IR at r 1% against mean-t IR): the sparse event
+panels W40 (0.49 against 8.09) and W18 (1.46 against 8.99), the uneven monthly panel W118 (0.10
+against 0.60), and the weekly single series W84, W85, W87 (0.06-0.12 against 0.40-0.51; the
+dose's size co-moves with the outcome's volatility, so the timing position's Sharpe is far below
+t / sqrt(T)); the other way, the survey panels W114, R114, W117, R117 (0.40-0.59 against
+0.26-0.36). Every row: `results/power-scale-recompute-1.md`, "Card amendment".
 
 ## 3. The short-panel DK t
 
@@ -163,8 +193,11 @@ three cards), `top-share-xc-2.md`, `trilemma-shock-xc-1.md`, `top-share-xc-1-ste
 ## Follow-ups
 
 - DEEPER (lead's call): state the re-test guard and the 0.70 bar on the pooled scale with the
-  design's own null critical value (`powercalib1.design_power` once #575 merges), and decide
+  design's own null critical value (`powercalib1.design_power`, now on main), and decide
   whether W125's and W126's guards are re-stated in the record (counts stay).
+- For the lead / CoS: the direct-Sharpe reading moves the sparse-event and weekly single-series
+  rows most; which of the two scales a guard should plant on for such doses (the note plants on
+  the direct one) is now in DECISIONS as the lead's call.
 - DEEPER: a finer r grid (r 0.01-0.1%) for the sparse event rows W41, W40, W18.
 - WIDER: pooled figures for the refused rows when the lead decides how their draws come back
   (a rebuild alone from the as-run code, as gate-power-custody did for W95 and W98-W101).

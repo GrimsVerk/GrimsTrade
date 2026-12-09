@@ -326,7 +326,8 @@ listed under "Still open".
   but they measure the kill-only rule at |t| >= 2: at the bar (3.209) the 67 kept rows that could
   be rebuilt had a median 15.9% power at a pooled IR of 0.30 (5.2% at 0.15), and 5.0% (1.2%)
   against each design's own real-null critical value, which is above the bar in 60 of 67 (median
-  3.99; power-scale-recompute-1, #578, post hoc). The short-panel DK t over-rejects (about 1% of
+  3.99; power-scale-recompute-1, #578, post hoc); on the lower of that and the direct Sharpe of
+  the implied portfolio (the lead's note under R1) 12.8% and 2.6% (4.1% and 0.7% at 0.15). The short-panel DK t over-rejects (about 1% of
   null draws pass a 3.2 bar on about 22 annual periods, against 0.067% nominal), so past kill-only
   passes on short annual panels were likelier to be noise than stated; no count change. **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
   confirmed by the CoS): only if the card shows, computed and pushed before any outcome, power
