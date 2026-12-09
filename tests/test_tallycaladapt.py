@@ -1,6 +1,6 @@
 """Offline tests of research/lib/tallycaladapt.py and tallycaladapt_report.py (W115's scale
 against the hook, the base-panel path with the identity hook, the rank rules, the change rule,
-the IR fail curves with one gate left out)."""
+the per-gate power and IR summary)."""
 
 from __future__ import annotations
 
@@ -120,20 +120,17 @@ def test_change_rule() -> None:
     assert not tc.moves(0.2241, 0.2244, 3)
 
 
-def test_ir_q_drop() -> None:
-    rng = np.random.default_rng(3)
-    mix = {n: rng.random((5, 40)) for n in (*t4.FIVE, "W38", "R117")}
-    q = tcr.ir_q(mix)
-    assert np.allclose(q["W38"], 1 - mix["W38"].mean(axis=1))
-    qd = tcr.ir_q(mix, "R117")
-    assert np.all(qd["R117"] == 1.0)
-    assert np.allclose(qd["F5"], q["F5"])
-    q5 = tcr.ir_q(mix, t4.FIVE[0])
-    assert np.allclose(q5["F5"], t4.fail_joint([mix[n] for n in t4.FIVE[1:]]).mean(axis=1))
-
-
-def test_p8_pairs() -> None:
-    keys = ("R111~W53", "R111~W38", "W121~W56", "R114~W50", "W115~W55", "R111~W53")
-    ce: list[tuple[str, dict[str, Any]]] = [(k, {}) for k in keys]
-    out = tcr.p8_pairs(ce, ["R111", "W121", "R114"], [("W121", "W56")])
-    assert out == [("R111", "W53"), ("R114", "W50")]
+def test_per_gate_power_and_ir() -> None:
+    """Pass rates read off the tally grid; IR at r 1% from the mean t shift and the years."""
+    grid = np.array(tcr.R2)
+    n = 50
+    passes = np.zeros((len(grid), n), bool)
+    for i, r in enumerate(grid):
+        passes[i, : int(round(n * min(1.0, 10 * r)))] = True
+    t = -np.outer(np.sqrt(grid) * 10, np.ones(n))
+    v = {"passes": passes, "z": {"t": t}, "years": 4.0, "rows": 10, "A0": (0.0, 0.0)}
+    pg = tcr.per_gate(v)
+    i1 = list(tcr.R2).index(0.01)
+    assert abs(pg["power"][2] - passes[i1].mean()) < 1e-12
+    assert abs(pg["IR_r1"] - 1.0 / 2.0) < 1e-12  # mean shift 1 at r 1%, sqrt(4 years)
+    assert pg["draws"] == n

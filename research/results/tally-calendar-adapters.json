@@ -299,58 +299,39 @@
   "R117",
   "W115"
  ],
- "bound9": [
+ "reads": [
   [
-   "R106",
-   "W39"
+   "tally-calendar-adapters",
+   "check-ok.json",
+   "this lane, `tallycaladapt.py check`"
   ],
   [
-   "R106",
-   "W64"
+   "tally-calendar-adapters",
+   "R117-NNN.npz, W115-NNN.npz (40 each)",
+   "this lane, `tallycaladapt.py run`"
   ],
   [
-   "R106",
-   "R106b"
+   "tally-calendar-adapters",
+   "A-R117.npz, A-W115.npz",
+   "this lane, `tallycaladapt.py a`"
   ],
   [
-   "R111",
-   "R117"
+   "tally-8",
+   "R117-NNN.npz (40), A-R117.npz",
+   "tally-8 (#505), R117's own design"
   ],
   [
-   "W125",
-   "R53"
+   "tally-7",
+   "W115-NNN.npz (40), A-W115.npz",
+   "tally-7, W115's own design"
   ],
   [
-   "R111",
-   "W115"
-  ],
-  [
-   "R117",
-   "R106"
-  ],
-  [
-   "W121",
-   "W56"
+   "tally-r114",
+   "R114-NNN.npz (40), A-R114.npz",
+   "tally-r114 (#528), R114's own design"
   ]
  ],
- "bound114": [
-  [
-   "R114",
-   "R111"
-  ],
-  [
-   "R114",
-   "R117"
-  ],
-  [
-   "R114",
-   "W39"
-  ],
-  [
-   "R114",
-   "R53"
-  ]
- ],
+ "family_readings": "withheld under p8-exit-1 section 5.1",
  "per_gate": {
   "R117": {
    "old": {
@@ -559,367 +540,5 @@
    0.03,
    0.04
   ]
- },
- "baseline": {
-  "tally9_gap": 0.0,
-  "tally9_missing": [],
-  "r114_gap": 0.0,
-  "r114_missing": [],
-  "ok": true
- },
- "p8_pairs": [
-  [
-   "R111",
-   "W53"
-  ],
-  [
-   "R111",
-   "W54"
-  ],
-  [
-   "R111",
-   "W55"
-  ],
-  [
-   "R111",
-   "W56"
-  ],
-  [
-   "R111",
-   "W50"
-  ],
-  [
-   "R117",
-   "W53"
-  ],
-  [
-   "R117",
-   "W54"
-  ],
-  [
-   "R117",
-   "W55"
-  ],
-  [
-   "R117",
-   "W56"
-  ],
-  [
-   "R117",
-   "W50"
-  ],
-  [
-   "W121",
-   "W53"
-  ],
-  [
-   "W121",
-   "W54"
-  ],
-  [
-   "W121",
-   "W55"
-  ],
-  [
-   "W121",
-   "W50"
-  ],
-  [
-   "R114",
-   "W53"
-  ],
-  [
-   "R114",
-   "W54"
-  ],
-  [
-   "R114",
-   "W55"
-  ],
-  [
-   "R114",
-   "W56"
-  ],
-  [
-   "R114",
-   "W50"
-  ]
- ],
- "max_abs_change": {
-  "baseline (tally-9 + R114)": 0.0,
-  "R117 adapted": 0.0,
-  "W115 adapted": 0.0,
-  "both adapted (headline)": 0.0,
-  "both adapted, without R114 (tally-9's set)": 0.0,
-  "p8-exit-1 bound: both adapted vs p8 baseline": 0.0
- },
- "tally9_without_R114": {
-  "common r ordinary :: main / r95": 0.0017,
-  "common r ordinary :: without W41 / r95": 0.0047,
-  "common r ordinary :: without W41, calibrated / r95": 0.005,
-  "common r ordinary :: without W41, E-S2 / r95": 0.0152,
-  "common r ordinary :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-  "common r horizon-matched :: main / r95": 0.001,
-  "common r horizon-matched :: without W41 / r95": 0.0047,
-  "common r horizon-matched :: without W41, calibrated / r95": 0.005,
-  "common r horizon-matched :: without W41, E-S2 / r95": 0.0152,
-  "common r horizon-matched :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-  "J3 :: J3 main / r95": 0.0058,
-  "J3 :: J3 S1 / r95": 0.0065,
-  "J3 :: tally-2 calibrated eight / r95": 0.0058,
-  "IR :: equity main (eleven) / IR95": 0.224,
-  "IR :: equity without W41 (ten) / IR95": 0.244,
-  "IR :: equity with additions / IR95": 0.213,
-  "IR :: equity with additions, without W41 / IR95": 0.232,
-  "IR :: equity with additions, E-S2 / IR95": 0.474
- },
- "steps": {
-  "baseline (tally-9 + R114)": {
-   "common r ordinary :: main / r95": 0.0017,
-   "common r ordinary :: without W41 / r95": 0.0047,
-   "common r ordinary :: without W41, calibrated / r95": 0.005,
-   "common r ordinary :: without W41, E-S2 / r95": 0.0152,
-   "common r ordinary :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "common r horizon-matched :: main / r95": 0.001,
-   "common r horizon-matched :: without W41 / r95": 0.0047,
-   "common r horizon-matched :: without W41, calibrated / r95": 0.005,
-   "common r horizon-matched :: without W41, E-S2 / r95": 0.0152,
-   "common r horizon-matched :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "J3 :: J3 main / r95": 0.0058,
-   "J3 :: J3 S1 / r95": 0.0065,
-   "J3 :: tally-2 calibrated eight / r95": 0.0058,
-   "IR :: equity main (eleven) / IR95": 0.224,
-   "IR :: equity without W41 (ten) / IR95": 0.244,
-   "IR :: equity with additions / IR95": 0.213,
-   "IR :: equity with additions, without W41 / IR95": 0.232,
-   "IR :: equity with additions, E-S2 / IR95": 0.474
-  },
-  "R117 adapted": {
-   "common r ordinary :: main / r95": 0.0017,
-   "common r ordinary :: without W41 / r95": 0.0047,
-   "common r ordinary :: without W41, calibrated / r95": 0.005,
-   "common r ordinary :: without W41, E-S2 / r95": 0.0152,
-   "common r ordinary :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "common r horizon-matched :: main / r95": 0.001,
-   "common r horizon-matched :: without W41 / r95": 0.0047,
-   "common r horizon-matched :: without W41, calibrated / r95": 0.005,
-   "common r horizon-matched :: without W41, E-S2 / r95": 0.0152,
-   "common r horizon-matched :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "J3 :: J3 main / r95": 0.0058,
-   "J3 :: J3 S1 / r95": 0.0065,
-   "J3 :: tally-2 calibrated eight / r95": 0.0058,
-   "IR :: equity main (eleven) / IR95": 0.224,
-   "IR :: equity without W41 (ten) / IR95": 0.244,
-   "IR :: equity with additions / IR95": 0.213,
-   "IR :: equity with additions, without W41 / IR95": 0.232,
-   "IR :: equity with additions, E-S2 / IR95": 0.474
-  },
-  "W115 adapted": {
-   "common r ordinary :: main / r95": 0.0017,
-   "common r ordinary :: without W41 / r95": 0.0047,
-   "common r ordinary :: without W41, calibrated / r95": 0.005,
-   "common r ordinary :: without W41, E-S2 / r95": 0.0152,
-   "common r ordinary :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "common r horizon-matched :: main / r95": 0.001,
-   "common r horizon-matched :: without W41 / r95": 0.0047,
-   "common r horizon-matched :: without W41, calibrated / r95": 0.005,
-   "common r horizon-matched :: without W41, E-S2 / r95": 0.0152,
-   "common r horizon-matched :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "J3 :: J3 main / r95": 0.0058,
-   "J3 :: J3 S1 / r95": 0.0065,
-   "J3 :: tally-2 calibrated eight / r95": 0.0058,
-   "IR :: equity main (eleven) / IR95": 0.224,
-   "IR :: equity without W41 (ten) / IR95": 0.244,
-   "IR :: equity with additions / IR95": 0.213,
-   "IR :: equity with additions, without W41 / IR95": 0.232,
-   "IR :: equity with additions, E-S2 / IR95": 0.474
-  },
-  "both adapted (headline)": {
-   "common r ordinary :: main / r95": 0.0017,
-   "common r ordinary :: without W41 / r95": 0.0047,
-   "common r ordinary :: without W41, calibrated / r95": 0.005,
-   "common r ordinary :: without W41, E-S2 / r95": 0.0152,
-   "common r ordinary :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "common r horizon-matched :: main / r95": 0.001,
-   "common r horizon-matched :: without W41 / r95": 0.0047,
-   "common r horizon-matched :: without W41, calibrated / r95": 0.005,
-   "common r horizon-matched :: without W41, E-S2 / r95": 0.0152,
-   "common r horizon-matched :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "J3 :: J3 main / r95": 0.0058,
-   "J3 :: J3 S1 / r95": 0.0065,
-   "J3 :: tally-2 calibrated eight / r95": 0.0058,
-   "IR :: equity main (eleven) / IR95": 0.224,
-   "IR :: equity without W41 (ten) / IR95": 0.244,
-   "IR :: equity with additions / IR95": 0.213,
-   "IR :: equity with additions, without W41 / IR95": 0.232,
-   "IR :: equity with additions, E-S2 / IR95": 0.474
-  },
-  "both adapted, without R114 (tally-9's set)": {
-   "common r ordinary :: main / r95": 0.0017,
-   "common r ordinary :: without W41 / r95": 0.0047,
-   "common r ordinary :: without W41, calibrated / r95": 0.005,
-   "common r ordinary :: without W41, E-S2 / r95": 0.0152,
-   "common r ordinary :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "common r horizon-matched :: main / r95": 0.001,
-   "common r horizon-matched :: without W41 / r95": 0.0047,
-   "common r horizon-matched :: without W41, calibrated / r95": 0.005,
-   "common r horizon-matched :: without W41, E-S2 / r95": 0.0152,
-   "common r horizon-matched :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "J3 :: J3 main / r95": 0.0058,
-   "J3 :: J3 S1 / r95": 0.0065,
-   "J3 :: tally-2 calibrated eight / r95": 0.0058,
-   "IR :: equity main (eleven) / IR95": 0.224,
-   "IR :: equity without W41 (ten) / IR95": 0.244,
-   "IR :: equity with additions / IR95": 0.213,
-   "IR :: equity with additions, without W41 / IR95": 0.232,
-   "IR :: equity with additions, E-S2 / IR95": 0.474
-  },
-  "p8-exit-1 bound: baseline": {
-   "common r ordinary :: main / r95": 0.0017,
-   "common r ordinary :: without W41 / r95": 0.0047,
-   "common r ordinary :: without W41, calibrated / r95": 0.005,
-   "common r ordinary :: without W41, E-S2 / r95": 0.0152,
-   "common r ordinary :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "common r horizon-matched :: main / r95": 0.001,
-   "common r horizon-matched :: without W41 / r95": 0.0047,
-   "common r horizon-matched :: without W41, calibrated / r95": 0.005,
-   "common r horizon-matched :: without W41, E-S2 / r95": 0.0152,
-   "common r horizon-matched :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "J3 :: J3 main / r95": 0.0058,
-   "J3 :: J3 S1 / r95": 0.0065,
-   "J3 :: tally-2 calibrated eight / r95": 0.0058,
-   "IR :: equity main (eleven) / IR95": 0.224,
-   "IR :: equity without W41 (ten) / IR95": 0.244,
-   "IR :: equity with additions / IR95": 0.213,
-   "IR :: equity with additions, without W41 / IR95": 0.232,
-   "IR :: equity with additions, E-S2 / IR95": 0.474
-  },
-  "p8-exit-1 bound: both adapted": {
-   "common r ordinary :: main / r95": 0.0017,
-   "common r ordinary :: without W41 / r95": 0.0047,
-   "common r ordinary :: without W41, calibrated / r95": 0.005,
-   "common r ordinary :: without W41, E-S2 / r95": 0.0152,
-   "common r ordinary :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "common r horizon-matched :: main / r95": 0.001,
-   "common r horizon-matched :: without W41 / r95": 0.0047,
-   "common r horizon-matched :: without W41, calibrated / r95": 0.005,
-   "common r horizon-matched :: without W41, E-S2 / r95": 0.0152,
-   "common r horizon-matched :: without W41, new gates without R111 (post hoc) / r95": 0.0047,
-   "J3 :: J3 main / r95": 0.0058,
-   "J3 :: J3 S1 / r95": 0.0065,
-   "J3 :: tally-2 calibrated eight / r95": 0.0058,
-   "IR :: equity main (eleven) / IR95": 0.224,
-   "IR :: equity without W41 (ten) / IR95": 0.244,
-   "IR :: equity with additions / IR95": 0.213,
-   "IR :: equity with additions, without W41 / IR95": 0.232,
-   "IR :: equity with additions, E-S2 / IR95": 0.474
-  }
- },
- "moves": {
-  "common r horizon-matched :: without W41 / r95": false,
-  "J3 :: J3 main / r95": false,
-  "IR :: equity main (eleven) / IR95": false,
-  "IR :: equity with additions / IR95": false,
-  "common r horizon-matched :: without W41, E-S2 / r95": false,
-  "IR :: equity with additions, E-S2 / IR95": false
- },
- "mc": {
-  "HM common r without W41": [
-   0.0047,
-   0.0047,
-   0.0047
-  ],
-  "J3 main": [
-   0.0058,
-   0.0058,
-   0.0058
-  ],
-  "IR eleven": [
-   0.224,
-   0.224,
-   0.224
-  ],
-  "IR with additions": [
-   0.213,
-   0.213,
-   0.213
-  ]
- },
- "loo_base": {
-  "HM common r without W41": 0.0047,
-  "J3 main": 0.0058,
-  "IR eleven": 0.224,
-  "IR with additions": 0.213
- },
- "loo": {
-  "HM common r without W41": {
-   "F5": 0.0061,
-   "W115": 0.0047,
-   "W38": 0.005,
-   "W39": 0.0051,
-   "W57": 0.0052,
-   "W41n": 0.005,
-   "W50": 0.0052,
-   "R106b": 0.0049,
-   "R106": 0.0047,
-   "R111": 0.0047,
-   "R117": 0.0047,
-   "W121": 0.0047,
-   "W125": 0.0061,
-   "R114": 0.0047
-  },
-  "IR eleven": {
-   "W53": 0.229,
-   "W54": 0.228,
-   "W55": 0.229,
-   "W56": 0.226,
-   "W59": 0.232,
-   "W38": 0.232,
-   "W39": 0.235,
-   "W57": 0.237,
-   "W41": 0.244,
-   "W41n": 0.23,
-   "W50": 0.23,
-   "W115": 0.224,
-   "R106b": 0.231,
-   "R106": 0.224,
-   "R111": 0.224,
-   "R117": 0.224,
-   "W121": 0.224,
-   "W125": 0.256,
-   "R114": 0.224
-  },
-  "IR with additions": {
-   "W53": 0.218,
-   "W54": 0.217,
-   "W55": 0.218,
-   "W56": 0.216,
-   "W59": 0.221,
-   "W38": 0.22,
-   "W39": 0.232,
-   "W57": 0.225,
-   "W41": 0.232,
-   "W41n": 0.219,
-   "W50": 0.219,
-   "R53": 0.213,
-   "W64": 0.221,
-   "R64": 0.216,
-   "W115": 0.213,
-   "R106b": 0.22,
-   "R106": 0.213,
-   "R111": 0.213,
-   "R117": 0.213,
-   "W121": 0.213,
-   "W125": 0.22,
-   "R114": 0.213
-  }
- },
- "carried": {
-  "HM common r without W41": [
-   "F5",
-   "W125"
-  ],
-  "IR eleven": [],
-  "IR with additions": []
  }
 }
