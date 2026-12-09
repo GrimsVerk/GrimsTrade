@@ -944,6 +944,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   223 releases 2006-2024, 7 months without one). **W114 survives**: b -0.43 % a month per SD, DK t -4.72, joint-null
   percentile 0.5% (W114 0.4%), rule (b) does not act; today's dose on the same rows t -4.85. Revisions and real-time
   seasonal factors do not drive the pass. Counts unchanged; one note row. Moot (R114 #480 killed W114, R117 #491 killed W117): neither revives nor strengthens W114.
+
+
 - DONE trail-privacy-1 (runner, PR #485; `research/trail-privacy-1.md`, DECISIONS 2026-12-08): one-off privacy
   migration of `paper-trail`'s `ledger/research_tries.jsonl`, applied by the daily run itself on its first run
   after the merge: 8 keys replaced by opaque ids (`src-` + 12 hex of sha256), one `privacy-ids` line in
