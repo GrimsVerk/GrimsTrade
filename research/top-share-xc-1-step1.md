@@ -276,3 +276,32 @@ of T-1. The fiscal share's dose has acf 0.69, the pre-tax share's 0.81.
 
 One `note` row in `tries.md` (not a try, no gate). Counts are unchanged: 148 mechanisms, 129
 gates, bar 0.000676.
+
+## Lead's ruling, 2026-12-09
+
+Reviewed on PR #532 (head bd0c0c17). The step-1 checks hold: the WID ruling quotes WID's own
+open-access statements and records that the CoS may override; the script reads JST and JKP
+return columns for presence only (`investratexc1.keys`, `jkp_presence`), and JST `cpi` only for
+the drop rule; MPRA and the AEA page were not fetched; N_eff is measured on the dose alone and
+the card outline states the assumed N_eff. Rulings:
+
+- **(a) Counting: NEW mechanism**, "wealth-share heterogeneity premium" (the cross-sectional
+  wealth distribution across investors who differ in risk aversion or beliefs), not W38's
+  aggregate consumption cycle. No re-test guard applies. When gated: +1 mechanism, +1 gate.
+  Counts are unchanged until then (148 mechanisms, 129 gates, bar 0.000676).
+- **(b) No card yet.** A gate on the JST fiscal share alone (power 0.47 at IR 0.30, 0.05 at
+  IR 0.15) is not worth the slot on its own. The card waits for the paper's international panel
+  definition (the CoS browser item: the 2017 working paper; the owner hand item only if that
+  does not settle it). Then the gate can be placed on JKP markets and years the paper did NOT
+  use, with the JST long panel as the untouched replication, or the other way round. Which leg
+  gates and which replicates is decided on the card, with its power, before any outcome number.
+- **(c) Dose look-ahead.** Only dose years with WID data-quality score >= 4, or tax-based
+  (fiscal) series, enter any leg, as section (c) item 3 says. Interpolated and held-constant
+  survey years never enter.
+- **Note for the card (not a ruling).** Step 1's own numbers temper the hope in (b): with (c)
+  applied, JKP outside JST over 1990-2025 keeps 491 rows in 33 markets, N_eff 128, power 0.47 at
+  IR 0.30, the same as the JST fiscal leg, and dropping the paper's international markets and
+  years lowers it further. The card must measure the power of the chosen gate leg after both
+  filters (quality and the paper's panel) and say so; a gain over JST alone is not given. Adding
+  the fiscal series of the JKP markets outside JST (28 have one; CAN, NZL, IND, KOR long) is the
+  place where extra rows can come from.
