@@ -871,6 +871,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   have N_eff 356 (0.98) but its dose correlates only 0.83 with first-published values. Counts unchanged.
   - Lead: counting call (W27 by the card) does not change the verdict. Only rescue: past WGI release files from a web archive or
     a third-party compilation (neither ruled; CoS check only if the lead wants the idea alive).
+- DONE 2026-12-09 names-ids-5 (PR #574; record `research/names-ids-5.md`): names-ids-4's follow-ups. Shiller's 10-year
+  yield column label in plain words (48 lines, 21 files; unused `long_bond.YIELD_LABEL` removed), wide-49's credit
+  folder constant `CREDIT_DIR` resolved from the registry (same path), slow-1 `--report` renders the inputs named after
+  P10's indices by public names (`snaps.new_input` / `old_input`, whole names). Re-runs equal (labels only). No number changed.
+  - CoS: 55 `[guard.existing]` line entries no longer match the tree (list in the lane's hand-back); drop them.
+  - Stage 3 (#538): the `research/ideas.md` idea key, the `moments.jsonl` row, the register rows, then the rest of the note.
 - [folded: summary-33] DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
@@ -1488,7 +1494,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the publisher's own series code with the publisher named (`H.15 RIFLGFCY10_N.B`,
   `BLS CUSR0000SA0`, `G.17 CAPUTL.B50001.S`, `EIA RWTC`, ...) or plain words, in text and code
   alike; P8 copies are found through `snaps.p8path` / `p8_id` / `p8_key` (private `[P8.ids]`).
-  BLS's own ids (PPI `WPU*`, `PRS85006173`) and Shiller's column `Rate GS10` kept. No number
+  BLS's own ids (PPI `WPU*`, `PRS85006173`) and Shiller's 10-year yield column label kept (plain words since names-ids-5). No number
   changed; runner untouched; one `note` row in `tries.md`.
   - LEAD: after merge, move the names in `<private_dir>/labels-3-guard-pending.toml` into the
     registry's `[guard] case_words`.
@@ -3537,6 +3543,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-09 cycle-fx-modern-1 (PR #568; record `research/cycle-fx-modern-1.md`; card first; no outcome read): the monthly as-known route for `cycle-fx-xc` (relative output gap from OECD MEI industrial-production issues via the Dallas Fed real-time database, against next-month dollar excess returns) has measured N_eff 42 (16 currencies, 1974-1998: the vintages end in 1998; c 0.57, rho 0.978), power 0.079 at IR 0.30; even with month effects credited 0.17. Below the lead's 0.70 bar: stays parked. `WS_XRU` added to the BIS vintage list (first held by the next snapshot, near 2027-01-12). Counts unchanged.
   - LEAD: keep `cycle-fx-xc` parked (lane's reading); reopening needs more as-known months, not another design.
   - CoS hand item, only if the lead wants it: OECD MEI revisions database, industrial production vintages from 1999 (hand download); rough scaling gives N_eff about 90-100 for 1974-2026, power about 0.3: a long shot.
+- DONE 2026-12-09 p1-credit-bonds-1 (PR #565; record `research/p1-credit-bonds-1.md`; card first, amendment A1 before any rule position): p1-bonds-1's card on P1's corporate and railway bonds (country medians, 1,163 securities, 23 countries). Card verdict **Too few falls**: 19 falls in 11 clusters at 15%, 11 of the falls Russian 1918-1925, only 6 clusters with I != 0 (card needs 8). Description: per fall G +0.198 beats per-segment and joint nulls (p 0.025 / p_J 0.025), per cluster it does not (G_cl +0.091, p_J 0.170, wording C); price only weaker; 10 of 11 clusters overlap the sovereign calendar. Sovereign finding unchanged. No gate, counts unchanged.
+  - DEEPER: an issuer-level private-credit pool (P1's railway debentures of the equity-section files, 1908-1914 prices, one index per company or company group, a carded bond classifier): the country median hides company-level slides.
+  - DEEPER (lower): the same pool with a dated default flag (shares p1-default-split-1's source question).
 
 - DONE 2026-12-09 longpanel-data-1 (PR #573; record `research/longpanel-data-1.md`; step 1, no card, no statistic): both long data leads have deposits, but no agent route to the files. The sovereign-bond panel (proposed P20) and the four-century commodity set (proposed P22) carry a CC0 dedication in their registry metadata on a Tier 2 repository; the 1850+ commodity set (proposed P21) sits on a Tier 2 author host and a Tier 1 repository. All three stay private until the CoS reads the hosts' terms. P20's 1869-1929 London prices come mostly from P1's source and its 1990-2016 prices from a licensed vendor: independent windows 1815-1868 and 1930-1980 (assumed 10-22 clusters together). Commodity sets are annual. Counts unchanged.
   - CoS: three browser items (P20 and P22 deposits: terms tab, readme, one zip each; P21: the author's data page and its conditions); hosts and exact pages in the private lane file. Then rule open or private and assign the ids.
