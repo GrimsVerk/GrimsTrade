@@ -850,7 +850,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 p8-slip-3: withdraw gate-power-2 W50/W53-W55 power figures (P8-origin after #406), gate the bond draws (W63/66/70/74/76/78/R76) and close the any-gate-id gap; branch p8-slip-3
+- DONE p8-slip-3 (PR #547; `research/p8-slip-3.md`): gate-power-2's W50 and W53-W55 power figures withdrawn ("withdrawn (P8-origin, p8-exit-1)"), W56's kept (draws used no P8 value); bond draws gated (W63/66/70/76/78, R76; gate-power-2's W74 draws); raw P8 readers limited to their own gate sets (`snaps.P8_READERS`). For the lead/CoS: the gate-power-2/-3 aggregates still include the withdrawn rows; more gate-power-2/-3 rows may have read P8 copies after #406 (static list in the record, unverified); tally-bond-indep-1's independent path read P8 short rates on 2026-12-08; re-test guard tables cite W48/W73/R73/W82/W101 rows from that list. Follow-ups: gate the tally-3 / gate-power captures of P8-reading modules by path; verify the candidate rows' t paths.
 - DONE ci-speed-1 (PR #543; `research/ci-speed-1.md`): the five slow tests in `tests/test_audit_data.py` spent
   >99% of their time re-reading the real checkout's research tally (every branch), nine times per daily run. Opt-in
   module fixture `research_memo` (tests/conftest.py) reads it once per repo state; no check weakened. Offline suite
