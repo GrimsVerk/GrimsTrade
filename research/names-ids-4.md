@@ -18,8 +18,8 @@ Which codes, and the old-to-new map, are in the private registry only (`[P8] var
 - **Count (substring matcher of section 3, on main `1edeea6c`)**: 129 lines in 40 files outside the
   two logs held a private name or code; on this branch 10 lines in 6 files (119 lines in 34 files
   renamed). Left, with reasons: the cache-folder constant of wide-49 and its readers (8 lines: the
-  folder name on disk is P8's id; needs a registry-resolved path), the idea key `vix-call-1` in
-  `research/ideas.md` (a research key: stage 3), and one row of the generated
+  folder name on disk is P8's id; needs a registry-resolved path), one idea key in
+  `research/ideas.md` (named after another private source's product; a research key: stage 3), and one row of the generated
   `research/register/moments.jsonl` (follows the register's keys: stage 3). The CoS ruled on
   2026-12-09 that Shiller's 10-year column label counts as P8's code too: 48 more lines in 19
   files (Shiller's column header is read by code), not swapped here.
