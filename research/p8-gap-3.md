@@ -23,7 +23,29 @@ Replay under the hook (`uv run python -I research/lib/p8audit.py research/lib/h8
 
 ## 2. Did h8-cell-1 compute a new number from P8-origin files after the rule?
 
-(Filled in below the method of section 3; see section 4.)
+**No slip.** Dates from git: the rule is p8-exit-1's (#406, merged 2026-12-08 10:21 UTC);
+h8-cell-1's card was pushed 16:51 UTC, its code 16:53-16:54, its only results commit 17:16 UTC
+(`5fdf4dc3`; the later commits 22:07 and 22:21 change labels only), merged 22:08 UTC (#454). So
+its P8 reads came after the rule. What it computed from them:
+
+| Figure in `results/h8-cell-1.md` / the record | From P8? | Kind |
+|---|---|---|
+| input match (pairs, equal at 0.1 bn, largest relative difference and where) | yes | comparison of the Board's archive (the publisher's replacement) with the cached copy |
+| dose match, cells 2 and 2c (corr, largest and mean absolute difference) | yes | the same comparison, one step on |
+| "re-run on P8 vintages" of cells 2 and 2c | yes | reproduces W100's recorded cells digit for digit (no new value) |
+| first rows of the archive cells (2019-07, 2012-07) | taken from the P8 dose's first month | equal to the recorded cell rows |
+| archive cells 2 / 2b / 2c (b, t, n) | no (Board archive, Board H.8 package, French files) | the lane's new numbers, open inputs |
+
+p8-exit-1 (DECISIONS 2026-12-08 (3); `research/p8-exit-1.md` section 5, item 2) allowed exactly one kind of read after
+the rule: "a re-source checker that compares a replacement from the publisher with the cached
+copy, as reproduction proof" (`p8exit1_check.py` named as the first such checker). h8-cell-1 is a
+re-sourcing lane (its card: data compliance, replace W100's shown cells' P8 vintages by the
+Board's own archive), and every figure it drew from P8 is that comparison or a reproduction of a
+recorded W100 number; under the 2026-12-09 08:55 line the same reads are a W100 reproduction.
+So nothing goes to a private note and no slip sentence is needed. One reservation for the lead:
+the "older months" row (how far P8's later revisions moved old months) says more about the copy
+than pass or fail; it is still a replacement-versus-copy statistic, and the code now reads it
+only with `GRIMSTRADE_P8_REPRODUCE=W100`.
 
 ## 3. W59 and the other gate-power rows: audit method (written before the audit ran)
 
