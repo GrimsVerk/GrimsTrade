@@ -856,6 +856,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   kept; exact, tested on a scratch repo and on the real checkout). One reading 10.8 s -> 5.3 s CPU; passed counts equal
   (+1 new test). Register bound not done (not provably equal). Follow-up DEEPER: the same rules inside `ledger`
   (runner change: review + dry run) would halve each of the daily run's nine readings.
+- DONE 2026-12-09 short-rate-uk-long-1 step 1 (PR #586; card `research/cards/short-rate-uk-long-1.md`, record
+  `research/short-rate-uk-long-1.md`; dose only, no share or excess return read; W131 reserved, NOT run): re-test guard
+  **FAILS by the card's rule**: lowest power at pooled IR 0.30 = 40.4% (slow-noise cell, direct-Sharpe reading; 80.5-84.4%
+  on independent noise), needs 70% and 2 x 18.1% (fed-hiking's best earlier). As-known dose: 2,426 rows, 202 years (usury
+  rule 211, splice dummies 47). Unseen part 40.2%. Lead decides: (1) step 2 (by the card: no); (2) a ruling on
+  annualising the direct-Sharpe reading when the implied position's returns are autocorrelated (the two readings part by
+  ~0.77 here); (3) the Bank of England workbook's licence label: the BoE legal page states the OGL for its Database only;
+  the workbook falls under the site's "personal ... or internal use ... for non-commercial purposes" (quotes in the card).
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
