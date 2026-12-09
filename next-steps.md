@@ -863,6 +863,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   hosts, about 2,000 PDFs) and a power guard against every earlier W105-mechanism gate. `flu-xc` PARKED until the CoS reads the
   international surveillance database's terms (CoS item); counting call (new vs W30) at its step 1. Re-tests W31 via cloud cover and
   W123 via GDELT: not queued (W31's F1 filter and W18's power; W123 already killed by R123). No card, no gate, counts unchanged.
+- DONE 2026-12-09 turnover-xc-2 (PR #534; card first d83e1d0e; record `research/turnover-xc-2.md`): TX1 (gate W127) FAILS. Market-wide liquidity premium (lead: NEW mechanism): WDI turnover ratio as first published, ln minus own trailing 5-year mean, as-known year-demeaned, against the next-year JKP USD excess return, 84 markets, 1,170 rows, return years 1999-2022: b -1.72 % a year per SD, DK t -1.40, calendar rank 4 of 21, #284 percentile 19.4. +1 mechanism, +1 gate (149 / 131, bar 0.000671). Under-powered at IR 0.15 (stated on the card).
+  - Gate id W127 given by the lead at review (tries row, gate-null row and "Count after W127" note filled in). No follow-ups needed.
+- DONE top-share-xc-2 (PR #535; `research/top-share-xc-2.md`): top 1% income share (WID) on country-years the 2017
+  Toda-Walsh panel did not use; step A power 0.826 at IR 0.30 (N_eff 223, dose only) passed the lead's 0.60 rule; TS1
+  FAILS (b > 0, DK t +0.19, calendar rank 24 of 41, #284 percentile 55). New mechanism "wealth-share heterogeneity
+  premium" (+1 mechanism, +1 gate: 150 / 132 after W127, bar 0.10 / 150 = 0.000667). Gate id W128 given by
+  the lead at review (tries row, gate-null row, "Count after W128" note filled in). Dead, no re-run; the #532 owner hand item (RFS appendix) is no longer needed for a gate.
 - DONE tally-10-joint (PR #529; `research/tally-10-joint.md`): tally-9's linked gates drawn jointly (constrained re-pairing of each
   gate's own PS draws) instead of the Frechet chain. Fails are near independent: equity common r without W41 (horizon-matched)
   0.29% (MC 0.28-0.31; chain 0.47%; with the four under-reached links bounded 0.31%), equity IR 0.181 / 0.162 with additions
@@ -926,6 +933,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - For the lead: the register refuses the open `register-redact-2` branch (#507): its redacted rows do not check under
     main's list ("does not match its own line"), so every register run on a full fetch fails until #507 merges or the branch
     is excluded; summary-32 ran on a scratch clone without that ref.
+- DONE ci-health-1 (PR #525; `research/ci-health-1.md`): the cancels are the concurrency group (every newer push
+  cancels the run in progress); runs now take ~27 min against a 30-min limit, so merge bursts leave main hours without a
+  finished run. Main was RED at 08:08-08:30 UTC 2026-12-09: #532 and #523 added dated paths that
+  `test_pinned_snapshots_are_named_once` refuses (a `fix-cache-pins` worktree is on it). The PR (runner-adjacent, ci.yml
+  only) lets runs on main finish and raises the timeout to 45 min.
+  - Follow-ups: WIDER speed up the five `test_audit_data.py` tests (~13 of ~17 min locally); DEEPER test PRs against
+    current main (merge queue or required up-to-date pytest check: admin settings, owner's list) or enforce the lane rule.
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180

@@ -2290,3 +2290,49 @@ says **pass (kill-only)** only for a kill-only pass.
 |---|---|---|---|---|
 | W125 `invest-rate-xc` (invest-rate-xc-1, `cards/invest-rate-xc-1.md`, card label W-new, number given by the lead, gate IX1; counted under W48's mechanism; count note "Count after W125" by ideas-hunt-4, count section by summary-32, lead's rulings: +1 gate, no new mechanism, counted whatever it finds; re-test of a dead mechanism allowed by the power guard shown on the card before any number (analytic power 0.83 at IR 0.30 against W48's best 18.8%); JST R6, 16 countries, investment / GDP minus its trailing 10 kept years, outcome the log equity excess return of year t+2, controls own past returns and eq_dp, country and year effects, DK t by year 2 lags; as-known caveat: JST values are later reconstructions) | earlier-dose calendars k = 5..44 years (gating); 1,000 shared-phase joint surrogates (#284, seed 4801, gating); rule (b) out of scope (annual panel with year effects) | not used (earlier only) | b -0.00211 per pp of GDP (-0.0060 per SD 2.87 pp; predicted < 0), DK t -1.31, rank 5 of 41; shared-phase percentile 17.2 (5% quantile -2.48); 1,585 rows, outcome years 1880-2020 | no: misses t, calendar rank and the shared-phase condition; halves and suspect-free b keep the sign (t -1.60 / -0.57, -1.89); dead, no re-run |
 | W126 `policy-rate-xc` (policy-rate-xc-1, `cards/policy-rate-xc-1.md`, card label W-new, number given by the lead, gate PRX1; counted under `fed-hiking`'s mechanism; count note "Count after W126" at review, count section by summary-32 (lead's mapping in the brief), re-test of a dead strategy-tested mechanism allowed by the power guard on the card before any number: analytic power 0.759 at IR 0.30 on the month-demeaned dose (participation ratio 6.65 of 57) against 0.162 for fed-hiking's best earlier test, deep-1 hike-and@idx 1962-2025; on the raw dose 0.24 (mean-corr formula) or 0.53 (participation ratio); +1 gate whatever it finds, no new mechanism; BIS policy rates (cite BIS), 57 JKP markets, hike flag H = 1 if the rate at the end of m is more than 0.25 points above six months earlier, outcome the JKP USD market return of m+1, controls c12, c1, rv, ln(1 + rate), country and month effects, DK t by month 12 lags) | 40 earlier-dose calendars s = 25..103 months (odd, gating); 1,000 shared-phase joint surrogates (#284, seed 1209, gating); rule (b) out of scope (panel, 1-month outcome) | not used (earlier only) | b -0.345 % a month (predicted < 0), DK t -2.07, calendar rank 2 of 41 (calendar median +0.14, 5/95% -1.54/+2.12, extremes -3.28/+3.88); shared-phase null median -0.02, SD 1.07, 5% -1.75, 95% abs t 2.14, percentile 2.8; 17,445 rows, dose months 1996-01..2025-09 | no, but narrowly: conditions 1-3 met, the #284 abs t condition missed (2.07 < 2.14); shown cells lean the same way (developed -2.17, emerging -1.92, one euro dose -2.55, no month effects -2.00) but the Jensen-Mercer-Johnson dose (last change a cut, b +0.065, t +0.53) and the three-state dose (t -1.10) do not; third launch (first valid; the NaN launch's shown cells were seen); dead, no re-run |
+
+## W127 `turnover-xc` (turnover-xc-2, #534, 2026-12-09)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W127 `turnover-xc` (turnover-xc-2, `cards/turnover-xc-2.md`, card label W-new, number given by the lead, gate TX1; lead's rulings: NEW mechanism, market-wide liquidity premium (Amihud-Mendelson 1986, Jones 2002), not W9's order-imbalance reversal and not W114's survey sentiment, +1 mechanism, +1 gate whatever it finds; assumed N_eff 169, power 0.080 / 0.656 / 0.998 at IR 0.15 / 0.30 / 0.50 stated before any outcome (under-powered at IR 0.15; 141 and 0.536 at IR 0.30 measured on the card's exact rows); World Bank WDI turnover ratio of domestic shares (WFE data, CC BY 4.0) as first published in the year-end archive vintages, ln TR minus its own trailing 5-year mean inside one vintage, minus the as-known same-year cross-market mean, dose years >= 1996, entering from the year after first publication; outcome the JKP USD market `ret` (over the US bill) summed over that return year, R <= 2024; controls own excess return of t and t-1, ln realised variance of t; country and year effects, DK t by year 2 lags; no count section) | 20 earlier-dose calendars k = 6..25 years (shifted dose also first published before R; gating, rank 1 of 21 needed); 1,000 shared-phase joint surrogates (#284, seed 2302, gating); rule (b) out of scope (annual panel) | not used (earlier only) | b -1.72 % a year per dose SD (predicted < 0), DK t -1.40, calendar rank 4 of 21 (calendar median +0.24, extremes -2.63/+1.98); shared-phase null median +0.08, SD 1.47, 5% -2.22, 95% abs t 2.60, percentile 19.4; 1,170 rows, 84 markets, return years 1999-2022 | no: misses t, calendar rank and the #284 condition; shown cells mixed (today's revised values t +0.49, developed +0.60, return years >= 2010 -0.09; level form -2.02, emerging -1.53); dead, no re-run |
+
+## Count after W127 (turnover-xc-2, #534, 2026-12-09; count note appended at review at the lead's request, reconciliation only, no new gate or try; W127 counted new, lead's call)
+
+W127 `turnover-xc` (#534) has its one-row table above (card label W-new; number given by the
+lead at review). Its card, row and record say the lead's rulings: NEW mechanism, the market-wide
+liquidity premium (Amihud and Mendelson 1986, Jones 2002; not W9's order-imbalance reversal, not
+W114's survey sentiment), +1 mechanism, +1 gate whatever it finds; it fails (DK t -1.40, calendar
+rank 4 of 21, #284 percentile 19.4). This section only states that count. Anchor: "Count after
+summary-32" (148 mechanisms, 30 tested by a strategy, 130 gates, ten kill-only passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #526 (summary-32) | after W125 and W126; count after summary-32 | 148 | 30 | 130 |
+| W127 | #534 (turnover-xc-2) | new mechanism (market-wide liquidity premium); fails | 149 | 30 | 131 |
+
+**149 mechanisms, 30 tested by a strategy, none passed; 131 gates; ten kill-only passes**
+(unchanged list); family bar p < 0.10 / 149 = 0.00067 (0.000671; mechanism-bar z 3.207).
+
+## W128 `top-share-xc` (top-share-xc-2, #535, 2026-12-09)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W128 `top-share-xc` (top-share-xc-2, `cards/top-share-xc-2.md`, card label W-new, number given by the lead, gate TS1; NEW mechanism "wealth-share heterogeneity premium", lead's ruling on #532: +1 mechanism, +1 gate whatever it finds; Toda, Walsh and Van Nieuwerburgh RFS 2020; WID top 1% income share (fiscal, or pre-tax with quality >= 4, data points only) of year T-3 minus its trailing 10 kept years, on country-years the 2017 working paper's 29-country panel did not use (JST 16 before each span; JKP markets outside the 29 and the 29 outside their span); outcome the log equity excess return of year T (JKP part in USD); controls own past returns per part, eq_dp (JST); country and year effects, DK t by year 2 lags; analytic power 0.826 at IR 0.30 on the card, assumed N_eff 223; count note "Count after W128" at review) | earlier-dose calendars k = 5..44 years (gating); 1,000 shared-phase joint surrogates (#284, seed 9121, gating); rule (b) out of scope (annual panel with year effects) | not used (earlier only) | b +0.00119 per pp (+0.0023 per SD 1.92 pp; predicted < 0), DK t +0.19, calendar rank 24 of 41 (calendar median -0.23, 5/95% -1.47/+1.92); shared-phase null median +0.02, SD 1.54, 5% -2.43, 95% abs t 2.88, percentile 54.8; 801 rows, outcome years 1882-2025 (109 distinct) | no: wrong sign; the JST part leans the paper's way (t -1.21) but the JKP part does not (t +0.77); the paper's own specification on these rows (country effects and a trend) is t +0.90; dead, no re-run |
+
+## Count after W128 (top-share-xc-2, #535, 2026-12-09; count note appended at review at the lead's request, reconciliation only, no new gate or try; W128 counted new, lead's call)
+
+W128 `top-share-xc` (#535) has its one-row table above (card label W-new; number given by the
+lead at review). Its card, row and record say the lead's ruling on #532: NEW mechanism, the
+wealth-share heterogeneity premium (Toda, Walsh and Van Nieuwerburgh 2020; not W38's aggregate
+consumption cycle), +1 mechanism, +1 gate whatever it finds; it fails (b > 0, DK t +0.19,
+calendar rank 24 of 41, #284 percentile 54.8). This section only states that count. Anchor:
+"Count after W127" (149 mechanisms, 30 tested by a strategy, 131 gates, ten kill-only passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #534 (turnover-xc-2) | after W127; count after W127 | 149 | 30 | 131 |
+| W128 | #535 (top-share-xc-2) | new mechanism (wealth-share heterogeneity premium); fails | 150 | 30 | 132 |
+
+**150 mechanisms, 30 tested by a strategy, none passed; 132 gates; ten kill-only passes**
+(unchanged list); family bar p < 0.10 / 150 = 0.00067 (0.000667; mechanism-bar z 3.209).
