@@ -1,4 +1,4 @@
-# tally-12-joint: results, 2026-12-09 19:27 UTC
+# tally-12-joint: results, 2026-12-09 19:28 UTC
 
 Card `research/cards/tally-12-joint.md`; trace and checks `results/tally-12-joint-check.md`. **Post hoc, descriptive.** Gate set: tally-11-open's (W50, W53, W54, W55 out, bound by the P8 custody rule). Linked gates drawn jointly by constrained re-pairing of their own stored draws (1000 tuples in part A, 1000 in part B (J3)).
 
@@ -8,7 +8,7 @@ Edges that fail check A: part A R114-R117, R106-W39, R106-W64, R106-R106b, W125-
 
 ## Readings (95%; 90% in the json)
 
-| Family | Reading | tally-11-open chain | links ignored (tally-11-open) | chain, ISO3 bindings | product | random pairing | **joint** | joint, A-failed edges bounded | joint vs chain | tightens? |
+| Family | Reading | tally-11-open chain | links ignored (tally-11-open) | chain, ISO3 bindings (not carded, post hoc) | product | random pairing | **joint** | joint, A-failed edges bounded | joint vs chain | tightens? |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | equity common r (HM) | without W41 | 0.63% | 0.41% | 0.46% | 0.34% | 0.35% | **0.35%** | 0.45% | -44% | **TIGHTENS** |
 | equity common r (HM) | main | 0.10% | 0.09% | 0.10% | 0.08% | 0.09% | **0.09%** | 0.10% | -10% | **TIGHTENS** (bounded: no) |
@@ -42,6 +42,7 @@ tally-11-open's (its resampling): HM common r without W41 0.62% / 0.63% / 0.65%;
 
 Bounded variant, other cuts (review check): every minimal pair of passed part-A edges whose cut leaves no failed edge inside a part, in place of the end rule:
 
+- none: no pair of passed part-A edges is such a minimal cut; the end rule is the only cut computed.
 
 Leave one out, joint HM common r without W41 (0.35%): F2 0.41% (+17%); W115 0.36% (+3%); W38 0.37% (+6%); W39 0.38% (+9%); W57 0.38% (+9%); W41n 0.37% (+6%); R106b 0.36% (+3%); R106 0.38% (+9%); R111 0.40% (+14%); R117 0.36% (+3%); W121 0.45% (+29%); W125 0.42% (+20%); R114 0.36% (+3%); linked component (all) 2.52% (+620%). **Carried by: W121, linked component (all).**
 

@@ -599,8 +599,8 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
          + (", ".join(f"{a}-{b}" for a, b in js["chained_B"]) or "none") + ".", "",
          "## Readings (95%; 90% in the json)", "",
          "| Family | Reading | tally-11-open chain | links ignored (tally-11-open) | chain, ISO3 "
-         "bindings | product | random pairing | **joint** | joint, A-failed edges bounded | "
-         "joint vs chain | tightens? |",
+         "bindings (not carded, post hoc) | product | random pairing | **joint** | joint, "
+         "A-failed edges bounded | joint vs chain | tightens? |",
          "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]  # fmt: skip
     for r in js["readings"]:
         ir = r["ir"]
@@ -636,6 +636,11 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
     for k, v in js["bounded_cuts_A"].items():
         L.append(f"- cut {k}: " + "; ".join(f"{a} {fmt(x, a.startswith('IR'))}"
                                              for a, x in v.items()))  # fmt: skip
+    if not js["bounded_cuts_A"]:
+        L.append(
+            "- none: no pair of passed part-A edges is such a minimal cut; the end rule is "
+            "the only cut computed."
+        )
     L.append("")
     for key, lab, ir in (("loo", "HM common r without W41", False),
                          ("loo_ir", "IR eleven", True)):  # fmt: skip
