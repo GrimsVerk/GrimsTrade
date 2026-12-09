@@ -3,16 +3,18 @@ without W50 / W53-W55, and the before / after flags."""
 
 from __future__ import annotations
 
+import importlib
 import math
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import tally9 as t9  # noqa: E402
-import tally11open as to  # noqa: E402
-import tally11open_report as rep  # noqa: E402
+t9: Any = importlib.import_module("tally9")
+to: Any = importlib.import_module("tally11open")
+rep: Any = importlib.import_module("tally11open_report")
 
 ROOT = "/cache"
 RES = "/repo/research/results"
@@ -20,7 +22,8 @@ P8 = ["<P8>", "<P8V>", "p8copies"]
 
 
 def deny(path: str) -> str | None:
-    return to.denied(path, ROOT, RES, P8)
+    out: str | None = to.denied(path, ROOT, RES, P8)
+    return out
 
 
 def test_guard_refuses_p8_folders_and_files_built_from_them() -> None:
