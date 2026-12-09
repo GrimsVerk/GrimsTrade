@@ -389,13 +389,16 @@ def index_levels(
     min_secs: int = MIN_SECS,
     stat: str = "mean",
     fill: bool = True,
+    first_zero: bool = False,
 ) -> tuple[dict[str, Levels], dict[str, dict[int, int]]]:
     """key -> chained total-return index: each month the equal-weighted mean (or the median)
     of the securities' one-month simple returns, counted with at least `min_secs` securities.
     Amendment A4 (`fill`): a run of exactly two uncounted months between counted months is
     filled from the two-month pairs ending at the run's last month (at least `min_secs`), the
     two-month return split into two equal geometric halves. Any other uncounted month breaks
-    the series (the first counted month of a run is its base)."""
+    the series (the first counted month of a run is its base). `first_zero` (p1-stale-ownvol-1,
+    the review note on A4): the first filled month gets 0 and the second the whole two-month
+    return, so the first month's level uses no later price."""
     r = pr.r_price + (pr.income if income else 0.0)
     out: dict[str, Levels] = {}
     nsec: dict[str, dict[int, int]] = {}
@@ -414,8 +417,11 @@ def index_levels(
                 run_ok = mm - 1 in ret and mm not in ret and mm + 1 not in ret and mm + 2 in ret
                 v2 = g2.get(mm + 1, [])
                 if run_ok and len(v2) >= min_secs:
-                    half = math.sqrt(1 + _agg(np.array(v2), stat)) - 1
-                    ret[mm] = ret[mm + 1] = half
+                    two = _agg(np.array(v2), stat)
+                    if first_zero:
+                        ret[mm], ret[mm + 1] = 0.0, two
+                    else:
+                        ret[mm] = ret[mm + 1] = math.sqrt(1 + two) - 1
         lev: Levels = {}
         lvl, prev = 100.0, None
         for mm in sorted(ret):
