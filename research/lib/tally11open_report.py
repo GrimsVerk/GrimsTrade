@@ -701,7 +701,7 @@ def report() -> None:  # pragma: no cover - needs the cache
     js["loo_tally9"] = {"base": js9["loo_base"], "carried": js9["carried"]}
     js["trace"] = trace
     js["checkE"] = ce
-    js["opened_folders"] = sorted({"/".join(Path(p).parts[:2]) for p in to.OPENED})
+    js["opened_folders"] = sorted({Path(p).parts[0] for p in to.OPENED})
     (t3.RESULTS / f"{to.LANE}.json").write_text(json.dumps(js, default=float, indent=1))
     txt = render(js)
     (t3.RESULTS / f"{to.LANE}.md").write_text(txt)
