@@ -837,6 +837,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
+  the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
+  calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
+  J3 0.58%, IR 0.224 / 0.213 (tally-8 0.223 / 0.193). Range with links ignored: 0.33% / J3 0.41% / IR 0.199 / 0.189. No gate row, no count
+  change; SUMMARY wording proposed in the record (lead decides).
+  - Follow-ups: DEEPER joint PS simulation of the cross-calendar linked gates (replace the chained Frechet bound by an estimate);
+    a per-market IR (no breadth) to compare the yardsticks; R114 adapter (tally-8's) still open.
 - DONE 2026-12-09 gate-power-3 (PR #518; card first; record `research/gate-power-3.md`): 20 more gates in the power table (section appended to `research/results/gate-power.md`). Median rule (b)/(a) power at r 1% 36% (103 rows: 42%). R106 51.6% at r 1% (rule (d) 45.3%), post hoc about 71% at IR 0.30 against the analytic 0.89 the re-test rule used; the trilemma call stands. R106 was missed by gate-power-2 because money-growth-1 fits the negated dose; R36 / W61 run through module subcommands. No count change.
   - WIDER: adapters on the row builders of W121 / W125 (within-transformed two-way designs) and W115; the 15 early own-statistic gates (ann-1, critical-slowing, W3, W12-W17, W19, seasonal-20y, weather-1/2, W31, W37); rule (d) for W123 / R123 (daily, slow).
   - DEEPER (lead's call): the re-test guard cites analytic power; say whether a guard states the simulated number too (R106: 0.71 vs 0.89 at IR 0.30).
