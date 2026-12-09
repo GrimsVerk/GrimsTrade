@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import sys
 from datetime import date
 from pathlib import Path
@@ -10,9 +11,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
-import gpcure1  # noqa: E402
-import snaps  # noqa: E402
-from wide27 import mi  # noqa: E402
+gpcure1 = importlib.import_module("gpcure1")
+snaps = importlib.import_module("snaps")
+mi = importlib.import_module("wide27").mi
 
 ROWS: list[list[object]] = [
     ["DATE", "RUC65Q4", "RUC66Q1", "RUC24Q3", "note"],
