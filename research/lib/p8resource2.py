@@ -104,7 +104,10 @@ def cache() -> Path:
 
 
 def load_open(kind: str, markets: Iterable[str]) -> dict[str, Series]:  # pragma: no cover
-    """{market: {quarter: value}} of one series kind ('hh', 'corp', 'hp') from the BIS file."""
+    """{market: {quarter: value}} of one series kind ('hh', 'corp', 'hp') from the BIS file.
+
+    One current vintage: any dose built from it is a latest-vintage dose, not the as-known
+    (vintage) dose of W53-W55; work that uses it says so."""
     rel, keyf = KINDS[kind]
     ms = list(markets)
     with zipfile.ZipFile(cache() / rel) as z:

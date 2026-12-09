@@ -388,7 +388,8 @@ def load_vintages() -> dict[str, dict[str, Series]]:  # pragma: no cover - needs
 
 def load_open() -> dict[str, Series]:  # pragma: no cover - needs the cache
     """Household credit to GDP per market from the BIS total credit bulk file (open copy, one
-    current vintage; p8-resource-2). Cite the BIS."""
+    current vintage; p8-resource-2). A dose built from it is a latest-vintage dose, not W53's
+    as-known dose. Cite the BIS."""
     return p8r2.load_open("hh", MARKETS)
 
 
