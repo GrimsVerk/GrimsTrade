@@ -29,11 +29,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from long_x import LAST, bond_returns, stats_pair  # noqa: E402
+from snaps import FRENCH_PIN, TREASURY_CURVE_PIN  # noqa: E402
 
 from grimstrade.cache import cache_root  # noqa: E402
 
-CURVE = "treasury/2026-11-12"
-FRENCH = "french/2026-11-12"
+CURVE = TREASURY_CURVE_PIN
+FRENCH = FRENCH_PIN
 FACTORS = "F-F_Research_Data_Factors_daily_CSV.zip"
 INDUSTRY = "10_Industry_Portfolios_daily_CSV.zip"
 BLEND_START = date(2006, 2, 9)  # the 30-year par yield is absent 2002-02 to 2006-02
