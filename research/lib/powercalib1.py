@@ -70,7 +70,9 @@ def participation_ratio(corr: np.ndarray) -> float:
 # ------------------------------------------------------------------ panel algebra (masked)
 
 
-def within(x: np.ndarray, mask: np.ndarray, effects: str, tol: float = 1e-11, max_iter: int = 500) -> np.ndarray:
+def within(
+    x: np.ndarray, mask: np.ndarray, effects: str, tol: float = 1e-11, max_iter: int = 500
+) -> np.ndarray:
     """x (T, M, S) -> minus market means ("market") or two-way demeaned ("two-way", alternating
     projections, exact in one pass on a balanced mask), on the rows of mask (T, M); 0 elsewhere."""
     m3 = mask[:, :, None]
@@ -186,7 +188,9 @@ class DoseStats:
 
     def n_eff_f1(self) -> float:
         """Method F1 (W125 / W127 / W128 / R106 cards): raw rho, raw mean pairwise c."""
-        return formula_n_eff(self.rows, self.rho_raw, self.years, m_eff_mean_corr(self.m, self.c_raw))
+        return formula_n_eff(
+            self.rows, self.rho_raw, self.years, m_eff_mean_corr(self.m, self.c_raw)
+        )
 
     def n_eff_f2(self) -> float:
         """Method F2 (W126 card): entering rho, participation ratio of the entering dose."""
@@ -255,14 +259,30 @@ class Cell:
     eg: float
     eb: float
     df: float | None = None
-    w_slow: float = 0.0  # post hoc (after the smoke run): share of noise variance in a slow AR(1) part
+    w_slow: float = (
+        0.0  # post hoc (after the smoke run): share of noise variance in a slow AR(1) part
+    )
     phi_slow: float = 0.5  # its annual autocorrelation (per period phi ** (1 / ppy))
 
 
 SHAPES = (
     Shape("S106", "R106", 1, 88, 12, 2, "market", 0.59, 0.20, 0.20, tuple(range(5, 45)), 2),
     Shape("S125", "W125", 1, 125, 13, 2, "two-way", 0.75, 0.20, 0.20, tuple(range(5, 45)), 2),
-    Shape("S126", "W126", 12, 357, 49, 12, "two-way", 0.84, 0.25, 0.25, tuple(range(25, 104, 2)), 2, 10),
+    Shape(
+        "S126",
+        "W126",
+        12,
+        357,
+        49,
+        12,
+        "two-way",
+        0.84,
+        0.25,
+        0.25,
+        tuple(range(25, 104, 2)),
+        2,
+        10,
+    ),
     Shape("S127", "W127", 1, 24, 49, 2, "two-way", 0.39, 0.10, 0.15, tuple(range(6, 26)), 1),
     Shape("S128", "W128", 1, 109, 7, 2, "two-way", 0.56, 0.10, 0.15, tuple(range(5, 45)), 2),
 )
@@ -287,7 +307,9 @@ def synth_dose(rng: np.random.Generator, sh: Shape, s: int) -> np.ndarray:
     return math.sqrt(sh.cg) * g + math.sqrt(sh.cb) * b + math.sqrt(1 - sh.cg - sh.cb) * u
 
 
-def synth_noise(rng: np.random.Generator, t: int, m: int, s: int, cell: Cell, ppy: int = 1) -> np.ndarray:
+def synth_noise(
+    rng: np.random.Generator, t: int, m: int, s: int, cell: Cell, ppy: int = 1
+) -> np.ndarray:
     """(T, M, S) outcome noise: sqrt(eg) G + sqrt(eb) B(block) + sqrt(1 - eg - eb) v, serially
     independent; with w_slow > 0 a share w_slow of the variance is the same structure built from
     AR(1) paths (annual autocorrelation phi_slow)."""
@@ -324,7 +346,9 @@ def rule_a(t: np.ndarray, z: float = Z) -> np.ndarray:
     return t >= z
 
 
-def rule_b(b: np.ndarray, t: np.ndarray, shift_t: np.ndarray, need: int, q95: float, q95abs: float) -> np.ndarray:
+def rule_b(
+    b: np.ndarray, t: np.ndarray, shift_t: np.ndarray, need: int, q95: float, q95abs: float
+) -> np.ndarray:
     """The gates' kill-only rule on the predicted side: t >= 2, b > 0, rank <= need, and #284 (t
     above the null's 95% quantile and |t| above its 95% |t| quantile)."""
     return (t >= 2) & (b > 0) & (rank_pred(t, shift_t) <= need) & (t > q95) & (np.abs(t) > q95abs)
@@ -383,8 +407,19 @@ def run_cell(si: int, ci: int, draws: int = DRAWS, irs: Sequence[float] = IRS) -
     t_all = np.concatenate(ts, axis=1)
     t0 = t_all[0, :, 0]
     q95, q95abs = float(np.quantile(t0, 0.95)), float(np.quantile(np.abs(t0), 0.95))
-    avg = {f: float(np.mean([getattr(d, f) for d in st])) for f in ("rows", "years", "m", "rho_raw", "c_raw", "rho_in", "pr_in")}
-    ds = DoseStats(int(avg["rows"]), avg["years"], int(avg["m"]), avg["rho_raw"], avg["c_raw"], avg["rho_in"], avg["pr_in"])
+    avg = {
+        f: float(np.mean([getattr(d, f) for d in st]))
+        for f in ("rows", "years", "m", "rho_raw", "c_raw", "rho_in", "pr_in")
+    }
+    ds = DoseStats(
+        int(avg["rows"]),
+        avg["years"],
+        int(avg["m"]),
+        avg["rho_raw"],
+        avg["c_raw"],
+        avg["rho_in"],
+        avg["pr_in"],
+    )
     years = sh.t / sh.ppy
     res = CellResult(sh.name, cell.name, draws, list(irs), avg, ds.n_eff_f1(), ds.n_eff_f2(),
                      [formula_power(ir, ds.n_eff_f1()) for ir in irs], [formula_power(ir, ds.n_eff_f2()) for ir in irs],
@@ -462,7 +497,9 @@ def design_power(
     bs, ts = [], []
     for start in range(0, draws, batch):
         s = min(batch, draws - start)
-        b, t = calendars_bt(doses, masks, synth_noise(rng, tt, mm, s, cell, ppy), betas, effects, lags)
+        b, t = calendars_bt(
+            doses, masks, synth_noise(rng, tt, mm, s, cell, ppy), betas, effects, lags
+        )
         bs.append(b)
         ts.append(t)
     b_all, t_all = np.concatenate(bs, axis=1), np.concatenate(ts, axis=1)
@@ -474,7 +511,11 @@ def design_power(
     for i, ir in enumerate(irs):
         b, t = b_all[i, :, 0], t_all[i, :, 0]
         sh_t = t_all[i, :, 1:] if shifts else np.full((len(t), 0), np.nan)
-        pb = rule_b(b, t, sh_t, rank_need, q95, q95abs) if shifts else (t >= 2) & (b > 0) & (t > q95) & (np.abs(t) > q95abs)
+        pb = (
+            rule_b(b, t, sh_t, rank_need, q95, q95abs)
+            if shifts
+            else (t >= 2) & (b > 0) & (t > q95) & (np.abs(t) > q95abs)
+        )
         out["rows"].append({"ir": ir, "power_a": float(rule_a(t).mean()), "power_b": float(pb.mean()),
                             "formula_f1": formula_power(ir, ds.n_eff_f1()), "formula_f2": formula_power(ir, ds.n_eff_f2()),
                             "mean_t": float(t.mean())})  # fmt: skip
