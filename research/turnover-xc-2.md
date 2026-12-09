@@ -1,4 +1,4 @@
-# turnover-xc-2: TX1 fails. Markets whose share turnover rose above its own past earned somewhat lower dollar excess returns the year after the figure was published (b < 0, as predicted), but the effect is far from the bar: DK t -1.40, rank 4 of 21 earlier-dose calendars, 19th percentile of the shared-phase null. The market-wide liquidity premium is dead on this panel (+1 mechanism, +1 gate)
+# turnover-xc-2: TX1 (gate W127) fails. Markets whose share turnover rose above its own past earned somewhat lower dollar excess returns the year after the figure was published (b < 0, as predicted), but the effect is far from the bar: DK t -1.40, rank 4 of 21 earlier-dose calendars, 19th percentile of the shared-phase null. The market-wide liquidity premium is dead on this panel (+1 mechanism, +1 gate)
 
 **Verdict: FAIL** (kill-only conditions 2, 3 and 4 missed). Dead; no re-run.
 
@@ -7,8 +7,8 @@ Lane `turnover-xc-2`, 2026-12-09 UTC, branch `turnover-xc-2`, PR #534. Card
 the one real run at 08:18:44 UTC (`uv run python -I research/lib/turnoverxc2.py run`), output
 `research/results/turnover-xc-2.md`. Dose-only design output (before the card):
 `research/results/turnover-xc-2-design.md`. Step 1: `research/turnover-xc-1-step1.md` (#523).
-Gate id: **W-new (lead assigns)**; the three ledger-consistency tests that read the id fail until
-the reviewer puts it in (expected; tests not changed).
+Gate id: **W127** (card label "W-new"; number given by the lead at review, filled in at review in
+the tries row, the gate-null row, this record and next-steps; the card is unchanged).
 
 ## In plain words
 
@@ -78,8 +78,9 @@ of 71.
 
 **+1 mechanism (market-wide liquidity premium), +1 gate, fails** (lead's ruling 1). Counts on
 `main` before: 148 mechanisms, 30 tested by a strategy, 130 gates, ten kill-only passes; after:
-**149 / 30 / 131**, bar 0.10 / 149 = 0.000671. Gate row "W-new (lead assigns)" in
-`research/gate-null.md`; no count section (summary lane). No pick, no strategy, no change to the
+**149 / 30 / 131**, bar 0.10 / 149 = 0.000671. Gate row W127 in
+`research/gate-null.md` with its count note "Count after W127" (appended at review at the lead's
+request). No pick, no strategy, no change to the
 live book.
 
 ## Follow-ups
