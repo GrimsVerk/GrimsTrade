@@ -850,6 +850,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE bond-resource-1 (PR #544; `research/bond-resource-1.md`): bond family reproduced from the P8 copies
+  (W63, W66, W74, W76, W78 to two decimals and exact rows; 12-decimal references in the record); W74 cured
+  (no P8 input on its t path; `affinetp1` reads BIS CPI only); W70 and R76 not re-runnable (Norway curve
+  files quarantined). Publisher A's open copy is a CoS hand download (private item
+  `bond-resource-1-handdl.md`); loader `bondres1.py` and check `bondres1_check.py` ready, nothing switched.
+  - NEXT (once `<cache root>/manual-2026-12-09/oecd-finmark/` has the file): run
+    `uv run python -I research/lib/bondres1_check.py`; put ids whose gates reproduce to 1e-10 into
+    `bondres1.SWITCHED`; record gaps for the rest.
 - DONE ci-speed-1 (PR #543; `research/ci-speed-1.md`): the five slow tests in `tests/test_audit_data.py` spent
   >99% of their time re-reading the real checkout's research tally (every branch), nine times per daily run. Opt-in
   module fixture `research_memo` (tests/conftest.py) reads it once per repo state; no check weakened. Offline suite

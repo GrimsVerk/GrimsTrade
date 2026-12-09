@@ -2,6 +2,17 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (lane `bond-resource-1`, CoS rulings 2026-12-08 11:42 and 2026-12-09 08:55): **the
+  bond family's publisher A rates switch to an open copy id by id, only after reproduction.**
+  Publisher A (OECD) is open with attribution but downloaded by hand only, so its monthly
+  long-term, three-month and call-money rates come from one hand-downloaded export
+  (`snaps.BOND_RES1_FINMARK_PIN`, read by `bondres1.load_open`; never committed). An id enters
+  `bondres1.SWITCHED` (read by `long_x_build.p8v`) only when every gate reading it reproduces
+  its P8-path t to 1e-10 with the same rows on the open copy; until then the P8 path is
+  reproduction only. W74 reads no P8 input on its t path (proven: same t, same rows with every
+  P8 read failing), so `affinetp1` now loads only BIS CPI (`inflmemxc1.load_cpi`). Publisher B's
+  bill and discount rates never reach a bond-family gate (t unchanged without them) and are not
+  re-sourced for it. Record `research/bond-resource-1.md`.
 - 2026-12-09 (decided by the agents, lane `p8-resource-2`, under the CoS ruling of 08:55 on
   P8-origin data): **the BIS series behind W53-W55 are taken from the BIS; their as-known gates
   stay reproducible only from P8's vintages.** BIS terms ("The use of the statistics is
