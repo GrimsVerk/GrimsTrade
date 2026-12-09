@@ -64,6 +64,13 @@ def entry(row_line: str, stage: int = 1) -> ledger.Redaction:
     return ledger.Redaction(sha(key), t.id, sha(new.to_json()), stage)
 
 
+@pytest.fixture(autouse=True)
+def _commits_before_now(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Commit at a fixed time before NOW, so the record checks do not depend on the real clock."""
+    monkeypatch.setenv("GIT_AUTHOR_DATE", "2026-12-09T03:00:00+00:00")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2026-12-09T03:00:00+00:00")
+
+
 @pytest.fixture
 def listed(monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
     def use(*entries: ledger.Redaction) -> None:
