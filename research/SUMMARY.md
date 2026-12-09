@@ -614,7 +614,8 @@ W119 (`fraud-revelation`, #477) is still open, not counted.
   summary's range: a new mechanism by the lead's ruling, no card until the paper's panel is known), and `turnover-xc`, high
   aggregate turnover before low returns (Jones 2002; World Bank GFDD, CC BY 4.0, about 45 markets
   1988-2021, power about 0.49; published counter-evidence in emerging markets; #523). A weak long
-  US turnover series is at step 1 too (#524). Counting calls (new mechanism or an old one's) are
+  US turnover series was at step 1 too (#524, merged after this summary's range: stopped, no open
+  US turnover ratio before 1975). Counting calls (new mechanism or an old one's) are
   the lead's; about thirty other ideas were rejected with reasons.
 
 ### Methods (descriptive, post hoc; nothing re-scored)
@@ -2732,8 +2733,8 @@ live code versions (#166).
   5.2 h, longest 23.2 h, runner-health-1, #520): the 2026-12-08 slot started 2026-12-09 06:55 UTC
   and passed, as did every scheduled run before it.
 - Open at the time of writing (2026-12-09, after #515): this summary (summary-32, #526); gate
-  W119 `fraud-revelation` (#477); step-1 lanes `turnover-xc-1` (#523) and `turnover-us-long-1`
-  (#524) (`top-share-xc-1`'s step 1 merged as #532, after this summary's range); tally and yardstick lanes #527, #528 and #529; CI health
+  W119 `fraud-revelation` (#477); step-1 lane `turnover-xc-1` (#523) (`top-share-xc-1`'s and
+  `turnover-us-long-1`'s step 1 merged as #532 and #524, after this summary's range); tally and yardstick lanes #527, #528 and #529; CI health
   #525; engineering #467, #483, #499, #502, #507, #522 and #530. #337-#521 are merged and folded, except
   #398, #427, #435, #442, #464 and #503 (closed unmerged; their one-commit copies #430, #444,
   #439, #445, #465 and #508 are folded).
