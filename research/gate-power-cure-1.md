@@ -22,7 +22,8 @@
   W101, so none of them is held any more.
 
 Meta lane `gate-power-cure-1`, 2026-12-09 (UTC). Ruling: CoS "prefer cure to withdrawal". Branch
-based on `gate-power-custody-2` (PR #550, not on `main` when this lane started). Card
+based on `gate-power-custody-2` (PR #550, not on `main` when this lane started; #550 has since
+merged, and `main` is merged here). Card
 [`cards/gate-power-cure-1.md`](cards/gate-power-cure-1.md), pushed before any number (2e6b2927).
 No new gate, no re-score, **no count change**. Code: `research/lib/gpcure1_fetch.py` (fetch),
 `research/lib/gpcure1.py` (loader and reproduction check), output
@@ -105,8 +106,8 @@ Canada bill rate before the Bank of Canada series starts); W82 (section 1).
 
 Computed by `uv run python -I research/lib/p8audit.py research/lib/gpcure1.py --aggregates` over
 #550's held list as merged here. The head used is **#550 head `9d11198e`** (second review fix:
-W95, W99, W100 and W101 untouched; 14 held rows, R36 withdrawn), which was not yet on `main` when
-this lane finished. No row is cured (`gpcure1.CURED` is empty), so after = before:
+W95, W99, W100 and W101 untouched; 14 held rows, R36 withdrawn), merged to `main` as `496de522`
+and merged here; the result files and held list on `main` give the same figures. No row is cured (`gpcure1.CURED` is empty), so after = before:
 
 | Figure (main rule) | before (#550 head 9d11198e) | after (this lane) |
 |---|---:|---:|

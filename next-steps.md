@@ -857,7 +857,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Follow-up DEEPER: `data.visible` is days x bars per replay; a bisect would make it linear (src change: review +
   dry run).
 - DONE p8-audit-ci (PR #551; `research/p8-audit-ci.md`): open-audit hook `research/lib/p8audit.py` refuses P8-origin opens/listings without `GRIMSTRADE_P8_REPRODUCE` naming an allowed gate; installed by `tests/conftest.py` for every session (CI too; a swallowed refusal still fails the test); lane runs: `uv run python -I research/lib/p8audit.py <script> [args]` (exit 3 on any refusal). Full suite, real cache root, flag unset: 3005 passed, 509 cache-root opens, 0 P8-origin. Lead: paste the record's lane-common wording into the lane brief. Follow-up: run the gate-power/tally capture scripts under the hook; WIDER: same hook for P0/P10.
-- DONE gate-power-cure-1 (PR #554, based on #550's branch; `research/gate-power-cure-1.md`): W82 not
+- DONE gate-power-cure-1 (PR #554, first based on #550's branch, now on main after #550; `research/gate-power-cure-1.md`): W82 not
   cured: the RTDS unemployment vintages are quarterly (the on-disk 2026-11-12 file was a 404 page;
   `rucQvMd.xlsx` fetched), t +0.515 on 105 rows vs recorded +0.425 on 176; no switch, W82 held,
   aggregates unchanged (on #550 head 9d11198e: 65 rows 46.3%, 84 rows 41.5%, 38.6 expected
