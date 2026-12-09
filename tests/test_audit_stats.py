@@ -16,6 +16,9 @@ from grimstrade import data, gym, ledger, report
 from grimstrade.data import Bar, History
 from grimstrade.gym import Decision, Result
 
+# ci-speed-1/-2: the scoreboard renders read this checkout's research tally; once per module.
+pytestmark = pytest.mark.usefixtures("research_memo")
+
 NO_COSTS = {"crypto": gym.Costs(0, 0), "etf": gym.Costs(0, 0)}
 DAY1 = date(2026, 11, 2)  # a Monday
 
