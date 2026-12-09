@@ -850,6 +850,28 @@ def report() -> tuple[list[dict[str, Any]], dict[str, Any]]:  # pragma: no cover
     return out, d3
 
 
+SCALES = (
+    "**Scales (CoS ruling, power-calib-1 #575: the guard scale is the pooled per-period "
+    "portfolio IR).**",
+    "",
+    "- Power columns `size r 0` .. `4%`, `rule (d)`, `t >= 3.19` and the rule (d) table: **per "
+    "row** (planted partial R^2 r of each row of the gate's own design). Not an IR. A fixed r is "
+    "a far larger pooled effect on designs with many rows per year (W126's 17,445 "
+    "market-months, the daily W123 / R123, weather-2's 1,327 days), so **these columns "
+    "overstate power on the pooled scale**; they are comparable across gate-power-2 / -3 / -4, "
+    "not with a guard.",
+    "- `IR at 1%` and the post hoc IR table: **pooled** (tally-4's yardstick, the mean planted t "
+    "shift over sqrt(years) = the per-year Sharpe of the whole pooled position; power-calib-1 "
+    "reads it as the pooled scale). Interpolated linearly on the r grid; where the target IR "
+    "lies below the r 0.5% point (IR at 1% above about 0.6: W126, W127) the reading is coarse "
+    "and, the power curve being S-shaped, likely low.",
+    "- The cards' analytic powers (last column of the IR table): **per market** (IR of one "
+    "market's position, the formula P = Phi(IR sqrt(N_eff) / 1.08 - z)); not on the pooled "
+    "scale and not comparable with the simulated columns at the same number (power-calib-1: "
+    "on an R106-shaped panel the pooled IR is 2.37 x the per-market IR).",
+)
+
+
 def section_md(rows: Sequence[dict[str, Any]], d3: Mapping[str, Any],
                prev: Sequence[Mapping[str, Any]],
                not_run: Sequence[tuple[str, str, str]], day: str) -> str:  # fmt: skip
@@ -876,6 +898,8 @@ def section_md(rows: Sequence[dict[str, Any]], d3: Mapping[str, Any],
         f"### Table ({n} gates; {nb} with the full rule (b), {n - nb} rule (a) only)",
         "",
         gp2_size_flagged(rows),
+        "",
+        *SCALES,
         "",
         "Record notes: " + "; ".join(f"{g['gid']} {g['record_note']}" for g in rows) + ".",
         "",
@@ -919,9 +943,11 @@ def section_md(rows: Sequence[dict[str, Any]], d3: Mapping[str, Any],
         + " at r 0 / 0.5 / 1 / 2 / 4%; size above 6% at r 0 on "
         f"{allr['size_above_6']} rows.",
         "",
-        "### Post hoc: power at an annual IR (tally-4's yardstick, not on the card's classes)",
+        "### Post hoc: power at a pooled annual IR (tally-4's yardstick, not on the card's "
+        "classes)",
         "",
-        "| Gate | power at IR 0.15 | IR 0.30 | IR 0.50 | card's analytic power at IR 0.30 |",
+        "| Gate | power at pooled IR 0.15 | 0.30 | 0.50 | card's analytic power at per-market "
+        "IR 0.30 |",
         "|---|---:|---:|---:|---:|",
         *[
             f"| {g['gid']} | "
@@ -949,7 +975,29 @@ def gp2_size_flagged(rows: Sequence[dict[str, Any]]) -> str:
     return gp3.size_flagged(gp2.table_md(rows), rows)
 
 
-NOT_RUN: list[tuple[str, str, str]] = []  # filled at the end of the lane (card's stop rule)
+_P0 = (
+    "its outcome rows are the held price bars (P0, reproduction only); a power simulation "
+    "uses them as the noise of new draws, which this lane does not count as a reproduction "
+    "(left out, as the card did for W3 / W16)"
+)
+NOT_RUN: list[tuple[str, str, str]] = [
+    ("W19", "wide-9", _P0),
+    ("W31", "wide-20", _P0),
+    ("W37", "wide-23", _P0),
+    ("seasonal-20y", "survey-7", _P0),
+    ("W3, W16", "wide-6, wide-8", "card: held price bars (P0), wide-6 rules OLS"),
+    ("ann-1", "ann-1", "a two-sample Welch test of event windows: no dose column to plant on"),
+    ("critical-slowing, W12", "wide-6, wide-7", "the record gives no regression t"),
+    ("W13, W14, W15, W17, weather-1", "wide-7, wide-8, wide-9, weather-1",
+     "the record gives no predicted side (no side to plant an effect on; not guessed)"),
+    ("held rows", "-", "W48, W51, W63, W66, W73, R73, W78, W82, W83, W90, W96, W97, W102, R99: "
+     "held-rows-rebuild-1 (#561) owns them"),
+    ("R36, W50, W53-W55", "-", "withdrawn (P8-origin)"),
+]  # fmt: skip
+RULE_D_NOT_RUN = (
+    "rule (d) not run for W121 / W126 in this lane (cost: their panels are 9,225 and 17,445 "
+    "rows with month effects) or for the own-statistic rows (gate-power-3's rule)"
+)
 
 
 def write_results(day: str) -> str:  # pragma: no cover - needs the cache
