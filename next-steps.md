@@ -858,6 +858,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - For the lead: counting call; whether a 0.47-at-IR-0.30 gate is worth a slot. CoS browser item: Toda-Walsh 2017 working paper (AEA 2017 meeting page, terms forbid scripts) for the international panel (countries, years, dose). Owner hand item if that does not settle it: RFS 2020 version + Internet Appendix.
   - Lead's ruling 2026-12-09 (record, last section): NEW mechanism (wealth-share heterogeneity premium), no guard; no card until the paper's international panel is known, then the gate goes on markets/years the paper did not use (JKP or JST, decided on the card before any outcome); dose years only WID quality >= 4 or tax-based. Power of the chosen leg after both filters to be measured on the card (step 1: JKP outside JST quality >= 4 is also 0.47 at IR 0.30).
 
+- DONE turnover-us-long-1 (branch turnover-us-long-1; `research/turnover-us-long-1.md`): stopped at step 1, no statistic.
+  No open US turnover ratio before 1975 (open: 1975 Census volume, NYSE share volume 1900-1970 without a denominator;
+  World Bank ratio 1975-2024). The paper's own series and the exchange fact book are on Tier-2 hosts (two CoS browser
+  items, low value). Power at IR 0.30: level dose 0.014, change dose 0.43 only on a full series that is not open,
+  unseen 2001-2025 alone 0.03. Follow-up (WIDER, low value): open value turnover 1935-2024 (SEC bulletins, Z.1).
 - DONE summary-32 (PR #526, branch summary-32): recount with ledgerconsistency1.py = 148 mechanisms / 30 tested / 130 gates /
   ten kill-only passes, all ten killed (W125 under W48's mechanism, W126 under `fed-hiking`'s); matches the lead's expected
   148 / 30 / 130, difference 0. gate-null.md: "Count after summary-32" and verdict rows for W125, W126. SUMMARY: verdicts of
