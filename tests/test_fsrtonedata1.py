@@ -28,7 +28,9 @@ def test_generic_disallow_all_is_tier2() -> None:
 
 
 def test_claude_allowed_and_other_bots_blocked_is_open() -> None:
-    text = "User-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow:\n\nUser-agent: CCBot\nDisallow: /\n"
+    text = (
+        "User-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow:\n\nUser-agent: CCBot\nDisallow: /\n"
+    )
     out = fd.classify(text)
     assert out["tier"] == "open"
 
