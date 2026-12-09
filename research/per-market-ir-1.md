@@ -1,6 +1,6 @@
-# per-market-ir-1: without cross-market breadth the failed equity panels rule out a common per-market annual IR of about 0.09 (0.082 eleven, 0.090 without W41, 0.079 / 0.087 with additions); breadth B is 3-9 for most gates, and per gate the per-market IR sits 1.2-1.8 times above r_A's one-market sqrt(s), which explains most of the gap to tally-9's 0.47%
+# per-market-ir-1: without cross-market breadth the failed equity panels rule out a common per-market annual IR of about 0.09 (0.082 eleven, 0.090 without W41, 0.079 / 0.087 with additions); breadth B is 3-9 for most gates, and per gate the per-market IR sits 1.2-1.8 times above r_A's one-market sqrt(s), which, read post hoc, would account for most of the gap to tally-9's 0.47% (an interpretation, not a test)
 
-**Verdict: on one per-market, per-year scale the two yardsticks roughly agree once each gate's own
+**Verdict (post hoc throughout; the comparison with tally-9 was read after tally-9's numbers were known): on one per-market, per-year scale the two yardsticks roughly agree once each gate's own
 scale ratio is counted. (1) Taking breadth out divides the pooled IR by sqrt(B_g); B_g (the
 effective number of independent markets) is 3-9 for most gates, against 8-21 markets: cross-market
 dependence takes away about half to three quarters of the breadth. (2) The per-market IR95 is 0.082
@@ -9,7 +9,7 @@ E-S2. Sensitivities move these by at most 0.012. (3) As an r-equivalent (IR = sq
 give 0.80%, above tally-9's horizon-matched 0.47%. The gap is mostly per-gate: at r 1% each
 gate's per-market IR is k = 1.1-1.8 times (most gates) the one-market sqrt(s_A) (W41 6.6, R117 3.3, R111
 2.4), so the IR yardstick credits a market-year with more information than one independent
-yearly forecast. 0.069 (= sqrt of 0.47%) times a typical k of about 1.3 is about 0.09.**
+yearly forecast. Interpretation, not a test: 0.069 (= sqrt of 0.47%) times a k of about 1.3 is about 0.09 (the gates' k are mostly 1.15-1.8, median over the 21 gates 1.46; k was not decomposed).**
 
 DEEPER meta lane `per-market-ir-1`, 2026-12-09 (UTC; descriptive, **post hoc by construction**;
 desktop cache). Branch `per-market-ir-1` (from `main`, tally-9 (#519) merged in, then `main`
@@ -60,8 +60,13 @@ pooled A / sqrt(V) times the fitted beta reproduces each gate's real DK t (large
 | W125 | 1 | 16 | 7.5 | 0.47 | 0.348 | 0.127 | 1% | 1.26 |
 
 B / N is mostly 0.25-0.55. Outliers: R117 0.10 (its sentiment dose moves together across the EC
-countries, 14 of 16 markets with 10 years or more), W50 1.04 (B above N: the per-market scales
-differ, and the root mean square across markets falls below the pooled scale over sqrt(N)), W56
+countries, 14 of 16 markets with 10 years or more; review check: the per-market period sums of
+the score correlate 0.14 on average across market pairs, and the per-market scales differ, both
+pulling B down), W50 1.04 (B above N: equal-length independent markets give B at most N whatever
+their scales, so B above N needs negative cross-market dependence; review check: the per-market
+period sums of the score correlate -0.02 on average across its 380 market pairs, which with 20
+markets is enough to lower the pooled variance and lift B to about N; 28 years per market, so
+noisy), W56
 0.82, R64 0.81, W115 0.86 (two markets). k: the annual one-year gates give 1.1-1.5, the
 quarterly five on overlapping 12-month outcomes 1.3-1.8, the monthly gates on 12-month outcomes
 1.8 (W121) and 3.3 (R117), R111 2.4 after its horizon map, W41 6.6 (sparse events with no
@@ -88,9 +93,10 @@ cross-calendar links ignored), as carded with W41 0.10%.
    dependence rules).
 2. **The two yardsticks roughly agree once each gate's k is counted.** For the same gate set
    (without W41), the per-market IR95 0.090 against tally-9's sqrt(s_A95) = 0.069 is a ratio of
-   1.31, inside the range of the gates' own k at r 1% (mostly 1.15-1.8). The r-equivalent 0.80%
-   is therefore not a contradiction of 0.47%: it is the same evidence read with the IR's
-   per-gate credit for information per market-year.
+   1.31, inside the range of the gates' own k at r 1% (mostly 1.15-1.8; median over the 21 gates
+   1.46). Our interpretation (not tested here, see 3): the r-equivalent 0.80% need not contradict
+   0.47%; it may be the same evidence read with the IR's per-gate credit for information per
+   market-year.
 3. **Why k is above 1 is not decomposed here.** Candidates: overlapping outcomes on quarterly and
    monthly rows (the five, W121, R117), dose persistence and outcome autocorrelation that the
    gates' finite DK lags do not fully see (tally-4's caveat, still open), and differences
