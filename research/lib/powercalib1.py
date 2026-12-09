@@ -381,9 +381,11 @@ class CellResult:
     implied_n_eff: list[float] = field(default_factory=list)
 
 
-def run_cell(si: int, ci: int, draws: int = DRAWS, irs: Sequence[float] = IRS) -> CellResult:
+def run_cell(
+    si: int, ci: int, draws: int = DRAWS, irs: Sequence[float] = IRS, cell: Cell | None = None
+) -> CellResult:
     sh = SHAPES[si]
-    cell = cells_of(sh)[ci]
+    cell = cells_of(sh)[ci] if cell is None else cell
     rng = np.random.default_rng([SEED, si, ci])
     mask = np.ones((sh.t, sh.m), dtype=bool)
     # pilot: sigma_e pooled over 100 IR-0 noise draws (no dose needed)
@@ -566,6 +568,19 @@ def report_md(rows: Sequence[Mapping[str, Any]]) -> str:
     return "\n".join(out) + "\n"
 
 
+# post hoc checks (after the full run; the record labels them)
+HEAVY = Cell("heavy", 0.40, 0.10, None, 0.60, 0.9)
+
+
+def posthoc() -> list[dict[str, Any]]:  # pragma: no cover - minutes of CPU
+    """(1) S106 base at unit IR 0.127 (tally-4 yardstick about 0.30: gate-power-3's R106 point);
+    (2) heavy slow noise (60% of the variance, annual autocorrelation 0.9) on S125 / S127 / S128."""
+    out = [asdict(run_cell(0, 0, irs=(0.0, 0.127)))]
+    for si in (1, 3, 4):
+        out.append(asdict(run_cell(si, 99, irs=IRS, cell=HEAVY)))
+    return out
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     cmd = argv[1] if len(argv) > 1 else "report"
@@ -573,6 +588,14 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
     if cmd == "run":
         rows = run_all()
         path.write_text(json.dumps(rows, indent=1) + "\n")
+    elif cmd == "posthoc":
+        rows = posthoc()
+        (RESULTS / "power-calib-1-posthoc.json").write_text(json.dumps(rows, indent=1) + "\n")
+        (RESULTS / "power-calib-1-posthoc.md").write_text(
+            report_md(rows).replace(
+                "# power-calib-1: simulated", "# power-calib-1 (POST HOC checks): simulated"
+            )
+        )
     elif cmd == "report":
         rows = json.loads(path.read_text())
         (RESULTS / "power-calib-1.md").write_text(report_md(rows))
