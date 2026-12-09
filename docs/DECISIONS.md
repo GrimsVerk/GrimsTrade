@@ -10,6 +10,20 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   The re-test counts as +1 gate in N whatever it finds; a pass is only a kill-only pass and needs
   its own replication on untouched data. First use: trilemma-shock-xc-1 (#514) stopped at step 1,
   because W106's replication R106 already had 0.89 at IR 0.30 against its 0.80.
+- 2026-12-09 (lane `register-redact-2`, CoS ruling 02:58 UTC, extends the entry below): **stage 2
+  lists every research key that matches a guard name of the private registry, matched without
+  regard to case, and the guard checks research rows the same way, wherever they sit.** Stage 2 of
+  `ledger.REDACTED_KEYS` (`src/grimstrade/redactions.py`, hashes only): 63 keys on 65 register rows
+  (one entry per register row; a key on duplicate rows repeats with the same stage); 62 of them
+  were in `paper-trail`'s research record, one not yet. Same method as stage 1 (opaque ids, one
+  runner migration and corrections line, stages accepted only in full and in order). Guard test
+  (`tests/test_no_downloaded_data.py`): every research key the record would take from the tree
+  (`ledger.tree_research_keys`: rows of `research/tries.md` and the register, ideas of
+  `research/ideas.md`) is matched in lower case with every name folded, unless listed; the two logs
+  are matched folded line by line; the register has no start line any more (it is regenerated and
+  sorted by time, so a row written earlier but pushed later lands above any fixed line). Other
+  files keep the registry's case rule for `case_words`: folded there they hit ordinary lower-case
+  words (counts in `research/register-redact-2.md`). A new key found later: the next stage.
 - 2026-12-08 (lane `register-redact-1`, extends the entry below; owner privacy rule): **research
   keys that name a source made private later are redacted by hash, in the record and in the
   register.** A list in code, `ledger.REDACTED_KEYS`, holds per key only hashes: the SHA-256 of the

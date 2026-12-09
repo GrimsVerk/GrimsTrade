@@ -962,6 +962,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   3 noncore-xc (W99's; 0.44), 4 policy-rate-xc (BIS, fed-hiking's; 0.36), 5-7 bond-supply-xc, crisis-premium-xc,
   oil-diffusion-xc (0.05-0.15). Follow-ups: lead rules condition 3 and each counting; BIS full policy-rate
   fetch (about 40 banks) would roughly double rank 4's N_eff. No gate, one note row.
+
+- DONE register-redact-2 (runner + register tooling + guard test, PR #507; `research/register-redact-2.md`,
+  DECISIONS 2026-12-09): stage 2 of `ledger.REDACTED_KEYS` (hashes only, `src/grimstrade/redactions.py`): 63
+  keys on 65 register rows that match a private guard name case-insensitively (62 in `paper-trail`'s research
+  record, 1 not yet: register row `bd6d8f6e5c07ccbe-1`). Chain main -> this -> this: 8, 63, 0 replaced; N, N_eff,
+  pick bar, Sharpes identical. Guard test: research keys and both logs matched case-insensitively, the register
+  checked from line 1 (it is sorted by time at regeneration, so a fixed start line can be overtaken); line 5817
+  was a pre-guard row (in the register when the guard was set), not a late insert.
+  - TIMING: the regenerated register was committed after the 2026-12-09 06:58Z run; merge before the next
+    run (else main's code reads 63 ids from the branch as new keys: +63 record lines, see the record).
+  - Lead's call: 36 lines in 16 files hit only when the non-English case words are folded (possibly
+    lower-case private series codes): a names pass, then fold everywhere.
 - DONE etf-open-alternatives-1 (PR #503; `research/etf-open-alternatives-1.md`; private notes in the private
   folder): open alternatives for the ETF books' daily closes. No open, daily, publishable source for SPY, QQQ
   or GLD (issuers, exchanges, index providers, gold benchmark: non-open, licensed, or Tier 1/2). Only TLT has an
