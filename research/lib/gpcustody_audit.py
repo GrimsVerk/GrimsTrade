@@ -94,8 +94,26 @@ def rebuild(gid: str) -> None:  # pragma: no cover - needs the cache and an old 
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    mod = {"W95": "wide58", "W98": "wide59", "W99": "wide60", "W100": "wide60", "W101": "wide61"}
+    mod = {"W95": "wide58", "W98": "wide59", "W99": "wide60", "W100": "wide60", "W101": "wide61",
+           "W59": "wide34"}  # fmt: skip
     m = __import__(mod[gid])
+    if gid == "W59":  # p8-gap-3: wide34.main's gate lines; not its counts or W55-dose correlation
+        h = m.h
+        rels = m.load_rels()
+        first = next(r for r in rels if r.name == m.hv.FIRST_RELEASE)
+        dose = h.demean(m.doses(rels, first))
+        rets_all, _rf = h.load_rets(0)
+        e = m.excess(m.hv.restrict(rets_all))
+        spec = h.Spec()
+        rows = h.base_rows(e, dose, spec)
+        h.fit(rows, dose, spec)
+        for k in h.SHIFTS:
+            h.fit(rows, dose, spec, k)
+        for s in h.surrogates(dose, seed=m.SEED):
+            h.fit(rows, s, spec)
+        safe = h.demean(m.doses(rels, first, extra={c: m.SAFE_EXTRA for c in m.FLAGGED}))
+        h.fit(h.base_rows(e, safe, spec), safe, spec)
+        return
     if gid == "W95":  # publisher B gold holdings, the gold price; no French factor file here
         from grimstrade import privdata
 

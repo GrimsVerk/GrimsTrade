@@ -83,7 +83,8 @@ def _no_flag(monkeypatch: pytest.MonkeyPatch) -> None:
         ("panel-power-1/W108-PS-003.npz", None),
         ("gate-power-cure-1/draws-b/W82-000.npz", None),
         ("gate-power-2/draws-b-v2/W1080-000.npz", None),
-        ("gate-power-2/draws-b-v2/W59-000.npz", None),
+        ("gate-power-2/draws-b-v2/W59-000.npz", "W59"),  # p8-gap-3: run read W55's vintages
+        ("gate-power-2/draws-b-v2/W60-000.npz", None),
         ("tally-3/W630-J-001.npz", None),
         ("tally-5/A-W64.npz", None),
         ("panel-snull-2/W38-S.npz", None),
@@ -250,6 +251,7 @@ def test_leaf_reader_wrong_gate_refused(monkeypatch: pytest.MonkeyPatch) -> None
         ("gatepower2", "load", ("W91",)),
         ("gatepower2", "load", ("W98",)),
         ("gatepower2", "load", ("W108",)),
+        ("gatepower2", "load", ("W59",)),  # p8-gap-3
         ("gatepower2", "load", ("W99",)),
         ("gatepower2", "load", ("W101",)),
         ("gatepower2", "load", ("W48",)),

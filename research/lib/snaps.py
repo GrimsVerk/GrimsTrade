@@ -98,12 +98,14 @@ _P8_DERIVED = re.compile(
 #     capture run also read P8 copies (W58, W108 after the row's fits; W91, W95, W98, W99, W100,
 #     W101 before them: an earlier gate's inputs, W96's or W102's BEA series, the H.8 as-known
 #     vintages of a shown cell). Their recorded power figures stand; only the cached draws are
-#     refused.
+#     refused. W59 added by p8-gap-3 (hook-replay-1's finding): wide-34's run read W55's P8
+#     vintages for a shown correlation before W59's fits; W59 rebuilt alone with every P8 open
+#     blocked reproduces its true-fit t (research/p8-gap-3.md).
 #   - GP2_HELD: every row gate-power-custody holds (P8 on the row's own path; W63, W66, W78 are
 #     refused everywhere already as bond gates). W82 among them: its open copy does not reproduce
 #     its t (gate-power-cure-1).
 #   Their other caches (tally lanes, panel-power-1, ...) pass.
-GP2_UNTOUCHED_P8_RUN = ("W58", "W91", "W95", "W98", "W99", "W100", "W101", "W108")
+GP2_UNTOUCHED_P8_RUN = ("W58", "W59", "W91", "W95", "W98", "W99", "W100", "W101", "W108")
 GP2_HELD = ("W48", "W51", "W73", "R73", "W82", "W83", "W90", "W96", "W97", "W102", "R99")
 _P8_BUILT_FILE: dict[str, re.Pattern[str] | None] = {
     "W56": re.compile(r"^(?:A-W56\.|W56-J)"),
