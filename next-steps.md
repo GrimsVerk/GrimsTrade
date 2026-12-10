@@ -4167,3 +4167,34 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    cached copy. publisher D's data host's robots.txt disallows every agent (not only in the cloud): publisher D
    files stay manual downloads (queue 1, 3(c); since 2026-12-07 fetched by the CoS browser agent);
    BLS keeps queue 4's contact-e-mail caveat (resolved 2026-12-07: the project contact, queue 4).
+
+## Hand-over lead 3 (usage run 2026-12-07..10 ended 2026-12-10 09:00 UTC)
+- No daily run on 2026-12-10 before 09:00 UTC (last: 2026-12-09 06:55 UTC, success). None was dispatched by hand.
+- Runner slots: none was used in this run. Order, one change per slot, each after a finished daily run with none queued:
+  (1) #538 register-redact-3 held step (plan in the CoS's notes); (2) #522 log-guard-1; (3) #552 visible-speed-1
+  (re-run its two-state replay on the latest run first). OWNER of all three slots: the next GrimsTrade lead the CoS
+  starts. Until then nobody merges a runner PR.
+- Open PRs:
+  - #583 bea-fetch-1: its review was cut off; review again.
+  - #584 longpanel-data-2: review cut off. Known fix: import the merged powercalib1 instead of the scratch blob.
+    Lead's ruling: proposal 1 (commodity trend 1675-1876) counts as a re-test of time-series momentum and is parked,
+    because its untouched leg is only 1675-1799. Proposal 2 is parked too. The sovereign panel is for cross-check
+    cells only.
+  - #585 xtsmom-uk-long-1: STOPPED at step 1 (untouched leg 1755-1799 has power 0.06; W130 released). Text only.
+    Its review was cut off.
+  - #586 short-rate-uk-long-1: step 1. The CoS 2026-12-09 ruling needs the guard met on the untouched leg
+    (1781-1875 and 1914-1951) before any go. W131 is reserved.
+  - #587 boe-workbook-sweep-1 (draft, unfinished): take "OGL v3" off the BoE millennium workbook in older records
+    (correct line: free to download; website terms allow personal or internal non-commercial use; no series
+    public) and count any public series.
+  - #577 p1-railway-issuer-1 and #570 gate-power-4: drafts, unfinished.
+  - #477: owner item.
+- Follow-ups:
+  - Origin-table fix for intraday-desktop/ (CoS 2026-12-10). The collector's coin rows are open. The first-run seed
+    of ETF hours is P0-origin. Files written with the private feed's key are P2.
+  - held-rows-rebuild-3 on the BEA tables: W96, W97 and W102 (today's vintage, open). W48 also needs a splice rule
+    on its card.
+  - Read the terms of the BEA histdatacore archive. It is the only route to as-known doses.
+  - Run #456's joint-draw null on the stale-filtered P1 index (DEEPER).
+  - Add parse_once to ledger (a runner change, so it needs a slot).
+  - P1 government-loan section file: a CoS browser item, after Christmas.
