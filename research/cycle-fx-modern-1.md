@@ -20,7 +20,8 @@ tested / 132 gates / 10 kill-only passes, recounted on main 24681687).
   the issues come quarterly), so the persistence cap alone is about 50.
 - **Even full credit does not rescue it.** Removing month effects (not credited by the rule)
   makes the currencies nearly independent, but the persistence cap then binds at 67: power 0.17
-  at IR 0.30. Any design on these 25 years tops out near N_eff 50-70.
+  at IR 0.30. Any design on these 25 years tops out near N_eff 50-70 (wording corrected,
+  section 6).
 - The part the paper did not see (decision months 1974-1982) has N_eff 15 (power 0.016).
 - What would change the answer: more months, not more currencies. The OECD revisions database
   (monthly MEI vintages from 1999) would add 1999-2026 as known, the years after the paper's
@@ -102,3 +103,17 @@ Not run: rule (b) power via `gatepower2.py` (the outcome is one month, out of (b
   can be checked against BIS month-end rates (now in `FLOWS`) by coverage and a level
   comparison without reading any return; only worth it if the lead keeps the JST leg alive.
 - The bis-vintage tool now fetches `WS_XRU` (about 10 MB) with every snapshot.
+
+## 6. Notes
+
+- **2026-12-09 (review-nits-1): wording.** Section 1's "Any design on these 25 years tops out
+  near N_eff 50-70" says more than was shown: read "this dose on these 25 years tops out near
+  N_eff 50-70". Only this dose's designs (all rows, primary rows, quarterly, month effects
+  removed) were measured; another signal on the same years has its own persistence and
+  correlation. No number changes.
+- **2026-12-09 (review-nits-1): sha256 of the two BIS files.** `cyclefxmodern1.py` read the BIS
+  exchange-rate and policy-rate files for presence without a hash check. It now checks them
+  before reading (`check_bis`): `WS_XRU` against data-wide-4's `manifest.jsonl`, `WS_CBPOL`
+  against the bis-vintage snapshot's `complete.json`; test in `tests/test_cyclefxmodern1.py`.
+  Re-run under `research/lib/p8audit.py` (exit 0, nothing refused): both hashes match and
+  `research/results/cycle-fx-modern-1.md` is byte-identical.

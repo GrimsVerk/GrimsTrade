@@ -874,6 +874,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Lead's rulings at review: W125 / W126 re-read notes only (no re-statement), CX1 does NOT run (pooled bar not
   met), the 10 code-gate-refused rows stay out until a held-rows rebuild gives an open dose. Follow-ups: finer r grid for W41 / W40 / W18; R1's synthetic floor
   (`powercalib1.design_power`, on main) beside c_own. The R1 note (per-year Sharpe, uneven designs) is CoS-confirmed (message labelled 23:20 UTC).
+- DONE review-nits-1 (PR #581; housekeeping, counts unchanged): cyclefxmodern1 sha256-checks both BIS files
+  (result byte-identical); dated notes in bis-vintage-1 (six files in the 2026-12-09 snapshot, seven in FLOWS) and
+  cycle-fx-modern-1 ('this dose', not 'any design'); wide-49's credit folder is `credit_dir()` and raises without the
+  private registry; the private-name guard (`tests/test_no_downloaded_data.py`) now FAILS without the registry
+  outside CI (skips only when `CI` is set). Dropped: combinexc1's thread variables (fixed by its own lane, #566).
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
