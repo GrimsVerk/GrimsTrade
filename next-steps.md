@@ -3631,6 +3631,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CoS browser item: P1's original section file for government loans (same host and way as the three section files of 2026-12-07; page in the lead's hand-back). The cached railway, bank and miscellaneous sections carry a source-note column and month-dated last-payment fields: if the government section does too, it gives a hindsight-free arrears clock.
   - DEEPER (after the file lands): step A again on it (columns, fill, payment-date shape, match to the cleaned loans), then a split card on #399's plain index; at most one of the two groups can reach #399's 8-cluster line (13 clusters in all).
 
+- STOPPED 2026-12-09 xtsmom-uk-long-1 at step 1 (PR #585; card `research/cards/xtsmom-uk-long-1.md` with amendment 2, record `research/xtsmom-uk-long-1.md`; no outcome read, no gate, W130 released, counts unchanged): re-test of `xtsmom` on UK shares and consols, monthly 1755-2017 (Bank of England millennium workbook). Dose-only power at pooled IR 0.30 = 0.926 on the full span against the earlier best 0.268, but the CoS rule (a gate runs only if the guard holds on the untouched leg alone; Geczy and Samonov's 1800-2014 sample counts as seen) leaves 1755-1799, power 0.06: lead stopped the lane.
+  - Licence wording (CoS ruling): the workbook is NOT OGL v3; it is free to download; the publisher's website terms allow personal or internal non-commercial use; reuse or republication needs permission; third-party series inside it (the share index from 1962-05) remain their owners'. Open in our sense; own statistics only in public.
+  - WIDER (low): a naming pass on earlier records that call this workbook "OGL v3" (data-wide-2, insure-1709-1, ideas-hunt-9 and others).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
