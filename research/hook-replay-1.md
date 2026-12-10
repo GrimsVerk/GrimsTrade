@@ -140,3 +140,19 @@ Tier B: section 5.
 - `research/cards/hook-replay-1.md` (card), `research/lib/hookreplay1.py` (runner, capture
   comparison, check on re-captures), this record. Logs, re-captures and the run list stay in the
   cache (`<cache root>/hook-replay-1/`), never committed.
+
+## Note added 2026-12-09 (p8-gap-3, lead's review of #572)
+
+Three corrections; no number in this record moves (details in `research/p8-gap-3.md` section 7):
+1. B20 / section 4 item 0: the h8-cell-1 refusal exited **1** (the hook's `P8AuditError` was not
+   caught, so the script failed), not 3; one refusal, as the run log shows. The read is now
+   guarded (W100) by p8-gap-3.
+2. A3: the tally-11-open replay also rewrote `doses-pair.json` and `manifest-read.jsonl` in its
+   cache folder (deterministic); the three files named in section 3 are byte-identical to the
+   #545 reviewer's pre-replay copies.
+3. A1: of the 28 stored gate-power-2 captures with no fit call, `wide10_mint`, `wide8_catclaims`
+   and `wide8_geomag` failed on missing lane data files, and `parcarry1`, `wide47` and
+   `zccurve1gate` now stop at `p8_guard`; none has fit calls.
+Also: W33's stop at call 50 (section 4 item 1) was a labels-3 key mismatch in
+`parkedgates1._read`, fixed by p8-gap-3; W33's as-run capture read no P8 file. W59 (item 2) is
+untouched and its cached draws are refused (p8-gap-3).

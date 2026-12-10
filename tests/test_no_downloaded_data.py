@@ -20,7 +20,9 @@ sha256 in `GRANDFATHERED` with the category "synthetic" and say so in the PR; ne
 4. No tracked text file names a private source (owner data rule 3). The names are private too, so
    they are not in this file: they come from the `[guard]` table of the private registry
    (`<private_dir>/datasets.toml`, via `grimstrade.privdata`) plus every URL host in that registry.
-   Without `local.toml` or that table (CI) the check skips and says why. Commit messages and branch
+   Without `local.toml` or that table the check FAILS and says why, except on CI (the `CI`
+   environment variable, which GitHub Actions sets), where it skips: a lane checkout without the
+   registry must not report the guard as passing (review-nits-1). Commit messages and branch
    names are out of reach of a tree test (the push hook covers those).
 
    Names match as substrings, without regard to case (CoS 2026-12-09; names-pass-4's matcher;
@@ -39,13 +41,14 @@ sha256 in `GRANDFATHERED` with the category "synthetic" and say so in the PR; ne
 import gzip
 import hashlib
 import json
+import os
 import re
 import subprocess
 import tomllib
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 from urllib.parse import urlsplit
 
 import pytest
@@ -330,17 +333,30 @@ def key_key(idea: str, variant: str) -> str:
     return "key " + hashlib.sha256(f"{idea}\n{variant}".encode()).hexdigest()
 
 
+def no_registry(why: str) -> NoReturn:
+    """Skip on CI (GitHub Actions sets `CI`; it has no private registry by design); anywhere else
+    fail, so a checkout without the registry never reports the private-name guard as passing."""
+    if os.environ.get("CI"):
+        pytest.skip(f"private-name check needs the private registry ({why}); skipped on CI")
+    pytest.fail(
+        f"private-name check needs the private registry ({why}). Copy local.toml.example to "
+        "local.toml and set private_dir to the private registry's folder (an absolute path in a "
+        "lane worktree); only CI may skip this check",
+        pytrace=False,
+    )
+
+
 def private_registry() -> dict[str, Any]:
     try:
         path = privdata.registry_path()
     except privdata.PrivateDataError as e:
-        pytest.skip(f"private-name check needs the private registry: {e}")
+        no_registry(str(e))
     if not path.exists():
-        pytest.skip("private-name check needs the private registry (datasets.toml not found)")
+        no_registry("datasets.toml not found")
     with path.open("rb") as f:
         reg = tomllib.load(f)
     if not isinstance(reg.get("guard"), dict):
-        pytest.skip("private-name check: the private registry has no [guard] table")
+        no_registry("the private registry has no [guard] table")
     return reg
 
 
@@ -438,6 +454,21 @@ def test_no_private_source_in_research_keys() -> None:
         "research keys naming a private source (the record keeps them in lower case; reword the "
         "row, or list its key in ledger.REDACTED_KEYS by hash): " + ", ".join(bad)
     )
+
+
+def test_missing_registry_fails_outside_ci_and_skips_on_ci(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def gone() -> Path:
+        raise privdata.PrivateDataError("local.toml missing")
+
+    monkeypatch.setattr(privdata, "registry_path", gone)
+    monkeypatch.delenv("CI", raising=False)
+    with pytest.raises(pytest.fail.Exception, match="only CI may skip"):
+        private_registry()
+    monkeypatch.setenv("CI", "true")
+    with pytest.raises(pytest.skip.Exception, match="skipped on CI"):
+        private_registry()
 
 
 def test_rules_catch_examples(tmp_path: Path) -> None:

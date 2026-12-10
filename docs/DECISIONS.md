@@ -4,6 +4,25 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
 
 - 2026-12-09 (CoS ruling on the lead's call after power-calib-1 and its adversarial review, CoS R1, PR #575): **power guards are stated on the pooled portfolio IR, by simulation of the card's own design, against the design's own null critical value.** (a) Power guards, the re-test guard included, are stated on the POOLED per-period portfolio IR (the Sharpe of the gate's whole pooled position, tally-4's yardstick: the scale the 0.15 "realistic live" and 0.30 "paper size" anchors mean), computed by simulating the card's own design (`research/lib/powercalib1.design_power`: the card's dose only, synthetic noise, never an outcome), with the analytic figure and the per-market equivalent shown beside it; both sides of a guard (the new design and the best earlier gate) on the same scale and the same method. (b) Every card reports its design's own simulated null critical value at the bar (at least 100,000 null draws for a guard); it is required whenever the panel has fewer than about 50 periods. A gate is judged against the LARGER of that synthetic value (a floor: synthetic noise is tamer than real outcomes) and the real-null critical value at gate time. (c) Past guards passed on the per-row scale (W125, W126 and the step-1 guards since) get dated re-read notes; their results and the counts stand. (d) A short-panel DK t over-rejects (about 1% of null draws past 3.2 on about 22 periods, against 0.067% nominal), so past kill-only passes on short annual panels were likelier noise than stated; no count change. Why: power-calib-1 found the analytic per-row formula conservative at its own IR but quoted on a scale where IR 0.30 is a pooled Sharpe of several units, so it said nothing about effects of paper size; on the pooled scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs about 155 years before the small-sample correction. Record `research/power-calib-1.md`.
   - Dated note under R1, 2026-12-09 (lead's clarification from the review of #562, tax-wedge-xc-1; lead's call, CoS confirmed 2026-12-09 (message labelled 23:20 UTC); recorded by `power-scale-recompute-1`, PR #578): **Pooled IR in R1 means the PER-YEAR (annualised) Sharpe of the tradable portfolio the card's statistic implies (equal weight per period), as power-calib-1 computes it**, whatever the sampling frequency: a literal per-month or per-event IR of 0.30 would be a far larger effect, so power is about Phi(IR_annual x sqrt(years) - c). Where the design's period sizes are very uneven, mean t / sqrt(T) and that direct Sharpe differ (tax-wedge-xc-1: direct IR saturates near 1.4): a card simulates both, plants the effect on the direct-Sharpe scale, and the guard uses the LOWER of the two powers. power-scale-recompute-1 applies it to gate-power-2 / -3's 67 rebuilt rows (card amendment; `research/power-scale-recompute-1.md`).
+- 2026-12-09 (decided by the agents, lane `p8-gap-3`, PR #580; custody fix after hook-replay-1
+  #572; slip classification by CoS ruling 23:36 UTC; record `research/p8-gap-3.md`): **W59 joins
+  `snaps.GP2_UNTOUCHED_P8_RUN`; h8-cell-1's P8 read is guarded (W100); every kept power row has
+  had a run-time audit; h8-cell-1's re-run on P8 was a minor slip.** `h8cell1.p8_vintages` calls
+  `p8_guard(..., "W100")` (replay: refused unflagged; byte-identical with the flag). h8-cell-1
+  (2026-12-08) read P8 after #406 for its card's comparisons (allowed re-source use) and also
+  re-ran cells 2 and 2c on the P8 vintages: **minor slip, no new value** (CoS ruling 23:36 UTC:
+  outside the card and the rule, digits equal the recorded ones, nothing moves; one slip
+  sentence in the record, no private note; the guard to W100 stays). W59's capture run (wide-34)
+  read W55's P8 vintages for a shown correlation before its fits; rebuilt alone with every P8
+  open blocked it reproduces its true-fit t, so its power figures stay in the aggregates (65 rows
+  46.3%, 84 rows 41.5%, expected passes 38.6: unchanged) and only its cached gate-power-2 draws
+  are refused. The 62 kept rows no earlier audit covered touched no P8-origin path. W33 stays
+  untouched (its as-run capture read no P8 file); today's stop was a labels-3 key mismatch in
+  `parkedgates1._read`, fixed. **Why:** a read the hook refuses must be refused by its own
+  reader first (p8-slip-2's rule); gate-power-cure-1's class ruling covers a capture run that read
+  P8 copies off the row's path (figures stand, draws refused); a reproduction on P8 before the
+  2026-12-09 08:55 line was outside p8-exit-1 ("no ... re-run on them"), as p8-slip-2 treated
+  tally-joint-2's.
 - 2026-12-09 (lane `restricted-audit-2`, PR #558; CoS rulings 23:20 and 23:25 UTC): **the
   open-audit hook enforces every restricted source whose rule code can check, from one table, by
   the code that wrote each file.** `research/lib/p8audit.py` (`SOURCES`) now also refuses P0 paths
