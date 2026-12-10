@@ -4182,8 +4182,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     cells only.
   - #585 xtsmom-uk-long-1: STOPPED at step 1 (untouched leg 1755-1799 has power 0.06; W130 released). Text only.
     Its review was cut off.
-  - #586 short-rate-uk-long-1: step 1. The CoS 2026-12-09 ruling needs the guard met on the untouched leg
-    (1781-1875 and 1914-1951) before any go. W131 is reserved.
+  - #586 short-rate-uk-long-1: STOPPED at step 1. Full-span power is 40.4%; the untouched leg alone is 14.3%;
+    both are short of 70%. W131 is released. Its own next-steps entry predates the 14.3% figure.
   - #587 boe-workbook-sweep-1 (draft, unfinished): take "OGL v3" off the BoE millennium workbook in older records
     (correct line: free to download; website terms allow personal or internal non-commercial use; no series
     public) and count any public series.
