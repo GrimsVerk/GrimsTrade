@@ -136,3 +136,15 @@ c. **Yearly portfolio IR 0.30.** The first text said the gate "would almost neve
    the null (null size Monte Carlo error about +-0.2 points; second seed 777002 gave 0.006).
 d. **Headline:** power 1.000 at IR 0.30 per row (about 2.7 as a yearly portfolio IR); 0.088 at a
    yearly portfolio IR of 0.30.
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; post hoc, nothing re-scored)
+
+Step 1b's guard number (1.000 at IR 0.30) is on the **per-row** scale. On the **pooled
+per-period portfolio scale** of the CoS ruling of 2026-12-09, the record's own reviewer check
+already gives 0.088 (simulated, t >= 3.211); the analytic form P = Phi(0.30 x sqrt(22) - 3.211)
+gives 0.036, and against the design's own null critical value 1.1-1.7% (power-calib-1's simulated
+pooled check on the Sc22 shape, `research/power-calib-1.md`, critical values 4.61-4.68; the
+analytic form at c 4.61 gives 0.07%, a normal t with the null SD 1.3 about 0.7%) (that synthetic value is a floor under R1 (b), `docs/DECISIONS.md`, #575: the
+gate would be judged against the larger of it and the real-null value). Neither 0.70 nor the conditional re-test line (0.626) is met on that scale. No gate
+has run and no count changes. **Lead's ruling (2026-12-09, review of #578): CX1 does not run**
+(the pooled bar is not met).
