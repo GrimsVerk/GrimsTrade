@@ -187,6 +187,7 @@ the same main. Wall times are noisy: other lanes shared the machine.
 | wide3 | branch a0e8623a | 3088 passed, 7 xfailed | 0 | 552 s (machine under load) |
 | final | branch merged with main 4e6b277b (d3433ff7) | 3114 passed, 7 xfailed | 0 | 335 s |
 | review | review fixes (frozen sets, writers, P10) merged with main (80f0bef9) | 3187 passed, 7 xfailed, guard test run (no skip) | 0 (no P0, P10 or P2 refusal) | 292 s |
+| review2 | the same merged with main dbda9cba (13b6c708) | 3195 passed, 7 xfailed, no skip; ruff, format, mypy clean | 0 | 271 s |
 
 Counted with a scratch plugin that wraps the hook's `check` (counts by origin only, prints no
 path; not committed): the whole suite makes 615 opens or listings under watched paths, 522 of
