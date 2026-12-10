@@ -105,7 +105,7 @@ def main() -> None:
 
     run = harness.run(
         IDEA, VARIANT, strat, period="train", panel=u7.panel, history=u7.hist,
-        start=u7.start, end=u7.end, costs=cb.PROTO, log=False, rates=cc.RATES,
+        start=u7.start, end=u7.end, costs=cb.PROTO, log=False, rates=cc.rates(),
     )  # fmt: skip
     twin = cc.cash_run("tsmom12", six)
     ew = cc.cash_run("equal-weight", six)

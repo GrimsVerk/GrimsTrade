@@ -7,10 +7,13 @@ extra symbols in the in-process `grimstrade.data.UNIVERSE` when imported, and wi
 below that registration leaked into every later test module, so the runner tests fetched 33
 symbols instead of six (main red since 2026-11-26).
 
-Every session also runs under the P8 open audit (research/lib/p8audit.py, p8-audit-ci): a test
-that opens or lists a P8-origin path without GRIMSTRADE_P8_REPRODUCE naming a gate allowed for it
-fails, even when the code swallows the error. CI included (it has no P8 copies: the hook then
-watches only the `<P8` placeholder paths and the roots a test adds).
+Every session also runs under the open audit for restricted sources (research/lib/p8audit.py;
+p8-audit-ci, widened by restricted-audit-2): a test that opens or lists a P8-origin path without
+GRIMSTRADE_P8_REPRODUCE naming a gate allowed for it, a P0 or P10 path without
+GRIMSTRADE_P0_REPRODUCE or GRIMSTRADE_P10_REPRODUCE naming a record allowed for it, or any P2 row
+file or key file (no flag opens those) fails, even when the code swallows the error. CI
+included (it has no cache: the hook then watches only the `<P8` placeholder paths and the roots
+a test adds).
 """
 
 import contextlib
@@ -57,16 +60,16 @@ P8AUDIT.install()
 
 @pytest.fixture(autouse=True)
 def p8_open_audit() -> Iterator[None]:
-    """Fail the test if the open-audit hook refused a P8-origin path during it, even if the code
-    under test caught the error (p8-audit-ci)."""
+    """Fail the test if the open-audit hook refused a restricted path during it, even if the code
+    under test caught the error (p8-audit-ci, restricted-audit-2)."""
     n = len(P8AUDIT.refused)
     yield
     new = list(P8AUDIT.refused[n:])
     if new:
         del P8AUDIT.refused[n:]
         pytest.fail(
-            "opened P8-origin paths without GRIMSTRADE_P8_REPRODUCE (p8-audit-ci): "
-            + "; ".join(new),
+            "opened restricted paths (P8, P0, P10, P2 or key files) without a reproduction flag "
+            "that allows them (p8-audit-ci, restricted-audit-2): " + "; ".join(new),
             pytrace=False,
         )
 
@@ -81,8 +84,8 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
 def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
     if P8AUDIT.refused:
         terminalreporter.write_line(
-            "p8-audit-ci: P8-origin paths opened outside any test (collection or a module or "
-            "session fixture), without GRIMSTRADE_P8_REPRODUCE: " + "; ".join(P8AUDIT.refused),
+            "open audit: restricted paths opened outside any test (collection or a module or "
+            "session fixture), without a flag that allows them: " + "; ".join(P8AUDIT.refused),
             red=True,
         )
 

@@ -237,7 +237,7 @@ def test_lane_script_runs_under_the_hook(tmp_path: Path, mode: tuple[str, ...]) 
     under the hook; a refusal the script swallowed still makes the run exit 3."""
     out = _run(tmp_path, None, *mode)
     assert (out.returncode, out.stdout.strip()) == (3, "P8AuditError")
-    assert "1 P8-origin path(s) refused: <P8 copies>" in out.stderr
+    assert "1 restricted path(s) refused: <P8 copies>" in out.stderr
     out = _run(tmp_path, "W53", *mode)
     assert (out.returncode, out.stdout.strip()) == (0, "FileNotFoundError")
 

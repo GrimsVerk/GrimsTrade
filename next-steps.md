@@ -962,6 +962,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER: the same robust filter on p1-bonds-1's sovereign pool and p1-credit-bonds-1's corporate pool (card first).
   - DEEPER: a skip-a-month signal on the robust index (#415 check 7 form) to remove carry-over by design.
   - Own-vol on P1: not recommended (too smooth for a sigma-sized rule, low power); left unspent.
+- DONE restricted-audit-2 (PR #558; `research/restricted-audit-2.md`): the open-audit hook `research/lib/p8audit.py`
+  now also refuses held P0 paths (unless `GRIMSTRADE_P0_REPRODUCE` names one of the 116 gates and replications run before
+  the ruling, `snaps.P0_RECORDS`, or a held-version lane), runner-written P0 copies (only a replay of that run,
+  `P0_RUNNER_RECORDS`), P10 (`GRIMSTRADE_P10_REPRODUCE`, `P10_RECORDS`; CoS ruling 2026-12-09 23:20 UTC), and P2 rows,
+  the private ledger, the desktop hourly store, the P2-built table, copies of unknown writer and key files (no flag).
+  Classified by writer (CoS 23:25 UTC); coin bars stay open. Full suite, real cache root, flags unset: 0 refusals.
+  - Open: two data-exit-1 dry-run copies are P2 until their writer is established (private custody note
+    `restricted-audit-2-unknown-writers.md`). Lane-common wording: record, last section.
 - [folded: summary-33] DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
   `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest; robots and terms re-read and saved each run; idempotent);

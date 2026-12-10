@@ -237,6 +237,79 @@ def p8_guard(path: str | Path, gate: str | None = None, reader: str | None = Non
     )
 
 
+# ------------------------------------------------ P0 reproduction flag (restricted-audit-2)
+# P0 (CoS ruling 2026-12-08 17:02 UTC; research/p0-held-copy-1.md): the old price host's bars and
+# every raw response ever fetched from it are held, frozen and REPRODUCTION ONLY (re-run and
+# verify past gates; never a new test, gate, feature or re-score). The open audit
+# (research/lib/p8audit.py) refuses every open or listing of a P0 path unless `P0_REPRODUCE_ENV`
+# names a record allowed to re-run on it (`p0_allowed`).
+P0_REPRODUCE_ENV = "GRIMSTRADE_P0_REPRODUCE"
+# The records that may re-run on the held copy: every gate and replication RUN before the ruling
+# (main at commit d25102a9, 2026-12-08 17:02 UTC; derivation in research/restricted-audit-2.md,
+# "Who may name what"): W1-W111 without the unused ids W42, W52, W67, W92 and W94, and the ten
+# replications that ran (R32 ... R111; R44, R46-R51, R54-R63, R65, R66, R68, R69, R71, R72, R86-R90
+# and R93 never ran). The hook cannot tell which of them read P0 (no gate -> file map): a gate whose
+# driver reads no P0 bar simply never opens one. Frozen: a gate numbered later may not read P0.
+P0_UNUSED = frozenset(("W42", "W52", "W67", "W92", "W94"))
+P0_RECORDS = frozenset(
+    {f"W{i}" for i in range(1, 112)} - P0_UNUSED
+    | {"R32", "R36", "R45", "R53", "R64", "R73", "R76", "R99", "R106", "R111"}
+)
+# Lanes whose train tries read the held versions without a gate id (p0-held-copy-1, "Which past
+# gates used which version"): ideas-1 (version B), the eu-* lanes, diversifier-1, breadth-book-1.
+# Pre-ruling train lanes that read version A through the harness are not listed: their tries are
+# not gates, so re-running them is no reproduction of a recorded gate number.
+P0_LANES = frozenset(
+    ("ideas-1", "diversifier-1", "breadth-book-1", *(f"eu-{i}" for i in range(1, 9)))
+)
+# Runner-written P0 copies (CoS ruling 2026-12-09 23:25 UTC: ETF and index bars written by the
+# daily runner or copied from paper-trail; the runner only ever ran on the old price host): only
+# replaying or reconciling a recorded run to check its recorded output may read them, and the flag
+# names the lane or test doing that. These are the lanes that made the copies on disk.
+P0_RUNNER_RECORDS = frozenset(("reconcile-reuse-1", "runner-faults-2", "review-444", "data-exit-2"))
+P0_KINDS = ("held", "runner")
+
+
+def p0_allowed(name: str, kind: str = "held") -> bool:
+    """Whether the reproduction flag may name `name` to read a P0 path of `kind`: "held" (the held
+    copy, the in-place folders, old lane copies) opens for `P0_RECORDS` and `P0_LANES`; "runner"
+    (runner-written copies: bars, rates and revisions of a trail copy, the ETF hours and their
+    archives) opens for `P0_RUNNER_RECORDS` only. A name opens every path of its kind: the flag is
+    not bound to one gate's files or one held version (the records give no gate -> file map)."""
+    if kind == "runner":
+        return name in P0_RUNNER_RECORDS
+    return name in P0_RECORDS or name in P0_LANES
+
+
+def p0_reproduce() -> frozenset[str]:
+    """The records named in `GRIMSTRADE_P0_REPRODUCE` (empty when unset)."""
+    raw = os.environ.get(P0_REPRODUCE_ENV, "")
+    return frozenset(t for t in re.split(r"[,\s]+", raw.strip()) if t)
+
+
+# ----------------------------------------------- P10 reproduction flag (restricted-audit-2)
+# P10 (CoS ruling 2026-12-09 23:20 UTC): held, frozen, REPRODUCTION ONLY, as P0: its files and
+# anything built from them may be read only to re-run a recorded gate or lane and check its recorded
+# number; no new test, feature or reading; never re-fetched. The open audit refuses every open or
+# listing of a P10 path unless `P10_REPRODUCE_ENV` names one of `P10_RECORDS`: the gates and lanes
+# whose code read P10 files before the ruling (derivation in research/restricted-audit-2.md).
+P10_REPRODUCE_ENV = "GRIMSTRADE_P10_REPRODUCE"
+P10_RECORDS = frozenset(
+    (
+        *("W86", "W87", "W88", "W93"),  # wide-53, wide-54, wide-57
+        *("info-1", "micro-1-screen", "slow-1-screen", "volume-1-screen", "usd-1"),
+        *("insure-3", "insure-4", "calm-drag-1", "gap-2002-1", "asset-ledger-1"),
+        *("iv-call-1", "step-dose-1", "survey-6", "smooth-screen-1"),
+    )
+)
+
+
+def p10_allowed(name: str) -> bool:
+    """Whether the reproduction flag may name `name` to read a P10 path (any of them: not bound to
+    one record's files)."""
+    return name in P10_RECORDS
+
+
 DATED = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 # Pinned snapshots, relative to the cache root. Lanes whose records cite a fixed fetch read these
