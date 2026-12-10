@@ -98,3 +98,33 @@ def test_presence_reader_never_needs_values_and_primary_rows() -> None:
     rate = {"AA": {m}, "US": {m}}
     assert cf.primary_months("AA", spot, rate, [m, m + 1]) == {m}
     assert cf.primary_months("AA", spot, {"AA": {m}}, [m]) == set()
+
+
+def test_both_bis_files_are_sha_checked_before_reading(tmp_path: Path) -> None:
+    import hashlib
+    import json
+
+    xru = tmp_path / cf.XRU_FILE
+    pol = tmp_path / cf.CBPOL_FILE
+    for f, body in ((xru, b"PK xru"), (pol, b"PK pol")):
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(body)
+    rel = str(xru.relative_to(tmp_path / cf.XRU_BASE))
+    xh = hashlib.sha256(b"PK xru").hexdigest()
+    (tmp_path / cf.XRU_BASE / "manifest.jsonl").write_text(
+        json.dumps({"path": rel, "sha256": xh}) + "\n"
+    )
+    done = {"files": {pol.name: hashlib.sha256(b"PK pol").hexdigest()}}
+    (pol.parent / "complete.json").write_text(json.dumps(done))
+    cf.check_bis(tmp_path)  # both match
+    pol.write_bytes(b"PK changed")
+    with pytest.raises(SystemExit, match="complete.json"):
+        cf.check_bis(tmp_path)
+    pol.write_bytes(b"PK pol")
+    xru.write_bytes(b"PK changed")
+    with pytest.raises(SystemExit, match="manifest"):
+        cf.check_bis(tmp_path)
+    xru.write_bytes(b"PK xru")
+    (pol.parent / "complete.json").write_text(json.dumps({"files": {}}))
+    with pytest.raises(SystemExit, match="not in complete.json"):
+        cf.check_bis(tmp_path)
