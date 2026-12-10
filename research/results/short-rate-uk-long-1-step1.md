@@ -70,6 +70,17 @@ POST HOC (after the carded run; never changes the guard figure below): a short-m
 |---|---|---:|---:|---|---:|---:|---|---|---|---|---|---|---:|
 | main 1781-2005 (gate) | stale (POST HOC) | 202.2 | 2426 | 3.381 (100,000) | 0.774 | 0.979 | 15.2 / 11.6 | 7.1 / 4.8 | 82.4 / 77.8 | 54.0 / 48.0 | 99.9 / 99.9 | 98.5 / 97.9 | 81.2 |
 
+## Card amendment B (CoS ruling 2026-12-09, labelled 23:40 UTC): the untouched leg alone, and the years before 1962-05
+
+| Design | Cell | Years | Rows | Own crit (null draws) | pooled / per-market (i) | (ii) | IR 0.15 (i) | (ii) | **IR 0.30 (i)** | **(ii)** | IR 0.50 (i) | (ii) | analytic IR 0.30 at crit |
+|---|---|---:|---:|---|---:|---:|---|---|---|---|---|---|---:|
+| untouched leg (1781-1875, 1914-1951) | Gaussian | 111.5 | 1338 | 3.490 (100,000) | 1.037 | 0.957 | 7.2 / 4.2 | 8.1 / 5.2 | 46.5 / 35.4 | 55.8 / 46.0 | 96.5 / 94.0 | 98.8 / 97.5 | 37.3 |
+| untouched leg (1781-1875, 1914-1951) | t(4) | 111.5 | 1338 | 3.405 (100,000) | 1.029 | 0.966 | 6.3 / 4.0 | 7.3 / 5.4 | 48.1 / 41.2 | 55.1 / 48.1 | 96.0 / 94.3 | 98.0 / 96.9 | 40.6 |
+| untouched leg (1781-1875, 1914-1951) | slow20 | 111.5 | 1338 | 3.661 (100,000) | 0.745 | 0.970 | 8.1 / 3.9 | 4.7 / 1.7 | 48.5 / 32.3 | 24.0 / 14.3 | 96.5 / 91.1 | 77.4 / 63.7 | 31.1 |
+| outcome month before 1962-05 (shown) | Gaussian | 159.7 | 1916 | 3.297 (20,000) | 1.020 | 0.983 | 10.9 / 9.8 | 11.9 / 10.7 | 69.3 / 66.4 | 73.2 / 71.0 | 100.0 / 99.8 | 100.0 / 100.0 | 68.9 |
+
+- Untouched-leg guard figure (lowest over the three cells and both readings): **14.3%**; needs >= 70%: **NOT MET: the lane stops at step 1**.
+
 ## Guard (the card's rule: lowest over the three carded cells and both readings)
 
 - New design, lowest power at pooled IR 0.30 over cells and readings, own critical value: **40.4%**.

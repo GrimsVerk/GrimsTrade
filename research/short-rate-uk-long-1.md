@@ -139,3 +139,13 @@ which cannot change the verdict (the 0.70 floor binds).
   any 0.70 guard.
 - WIDER: the same check for ideas-hunt-9 rank 1 (`xtsmom-uk-long-1`, running), which uses the
   same stale share index as its outcome.
+
+## Amendment B result (CoS ruling labelled 23:40 UTC; card amendment B pushed f2dda6c9 before this run)
+
+Untouched leg alone (dose months 1781-1875 and 1914-1951, 1,338 rows, 111.5 years), lowest power at
+pooled IR 0.30 over the three cells and both readings, own null critical value (100,000 draws):
+**14.3%** (slow20, direct-Sharpe; Gaussian 35.4 / 46.0, t(4) 41.2 / 48.1). Needs 70%: **not met;
+the lane stops at step 1.** Shown: outcome months before 1962-05, 66.4 / 71.0 (Gaussian). Numbers
+in `results/short-rate-uk-long-1-step1.md`, section "Card amendment B". Wording on the Bank of
+England workbook now follows the CoS ruling (card amendment B): not OGL; free to download,
+personal or internal non-commercial use, reuse needs permission, share index from 1962-05 third party.
