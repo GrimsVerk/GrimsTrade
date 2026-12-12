@@ -147,3 +147,10 @@
 {"first":"2026-12-10","last":"2026-12-10","rows":1,"seen":"2026-12-11T11:40:02Z","source":"yahoo","symbol":"GLD"}
 {"first":"2026-12-10","last":"2026-12-10","rows":1,"seen":"2026-12-11T11:40:02Z","source":"yahoo","symbol":"TLT"}
 {"first":"2026-12-10","last":"2026-12-10","rows":1,"seen":"2026-12-11T11:40:02Z","source":"treasury","symbol":"rates"}
+{"first":"2026-12-11","last":"2026-12-11","rows":1,"seen":"2026-12-12T11:55:17Z","source":"kraken","symbol":"BTC"}
+{"first":"2026-12-11","last":"2026-12-11","rows":1,"seen":"2026-12-12T11:55:17Z","source":"kraken","symbol":"ETH"}
+{"first":"2026-12-11","last":"2026-12-11","rows":1,"seen":"2026-12-12T11:55:17Z","source":"yahoo","symbol":"SPY"}
+{"first":"2026-12-11","last":"2026-12-11","rows":1,"seen":"2026-12-12T11:55:17Z","source":"yahoo","symbol":"QQQ"}
+{"first":"2026-12-11","last":"2026-12-11","rows":1,"seen":"2026-12-12T11:55:17Z","source":"yahoo","symbol":"GLD"}
+{"first":"2026-12-11","last":"2026-12-11","rows":1,"seen":"2026-12-12T11:55:17Z","source":"yahoo","symbol":"TLT"}
+{"first":"2026-12-11","last":"2026-12-11","rows":1,"seen":"2026-12-12T11:55:17Z","source":"treasury","symbol":"rates"}
