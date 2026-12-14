@@ -156,3 +156,5 @@
 {"first":"2026-12-11","last":"2026-12-11","rows":1,"seen":"2026-12-12T11:55:17Z","source":"treasury","symbol":"rates"}
 {"first":"2026-12-12","last":"2026-12-12","rows":1,"seen":"2026-12-13T09:43:42Z","source":"kraken","symbol":"BTC"}
 {"first":"2026-12-12","last":"2026-12-12","rows":1,"seen":"2026-12-13T09:43:42Z","source":"kraken","symbol":"ETH"}
+{"first":"2026-12-13","last":"2026-12-13","rows":1,"seen":"2026-12-14T10:06:01Z","source":"kraken","symbol":"BTC"}
+{"first":"2026-12-13","last":"2026-12-13","rows":1,"seen":"2026-12-14T10:06:01Z","source":"kraken","symbol":"ETH"}

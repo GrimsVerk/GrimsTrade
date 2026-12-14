@@ -1,9 +1,9 @@
 {
   "buy_hold_btc": {
     "cash": 0.0,
-    "equity": 6384.64,
+    "equity": 6380.4,
     "fills": 1,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {
       "BTC": 0.13412523021695116
     }
@@ -12,23 +12,23 @@
     "cash": 0.0,
     "equity": 9352.36,
     "fills": 1,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {
       "SPY": 13.260299555572086
     }
   },
   "crypto_mean_reversion": {
-    "cash": 10019.58,
-    "equity": 10019.58,
+    "cash": 10020.75,
+    "equity": 10020.75,
     "fills": 0,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {}
   },
   "equal_weight": {
     "cash": 13.31,
-    "equity": 8592.43,
+    "equity": 8603.16,
     "fills": 28,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {
       "BTC": 0.03028799668876548,
       "ETH": 1.003417500331232,
@@ -39,40 +39,40 @@
     }
   },
   "own_vol_70": {
-    "cash": 7681.21,
-    "equity": 10062.38,
+    "cash": 7682.11,
+    "equity": 10063.28,
     "fills": 2,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {
       "QQQ": 1.890563462685142,
       "SPY": 1.6590822616811682
     }
   },
   "preset_careful": {
-    "cash": 7138.08,
-    "equity": 9785.93,
+    "cash": 7138.91,
+    "equity": 9786.76,
     "fills": 8,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {
       "QQQ": 1.6397424670914487,
       "SPY": 2.26499806899921
     }
   },
   "preset_middle": {
-    "cash": 5974.31,
-    "equity": 9735.88,
+    "cash": 5975.01,
+    "equity": 9736.58,
     "fills": 4,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {
       "QQQ": 2.9750295509671876,
       "SPY": 2.631336562063383
     }
   },
   "risk_parity": {
-    "cash": 48.8,
-    "equity": 9275.98,
+    "cash": 48.81,
+    "equity": 9279.62,
     "fills": 18,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {
       "BTC": 0.015748672539253453,
       "ETH": 0.35508340016842965,
@@ -83,39 +83,39 @@
     }
   },
   "sixty_forty": {
-    "cash": 15.61,
+    "cash": 15.62,
     "equity": 9674.09,
     "fills": 4,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {
       "SPY": 8.135999611050629,
       "TLT": 47.93638555217223
     }
   },
   "ts_momentum": {
-    "cash": 6568.57,
-    "equity": 9811.33,
+    "cash": 6569.33,
+    "equity": 9812.1,
     "fills": 3,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {
       "QQQ": 2.6284791323254044,
       "SPY": 2.2104919359138666
     }
   },
   "vol_target_spy": {
-    "cash": 6191.63,
-    "equity": 9728.29,
+    "cash": 6192.35,
+    "equity": 9729.01,
     "fills": 8,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {
       "SPY": 5.014474991954872
     }
   },
   "xs_momentum": {
     "cash": 12.48,
-    "equity": 9030.15,
+    "equity": 9042.39,
     "fills": 17,
-    "marked_on": "2026-12-13",
+    "marked_on": "2026-12-14",
     "positions": {
       "ETH": 1.050803083765701,
       "QQQ": 5.868649965350461,
