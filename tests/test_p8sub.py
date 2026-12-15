@@ -282,3 +282,41 @@ def test_smoothscreen_daily_raw_kinds_are_declared() -> None:
         assert sid in p8sub.COPY_LAST["data-long-3"], sid  # served from the open file
     it = sr.Item("g", "n", "D", sr.DAILY_RAW["H.15 RIFLGFCY10_N.B"], {0: 4.0, 1: 4.5})
     assert sr.xdict(it) == {1: 0.5}
+
+
+def test_coverage_series_are_the_committed_table() -> None:
+    """p8-treasury-prefix-2: `coverage()` takes a fixed list instead of listing the P8 vintage
+    folder; it holds exactly the committed table's series, every re-sourced one among them."""
+    import json
+
+    import long_x_build as lb
+
+    res = Path(__file__).resolve().parents[1] / "research" / "results" / "data-long-3.json"
+    ids = [r["id"] for r in json.loads(res.read_text())["coverage"]]
+    assert len(set(lb.COVERAGE_SERIES)) == len(lb.COVERAGE_SERIES) == len(ids)
+    assert set(lb.COVERAGE_SERIES) == set(ids)
+    assert set(lb.p8sub.COPY_LAST["data-long-3"]) <= set(lb.COVERAGE_SERIES)
+
+
+def test_coverage_reads_resourced_series_from_the_publisher(
+    root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """p8-treasury-prefix-2: a re-sourced series' coverage row comes from the open file with no
+    reproduction flag; a series with no open source still needs one."""
+    import long_x_build as lb
+
+    monkeypatch.setattr(lb, "root", lambda: root)
+    monkeypatch.delenv("GRIMSTRADE_P8_REPRODUCE", raising=False)
+    sid = "H.15 RIFLGFCY10_N.B"
+    monkeypatch.setitem(lb.p8sub.COPY_LAST["data-long-3"], sid, date(2025, 1, 3))
+    monkeypatch.setattr(lb, "COVERAGE_SERIES", (sid,))
+    assert lb.coverage() == [{"id": sid, "first": "2025-01-02", "last": "2025-01-03", "obs": 2}]
+    monkeypatch.setattr(lb, "COVERAGE_SERIES", (sid, lb.p8_label(lb.PUBA_LONG, "US")))
+    with pytest.raises(RuntimeError, match="quarantined"):
+        lb.coverage()
+
+
+def test_smoothscreen_daily_raw_group_names_the_board() -> None:
+    import smoothscreen1_run as sr
+
+    assert sr.DAILY_RAW_GROUP == "Board H.15/H.10"
