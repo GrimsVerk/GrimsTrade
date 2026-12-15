@@ -514,13 +514,15 @@ def correlations(p: Sequence[Entry], since: date = date(1977, 3, 1)) -> dict[str
 
 # The series held in the P8 vintage folder (2025-11-10), by public key: long_x_fetch's plan less
 # publisher B's discount and bill rates for the four markets with no copy (CH, NZ, SE, NO: 404
-# at fetch time). p8-treasury-prefix-2: listed here, so `coverage()` no longer lists that folder.
+# at fetch time), plus BLS PPI WPU0211 (held in the folder, no longer in the plan).
+# p8-treasury-prefix-2: listed here, so `coverage()` no longer lists that folder.
 PUBB_HELD = ("JP", "GB", "CA", "DE", "AU", "US")
 COVERAGE_SERIES = (
     *fx.RATES_US,
     *fx.FX,
     *fx.PUB_A,
     *fx.COMMOD,
+    "WPU0211",
     *(p8_label(k, c) for k in (PUBB_DISCOUNT, PUBB_TBILL) for c in PUBB_HELD),
     *fx.PUB_B_PCPS,
 )
