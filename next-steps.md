@@ -3827,6 +3827,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - IN PROGRESS 2026-12-15 drought-uk-short-1-step2: step 2 (the gate) of W32's short-hold re-test, design B1, exactly as carded (card + amendment A); +1 gate in N whatever it finds; branch drought-uk-short-1-step2
 - DONE 2026-12-15 drought-uk-short-1-step2 (PR #620; gate W132, id from the lead before any outcome; record `research/drought-uk-short-1.md` section "Step 2"; results `research/results/drought-uk-short-1-step2.md`): W32's re-test, design B1, run once exactly as carded (card + amendment A). Hashes matched, 2,336 of 2,336 rows, b -0.0081, t -0.353 (dk_bt, NW 12), c = max(z 3.209, own 3.311, real-null 3.211) = 3.311 (own binds): **"Fail: W32 stays dead"**. +1 gate: 150 mechanisms / 30 tested / 133 gates / ten kill-only passes (ledgerconsistency1); bar unchanged 0.10/150.
   - Summary lanes: fold W132 into SUMMARY and INDEX (no headline changed by this lane).
+- IN PROGRESS 2026-12-15 summary-37: fold #616-#618 and #620 (W132) into SUMMARY, the layman guide and INDEX (rows since #619, separators, tallies); branch summary-37
 
 ## Lane queue (each from `main`)
 
