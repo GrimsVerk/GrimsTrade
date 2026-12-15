@@ -1,0 +1,681 @@
+{
+ "splices_shares": [
+  {
+   "label": "unmatched",
+   "first": "1709-04",
+   "last": "1709-04",
+   "n": 1,
+   "zero_share": NaN
+  },
+  {
+   "label": "Neal 1709-1824",
+   "first": "1709-05",
+   "last": "1811-02",
+   "n": 1222,
+   "zero_share": 0.0
+  },
+  {
+   "label": "GRS without mines",
+   "first": "1811-03",
+   "last": "1817-01",
+   "n": 71,
+   "zero_share": 0.028169014084507043
+  },
+  {
+   "label": "GRS with mines",
+   "first": "1817-02",
+   "last": "1817-02",
+   "n": 1,
+   "zero_share": 1.0
+  },
+  {
+   "label": "GRS without mines",
+   "first": "1817-03",
+   "last": "1818-05",
+   "n": 15,
+   "zero_share": 0.0
+  },
+  {
+   "label": "GRS with mines",
+   "first": "1818-06",
+   "last": "1818-06",
+   "n": 1,
+   "zero_share": 1.0
+  },
+  {
+   "label": "GRS without mines",
+   "first": "1818-07",
+   "last": "1820-08",
+   "n": 26,
+   "zero_share": 0.07692307692307693
+  },
+  {
+   "label": "GRS with mines",
+   "first": "1820-09",
+   "last": "1820-09",
+   "n": 1,
+   "zero_share": 1.0
+  },
+  {
+   "label": "GRS without mines",
+   "first": "1820-10",
+   "last": "1821-08",
+   "n": 11,
+   "zero_share": 0.09090909090909091
+  },
+  {
+   "label": "GRS with mines",
+   "first": "1821-09",
+   "last": "1821-09",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "GRS without mines",
+   "first": "1821-10",
+   "last": "1822-05",
+   "n": 8,
+   "zero_share": 0.0
+  },
+  {
+   "label": "GRS with mines",
+   "first": "1822-06",
+   "last": "1822-06",
+   "n": 1,
+   "zero_share": 1.0
+  },
+  {
+   "label": "GRS without mines",
+   "first": "1822-07",
+   "last": "1825-03",
+   "n": 33,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Acheson cap-weighted",
+   "first": "1825-04",
+   "last": "1831-11",
+   "n": 80,
+   "zero_share": 0.05
+  },
+  {
+   "label": "GRS without mines",
+   "first": "1831-12",
+   "last": "1831-12",
+   "n": 1,
+   "zero_share": 1.0
+  },
+  {
+   "label": "Acheson cap-weighted",
+   "first": "1832-01",
+   "last": "1832-11",
+   "n": 11,
+   "zero_share": 0.18181818181818182
+  },
+  {
+   "label": "GRS without mines",
+   "first": "1832-12",
+   "last": "1832-12",
+   "n": 1,
+   "zero_share": 1.0
+  },
+  {
+   "label": "Acheson cap-weighted",
+   "first": "1833-01",
+   "last": "1863-03",
+   "n": 363,
+   "zero_share": 0.008264462809917356
+  },
+  {
+   "label": "Hayek",
+   "first": "1863-04",
+   "last": "1863-04",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Acheson cap-weighted",
+   "first": "1863-05",
+   "last": "1870-12",
+   "n": 92,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Smith and Horne 1867-1914",
+   "first": "1871-01",
+   "last": "1914-06",
+   "n": 522,
+   "zero_share": 0.03065134099616858
+  },
+  {
+   "label": "Morgan 1914-1925 (around the 20th)",
+   "first": "1914-07",
+   "last": "1914-08",
+   "n": 2,
+   "zero_share": 0.5
+  },
+  {
+   "label": "Banker's Magazine 1907-1921",
+   "first": "1914-09",
+   "last": "1914-12",
+   "n": 4,
+   "zero_share": 0.75
+  },
+  {
+   "label": "Morgan 1914-1925 (around the 20th)",
+   "first": "1915-01",
+   "last": "1915-12",
+   "n": 12,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Banker's Magazine 1907-1921",
+   "first": "1916-01",
+   "last": "1916-01",
+   "n": 1,
+   "zero_share": 1.0
+  },
+  {
+   "label": "Morgan 1914-1925 (around the 20th)",
+   "first": "1916-02",
+   "last": "1921-12",
+   "n": 71,
+   "zero_share": 0.028169014084507043
+  },
+  {
+   "label": "BM variable dividend",
+   "first": "1922-01",
+   "last": "1950-10",
+   "n": 346,
+   "zero_share": 0.014450867052023121
+  },
+  {
+   "label": "Actuaries 1938 base",
+   "first": "1950-11",
+   "last": "1951-12",
+   "n": 14,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Actuaries 1950 base",
+   "first": "1952-01",
+   "last": "1953-02",
+   "n": 14,
+   "zero_share": 0.07142857142857142
+  },
+  {
+   "label": "Banker's Magazine 1921-1956",
+   "first": "1953-03",
+   "last": "1953-03",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Actuaries 1950 base",
+   "first": "1953-04",
+   "last": "1957-12",
+   "n": 57,
+   "zero_share": 0.017543859649122806
+  },
+  {
+   "label": "Actuaries 1957 base",
+   "first": "1958-01",
+   "last": "1962-04",
+   "n": 52,
+   "zero_share": 0.0
+  },
+  {
+   "label": "FTSE All-Share",
+   "first": "1962-05",
+   "last": "2017-04",
+   "n": 660,
+   "zero_share": 0.0
+  }
+ ],
+ "splices_consols": [
+  {
+   "label": "Neal 1753-1823 (end month)",
+   "first": "1753-08",
+   "last": "1822-12",
+   "n": 833,
+   "zero_share": 0.042067307692307696
+  },
+  {
+   "label": "Odlyzko 1823-1860 (last week)",
+   "first": "1823-01",
+   "last": "1849-12",
+   "n": 324,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1850-01",
+   "last": "1855-04",
+   "n": 64,
+   "zero_share": 0.03125
+  },
+  {
+   "label": "publisher D 1852-1888",
+   "first": "1855-05",
+   "last": "1855-05",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1855-06",
+   "last": "1856-10",
+   "n": 17,
+   "zero_share": 0.058823529411764705
+  },
+  {
+   "label": "publisher D 1852-1888",
+   "first": "1856-11",
+   "last": "1856-11",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1856-12",
+   "last": "1860-04",
+   "n": 41,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Odlyzko 1823-1860 (last week)",
+   "first": "1860-05",
+   "last": "1860-05",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1860-06",
+   "last": "1866-07",
+   "n": 74,
+   "zero_share": 0.04054054054054054
+  },
+  {
+   "label": "publisher D 1852-1888",
+   "first": "1866-08",
+   "last": "1866-08",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1866-09",
+   "last": "1868-11",
+   "n": 27,
+   "zero_share": 0.037037037037037035
+  },
+  {
+   "label": "publisher D 1852-1888",
+   "first": "1868-12",
+   "last": "1868-12",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1869-01",
+   "last": "1870-11",
+   "n": 23,
+   "zero_share": 0.08695652173913043
+  },
+  {
+   "label": "publisher D 1852-1888",
+   "first": "1870-12",
+   "last": "1870-12",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1871-01",
+   "last": "1871-05",
+   "n": 5,
+   "zero_share": 0.2
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1871-06",
+   "last": "1871-06",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1871-07",
+   "last": "1873-05",
+   "n": 23,
+   "zero_share": 0.043478260869565216
+  },
+  {
+   "label": "publisher D 1852-1888",
+   "first": "1873-06",
+   "last": "1873-06",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1873-07",
+   "last": "1873-11",
+   "n": 5,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1873-12",
+   "last": "1873-12",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1874-01",
+   "last": "1875-11",
+   "n": 23,
+   "zero_share": 0.043478260869565216
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1875-12",
+   "last": "1875-12",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1876-01",
+   "last": "1876-11",
+   "n": 11,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1876-12",
+   "last": "1876-12",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1877-01",
+   "last": "1877-05",
+   "n": 5,
+   "zero_share": 0.4
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1877-06",
+   "last": "1877-06",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1877-07",
+   "last": "1878-11",
+   "n": 17,
+   "zero_share": 0.058823529411764705
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1878-12",
+   "last": "1878-12",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1879-01",
+   "last": "1879-05",
+   "n": 5,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1879-06",
+   "last": "1879-06",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1879-07",
+   "last": "1880-11",
+   "n": 17,
+   "zero_share": 0.058823529411764705
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1880-12",
+   "last": "1880-12",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Klovland 1870-1914 corrected (last Friday)",
+   "first": "1881-01",
+   "last": "1914-07",
+   "n": 403,
+   "zero_share": 0.01240694789081886
+  },
+  {
+   "label": "unmatched",
+   "first": "1914-08",
+   "last": "1914-12",
+   "n": 5,
+   "zero_share": 1.0
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1915-01",
+   "last": "1969-09",
+   "n": 657,
+   "zero_share": 0.0578386605783866
+  },
+  {
+   "label": "2.5% consols (monthly average)",
+   "first": "1969-10",
+   "last": "1969-10",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1969-11",
+   "last": "1973-11",
+   "n": 49,
+   "zero_share": 0.04081632653061224
+  },
+  {
+   "label": "2.5% consols (monthly average)",
+   "first": "1973-12",
+   "last": "1973-12",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1974-01",
+   "last": "1978-04",
+   "n": 52,
+   "zero_share": 0.0
+  },
+  {
+   "label": "2.5% consols (monthly average)",
+   "first": "1978-05",
+   "last": "1978-05",
+   "n": 1,
+   "zero_share": 0.0
+  },
+  {
+   "label": "Capie-Webber uncorrected 1870-1982 (mixture)",
+   "first": "1978-06",
+   "last": "1982-12",
+   "n": 55,
+   "zero_share": 0.0
+  },
+  {
+   "label": "2.5% consols (monthly average)",
+   "first": "1983-01",
+   "last": "2015-06",
+   "n": 390,
+   "zero_share": 0.007692307692307693
+  },
+  {
+   "label": "unmatched",
+   "first": "2015-07",
+   "last": "2017-03",
+   "n": 21,
+   "zero_share": 0.0
+  }
+ ],
+ "csv_vs_workbook": {
+  "shares": {
+   "common_months": 3695,
+   "differ": 0
+  },
+  "consols": {
+   "common_months": 3162,
+   "differ": 0
+  },
+  "prime": {
+   "common_months": 3583,
+   "differ": 0
+  },
+  "bank_rate": {
+   "common_months": 3867,
+   "differ": 0
+  }
+ },
+ "flagged_interpolated_source": 0,
+ "flagged_constant_change_shares": 0,
+ "flagged_constant_change_consols": 0,
+ "flagged_runs": [],
+ "cash_coverage": {
+  "prime_first": "1718-03",
+  "prime_last": "2017-02",
+  "bank_rate_months_used": 119
+ },
+ "series_coverage": {
+  "shares": [
+   "1709-04",
+   "2017-04",
+   3697
+  ],
+  "consols": [
+   "1753-08",
+   "2017-03",
+   3164
+  ]
+ },
+ "returns_coverage": {
+  "shares": [
+   "1709-05",
+   "2017-04",
+   3696
+  ],
+  "consols": [
+   "1753-09",
+   "2017-03",
+   3163
+  ]
+ },
+ "legs": [
+  {
+   "leg": "E (shares outcome; dose = consol past 12m)",
+   "rows": 3139,
+   "first": "1755-08",
+   "last": "2017-02",
+   "first_outcome": "1755-10",
+   "last_outcome": "2017-04",
+   "gaps": 0,
+   "sd_raw": 1.1091082773920453,
+   "acf1_raw": 0.9308973222535187,
+   "acf12_raw": 0.15926812918603928,
+   "acf1_entering": 0.9143865742186558,
+   "acf12_entering": 0.1815630680728581,
+   "r2_on_controls": 0.2048124856571859
+  },
+  {
+   "leg": "B (consols outcome; dose = minus share past 12m)",
+   "rows": 3138,
+   "first": "1755-08",
+   "last": "2017-01",
+   "first_outcome": "1755-10",
+   "last_outcome": "2017-03",
+   "gaps": 0,
+   "sd_raw": 1.433106281341318,
+   "acf1_raw": 0.956346494468778,
+   "acf12_raw": 0.1975640498922596,
+   "acf1_entering": 0.9459302353501174,
+   "acf12_entering": 0.2213353184513945,
+   "r2_on_controls": 0.20466443022962166
+  }
+ ],
+ "cross_corr_raw": -0.44032320553594706,
+ "cross_corr_entering": 0.43878760403991923,
+ "spans": {
+  "full": {
+   "rows": 6277,
+   "months": 3139,
+   "years": 261.5833333333333,
+   "first": "1755-08",
+   "last": "2017-02"
+  },
+  "unseen": {
+   "rows": 5382,
+   "months": 2691,
+   "years": 224.25,
+   "first": "1755-08",
+   "last": "1979-10"
+  },
+  "pre1800": {
+   "rows": 1062,
+   "months": 531,
+   "years": 44.25,
+   "first": "1755-08",
+   "last": "1799-10"
+  },
+  "from1826": {
+   "rows": 4565,
+   "months": 2283,
+   "years": 190.25,
+   "first": "1826-12",
+   "last": "2017-02"
+  },
+  "nowar": {
+   "rows": 5489,
+   "months": 2745,
+   "years": 228.75,
+   "first": "1755-08",
+   "last": "2017-02"
+  },
+  "last64": {
+   "rows": 1536,
+   "months": 768,
+   "years": 64.0,
+   "first": "1952-11",
+   "last": "2016-10"
+  },
+  "last64E": {
+   "rows": 768,
+   "months": 768,
+   "years": 64.0,
+   "first": "1952-11",
+   "last": "2016-10"
+  },
+  "last32": {
+   "rows": 768,
+   "months": 384,
+   "years": 32.0,
+   "first": "1984-11",
+   "last": "2016-10"
+  }
+ }
+}
