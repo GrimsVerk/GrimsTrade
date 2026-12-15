@@ -2,8 +2,10 @@
 (`ledger.REDACTED_IDEAS`) and the one-off clean-up of `research/tries.md` (`redactions.LOG_ROWS`,
 `register.clean_log`). Hashes only in the code; every text below is made up."""
 
+import dataclasses
 import hashlib
 import json
+import re
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -99,6 +101,10 @@ def test_log_rows_are_pinned_in_order() -> None:
     assert [n for n, _, _ in rows] == sorted({n for n, _, _ in rows})
     assert all(len(b) == len(a) == 64 and b != a for _, b, a in rows)
     assert len(register.LOG_ALIASES) == len({a for _, _, a in rows})
+    gates = redactions.LOG_GATE_IDS
+    assert len(gates) == len(ledger.LOG_GATE_IDS) == len(ledger._CLEANED_KEYS) == 27
+    assert all(re.fullmatch(r"[WR]\d+", g) and k in ledger._LISTED for g, k in gates)
+    assert set(ledger._CLEANED_KEYS.values()) == set(ledger.LOG_GATE_IDS)
 
 
 def test_tries_md_rows_are_all_old_or_all_cleaned_and_agree_with_the_register() -> None:
@@ -221,6 +227,84 @@ def test_clean_log_keeps_ids_keys_and_counts(tmp_path: Path, use, monkeypatch) -
     (tmp_path / ledger.RESEARCH_TRIES).write_text(cleaned.replace("0.41", "0.42"))
     with pytest.raises(register.RegisterError):
         register.clean_log(tmp_path)
+
+
+GATE = "| 2026-11-22 09:00 | screen-9 | W7, qqq lead leg h=4w (ic 0.2) | screen | train | - | - | - | - | - | - |"  # noqa: E501
+
+
+def gated(use, monkeypatch: pytest.MonkeyPatch, gate: str = "W7") -> ledger.Redaction:  # type: ignore[no-untyped-def]
+    """GATE listed at stage 2, its key pinned with `gate` as the gate id its cleaned row keeps."""
+    listed = entry(GATE, 2)
+    use([listed], [])
+    cleaned = sha(f"{gate} {listed.id}".lower())
+    monkeypatch.setattr(ledger, "LOG_GATE_IDS", {listed.key: gate})
+    monkeypatch.setattr(ledger, "_CLEANED_KEYS", {cleaned: listed.key})
+    return listed
+
+
+def test_clean_line_keeps_the_gate_id_and_the_key(tmp_path: Path, use, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    """runner-slot-1 (2026-12-15): a cleaned row keeps the gate id its Variant started with, so
+    the research tables still find the gate's rows; the record and the register key the cleaned
+    cell as the listed key's id, so the clean-up changes no key and no register row."""
+    listed = gated(use, monkeypatch)
+    new = register.clean_line(GATE)
+    assert new.split("|")[3] == f" W7 {listed.id} " and "qqq" not in new
+    assert [x for i, x in enumerate(new.split("|")) if i != 3] == [
+        x for i, x in enumerate(GATE.split("|")) if i != 3
+    ]
+    cell = f"w7 {listed.id}"
+    assert ledger.opaque_variant(cell) == ledger.opaque_variant(cell, 3) == listed.id
+    assert ledger.opaque_variant(cell, 2) == cell  # from the clean-up's stage on only
+    assert ledger.opaque_variant(f"w8 {listed.id}") == f"w8 {listed.id}"  # exact text only
+    old = register.parse(GATE, 1)
+    t = register.parse(new, 1)
+    assert old is not None and t is not None
+    assert register.redact(dataclasses.replace(t, id=old.id)) == register.redact(old)
+    (tmp_path / "research" / "register").mkdir(parents=True)
+    (tmp_path / ledger.RESEARCH_TRIES).write_text(HEAD + "\n".join([GATE, PLAIN]) + "\n")
+    keys = ledger.tree_research_keys(tmp_path)
+    pinned = ((3, sha(GATE), sha(new)),)
+    monkeypatch.setattr(redactions, "LOG_ROWS", pinned)
+    monkeypatch.setattr(register, "LOG_ALIASES", {sha(new): sha(GATE)[:16]})
+    assert register.clean_log(tmp_path) == 1
+    assert ledger.tree_research_keys(tmp_path) == keys
+
+
+def test_clean_line_refuses_a_gate_id_the_row_does_not_start_with(use, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    gated(use, monkeypatch, gate="W70")  # "W7," does not start with "W70"
+    with pytest.raises(register.RegisterError):
+        register.clean_line(GATE)
+
+
+def test_clean_log_on_the_real_log_keeps_every_gate_row_and_every_key(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The clean-up applied to a copy of the real `research/tries.md` (141 rows in the held
+    state, none once the held commit has landed): test_ledgerconsistency1's invariant (every
+    parsed id is a gate, every gate has a row) holds after it, each pinned row parses to the same
+    gate id before and after (27 of them carry one), and the file's research keys are unchanged.
+    runner-slot-1 (2026-12-15) found the first clean-up dropped 27 rows' gate ids (24 gates
+    without a row)."""
+    import test_ledgerconsistency1 as tlc
+
+    real = (ROOT / register.TRIES_MD).read_text()
+    copy = tmp_path / register.TRIES_MD
+    copy.parent.mkdir(parents=True)
+    copy.write_text(real)
+    keys = ledger.tree_research_keys(tmp_path)
+    register.clean_log(tmp_path)
+    old, new = real.split("\n"), copy.read_text().split("\n")
+    assert len(new) == len(old)
+    gates = 0
+    for n, _, after in redactions.LOG_ROWS:
+        assert sha(new[n - 1].strip()) == after
+        gate = tlc.lc.row_gate_id(register.cells(new[n - 1])[2])
+        assert gate == tlc.lc.row_gate_id(register.cells(old[n - 1])[2])
+        gates += gate is not None
+    assert gates == len(redactions.LOG_GATE_IDS) == 27
+    assert ledger.tree_research_keys(tmp_path) == keys
+    monkeypatch.setattr(tlc, "TRIES", copy)
+    tlc.test_every_parsed_id_is_a_gate_and_every_gate_has_a_row()
 
 
 # --- the append-only check: stage 3 in full, in order ---

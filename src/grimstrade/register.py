@@ -185,18 +185,20 @@ def parse(line: str, occurrence: int) -> Try | None:
 
 # --- the one-off clean-up of `research/tries.md` (register-redact-3; docs/DECISIONS.md) ---
 # The rows of the append-only log whose key the record keeps as a listed opaque id show that id
-# in place of the old text: the Variant cell becomes the variant's id and, for a listed idea, the
-# Idea cell the idea's id; every other byte of the line stays. `redactions.LOG_ROWS` pins each
-# row by line number with the SHA-256 of the stripped line before and after. A cleaned line keeps
-# the register id of the line it replaces (its "before" hash), so the register and the census of
-# branches that still hold the old line see one try, not two.
+# in place of the old text: the Variant cell becomes the variant's id (after the row's gate id if
+# the Variant started with one, `ledger.LOG_GATE_IDS`: the research tables find a gate's rows by
+# it) and, for a listed idea, the Idea cell the idea's id; every other byte of the line stays.
+# `redactions.LOG_ROWS` pins each row by line number with the SHA-256 of the stripped line before
+# and after. A cleaned line keeps the register id of the line it replaces (its "before" hash), so
+# the register and the census of branches that still hold the old line see one try, not two.
 LOG_ALIASES = {after: before[:16] for _, before, after in redactions.LOG_ROWS}
 
 
 def clean_line(line: str) -> str:
     """`line` (a stripped `research/tries.md` row whose key is listed) with its Variant cell set
-    to the key's opaque id and its Idea cell to the idea's id if listed; every other character
-    kept. Raises RegisterError if the row's key is not listed."""
+    to the key's opaque id (`<gate id> <opaque id>` for a key in `ledger.LOG_GATE_IDS`) and its
+    Idea cell to the idea's id if listed; every other character kept. Raises RegisterError if
+    the row's key is not listed, or its Variant does not start with its listed gate id."""
     parts = line.split("|")  # parts[0] is "" before the first bar; cells are parts[1:-1]
     t = parse(line, 1)
     if t is None or misshapen(line):
@@ -211,7 +213,13 @@ def clean_line(line: str) -> str:
         trail = len(cell) - len(cell.rstrip())
         return cell[:lead] + new + cell[len(cell) - trail :]
 
-    parts[3] = swap(parts[3], listed.id)
+    variant = listed.id
+    gate = ledger.LOG_GATE_IDS.get(key)
+    if gate is not None:
+        if not (t.variant.startswith(gate) and t.variant[len(gate) : len(gate) + 1] in (" ", ",")):
+            raise RegisterError("clean_line: the row's Variant does not start with its gate id")
+        variant = f"{gate} {listed.id}"
+    parts[3] = swap(parts[3], variant)
     idea = ledger.opaque_idea(t.idea.strip().lower())
     if idea != t.idea.strip().lower():
         parts[2] = swap(parts[2], idea)
@@ -292,7 +300,9 @@ def redact(t: Try) -> Try:
     if r is None or t.variant == r.id:
         return t
     key = ledger.register_key_variant(t.line, t.variant)
-    if hashlib.sha256(key.encode()).hexdigest() != r.key:
+    digest = hashlib.sha256(key.encode()).hexdigest()
+    # a cleaned row of `research/tries.md` that kept its gate id is keyed as the listed key
+    if ledger._CLEANED_KEYS.get(digest, digest) != r.key:
         raise RegisterError(f"register row {t.id}: its key does not match the redaction list")
     if idea == t.idea.strip().lower():
         idea = t.idea  # not listed: kept as written
