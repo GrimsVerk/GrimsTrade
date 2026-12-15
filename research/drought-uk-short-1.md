@@ -120,7 +120,7 @@ Full table: [`results/drought-uk-short-1-step1.md`](results/drought-uk-short-1-s
 
 ## Step 2 (gate W132; lane `drought-uk-short-1-step2`, PR #620)
 
-- **Gate id W132, assigned by the lead 2026-12-15 21:2x UTC, before any outcome read.** A fresh
+- **Gate id W132, assigned by the lead 2026-12-15 about 21:23 UTC, before any outcome read.** A fresh
   W number (W130 and W131 were reserved for #585 / #586 and released unused; not reused).
   Mechanism: `drought-inflation` (W32's), re-test; counted under W32's mechanism, +1 gate in N
   whatever it finds.
