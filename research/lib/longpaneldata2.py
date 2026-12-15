@@ -447,6 +447,12 @@ def masks(date: str) -> dict[str, tuple[Any, int, int, str]]:
         2,
         "four-century before 1877, dose = change two years back (one-year skip against annual averaging)",
     )
+    out["C4-1675-1799-skip"] = (
+        cut(g4, y4, first10 + 2, 1799, 2),
+        1,
+        2,
+        "four-century 1675-1799 only, skip dose (lead 3: the leg no published trend sample saw)",
+    )
     out["C4-pre1877-5y"] = (
         cut(g4, y4, first10 + 5, 1876, 5),
         1,
@@ -505,6 +511,7 @@ def masks(date: str) -> dict[str, tuple[Any, int, int, str]]:
 DOSES = {  # assumed per-period dose persistence and common share, by design family
     "C4-all": (0.0, 0.3),
     "C4-pre1877-skip": (0.0, 0.3),
+    "C4-1675-1799-skip": (0.0, 0.3),
     "C4-pre1877-5y": (0.8, 0.3), "C4-pre1877": (0.0, 0.3), "C4-all-5y": (0.8, 0.3),
     "CJ-all": (0.0, 0.3), "CJ-5y": (0.8, 0.3),
     "S-all": (0.92, 0.3), "S-outsideP1": (0.92, 0.3), "S-1822-1868": (0.92, 0.3), "S-1930-1980": (0.92, 0.3),
