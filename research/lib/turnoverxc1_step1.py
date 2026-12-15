@@ -20,11 +20,12 @@ from collections import defaultdict
 from collections.abc import Mapping
 from pathlib import Path
 
+from snaps import DW3_JKP_PIN
 from turnoverxc1_fetch import cache_root
 
 Panel = dict[str, dict[int, float]]  # market (ISO3) -> year -> turnover ratio (%)
 
-JKP_PIN = "data-wide-3/jkp/2026-12-08/all_countries_mkt_monthly_vw_cap.zip"
+JKP_PIN = f"{DW3_JKP_PIN}/all_countries_mkt_monthly_vw_cap.zip"
 LOOKBACK = 5  # trailing years for the dose's own past mean
 LAG = 2  # dose year t against the return of year t + LAG (R106's timing)
 FIRST_DOSE, LAST_RET = 1990, 2025

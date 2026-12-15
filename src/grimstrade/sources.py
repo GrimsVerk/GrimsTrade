@@ -213,12 +213,16 @@ SOURCES: dict[str, list[tuple[Source, str]]] = {
 }
 
 
+# The open exchanges: their prices are public data (private mode keeps them for the coins).
+OPEN_SOURCES: tuple[Source, ...] = (kraken, coinbase)
+
+
 def licensed_sources(daily: Source) -> dict[str, list[tuple[Source, str]]]:
     """The sources with the market-data secret set (data-exit-1, docs/data-sources.md): crypto
     from the exchanges as before, each ETF from the licensed vendor's `daily` only. No Yahoo, no
     P9 (robots.txt disallows both for scripts)."""
     return {
-        sym: [s for s in SOURCES[sym] if s[0] in (kraken, coinbase)]
+        sym: [s for s in SOURCES[sym] if s[0] in OPEN_SOURCES]
         if UNIVERSE[sym] == CRYPTO
         else [(daily, sym)]
         for sym in SOURCES

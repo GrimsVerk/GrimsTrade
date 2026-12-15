@@ -74,6 +74,11 @@ Counts are unchanged: 148 mechanisms, 129 gates, bar 0.10 / 148 = 0.000676 (`gat
   | W77 | **34%** | 0.13 |
   | W82 (if counted there) | 28% | 0.05 |
 
+  Re-check (gate-power-custody, 2026-12-09): W73, R73 and W82 are held (their gate-power-2 runs
+  read P8-origin copies after #406). Without them the best simulated earlier gate is still W77's
+  34% (twice: 0.68 > 0.47) and the analytic best is still W59's 1.00, so the guard fails on both
+  readings as before. Nothing changes (the lead later counted the idea new, W128).
+
   The analytic method caps the best earlier gate (W59) at 1.00 at IR 0.30, so "twice" cannot be
   met. On the simulated numbers, twice W77's 34% is 0.68, and condition one asks for 0.70. This
   design has **0.47**. **The guard fails on both readings**, so under W38 the lane stops here.
@@ -306,3 +311,12 @@ the card outline states the assumed N_eff. Rulings:
   filters (quality and the paper's panel) and say so; a gain over JST alone is not given. Adding
   the fiscal series of the JKP markets outside JST (28 have one; CAN, NZL, IND, KOR long) is the
   place where extra rows can come from.
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; post hoc)
+
+The figures above (0.47 at IR 0.30, and W128's later 0.826 against the lead's 0.60 rule,
+`top-share-xc-2.md`) are on the **per-row** scale. On the **pooled per-period scale** of CoS ruling
+R1 (`docs/DECISIONS.md`, #575): P = Phi(0.30 x sqrt(109 years) - 3.209) = **0.469** for W128's
+design, below both 0.60 and 0.70. The re-test guard under W38 failed on both scales; W128 ran as a
+new mechanism under the per-row rule of its day. **Results stand and count as counted** (W128,
++1 mechanism, +1 gate, failed).

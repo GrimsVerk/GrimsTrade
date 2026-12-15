@@ -50,12 +50,12 @@ What the gaps say, and the likely causes:
    10 points in fast years (1982). So the return at label t is known only at the end of month
    t+1: a monthly trend rule must not apply a signal built from label t to label t+1 (see the
    card of section 3). Not a data error; a dating convention to respect.
-2. **Remaining bond gap: averages against year-end, and the coupon convention.** GS10 is a
+2. **Remaining bond gap: averages against year-end, and the coupon convention.** The 10-year yield is a
    monthly average yield, Damodaran uses the end-of-December yield, so Shiller's year ends
    about half a month early; this explains the 1.5-point mean abs gap after 2000 (2022: Shiller
    -11.9% Jan-Dec labels vs Damodaran -17.8%). A steady +0.4 pts a year in 1953-1999 fits a
    monthly-compounded coupon in Shiller's rebuild against Damodaran's single annual coupon.
-3. **Before 1953 Shiller's monthly bond series is interpolated.** `Rate GS10` before 1953-04 is a
+3. **Before 1953 Shiller's monthly bond series is interpolated.** The 10-year yield column before 1953-04 is a
    straight line between January values (checked: 1900 falls by exactly 0.0042 a month; 1952
    rises by 0.0125 a month). So each month's return in a year already carries the next
    January's yield: **look-ahead built into the data.** Monthly signals on Shiller bonds are

@@ -475,7 +475,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         _write(lines)
         return
 
-    cpi, _ex, _ly, _sr = ix.load()
+    cpi = ix.load_cpi(PANEL)  # the gate reads no P8-origin input (bond-resource-1)
     unc = {c: w39.country_unc(cpi[c]) for c in PANEL}
     own = {c: detrend(unc[c]) for c in PANEL}
     dose = ix.demean(own, PANEL)

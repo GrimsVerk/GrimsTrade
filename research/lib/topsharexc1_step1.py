@@ -40,11 +40,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import investratexc1 as ix  # noqa: E402
+from snaps import DW3_JKP_PIN  # noqa: E402
 
 Panel = dict[str, dict[int, float]]
 
 WID_DIR = ("top-share-xc-1", "2026-12-09", "wid")
-JKP_FILE = ("data-wide-3", "jkp", "2026-12-08", "all_countries_mkt_monthly_vw_cap.zip")
+JKP_FILE = (*DW3_JKP_PIN.split("/"), "all_countries_mkt_monthly_vw_cap.zip")
 JST_A2 = {
     "AUS": "AU", "BEL": "BE", "CHE": "CH", "DEU": "DE", "DNK": "DK", "ESP": "ES", "FIN": "FI",
     "FRA": "FR", "GBR": "GB", "ITA": "IT", "JPN": "JP", "NLD": "NL", "NOR": "NO", "PRT": "PT",

@@ -13,6 +13,9 @@ import pytest
 from grimstrade import ledger, report
 from grimstrade.data import Bar, History
 
+# ci-speed-1/-2: the scoreboard renders read this checkout's research tally; once per module.
+pytestmark = pytest.mark.usefixtures("research_memo")
+
 DAY1 = date(2026, 11, 1)
 
 

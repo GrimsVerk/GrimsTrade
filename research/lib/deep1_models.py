@@ -27,6 +27,7 @@ import macro
 import numpy as np
 import rules
 import stats
+from snaps import old_variant
 
 OUT = macro.cache_root() / "derived" / "deep-1"
 AR_START = date(2002, 1, 1)  # absorption-ratio: first full month in which its shift exists
@@ -151,7 +152,7 @@ MODELS: list[Model] = [
     Model("real-and", "real-rate", "real-and", _macro("real_rate_rising"), "macro"),
     Model("curve-and", "yield-curve", "curve-and", _macro("curve_inverted"), "macro"),
     Model("m2-and", "liquidity", "m2-and", _macro("real_m2_negative"), "macro"),
-    Model("walcl-and", "liquidity", "walcl-and", _macro("qt"), "macro"),
+    Model("fed-assets-and", "liquidity", "fed-assets-and", _macro("qt"), "macro"),
     Model("spread-and", "credit-spread", "spread-and", _macro("spread_widening"), "macro"),
     Model("halving-and", "halving", "halving-and", _macro("halving_bear", True), "macro",
           sets=SIX, pool=False),
@@ -175,7 +176,9 @@ def pool_for(universe: str) -> list[Model]:
 
 
 def logged(idea: str, tag: str, start: date) -> float | None:
-    """Sharpe of the train row with this idea, variant and first day, if `tries.md` has one."""
+    """Sharpe of the train row with this idea, variant and first day, if `tries.md` has one. The
+    frozen rows spell renamed tokens the old way (`snaps.old_variant`; labels-2, names-ids-4)."""
+    tag = old_variant(tag)
     for line in harness.TRIES.read_text().splitlines():
         cells = [x.strip() for x in line.strip().strip("|").split("|")]
         if len(cells) >= 8 and cells[1] == idea and cells[2] == tag and cells[4] == "train" \
@@ -205,7 +208,9 @@ class Series:
 
 
 def path(universe: str, name: str) -> Path:
-    return OUT / "series" / universe / f"{name}.npz"
+    """The saved series of model `name`; files saved before a rename keep the old spelling
+    (`snaps.old_variant`, names-ids-4)."""
+    return OUT / "series" / universe / f"{old_variant(name)}.npz"
 
 
 def load(universe: str, name: str) -> Series:

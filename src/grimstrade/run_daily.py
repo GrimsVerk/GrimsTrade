@@ -37,6 +37,7 @@ from grimstrade import (
     intraday,
     ledger,
     marketdata,
+    pricesource,
     publish,
     rates,
     reconcile,
@@ -45,7 +46,7 @@ from grimstrade import (
     sources,
     weekly,
 )
-from grimstrade.strategies import LIVE, NOTES
+from grimstrade.strategies import DISCRETE, LIVE, NOTES
 
 # First run: fetch this much history (Kraken serves at most 720 daily bars).
 BOOTSTRAP_DAYS = 700
@@ -179,6 +180,7 @@ def run(
     fetch_cap: float | None = FETCH_CAP,
     clock: Callable[[], float] = time.monotonic,
     key: str | None = None,
+    salt: str | None = None,
 ) -> list[str]:
     """One daily run. Returns the list of data problems (empty if all went well).
 
@@ -192,8 +194,15 @@ def run(
     files are where the fetch starts) and checked against its digest (`publish.compare`);
     decision lines leave out the closes and their reasons are scrubbed of numbers; the public
     state and reports carry no cash, units, equity or daily returns (`publish.public_state`,
-    `weekly.render_public`)."""
+    `weekly.render_public`). A book that reads or holds a P2-priced instrument
+    (`pricesource`) publishes its commitment line only, for good; a coin-only book also its
+    label (if discrete) and its monthly whole-percent returns (private-publish-4). `salt`: the
+    salt secret (`publish.salt_secret`), required with `key`: every keyed digest, commitment
+    and salt is derived from it, never from `key` (private-publish-3)."""
     private = key is not None
+    if private and salt is None:
+        raise ValueError(f"private mode needs the salt secret {publish.SALT_SECRET}")
+    salt_key = salt or ""  # used only in private mode, where it is set
     check_record(root, now)
     privacy_migration(root, now)
     if fetch_cap is not None:
@@ -236,11 +245,22 @@ def run(
     if key is None:
         problems += _revisions(root, now, get, table)
     else:  # every re-fetched row is checked against its digest instead
-        problems += publish.compare(root, key)
+        problems += publish.compare(root, salt_key)
     history = data.load_all(root)
     seen = data.visible_history(history, now)
     through = {s: b[-1].date.isoformat() for s, b in seen.items() if b}
     lines_before = len(ledger.decisions(root))
+    records: list[dict[str, Any]] = []  # private mode: this run's full decision records
+    made: dict[str, dict[str, Any]] = {}  # ... by their commitments
+    p2: frozenset[str] = frozenset()
+    held_back: frozenset[str] = frozenset()
+    if key is not None:
+        # The instruments P2 prices, from the source table this run used; a book that reads or
+        # holds one publishes its commitment only, for good (private-publish-4).
+        assert table is not None
+        ledger.forget_records()  # none is opened until every book has decided (see below)
+        p2 = pricesource.p2_symbols(table, sources.OPEN_SOURCES, sources.DIVIDEND_TICKERS)
+        held_back = publish.commitment_only_books(root)
     for name, decide in LIVE.items():
         ledger.register_try(root, name, NOTES[name], now)
         previous = ledger.decisions(root, name)
@@ -248,19 +268,46 @@ def run(
             print(f"{name}: no new data since the last decision, skipped")
             continue
         try:
-            weights, reason = decide(seen)
+            if key is None:
+                weights, reason = decide(seen)
+            else:
+                weights, reason, read = pricesource.decide(decide, seen, p2)
             gym.validate(weights)
+            if key is not None:
+                p2_priced = name in held_back or pricesource.p2_priced(read, weights, p2)
+                record = publish.decision_record(name, ledger.iso(now), through,
+                                                 fingerprint(decide), weights, reason,
+                                                 name in DISCRETE)  # fmt: skip
         except Exception as e:  # noqa: BLE001 - one broken strategy must not stop the others
             problems.append(f"{name}: {e}")
             print(f"{name}: FAILED {e}", file=sys.stderr)
             continue
-        if private:
-            reason = publish.scrub(reason)
-        ledger.write_decision(
-            root, now, name, weights, seen, reason, fingerprint(decide), prices=key is None
-        )
+        if key is not None:  # the public line: the commitment (and a coin-only book's state)
+            c = publish.commit(publish.decision_salt(salt_key, name, record["time"]), record)
+            if p2_priced:
+                kind, state = publish.COMMITMENT_ONLY, None
+            else:
+                kind = "discrete" if name in DISCRETE else "continuous"
+                state = record.get("state")
+            ledger.write_private_decision(root, now, name, seen, c, kind, state,
+                                          record["code_hash"])  # fmt: skip
+            records.append(record)
+            made[c] = record
+            print(f"{name}: decided ({kind}; record committed, kept private)")
+            continue
+        ledger.write_decision(root, now, name, weights, seen, reason, fingerprint(decide))
         print(f"{name}: {weights} ({reason})")
 
+    if key is not None:  # a book that left LIVE: one final commitment line, then nothing
+        for name, last in publish.closings(root, LIVE):
+            record = publish.close_record(name, ledger.iso(now), through, last)
+            c = publish.commit(publish.decision_salt(salt_key, name, record["time"]), record)
+            ledger.write_private_decision(root, now, name, seen, c, publish.CLOSE)
+            print(f"{name}: left the live set; close line committed")
+        # Every private line's record (weights included) is opened for the replay only now that
+        # every book has decided: while a book decides, no other book's record sits in module
+        # state it could read unseen (inverting review 3). This run's own records are known.
+        problems += publish.reopen(root, salt_key, history, LIVE, DISCRETE, made)[1]
     ledger.record_research(root, repo, now)
     # The source problems are saved even if the replay, the state write or the check raises.
     try:
@@ -274,24 +321,25 @@ def run(
             public = publish.public_state(state)
             state_path.write_text(json.dumps(public, indent=2, sort_keys=True) + "\n")
             ledger._append(root / publish.STATE_DIGESTS, {
-                "time": ledger.iso(now), "state": publish.commitment(key, state),
+                "time": ledger.iso(now), "state": publish.commitment(salt_key, state),
                 "data_through": through})  # fmt: skip
         # The record just written, checked against the rules (`grimstrade.reconcile`): a failure
         # is a problem line like a failed source, so the run exits 1 and the record is committed.
-        new_lines = ledger.decisions(root)[lines_before:]
+        new_lines = ledger.decisions(root)[lines_before:] if key is None else records
         if key is None:
             checked = reconcile.check_state(root, results)
         else:
             checked = reconcile.check_state(root, results, state=state)
-        checked += reconcile.check_lines(new_lines, data.load_all(root), LIVE)
+        coarsen = publish.coarse if key is not None else None
+        checked += reconcile.check_lines(new_lines, data.load_all(root), LIVE, coarsen)
         for line in checked:
             print(f"FAILED {line}", file=sys.stderr)
         books, n_new = len(results), len(new_lines)
         print(f"reconcile: {books} books, {n_new} new lines, {len(checked)} problems")
         problems += checked
     finally:
-        if private:
-            problems[:] = [publish.scrub(p) for p in problems]
+        if private:  # generic lines only; the detail is rebuilt in the private ledger
+            problems[:] = [publish.generic(p, LIVE) for p in problems]
         ledger.record_problems(root, now, problems)
     reports = root / "reports"
     reports.mkdir(parents=True, exist_ok=True)
@@ -536,9 +584,21 @@ def main(argv: list[str] | None = None) -> None:
     if not args.fetch_cap > 0:
         p.error("--fetch-cap must be a positive number of seconds")
     key = marketdata.key()
-    if key is not None:  # private mode: the Actions log is public too
+    salt: str | None = None
+    if key is not None:
+        try:  # these messages name a secret, never its value
+            salt = publish.salt_secret()
+        except ValueError as e:
+            print(f"REFUSING TO RUN: {e}", file=sys.stderr)
+            sys.exit(2)
+        if salt is None and args.intraday is None:
+            print(f"REFUSING TO RUN: the market-data key is set but the salt secret "
+                  f"{publish.SALT_SECRET} is not (docs/data-sources.md, 'The switch')",
+                  file=sys.stderr)  # fmt: skip
+            sys.exit(2)
+        # Private mode: the Actions log is public too.
         sys.stdout = publish.Scrubbed(sys.stdout)
-        sys.stderr = publish.Scrubbed(sys.stderr)
+        sys.stderr = publish.Generic(sys.stderr, LIVE)  # failures: generic lines only
     if args.intraday is not None:
         if key is None:
             collect_intraday(args.intraday, args.root, datetime.now(UTC))
@@ -552,7 +612,8 @@ def main(argv: list[str] | None = None) -> None:
         if key is None:  # no secret: the call as it always was
             problems = run(args.root, now, repo=args.repo, fetch_cap=args.fetch_cap)
         else:
-            problems = run(args.root, now, repo=args.repo, fetch_cap=args.fetch_cap, key=key)
+            problems = run(args.root, now, repo=args.repo, fetch_cap=args.fetch_cap, key=key,
+                           salt=salt)  # fmt: skip
     except ledger.LedgerTampered as e:
         print(f"REFUSING TO RUN: {e}", file=sys.stderr)
         sys.exit(2)

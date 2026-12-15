@@ -11,8 +11,8 @@ What had been read before this card (coverage only; dates, counts and file sizes
 - **P8 graph CSVs** (P8's robots.txt read 2026-12-07: every agent allowed
   except graph images, the graph landing page, search and widgets; crawl delay 1 s kept), probes
   to the lead's scratch dir (prefixed `wide-60`): `H.8 B1002NCBAM` (securities in bank credit), `H.8 B1003NCBAM`
-  (Treasury and agency securities), `H.8 B1020NCBAM` (loans and leases in bank credit), `BUSLOANS` (C&I
-  loans), all commercial banks, monthly 1947-01 .. 2026-10 (958 months each); `TOTBKCR` (weekly,
+  (Treasury and agency securities), `H.8 B1020NCBAM` (loans and leases in bank credit), the C&I loans series of
+  bank credit (P8's own id), all commercial banks, monthly 1947-01 .. 2026-10 (958 months each); `TOTBKCR` (weekly,
   1973-); `H.8 B1072NCBAM` (large time deposits), `H.8 B1058NCBAM` (deposits),
   `H.8 B3094NCBAM` (borrowings), `CASACBM027SBOG` (cash assets), monthly 1973-01 .. 2026-10 (646
   each); `COMPAPER` (commercial paper, weekly 2001-01 ..); Z.1 `BOGZ1FL664090005Q`,

@@ -112,7 +112,7 @@ one market each:
   control. Cached by data-wide-3; CC BY-NC 4.0 (cite Jensen, Kelly and Pedersen, JF 2023);
   statistics only, no rows printed or committed. Ken French's country files are not used (21
   markets; JKP covers the 57).
-- No Yahoo, no P0-P19 file, no FRED-origin file, no ECB data API.
+- No Yahoo, no P0-P19 file, no P8-origin file, no ECB data API.
 
 ## PRX1 design
 
@@ -202,3 +202,9 @@ dead mechanism, so the re-test rule applies), whatever it finds; a pass is kill-
 its own replication. No new mechanism. One gate row "W-new (lead assigns)" in
 `research/gate-null.md`, no count section. Counts as carried in: 148 mechanisms, 128 gates, bar
 0.10 / 148 = 0.00068.
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; added after the run, post hoc)
+
+The power guard above (0.759) is on the per-row scale. On the pooled per-period scale (CoS
+ruling 2026-12-09): 0.058 at IR 0.30 (analytic, 29.75 years, z 3.209). W126's result and count
+stand. `research/power-scale-recompute-1.md`.

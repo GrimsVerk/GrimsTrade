@@ -119,7 +119,7 @@ equity curves. Nothing was selected. A drawdown = the fall from a high to the ne
    (correlation 1.00).
 6. **Gates that leave early pay for the recession that did not come.** The macro gates beat
    `tsmom12` in 2000-09 (`curve-and` 0.57, `spread-and` 0.54, `hike-and` 0.52 against 0.19) and
-   lose 2022-25 (`curve-and` -0.10, `walcl-and` -0.16, `real-and` 0.18 against 0.88): out of
+   lose 2022-25 (`curve-and` -0.10, `fed-assets-and` -0.16, `real-and` 0.18 against 0.88): out of
    the market through the 2023-24 rise. *Mitigation:* none; each gate rests on three to five
    episodes. Part B's `switch` walked into exactly this.
 
@@ -200,7 +200,7 @@ parameter of it is varied.
   `absorption-ratio` six, `hawkes-clustering` down2, `vol-target` t40, `ensemble-tsmom` e4,
   `trend-vol` tv40, `trend-to-safe` safe); the primary variant of every run-2 card (`logit`,
   `gbm`, `meta-gbm`, `gbm-prop`, `gbm-pay`, `gbm-pool`, `gbm-wk`); the primary `-and` variant of
-  every macro card (`hike-and`, `real-and`, `curve-and`, `m2-and`, `walcl-and`, `spread-and`,
+  every macro card (`hike-and`, `real-and`, `curve-and`, `m2-and`, `fed-assets-and`, `spread-and`,
   `halving-and`). The two single-asset timing cards (`month-end-liquidity`, `dip-rsi2`) are
   rebuilt on SPY alone and shown apart: they are not six-asset rules.
 - *Read from saved out-of-sample equity curves, no positions* (the curves the runs wrote under

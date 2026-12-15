@@ -270,11 +270,11 @@ def main() -> None:  # pragma: no cover - needs the cache
     c98.append(
         f"1. horizon 12 months, NW 12: {cell(g98, build(mkt, daily, spec12b), spec=spec12b)}"
     )
-    houst, permit = (
+    starts, permit = (
         monthly(p8("Census NRC starts total SAAR")),
         monthly(p8("Census NRC permits total SAAR")),
     )
-    c98.append(f"2. today's P8 Census NRC starts total SAAR: {cell(g98, dose=today_gap(houst))}")
+    c98.append(f"2. today's P8 Census NRC starts total SAAR: {cell(g98, dose=today_gap(starts))}")
     c98.append(f"3. today's P8 Census NRC permits total SAAR: {cell(g98, dose=today_gap(permit))}")
     c98.append(f"4. no controls: {cell(g98, spec=replace(spec98, ctrl=()))}")
     c98.append(
@@ -289,7 +289,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     spec_l = replace(spec98, first=ROWS98_LONG[0], last=ROWS98_LONG[1])
     c98.append(
         f"8. today's Census NRC starts total SAAR, rows 1977-10 .. 2025-08: "
-        f"{cell(g98, build(mkt, daily, spec_l), dose=today_gap(houst), spec=spec_l)}"
+        f"{cell(g98, build(mkt, daily, spec_l), dose=today_gap(starts), spec=spec_l)}"
     )
 
     for g, r, head, cells, fname in (

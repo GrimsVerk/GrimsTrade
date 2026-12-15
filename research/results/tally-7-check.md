@@ -15,9 +15,9 @@ W115's own re-scaled calendars against the k = 0 scale: largest gap 0.041, media
 | R106b | W38 | +nan | 0 | independent |
 | R106b | W39 | +0.117 | 431 | independent |
 | R106b | W41n | +nan | 0 | independent |
-| W115 | W53 | +0.294 | 244 | bound |
-| W115 | W54 | +0.317 | 244 | bound |
-| W115 | W55 | +0.119 | 244 | independent |
+| W115 | W53 | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | bound (stays: conservative default) |
+| W115 | W54 | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | bound (stays: conservative default) |
+| W115 | W55 | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | bound with the five as one block (as used; conservative default) |
 | W115 | W56 | +0.201 | 232 | bound |
 | W115 | W59 | -0.137 | 232 | independent |
 

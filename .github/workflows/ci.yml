@@ -1,7 +1,9 @@
 name: CI
 
 # Fast checks on every push to main (agents run them locally before merging;
-# this is the backstop). A newer push cancels the stale run.
+# this is the backstop). On main a run in progress always finishes; a newer push waits as
+# the one pending run and replaces any older pending run (ci-health-1: with runs of ~27 min
+# and merges minutes apart, cancelling in progress left 5 h on 2026-12-09 with no finished run).
 # On pull requests only a warning runs: a PR that touches a strategy or signal file gets an
 # annotation (the daily fingerprint hashes whole files). It never fails the PR.
 on:
@@ -12,7 +14,8 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Pull requests (the 5-min warning job) still cancel stale runs.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -21,8 +24,9 @@ jobs:
   check:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    # Green runs took 8.8-13.2 min (Dec 2026) and one hit the old 15-min limit: 30 leaves room.
-    timeout-minutes: 30
+    # Green runs took 8.8-13.2 min (early Dec 2026), then 20-27 min by 2026-12-09 (pytest
+    # 26.4 min on e6af11a3): 30 no longer left room (ci-health-1). 45 until the suite is faster.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

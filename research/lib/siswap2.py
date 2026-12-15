@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import outcomeswap1 as os1  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2/-3)
 
 OUT = HERE.parent / "results" / "si-swap-2.md"
 LANE_SEED = 5064
@@ -217,7 +218,7 @@ def run_gate(name: str) -> None:  # pragma: no cover - needs the cache
     rng_iid = np.random.default_rng([LANE_SEED, gi, 4])
     rng_o = np.random.default_rng([LANE_SEED, gi, 2])
     res: dict[str, list[float]] = {f"{d}_{o}": [] for d in ("S", "SI", "iid") for o in ("O0", "O1")}
-    stored = np.load(ps2.cache_dir() / f"{name}-S.npz")["t"]
+    stored = np.load(p8_guard(ps2.cache_dir() / f"{name}-S.npz"))["t"]
     ok = chk <= 1e-9
     for a in range(0, N_DRAWS, BATCH):
         s = min(BATCH, N_DRAWS - a)

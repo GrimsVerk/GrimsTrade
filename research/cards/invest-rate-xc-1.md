@@ -65,7 +65,7 @@ saw; the lead accepted this for W38, W39, W69 and R106, and it holds here too. T
 - Countries: every JST country with `iy`, equity returns, bill rates and `eq_dp`: **AUS BEL CHE
   DEU DNK ESP FIN FRA GBR ITA JPN NLD NOR PRT SWE USA (16)**; R6 has no Canadian or Irish
   returns (as R106 found).
-- No P0-P19 file, no FRED-origin file, no Yahoo request.
+- No P0-P19 file, no P8-origin file, no Yahoo request.
 
 ## IX1 design
 
@@ -187,6 +187,12 @@ independent observations, sum over countries of T_i (1 - rho) / (1 + rho).
 | Same analytic method on the old gates | W48 2.9% (N_eff 22), W101 1.2% (N_eff 12) | P formula above with gate-power-2's N_eff column |
 | **IX1 (this card)** | **83%** (range 68-85%) | analytic, above |
 
+Re-check (gate-power-custody, 2026-12-09, added after the run; the card's numbers are unchanged):
+W48's gate-power-2 row is held (its run read a P8-origin copy after #406); W101's is untouched
+(corrected at review of #550). With W48's row out, the guard uses W101's simulated 12.8% and this
+table's analytic 2.9% for W48: condition (a) 0.83 >= 0.70 and condition (b) 0.83 >= 2 x 12.8%
+both still hold, so W125 would still have qualified. Its result stands and counts in N.
+
 - Condition (a) IR 0.30 power >= 0.70: **0.83, met** (the low end of the range, 0.68, is just
   below; the central value is the one the guard reads).
 - Condition (b) at least twice the best earlier gate at IR 0.30: best is W48's 18.8%, twice is
@@ -227,3 +233,10 @@ the same-method analytic values as well. So no gate needed the analytic fill-in,
 reads as it did: best earlier gate W48, 18.8% at IR 0.30. (W72 counts under W22's mechanism; the
 `order-bullwhip` idea, M3, was never gated.) This list was not on the card before the run; the
 comparison values were.
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; added after the run, post hoc)
+
+The guard above (0.83) is on the per-row scale; the earlier gates' 18.8% / 12.8% are on the
+pooled per-period scale. On the pooled scale (CoS ruling 2026-12-09): 0.558 at IR 0.30
+(analytic, 125 years, z 3.209), below 0.70. W125's result and count stand.
+`research/power-scale-recompute-1.md`.

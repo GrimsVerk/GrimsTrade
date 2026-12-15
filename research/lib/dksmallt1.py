@@ -38,6 +38,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 import gatenull5 as g5  # noqa: E402
 import paneldksize1 as pdk  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
 
 from grimstrade import forward  # noqa: E402
 
@@ -308,7 +309,7 @@ def real_report() -> str:  # pragma: no cover - needs the cache
         ok = d.reproduces()
         x = s_doses(d, 1000)
         _, t = g5.dk_t(d.p, 0, g5.row_values(d.p, x, 0))
-        st = np.load(d.s_file)["t"]
+        st = np.load(p8_guard(d.s_file))["t"]
         diff = float(np.max(np.abs(t - st)))
         cv = d.cvs()
         b = (d.p.lags + 1) / d.t_periods
@@ -345,7 +346,7 @@ def run(name: str) -> None:  # pragma: no cover - needs the cache
     t0 = time.time()
     xs = s_doses(d, N_DRAWS)
     _, ts_chk = g5.dk_t(p, 0, g5.row_values(p, xs[:, :, :1000], 0))
-    if float(np.max(np.abs(ts_chk - np.load(d.s_file)["t"]))) >= S_TOL:
+    if float(np.max(np.abs(ts_chk - np.load(p8_guard(d.s_file))["t"]))) >= S_TOL:
         print(f"{name}: S draws do not regenerate: no cells (card)")
         return
     corr = ps2.pooled_corr(xs, d.grid, p.mask)
@@ -451,7 +452,7 @@ def report() -> str:  # pragma: no cover - needs the cache
             continue
         d = load_design(name)
         cvs = d.cvs()
-        z = np.load(f)
+        z = np.load(p8_guard(f))
         st = {c: cell_stats(z, c, cvs) for c in CELLS}
         corr = z["corr"]
         L += [
@@ -624,7 +625,7 @@ def posthoc_report() -> str:  # pragma: no cover - needs the cache
         if not f.exists():
             continue
         d = load_design(name)
-        z = np.load(f)
+        z = np.load(p8_guard(f))
         cvs = d.cvs()
         sb = d.sub
         q, pm = sb.q, onehot(sb.p0, sb.np_)
@@ -666,7 +667,7 @@ def posthoc_report() -> str:  # pragma: no cover - needs the cache
         if not f.exists():
             continue
         d = load_design(name)
-        z = np.load(f)
+        z = np.load(p8_guard(f))
         c, t = z["corr"], z["S-O0/t0"]
         a, wb, sk = np.abs(t), z["S-O0/wb0"], z["S-O0/sk0"]
         fb = d.cvs()["FB"]

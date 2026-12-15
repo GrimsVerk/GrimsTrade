@@ -2,6 +2,137 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (CoS ruling on the lead's call after power-calib-1 and its adversarial review, CoS R1, PR #575): **power guards are stated on the pooled portfolio IR, by simulation of the card's own design, against the design's own null critical value.** (a) Power guards, the re-test guard included, are stated on the POOLED per-period portfolio IR (the Sharpe of the gate's whole pooled position, tally-4's yardstick: the scale the 0.15 "realistic live" and 0.30 "paper size" anchors mean), computed by simulating the card's own design (`research/lib/powercalib1.design_power`: the card's dose only, synthetic noise, never an outcome), with the analytic figure and the per-market equivalent shown beside it; both sides of a guard (the new design and the best earlier gate) on the same scale and the same method. (b) Every card reports its design's own simulated null critical value at the bar (at least 100,000 null draws for a guard); it is required whenever the panel has fewer than about 50 periods. A gate is judged against the LARGER of that synthetic value (a floor: synthetic noise is tamer than real outcomes) and the real-null critical value at gate time. (c) Past guards passed on the per-row scale (W125, W126 and the step-1 guards since) get dated re-read notes; their results and the counts stand. (d) A short-panel DK t over-rejects (about 1% of null draws past 3.2 on about 22 periods, against 0.067% nominal), so past kill-only passes on short annual panels were likelier noise than stated; no count change. Why: power-calib-1 found the analytic per-row formula conservative at its own IR but quoted on a scale where IR 0.30 is a pooled Sharpe of several units, so it said nothing about effects of paper size; on the pooled scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs about 155 years before the small-sample correction. Record `research/power-calib-1.md`.
+  - Dated note under R1, 2026-12-09 (lead's clarification from the review of #562, tax-wedge-xc-1; lead's call, CoS confirmed 2026-12-09 (message labelled 23:20 UTC); recorded by `power-scale-recompute-1`, PR #578): **Pooled IR in R1 means the PER-YEAR (annualised) Sharpe of the tradable portfolio the card's statistic implies (equal weight per period), as power-calib-1 computes it**, whatever the sampling frequency: a literal per-month or per-event IR of 0.30 would be a far larger effect, so power is about Phi(IR_annual x sqrt(years) - c). Where the design's period sizes are very uneven, mean t / sqrt(T) and that direct Sharpe differ (tax-wedge-xc-1: direct IR saturates near 1.4): a card simulates both, plants the effect on the direct-Sharpe scale, and the guard uses the LOWER of the two powers. power-scale-recompute-1 applies it to gate-power-2 / -3's 67 rebuilt rows (card amendment; `research/power-scale-recompute-1.md`).
+- 2026-12-09 (decided by the agents, lane `p8-gap-3`, PR #580; custody fix after hook-replay-1
+  #572; slip classification by CoS ruling 23:36 UTC; record `research/p8-gap-3.md`): **W59 joins
+  `snaps.GP2_UNTOUCHED_P8_RUN`; h8-cell-1's P8 read is guarded (W100); every kept power row has
+  had a run-time audit; h8-cell-1's re-run on P8 was a minor slip.** `h8cell1.p8_vintages` calls
+  `p8_guard(..., "W100")` (replay: refused unflagged; byte-identical with the flag). h8-cell-1
+  (2026-12-08) read P8 after #406 for its card's comparisons (allowed re-source use) and also
+  re-ran cells 2 and 2c on the P8 vintages: **minor slip, no new value** (CoS ruling 23:36 UTC:
+  outside the card and the rule, digits equal the recorded ones, nothing moves; one slip
+  sentence in the record, no private note; the guard to W100 stays). W59's capture run (wide-34)
+  read W55's P8 vintages for a shown correlation before its fits; rebuilt alone with every P8
+  open blocked it reproduces its true-fit t, so its power figures stay in the aggregates (65 rows
+  46.3%, 84 rows 41.5%, expected passes 38.6: unchanged) and only its cached gate-power-2 draws
+  are refused. The 62 kept rows no earlier audit covered touched no P8-origin path. W33 stays
+  untouched (its as-run capture read no P8 file); today's stop was a labels-3 key mismatch in
+  `parkedgates1._read`, fixed. **Why:** a read the hook refuses must be refused by its own
+  reader first (p8-slip-2's rule); gate-power-cure-1's class ruling covers a capture run that read
+  P8 copies off the row's path (figures stand, draws refused); a reproduction on P8 before the
+  2026-12-09 08:55 line was outside p8-exit-1 ("no ... re-run on them"), as p8-slip-2 treated
+  tally-joint-2's.
+- 2026-12-09 (lane `restricted-audit-2`, PR #558; CoS rulings 23:20 and 23:25 UTC): **the
+  open-audit hook enforces every restricted source whose rule code can check, from one table, by
+  the code that wrote each file.** `research/lib/p8audit.py` (`SOURCES`) now also refuses P0 paths
+  (held copy `p0-held/`, the manifest's in-place folders, old `research/data/{bars,adj}`) unless
+  `GRIMSTRADE_P0_REPRODUCE` names a gate or replication run before the P0 ruling
+  (`snaps.P0_RECORDS`, a frozen set) or a lane that read the held versions (`snaps.P0_LANES`); what
+  the daily runner wrote (trail-copy ETF and index bars, rates and revisions, the intraday ETF hours
+  and their archives) only for a replay or reconciliation of that run (`snaps.P0_RUNNER_RECORDS`);
+  P10 (held, frozen, reproduction only) unless `GRIMSTRADE_P10_REPRODUCE` names a record that read
+  it before its ruling (`snaps.P10_RECORDS`); and always refuses P2 rows, the private ledger, the
+  desktop's hourly store, the table built from P2 rows, copies whose writer is not established, and
+  the key and salt files: no flag opens those. Coin bars beside a runner copy stay open. A flag
+  value opens every path of its source and kind (not bound per gate or held version).
+  Why: the P0, P2 and P10 rules were written but checked by nobody; the hook makes every test
+  session and lane run its own proof, as for P8. Record `research/restricted-audit-2.md`.
+- 2026-12-09 (decided by the agents, lane `bis-vintage-1`, PR #555): **open BIS vintages are our own dated snapshots of the BIS bulk files, read through an as-of reader that never falls back silently.** `research/lib/bisvintage.py snapshot` keeps total credit, property prices, long CPI, policy rates, debt service and credit gaps under `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest, robots and terms re-read and saved each run); `bisvintage.file_for(as_of, flow)` gives the newest complete snapshot on or before `as_of` and raises when there is none, it is incomplete or a hash fails. A snapshot's date is our fetch day, so values are stale by at most the snapshot gap, never early; a rule deciding at the open of day D reads as-of D - 1. Why: the BIS bulk file holds only current values (p8-resource-2), so W53-W55 stay reproduction-only and only snapshots taken from now on give later gates open as-known BIS inputs. First vintage 2026-12-09 (byte-identical to the held copies). Cadence (monthly desktop timer or manual habit; not a GitHub workflow, owner data rule 2) is open for the CoS: `research/bis-vintage-1.md` section 6.
+- 2026-12-09 (CoS brief 14:25 UTC, lane `p8-audit-ci`, PR #551): **the P8 rule is checked by an
+  open-audit hook, not by static search.** `research/lib/p8audit.py` installs a `sys.addaudithook`
+  hook (events `open`, `os.listdir`, `os.scandir`) that refuses a P8-origin path (`snaps.p8_origin`,
+  the guard's own test) unless `GRIMSTRADE_P8_REPRODUCE` names a gate allowed for it
+  (`snaps.p8_allowed`: the gate a built file is named after; for raw copies any gate a guarded
+  reader reads them for). `tests/conftest.py` installs it for every pytest session, CI included,
+  and fails a test on any refusal, even a swallowed one. Lane scripts that touch the cache run
+  under it: `uv run python -I research/lib/p8audit.py <script> [args]`. The daily runner never
+  loads it (no research import under `src/`; tested). Why: a static list of readers missed some
+  (p8-slip-2, p8-slip-3); the hook makes every run its own proof. Record `research/p8-audit-ci.md`.
+- 2026-12-09 (CoS "prefer cure to withdrawal", lane `gate-power-cure-1`): **a held power row is
+  cured only when its open copy reproduces the recorded t (gap < 1e-10 on the same rows); W82
+  does not.** The Philadelphia Fed RTDS unemployment vintages are quarterly (the monthly file is
+  not served): W82's t +0.515 on 105 rows against +0.425 on 176. W82 stays held; the aggregates
+  of gate-power-custody stand as #550 holds them. A rebuilt row on a different open dose is a
+  new computation, not a cure: W82 and W90 stay held (lead's ruling). gate-power-2's cached
+  draws and designs of every held row, and of the untouched rows whose capture runs read P8
+  copies (W58, W91, W95, W98-W101, W108; their recorded figures stay in the aggregates),
+  are refused by `snaps.p8_guard` like W56's and W74's (`research/gate-power-cure-1.md`).
+- 2026-12-09 (CoS plan 14:25 UTC, lane `gate-power-custody`): **power rows built from P8-origin
+  reads after #406 are cured, held or withdrawn, and the aggregates are recomputed once over the
+  rest.** A run-time audit (each capture re-run from the code as it ran, every P8-origin open
+  blocked by an audit hook) decides whether a row read P8 on its own path. Such a row is cured
+  (rebuilt on the open copy, labelled with its source) when the open copy is on disk; held (out
+  of every aggregate, figures kept with a mark) when an open route exists but the copy is not on
+  disk; withdrawn (figures only in the private note) when no open route exists. gate-power-2 /
+  -3: 14 rows held, R36 withdrawn, none cured yet; aggregates recomputed over the kept 65 + 19
+  rows (`research/gate-power-custody.md`; W95, W99, W100 and W101 first held, found untouched at
+  review: their runs' P8 open was another gate's input). A row whose module run stops at another
+  gate's P8 read is rebuilt alone before it is held. "Before" is always the result files as
+  recorded. A cure lane that brings rows back states its own
+  before / after. No re-test guard use changes (W125 still qualifies).
+- 2026-12-09 (lane `bond-resource-1`, CoS rulings 2026-12-08 11:42 and 2026-12-09 08:55): **the
+  bond family's publisher A rates switch to an open copy id by id, only after reproduction.**
+  Publisher A (OECD) is open with attribution but downloaded by hand only, so its monthly
+  long-term, three-month and call-money rates come from one hand-downloaded export
+  (`snaps.BOND_RES1_FINMARK_PIN`, read by `bondres1.load_open`; never committed). An id enters
+  `bondres1.SWITCHED` (read by `long_x_build.p8v`) only when every gate reading it reproduces
+  its P8-path t to 1e-10 with the same rows on the open copy; until then the P8 path is
+  reproduction only. W74 reads no P8 input on its t path (proven: same t, same rows with every
+  P8 read failing), so `affinetp1` now loads only BIS CPI (`inflmemxc1.load_cpi`). Publisher B's
+  bill and discount rates never reach a bond-family gate (t unchanged without them) and are not
+  re-sourced for it. Record `research/bond-resource-1.md`.
+- 2026-12-09 (CoS ruling 13:59 UTC, lane `p8-slip-3`): **gate-power-2's W50 and W53-W55 power figures are withdrawn (computed by re-running those gates on P8-origin files after #406); W56's stay (its draws used no P8 value); the bond draws are gated; a raw P8 reader passes only on a gate it serves.** The figures now read "withdrawn (P8-origin, p8-exit-1)"; the aggregates that include them (gate-power-2 and -3 medians, classes, expected passes) are left as recorded for the lead. `snaps.p8_guard` refuses cached files named after W63, W66, W70, W76, W78 or R76 (`P8_BOND_GATES`) and gate-power-2's W74 draws unless `GRIMSTRADE_P8_REPRODUCE` names that gate; W74's own tally-5 draws pass (its t path reads no P8 value). A raw P8 read must name its gate or a reader in `snaps.P8_READERS` (each with a small explicit gate set, empty for readers that serve no gate); a read naming neither is refused. Why: the any-gate-id fallback let a reader pass on an unrelated gate (e.g. W99). Evidence and the open questions for the CoS: `research/p8-slip-3.md`.
+- 2026-12-09 (decided by the agents, lane `p8-resource-2`, under the CoS ruling of 08:55 on
+  P8-origin data): **the BIS series behind W53-W55 are taken from the BIS; their as-known gates
+  stay reproducible only from P8's vintages.** BIS terms ("The use of the statistics is
+  unrestricted, provided that ... the BIS must be cited") pass the source test; total credit is
+  read from data-wide-3's held bulk file, real residential property prices from one BIS bulk file
+  (`snaps.P8R2_BIS_PIN`), through `p8resource2.load_open` and the open readers
+  `hhcredit1.load_open`, `gatenull5.load_w54_open`, `panelepisodes1.load_w55_open`. A bulk file is
+  one current vintage, so new work on these series uses a latest-vintage dose and says so; the
+  gates' recorded numbers stand (all five recorded t's reproduce, `research/p8-resource-2.md`).
+  W56's gate dose is the Dallas Fed IHPD (open, cite Mack and Martinez-Garcia 2011): no P8 input.
+  W50's patent counts (P14) have no open copy and stay quarantined. The P8 read gate on the old
+  readers is p8-slip-2's (`snaps.p8_guard`).
+- 2026-12-09 (CoS rulings 08:49, 08:55 and 13:27 UTC, lane `p8-slip-2`, PR #542; extends
+  p8-exit-1 of 2026-12-08; record `research/p8-slip-2.md`): **P8-origin reads after the rule were
+  a slip; the rule is now in code.** The rule lanes broke was p8-exit-1's (#406, merged 2026-12-08
+  10:21 UTC): **no lane reads a P8-origin file.** **The line** (CoS correction: it applies from
+  08:55 UTC 2026-12-09 forward): a gate's RECORDED results in the public record (t, counts, pass
+  or fail) may be used freely; raw P8-origin files, and designs, panels and cached draws built
+  from them, may only be read to re-run that gate and check its recorded number. (1) **Withdrawn**
+  (computed by reading P8-origin files after #406): per-market-ir-1's results (#527; stub record,
+  results and code removed, SUMMARY / INDEX / ideas-hunt-6 quotes removed); the check-E cells
+  pairing a gate with W50, W53, W54 or W55 in tally-7 (#490) and tally-9 (#519) and those gates'
+  rebuilt real t in tally-joint-2 (#457), each cell reading "withdrawn (P8-origin, p8-exit-1)",
+  bound pairs staying bound (conservative default); tally-10-joint (#529, closed unmerged; PR
+  comment). tally-r114 (#528) read them for check E with n = 0: nothing to withdraw. The figures
+  are kept only in a private note ("one-off, not to be repeated"). (2) **Provisional:** the
+  headline readings of tally-7, -8 (#505), -9, -joint-2 and -r114, computed before 08:55 UTC
+  from cached null draws built from P8-origin designs (W50 and W53-W55), stay as recorded,
+  marked in each record and wherever SUMMARY or INDEX quotes them: "provisional: rests on null
+  draws built from a source copy now held for reproduction only; a re-tally without those gates
+  is pending; direction of the correction: looser (conservative)". Nothing new may build on them
+  and no decision may cite them; the re-tally is a separate lane. tally-8 keeps its cells (it
+  read no P8-origin file). (3) **Bond family (W63):** the same treatment; recorded readings
+  stay, marked provisional, "re-sourcing pending" (a separate lane). (4) **W56 is clean:** its
+  dose and rows come from the Dallas Fed IHPD releases and French files only (code path and
+  sha256 of the 61 files opened in `research/p8-slip-2.md`; `research/lib/p8slip2_audit.py`),
+  so its cells are restored; its own per-gate draws (panel-dk-size-1, panel-power-1) pass the
+  gate; its joint draws with W53-W55 (tally-2 `W56-J*`, tally-joint-1 `W56-J3*`), tally-5's
+  `A-W56` and gate-power-2's W56 draws stay refused (P8-built). house-value-1's two control cells
+  (W55's and W53's doses as controls) stay withdrawn (p8-resource-2, #541). (5) **Code gate
+  (stays as built):** `snaps.p8_guard(path, gate)` raises `P8QuarantineError` for a raw
+  P8-origin path (`<P8>` / `<P8V>`), a cached file named after W50, W53, W54 or W55, or one of
+  W56's P8-built caches, unless `GRIMSTRADE_P8_REPRODUCE` names the gate being re-run (generic
+  readers: the flag must name some gate id). Called in the four leaf readers, in
+  `corpcredit1.load_vintages`, `macro.py`, `parkedgates1._read`, `p8sub.read_copy`'s fallback,
+  every pinned P8 reader in `research/lib`, and the draw loaders of tally-1/2/3/5/6,
+  tally-joint-1/2, panel-power-1, gate-power-2, panel-dk-size-1, dk-smallt-1, panel-snull-2 and
+  shiftwave2; `tests/test_p8guard.py`. (6) **Brief rule:** any "cached designs only" claim in a
+  brief or record names the cache file and its origin.
+
 - 2026-12-09 (lead's rule after ideas-triage-3, #510, confirmed by the CoS; recorded by
   summary-31, #513): **re-test rule for a dead mechanism.** A mechanism already dead may be
   re-tested only if its card shows, computed and pushed before any outcome number (commit order
@@ -10,6 +141,20 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   The re-test counts as +1 gate in N whatever it finds; a pass is only a kill-only pass and needs
   its own replication on untouched data. First use: trilemma-shock-xc-1 (#514) stopped at step 1,
   because W106's replication R106 already had 0.89 at IR 0.30 against its 0.80.
+- 2026-12-09 (lane `register-redact-2`, CoS ruling 02:58 UTC, extends the entry below): **stage 2
+  lists every research key that matches a guard name of the private registry, matched without
+  regard to case, and the guard checks research rows the same way, wherever they sit.** Stage 2 of
+  `ledger.REDACTED_KEYS` (`src/grimstrade/redactions.py`, hashes only): 63 keys on 65 register rows
+  (one entry per register row; a key on duplicate rows repeats with the same stage); 62 of them
+  were in `paper-trail`'s research record, one not yet. Same method as stage 1 (opaque ids, one
+  runner migration and corrections line, stages accepted only in full and in order). Guard test
+  (`tests/test_no_downloaded_data.py`): every research key the record would take from the tree
+  (`ledger.tree_research_keys`: rows of `research/tries.md` and the register, ideas of
+  `research/ideas.md`) is matched in lower case with every name folded, unless listed; the two logs
+  are matched folded line by line; the register has no start line any more (it is regenerated and
+  sorted by time, so a row written earlier but pushed later lands above any fixed line). Other
+  files keep the registry's case rule for `case_words`: folded there they hit ordinary lower-case
+  words (counts in `research/register-redact-2.md`). A new key found later: the next stage.
 - 2026-12-08 (lane `register-redact-1`, extends the entry below; owner privacy rule): **research
   keys that name a source made private later are redacted by hash, in the record and in the
   register.** A list in code, `ledger.REDACTED_KEYS`, holds per key only hashes: the SHA-256 of the
@@ -42,6 +187,96 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   bar do not move. Visible research rows that hold a link are keyed by the same id, so the old
   text is never written back. The map old key -> id is private (chief-of-staff). Record:
   `research/trail-privacy-1.md`.
+- 2026-12-09 (private-publish-4, CoS ruling 03:38 UTC; forward registry rule 7, private mode
+  only): **a forward rule scored on P2 prices publishes commitments only**, like a P2-priced
+  book: no observation, estimate, p-value, verdict, count or whole-percent figure (rule 7 had
+  allowed "pass/fail with whole-percent figures"). One rule for every P2-priced thing. Which
+  rules are P2-scored comes from the same split (`pricesource.measure`): an observation is
+  coin-only only if `forward.observe` measured the code that made it and it read no P2-priced
+  instrument; an unmeasured observation, one that read P2, or none yet makes the rule P2-scored
+  (fail closed). `python -m grimstrade.forward score` in private mode (`--private`, or the
+  market-data key set) prints for such a rule its id, the registered sample and a salted
+  commitment (salt from `PRIVATE_SALT_KEY`, covering the scoring time so it changes on every
+  scoring), and refuses to run without the salt secret. Same lane, inverting review 3: the
+  opened records stay out of module state until every book has decided, each strategy run gets
+  its own bar lists, the run without the P2 instruments comes first, and the audit hook sees
+  traceback and generator frames (four routes around the split, each shown by a probe; tests
+  added). Record: `research/private-publish-4.md`, "Inverting review 3".
+- 2026-12-09 (private-publish-4, CoS ruling 2026-12-08 23:50 UTC; runner change, private mode
+  only; supersedes #499 and #483, which it contains; private mode stays off until the CoS passes
+  the go and the owner decides): **in private mode a book that reads or holds a P2-priced
+  instrument publishes commitment lines only**: no daily label, no performance figure of any kind
+  (no quarterly band, no dash, no decoy), for every ETF book including the ETF yardsticks. Only
+  coin-only books (open exchange prices and cash) keep their labels and monthly whole-percent
+  returns, cells frozen once shown. The split is measured from what each book's code touches
+  (`grimstrade.pricesource`: a read-logging history, an audit hook for reads around it, a second
+  run without the P2 instruments; holding a P2 instrument counts), never from a list or from the
+  rule's shape, and is sticky once a book reads one. **Plainly: with the private feed on, the
+  public sees for the ETF books only that a decision was fixed each day, nothing about what it was
+  or how it did; the full trail is private. Whether that is worth switching on is the owner's
+  decision.** The runner needs no LP and no scipy/numpy again (the 2026-11-24 "standard library
+  only" default is restored; private-publish-3's runtime dependency is removed): the LP is a CI
+  test on a simulated record (scipy in the dev group) showing the public set bounds no P2 return
+  beyond the reader's prior. Kept from private-publish-3: frozen cells (coin-only books), the
+  switch handled by date alone, the separate `PRIVATE_SALT_KEY` and the one-command owner ask,
+  the close-a-book commitment, generic public failure text. Record:
+  `research/private-publish-4.md`.
+- 2026-12-08 (private-publish-3, CoS ruling 22:32 UTC; runner change, private mode only;
+  supersedes #483, which it contains; private mode stays off until the CoS passes the go):
+  **the binding rule for private-mode publishing is an LP leak test.** Over everything published
+  together (labels, the performance table, the public crypto prices and cash rate) no P2
+  instrument's return over any span of months may be bounded tighter than 1 percentage point,
+  for a reader who knows every book's exact P2 weights and every non-P2 part of its return
+  (`grimstrade.leaklp`, HiGHS via scipy; scipy and numpy are now runtime dependencies, against
+  the 2026-11-24 "standard library only" default, because the runner runs the check itself).
+  CI fails otherwise (`tests/test_leak_lp.py`: 200 idealised quarters, a real-code record); the
+  runner runs the same LP over the whole record's cells before writing the summary and withholds
+  any cell that would bring a span under 1.5 points (`weekly.PUBLISH_MIN`; fail closed).
+  **Schedule:** a book holding a P2 instrument publishes per calendar quarter in 5-point bands,
+  the yardsticks too; a book of coins and cash only (`weekly.P2_FREE`) per calendar month in
+  whole percent. The CoS's starting schedule (quarterly whole percent, monthly yardsticks)
+  fails the LP (narrowest 0.30 points). **Salt:** every keyed digest, commitment and salt is
+  derived from the separate random secret `PRIVATE_SALT_KEY` (Actions secret; desktop file named
+  by `[private] salt_file`, mode 600), never from the market-data key: rotating that key changes
+  nothing; changing the salt secret is a record break. Without it the private run refuses.
+  **Closing:** a book that leaves `LIVE` gets one final `close` line committing to its last
+  decision, then nothing. **Failures:** public problem lines and the Actions log's failure
+  stream are generic in private mode (kind and instrument or book only); detail only in the
+  private ledger. **Classes:** discrete vs continuous is read from each rule's code
+  (`grimstrade.rulekind`, conservative taint analysis), not a hand-kept list. Record:
+  `research/private-publish-3.md`.
+- 2026-12-08 (private-publish-2, CoS ruling 17:30 UTC; runner change, private mode only, the
+  lead merges under the runner rule after an inverting review; private mode stays off until the
+  CoS passes the go): **in private mode nothing public is a continuous function of a P2 price.**
+  Books are classed (`strategies.DISCRETE` / `CONTINUOUS`). Per day a continuous book publishes
+  no weight, unit, cash, equity or reason; a discrete book publishes its state label (weights as
+  small fractions, `publish.state_label`, which refuses any other weight); every book publishes a
+  salted sha256 commitment of its full decision record (salt: HMAC under the key derived from the
+  market-data secret; record and salt kept in the desktop's private ledger, `openings.jsonl`;
+  opening recipe in docs/data-sources.md). The public state keeps `marked_on` only (no fill
+  count). The public summary is whole-percent returns per book and calendar month (yardsticks
+  too); no daily or weekly figure, rank, lead or sureness words. **Consequence:** the runner
+  replays by re-running each earlier private line's strategy and checking it against its
+  commitment, so a live book's rule may not change in place in private mode (a changed rule is
+  a new book). Supersedes review-444's whole-percent weights as the end state (the private
+  record still trades whole percent). Leak tests: `tests/test_private_publish.py`. Public mode
+  byte-identical (dry run in `research/private-publish-2.md`, which also says what the public
+  trail loses). **CoS rulings 22:22 UTC:** (1) openings: today nobody receives an opening and
+  none is published; they stay in the private ledger; the owner decides who may ask. (2) In
+  private mode a live book's rule is never changed in place: a changed rule becomes a new book
+  with a new name and its own start date, and the old book is closed with a final commitment
+  (the same holds for forward-registry rules, docs/forward-registry.md rule 7).
+- 2026-12-08 (review-444, post-merge review of #444; runner change, the lead merges under the
+  runner rule): **private mode trades and records whole-percent weights** (`publish.coarse`:
+  each weight rounded down to 1%, the lost percents of the total given back to the largest
+  remainders, ties by symbol; the total never grows). **Why:** a decision's weights are public,
+  and a volatility-scaled one (`vol_target_spy`, later `risk_parity`) at full precision fixes the
+  variance of the window it came from; with the public bars up to the switch day the first
+  private close came back to the cent (synthetic test `tests/test_private_weights.py`). **Cost:**
+  books trade up to 1% differently (equal weight: four 17% and two 16%), from the switch day on
+  only. **Limit:** a mitigation: whole percent still bounds an ordinary day's close to about
+  0.2-0.3% for an attacker who knows the other twenty returns exactly (only true on the first
+  private day; `research/review-444.md`). Public mode is unchanged.
 - 2026-12-08 (desktop lead's call after the review of PR #422, lanes `regime-null-4` (#388) and
   `regime-null-5` (#422); reversible by the owner): **regime-step kill, rule (b), adopted** for
   gate cards committed after this entry; no past gate is re-scored; counts unchanged.

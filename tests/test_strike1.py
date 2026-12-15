@@ -88,7 +88,7 @@ def test_gap_and_residual() -> None:
     assert max(abs(v) for v in r.values()) < 1e-9
 
 
-def test_parse_unrate() -> None:
+def test_parse_unemp() -> None:
     text = json.dumps(
         {
             "observations": [
@@ -97,7 +97,7 @@ def test_parse_unrate() -> None:
             ]
         }
     )
-    assert s.parse_unrate(text) == {mi(1990, 1): 5.4}
+    assert s.parse_unemp(text) == {mi(1990, 1): 5.4}
 
 
 # --- contact ---

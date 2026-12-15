@@ -68,3 +68,44 @@ def test_invest1_yahoo_skips_named_folder(tmp_path: Path) -> None:
     (good / "^GSPC.json").write_text('{"chart": {"result": [' + json.dumps(bar) + "]}}")
     obs = inv.yahoo_daily(tmp_path, "^GSPC")
     assert [v for _, v in obs] == [1.5]
+
+
+def test_variant_tokens_map_both_ways(snaps: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    """names-ids-4: frozen rows keep the old spelling; `old_variant` maps a new name to it (P10
+    and P8 tokens), `new_variant` maps a saved name back with the P8 tokens only. Made-up tokens."""
+    tables = {"P10": {"newidx": "oldidx"}, "P8": {"plain-and": "code-and", "plain30": "code30"}}
+
+    def value(pid: str, key: str) -> dict[str, str]:
+        if pid not in tables:
+            raise snaps.privdata.PrivateDataError("none")
+        return tables[pid]
+
+    monkeypatch.setattr(snaps.privdata, "value", value)
+    assert snaps.old_variant("plain-and@etf") == "code-and@etf"
+    assert snaps.old_variant("newidx-plain30") == "oldidx-code30"
+    assert snaps.new_variant("code30") == "plain30" and snaps.new_variant("oldidx") == "oldidx"
+    assert snaps.new_variant(snaps.old_variant("plain30")) == "plain30"
+    del tables["P8"]
+    assert snaps.old_variant("plain-and") == "plain-and" and snaps.new_variant("code30") == "code30"
+
+
+def test_p10_inputs_map_whole_names(snaps: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    """names-ids-5: slow-1's saved screen spells the inputs labels-2 renamed with P10's index
+    names; `new_input` gives the public name for whole names only, `old_input` the reverse.
+    Made-up index names."""
+    reg = {"names": {"a": "IDXA", "b": "IDXB"}}
+
+    def value(pid: str, key: str) -> dict[str, str]:
+        if pid != "P10" or key not in reg:
+            raise snaps.privdata.PrivateDataError("none")
+        return reg[key]
+
+    monkeypatch.setattr(snaps.privdata, "value", value)
+    assert snaps.new_input("idxa") == "iv" and snaps.new_input("idxa_term6") == "iv_term6"
+    assert snaps.new_input("idxb_idxa") == "volvol_iv"
+    assert snaps.new_input("idxa_other") == "idxa_other"  # not a renamed input: unchanged
+    assert snaps.new_input("z30") == "z30"
+    assert all(snaps.new_input(snaps.old_input(n)) == n for n in snaps.P10_INPUTS)
+    assert snaps.old_input("iv_term") == "idxa_term" and snaps.old_input("z7") == "z7"
+    del reg["names"]  # no `[P10] names`: the lookup fails like a missing registry
+    assert snaps.new_input("idxa") == "idxa" and snaps.old_input("iv") == "iv"

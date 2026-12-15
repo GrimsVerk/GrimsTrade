@@ -5,11 +5,13 @@ research/h8-cell-1.md).
 The archive vintage for a decision date D holds, for each observed month and each line, the value
 printed by the newest sampled release (the last release dated in each month) on or before D that
 prints a monthly column for that month. These vintages go through wide-60's frozen `asknown` and
-cell code unchanged. The P8 vintages are read only for the comparison (DECISIONS 2026-12-08 (3)).
+cell code unchanged. The P8 vintages are read only for the comparison (DECISIONS 2026-12-08 (3)),
+and since p8-gap-3 only as a W100 reproduction: `GRIMSTRADE_P8_REPRODUCE=W100` (p8-slip-2's gate).
 Nothing re-decides W100's verdict.
 
     uv run python -I research/lib/h8cell1.py fetch   # archive releases -> <cache>/h8-cell-1/
-    uv run python -I research/lib/h8cell1.py         # comparisons and cell re-run -> results/
+    GRIMSTRADE_P8_REPRODUCE=W100 uv run python -I research/lib/p8audit.py research/lib/h8cell1.py
+                                                     # comparisons and cell re-run -> results/
 """
 
 from __future__ import annotations
@@ -323,6 +325,21 @@ def match_line(name: str, st: Mapping[str, object]) -> str:
     return f"{name}: " + "; ".join(parts)
 
 
+def p8_vintages(root: Path) -> dict[str, dict[int, Series]]:
+    """wide-60's P8 H.8 vintages, keyed by public key (vintage headers carry P8's own ids;
+    labels-3). P8-origin: read only to re-run W100's shown cells and check the recorded numbers
+    (p8-slip-2; p8-gap-3), so `snaps.p8_guard` refuses the folder unless
+    `GRIMSTRADE_P8_REPRODUCE` names W100, before it is listed."""
+    import wide60 as w
+    from snaps import p8_guard, p8_key
+
+    vint: dict[str, dict[int, Series]] = {}
+    for p in sorted(p8_guard(root / w.P8V, "W100").glob("*.csv")):
+        for sid, v in w.parse_p8v(p.read_text()).items():
+            vint.setdefault(p8_key(sid), {}).update(v)
+    return vint
+
+
 def main() -> None:  # pragma: no cover - needs the cache
     import zipfile
 
@@ -343,13 +360,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     printed = {k: {v: printed_by(rel, v, k) for v in rel} for k in LINES}
     arch = as_p8_units(av)
 
-    from snaps import p8_key
-
-    # vintage headers carry P8's own ids; key them by the public key, like P8_IDS (labels-3)
-    vint: dict[str, dict[int, Series]] = {}
-    for p in sorted((root / w.P8V).glob("*.csv")):
-        for sid, v in w.parse_p8v(p.read_text()).items():
-            vint.setdefault(p8_key(sid), {}).update(v)
+    vint = p8_vintages(root)
 
     head = [
         f"archive: {len(rel)} sampled releases (last release of each month "

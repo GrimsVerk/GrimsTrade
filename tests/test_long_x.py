@@ -25,7 +25,7 @@ def lx() -> ModuleType:
     return mod
 
 
-P8V = """observation_date,DGS10_20251110
+P8V = """observation_date,SERIES_20251110
 1962-01-02,4.06
 1962-01-03,.
 1962-01-04,4.03

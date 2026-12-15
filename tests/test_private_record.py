@@ -22,6 +22,7 @@ import pytest
 from grimstrade import data, desktop, ledger, marketdata, publish, rates, run_daily, sources
 
 SECRET = "KEYID123:SECRETXYZ"
+SALT = "5a17" * 16  # a fake salt secret (PRIVATE_SALT_KEY), 64 hex digits
 HOST = "p2.example.invalid"
 CONFIG = {
     "daily": f"https://{HOST}/bars/{{symbol}}?tf=day&start={{start}}&end={{end}}",
@@ -116,9 +117,9 @@ def git(repo: Path, at: datetime, *args: str) -> str:
 def daily_job(trail: Path, code: Path, now: datetime, key: str | None,
               get: Callable[[str], bytes]) -> list[str]:  # fmt: skip
     """The daily job's steps: run, (private mode) split and guard, commit."""
-    problems = run_daily.run(trail, now, get, code, key=key)
+    problems = run_daily.run(trail, now, get, code, key=key, salt=None if key is None else SALT)
     if key is not None:
-        publish.split(trail, key)
+        publish.split(trail, SALT)
         assert publish.guard(trail) == []
     git(trail, now + timedelta(minutes=1), "add", "-A")
     git(trail, now + timedelta(minutes=1), "commit", "-qm", f"Daily run {now:%Y-%m-%d}")
@@ -184,8 +185,7 @@ def test_a_close_cannot_be_recovered_from_the_public_record(record: tuple[Path, 
     trail, _ = record
     # Attack 1 (#398's review): close = (equity - cash) / units of the buy-and-hold book.
     state = json.loads((trail / "state" / "portfolio.json").read_text())
-    assert state["buy_hold_spy"].keys() == publish.PUBLIC_STATE_KEYS
-    assert state["buy_hold_spy"]["fills"] >= 1
+    assert state["buy_hold_spy"].keys() == publish.PUBLIC_STATE_KEYS == {"marked_on"}
     # Attack 2: the closes a decision saw.
     assert all("prices" not in r for r in ledger.decisions(trail)[-len(state) :])
     # Attack 3: any number anywhere in what was committed after the switch day (state, reports,
@@ -220,14 +220,21 @@ def test_the_desktop_rebuild_matches_the_runner(record: tuple[Path, Path], tmp_p
     git(tmp_path, SWITCH, "clone", "-q", str(trail), str(scratch))
     out = tmp_path / "private-ledger"
     entry = desktop.rebuild(scratch, SECRET, out, PRIVATE_RUNS[-1] + timedelta(hours=8),
-                            market(), repo=code)  # fmt: skip
+                            market(), repo=code, salt=SALT)  # fmt: skip
     assert entry["state_matches_runner"] is True and entry["row_problems"] == []
     detailed = json.loads((out / "state.json").read_text())
     assert detailed["buy_hold_spy"]["positions"]["SPY"] > 0  # the private ledger has the detail
     assert "USD" in (out / "weekly.md").read_text()
-    # A different key (or tampered rows) does not match.
-    other = desktop.rebuild(scratch, "OTHER:KEY", tmp_path / "o", PRIVATE_RUNS[-1], market(), code)
+    # A different salt secret (or tampered rows) does not match...
+    other = desktop.rebuild(scratch, SECRET, tmp_path / "o", PRIVATE_RUNS[-1], market(), code,
+                            salt="0f" * 32)  # fmt: skip
     assert other["state_matches_runner"] is False
+    # ...while a rotated market-data key changes nothing (private-publish-3): the digests,
+    # commitments and salts come from the salt secret alone.
+    rotated = desktop.rebuild(scratch, "NEWKEY9:ROTATED", tmp_path / "r", PRIVATE_RUNS[-1],
+                              market(), code, salt=SALT)  # fmt: skip
+    assert rotated["state_matches_runner"] is True and rotated["row_problems"] == []
+    assert rotated["unopened"] == []
 
 
 def test_the_desktop_ledger_stays_in_the_cache_and_keeps_every_rebuilds_rows(
@@ -254,7 +261,7 @@ def test_the_desktop_ledger_stays_in_the_cache_and_keeps_every_rebuilds_rows(
     runs = []
     for now in (first, first + timedelta(days=1), first + timedelta(days=1)):
         run = desktop.record_checkout(work, str(trail), now)
-        entry = desktop.rebuild(run, SECRET, work, now, market(), repo=code)
+        entry = desktop.rebuild(run, SECRET, work, now, market(), repo=code, salt=SALT)
         assert entry["state_matches_runner"] is True
         runs.append(run)
     assert len(set(runs)) == 3 and all(r.parent == work / "runs" for r in runs)
@@ -283,17 +290,19 @@ def test_a_revised_bar_is_a_problem_line_without_numbers(record: tuple[Path, Pat
     trail, code = record
     day = date(2026, 11, 5)
     now = PRIVATE_RUNS[-1] + timedelta(days=1)
+    # The detail, as the desktop's private ledger gets it (`publish.compare`): file and day only.
+    detail = publish.compare(trail, SALT)  # before the run: nothing revised yet
+    assert detail == []
     problems = daily_job(trail, code, now, SECRET, market({day: 0.37}))
-    revised = [p for p in problems if "digest differs" in p]
-    assert {p.split(":")[0] for p in revised} == {
-        f"{s} 2026-11-05" for s in ("SPY", "QQQ", "GLD", "TLT")
-    }
-    assert not any(NUMBER.search(p.split(":", 1)[1]) for p in revised)
+    # The public lines are generic (private-publish-3, ruling (b)): the instrument, no day.
+    generic = {f"{s}: a data problem {publish.GENERIC_TAIL}" for s in ("SPY", "QQQ", "GLD", "TLT")}
+    assert generic <= set(problems)
+    assert not any(NUMBER.search(p) or "2026" in p for p in problems)
     # The revised version gets its own digest line (append-only), so the next run is quiet.
     spy = (trail / publish.digest_path(data.bars_path(Path(), "SPY"))).read_text()
     assert spy.count("2026-11-05 ") == 2
     again = daily_job(trail, code, now + timedelta(days=1), SECRET, market({day: 0.37}))
-    assert not [p for p in again if "digest differs" in p]
+    assert not generic & set(again)
 
 
 def test_without_the_secret_nothing_changes(tmp_path: Path) -> None:
@@ -330,14 +339,43 @@ def test_local_key_files_in_either_shape(tmp_path: Path) -> None:
     (tmp_path / "cfg.json").write_text(json.dumps(CONFIG))
     (tmp_path / "a.env").write_text("SOMEVENDOR_KEY_ID=abc\nSOMEVENDOR_SECRET_KEY='xyz'\n")
     (tmp_path / "b.env").write_text(f"{marketdata.SECRET}=abc:xyz\n")
+    (tmp_path / "salt.key").write_text(SALT)
+    (tmp_path / "salt.key").chmod(0o600)
     for env in ("a.env", "b.env"):
-        cfg = {"marketdata": {"env_file": env, "config_file": "cfg.json"}}
+        cfg = {"marketdata": {"env_file": env, "config_file": "cfg.json"},
+               "private": {"salt_file": "salt.key"}}  # fmt: skip
         got = desktop.secrets_from(cfg, tmp_path)
         assert got[marketdata.SECRET] == "abc:xyz"
         assert json.loads(got[marketdata.CONFIG]) == CONFIG
     with pytest.raises(ValueError, match="missing") as bad:
         desktop.secrets_from({"marketdata": {"env_file": "a.env"}}, tmp_path)
     assert "xyz" not in str(bad.value)
+
+
+def test_the_salt_secret_comes_from_its_own_private_file(tmp_path: Path) -> None:
+    """private-publish-3: PRIVATE_SALT_KEY is read from `[private] salt_file` (mode 600), never
+    derived from the market-data key; every failure names no value."""
+    (tmp_path / "cfg.json").write_text(json.dumps(CONFIG))
+    (tmp_path / "b.env").write_text(f"{marketdata.SECRET}=abc:xyz\n")
+    salt = tmp_path / "salt.key"
+    salt.write_text(SALT + "\n")
+    salt.chmod(0o600)
+    cfg = {"marketdata": {"env_file": "b.env", "config_file": "cfg.json"},
+           "private": {"salt_file": "salt.key"}}  # fmt: skip
+    got = desktop.secrets_from(cfg, tmp_path)
+    assert got[publish.SALT_SECRET] == SALT and got[marketdata.SECRET] == "abc:xyz"
+    salt.chmod(0o644)
+    with pytest.raises(ValueError, match="readable by others") as bad:
+        desktop.secrets_from(cfg, tmp_path)
+    salt.chmod(0o600)
+    salt.write_text("not-hex-and-short")
+    with pytest.raises(ValueError, match="hex digits") as bad2:
+        desktop.secrets_from(cfg, tmp_path)
+    assert "not-hex" not in str(bad.value) + str(bad2.value)
+    with pytest.raises(ValueError, match="salt_file is missing"):
+        desktop.secrets_from({**cfg, "private": {}}, tmp_path)
+    assert publish.salt_secret({}) is None
+    assert publish.salt_secret({publish.SALT_SECRET: SALT.upper()}) == SALT
 
 
 def test_the_first_collector_run_continues_the_newest_rescued_store(tmp_path: Path) -> None:
@@ -357,3 +395,106 @@ def test_the_first_collector_run_continues_the_newest_rescued_store(tmp_path: Pa
     assert "intraday-200-1" in (base / "crypto-1h" / "XBTUSD.csv").read_text()
     assert (rescued / "crypto-1h" / "XBTUSD.csv").exists()  # copied, never moved
     assert "seeded_from" not in desktop.collect(base, now + timedelta(hours=1), get, rescued)
+
+
+# --- private-publish-3: close lines and generic failure lines ---
+
+
+def test_a_book_that_leaves_live_gets_one_close_line_then_nothing(
+    record: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from grimstrade.strategies import DISCRETE, LIVE
+
+    trail, code = record
+    live = {k: v for k, v in LIVE.items() if k != "risk_parity"}
+    monkeypatch.setattr(run_daily, "LIVE", live)
+    now = PRIVATE_RUNS[-1] + timedelta(days=1)
+    assert daily_job(trail, code, now, SECRET, market()) == []
+    rows = [r for r in ledger.decisions(trail) if r["strategy"] == "risk_parity"]
+    assert rows[-1]["kind"] == publish.CLOSE
+    assert [r.get("kind") for r in rows].count(publish.CLOSE) == 1
+    assert set(rows[-1]) == {"time", "strategy", "kind", "data_through", "commitment"}
+    # The close commitment opens from the ledger alone (no prices needed: the branch's files
+    # are back to their frozen state here) and pins the last decision.
+    opened, unopened = publish.reopen(trail, SALT, data.load_all(trail), live, DISCRETE)
+    assert not [u for u in unopened if "risk_parity" in u]
+    assert opened[rows[-1]["commitment"]]["last"] == rows[-2]["commitment"]
+    # Then nothing: later runs write no line for the closed book.
+    assert daily_job(trail, code, now + timedelta(days=1), SECRET, market()) == []
+    assert [r for r in ledger.decisions(trail) if r["strategy"] == "risk_parity"] == rows
+
+
+def test_public_failure_lines_are_generic() -> None:
+    from grimstrade.strategies import LIVE
+
+    tail = publish.GENERIC_TAIL
+    cases = {
+        "reconcile risk_parity: state: 3 fills, the replay has 4": f"reconcile: a check of the "
+        f"record failed {tail}",
+        "ts_momentum: ZeroDivisionError at 0.53": f"ts_momentum: a problem with this book's "
+        f"decision {tail}",
+        "data/bars/SPY.csv: every re-fetched row differs from its digest": f"SPY: a data "
+        f"problem {tail}",
+        "SPY 2026-11-05: the source's row differs (digest differs)": f"SPY: a data problem {tail}",
+        "TLT: dividends not fetched: p2: the request failed (HTTP 500)": f"TLT: a data problem "
+        f"{tail}",
+        "rates not fetched: treasury: HTTP 503": f"rates: a data problem {tail}",
+        "Traceback (most recent call last):": f"a problem in the run {tail}",
+    }
+    for line, want in cases.items():
+        assert publish.generic(line, LIVE) == want
+
+
+def test_a_reconcile_failure_publishes_no_count(
+    record: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Ruling (b): the inverting review's case, "N fills, the replay has M", becomes a generic
+    line in `ledger/problems.jsonl` and in the Actions log's failure stream."""
+    from grimstrade import reconcile
+
+    trail, code = record
+    monkeypatch.setattr(reconcile, "check_state", lambda *a, **k: [
+        "reconcile sixty_forty: state: 17 fills, the replay has 18"])  # fmt: skip
+    problems = daily_job(trail, code, PRIVATE_RUNS[-1] + timedelta(days=1), SECRET, market())
+    assert problems == [f"reconcile: a check of the record failed {publish.GENERIC_TAIL}"]
+    last = json.loads((trail / ledger.PROBLEMS).read_text().splitlines()[-1])
+    assert last["problems"] == problems
+    import io
+
+    sink = io.StringIO()
+    from grimstrade.strategies import LIVE
+
+    stream = publish.Generic(sink, LIVE)
+    stream.write("FAILED reconcile sixty_forty: 17 fills, the replay has 18\nsixty_")
+    stream.write("forty: FAILED weights 0.61\n")
+    stream.flush()
+    assert "17" not in sink.getvalue() and "0.61" not in sink.getvalue()
+
+
+def test_no_record_is_open_while_the_books_decide(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Inverting review 3: the opened records (every book's weights) are module state a book
+    could read without the price-source log seeing it; the run opens them only after every book
+    has decided, so while a book decides there is none."""
+    from grimstrade import pricesource
+    from grimstrade.strategies import LIVE
+
+    sizes: list[int] = []
+    book = LIVE["buy_hold_btc"]
+
+    def probe(h: data.History) -> tuple[dict[str, float], str]:
+        if pricesource._CURRENT:  # deciding (not the replay's or the check's re-run)
+            sizes.append(len(ledger._OPENED))
+        return book(h)
+
+    monkeypatch.setitem(LIVE, "buy_hold_btc", probe)  # the runner's own dict
+    trail, code = tmp_path / "trail", tmp_path / "code"
+    trail.mkdir()
+    code.mkdir()
+    git(trail, SWITCH, "init", "-q")
+    assert daily_job(trail, code, SWITCH, None, market()) == []
+    for now in PRIVATE_RUNS[:3]:
+        assert daily_job(trail, code, now, SECRET, market()) == []
+    assert len(sizes) >= 4 and set(sizes) == {0}  # two runs per decision, three decisions
+    assert ledger._OPENED  # ...and opened afterwards, for the replay

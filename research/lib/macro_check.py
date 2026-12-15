@@ -46,7 +46,7 @@ def main() -> None:
         "last observation before the day"
     )
     for d in (date(2000, 6, 30), date(2008, 9, 30), date(2022, 9, 30)):
-        print(d, {k: round(v.at(d), 2) for k, v in vars(f).items() if isinstance(v, macro.Step)})
+        print(d, {k: round(v.at(d), 2) for k, v in f.steps().items() if isinstance(v, macro.Step)})
 
 
 if __name__ == "__main__":

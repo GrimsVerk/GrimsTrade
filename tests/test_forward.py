@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import math
 import subprocess
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -789,3 +789,108 @@ def test_a_two_valued_record_meets_the_kurtosis_bound_and_is_measured() -> None:
     # the bound itself still refuses an impossible pair
     with pytest.raises(ValueError, match="kurtosis"):
         forward.Plan("sharpe", effect=0.79, per_year=52, skew=-1.0, kurtosis=1.99)
+
+
+# --- private mode: rule 7 (CoS ruling 2026-12-09 03:38 UTC) ---
+
+SALT_HEX = "5a17" * 16  # a fake salt secret
+
+
+def write_measured(path: Path, r: dict[str, Any], starts: list[datetime], values: list[float],
+                   p2_read: list[str] | None) -> None:  # fmt: skip
+    for s, v in zip(starts, values, strict=True):
+        line = {"start": ledger.iso(s), "end": ledger.iso(s + timedelta(days=1)), "value": v,
+                "rule_hash": r["rule_hash"]}  # fmt: skip
+        if p2_read is not None:
+            line["p2_read"] = p2_read
+        ledger._append(path, line)
+
+
+def score_table(repo: Path, capsys: pytest.CaptureFixture[str], *flags: str) -> list[str]:
+    where = str(repo / "research/forward/obs")
+    forward.main(["score", "--registry", str(reg(repo)), "--obs", where, "--repo", str(repo),
+                  *flags])  # fmt: skip
+    return capsys.readouterr().out.splitlines()[2:]
+
+
+@pytest.mark.parametrize("p2_read", [None, ["SPY"], ["<read outside the history>"]])
+def test_a_p2_scored_rule_publishes_its_commitment_only(
+    repo: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+    p2_read: list[str] | None,
+) -> None:
+    """Unmeasured observations, or ones that read a P2-priced instrument: in private mode the
+    row holds the id, the registered sample and a commitment; no count, figure or verdict."""
+    from grimstrade import marketdata, publish
+
+    monkeypatch.delenv(marketdata.SECRET, raising=False)
+    monkeypatch.setenv(publish.SALT_SECRET, SALT_HEX)
+    r, frozen = committed(repo)
+    write_measured(obs_file(repo), r, days(frozen + timedelta(days=1), 8), [1.0] * 6 + [-1.0] * 2,
+                   p2_read)  # fmt: skip
+    commit(repo, T0 + timedelta(days=30))
+    public = score_table(repo, capsys)
+    assert "pass" in public[0] and "| 8 |" in public[0]  # public mode: unchanged
+    (row_,) = score_table(repo, capsys, "--private")
+    cells = [c.strip() for c in row_.strip("|").split("|")]
+    assert cells[0] == "`r@1`" and cells[1] == "-" and cells[3:5] == ["-", "-"]
+    assert cells[2] == str(r["min_sample"])
+    kind, c = cells[5].split()
+    assert kind == "commitment-only" and len(c) == 64 and int(c, 16) >= 0
+    assert "pass" not in row_ and "fail" not in row_ and "." not in row_
+
+
+def test_a_rule_measured_coin_only_keeps_its_figures(
+    repo: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from grimstrade import publish
+
+    monkeypatch.setenv(publish.SALT_SECRET, SALT_HEX)
+    r, frozen = committed(repo)
+    write_measured(obs_file(repo), r, days(frozen + timedelta(days=1), 8), [1.0] * 6 + [-1.0] * 2,
+                   [])  # fmt: skip
+    commit(repo, T0 + timedelta(days=30))
+    (row_,) = score_table(repo, capsys, "--private")
+    assert "pass" in row_ and "commitment" not in row_
+
+
+def test_private_scoring_needs_the_salt_secret(
+    repo: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from grimstrade import marketdata, publish
+
+    monkeypatch.delenv(publish.SALT_SECRET, raising=False)
+    committed(repo)
+    with pytest.raises(SystemExit):
+        score_table(repo, capsys, "--private")
+    monkeypatch.setenv(marketdata.SECRET, "KEYID:FAKE")  # the market-data key turns it on too
+    with pytest.raises(SystemExit):
+        score_table(repo, capsys)
+
+
+def test_observe_measures_what_the_value_reads() -> None:
+    """The observation maker applies the books' price-source split (`pricesource.measure`)."""
+    from grimstrade.data import Bar
+
+    day = date(2026, 12, 1)
+    bar = Bar(day, 1.0, 1.0, 1.0, 1.0, 1.0)
+    h = {"BTC": [bar, bar], "SPY": [bar, bar]}
+    p2 = frozenset({"SPY"})
+    t = T0 + timedelta(days=3)
+    spy = forward.observe(lambda x: x["SPY"][-1].close - 1.0, h, p2, t, t + timedelta(days=1), "h")
+    btc = forward.observe(lambda x: x["BTC"][-1].close - 1.0, h, p2, t, t + timedelta(days=1), "h")
+    assert spy["p2_read"] == ["SPY"] and btc["p2_read"] == []
+    assert forward.p2_scored([forward.Obs(t, t, 0.0, "h", ())]) is False
+    assert forward.p2_scored([forward.Obs(t, t, 0.0, "h", ()), forward.Obs(t, t, 0.0, "h")])
+    assert forward.p2_scored([])  # nothing measured yet: fail closed
+
+
+def test_a_commitment_row_changes_with_the_scoring_time_only() -> None:
+    """The same score scored at two times gives two commitments (so a new observation and no
+    new observation look alike); the same time gives the same one."""
+    sc = forward.Score("r@1", 3, 7, None, None, "waiting")
+    a = forward.commitment_row(sc, SALT_HEX, "2026-12-10T00:00:00Z")
+    b = forward.commitment_row(sc, SALT_HEX, "2026-12-11T00:00:00Z")
+    assert a != b and a == forward.commitment_row(sc, SALT_HEX, "2026-12-10T00:00:00Z")
+    assert "| 3 |" not in a  # the count is not shown

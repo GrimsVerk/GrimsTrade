@@ -94,7 +94,7 @@ Out of universe = Sharpe difference to `tsmom12` on the 8 other ETFs / 6 coins /
 | real-rate | `real-and` | 0.87 | -0.18 (0.99) | 1.05 | 33.0% | 14 | -0.11 / +0.06 / -0.06 | dead |
 | yield-curve | `curve-and` | 1.13 | +0.08 (0.24) | 1.17 | 29.9% | 5 | -0.05 / -0.07 / -0.02 (S&P 1962-93 -0.17) | dead, nearest miss |
 | liquidity | `m2-and` | 0.95 | -0.10 (0.98) | 1.11 | 36.5% | 6 | -0.05 / +0.00 / -0.11 | dead |
-| liquidity | `walcl-and` | 0.95 | -0.10 (0.85) | 1.09 | 28.9% | 6 | - | dead |
+| liquidity | `fed-assets-and` | 0.95 | -0.10 (0.85) | 1.09 | 28.9% | 6 | - | dead |
 | credit-spread | `spread-and` | 0.99 | -0.06 (0.77) | 1.06 | 38.8% | 13 | -0.04 / -0.06 / -0.01 | dead |
 | halving | `halving-and` | 1.20 | +0.15 (0.00) | 1.42 | 28.9% | 3 | coins +0.33 (not independent) | fails bar 2; in-sample folklore |
 

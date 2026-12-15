@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull5 as g5  # noqa: E402
 import hhcredit1 as hc  # noqa: E402
 import panelnull as pn  # noqa: E402
-from snaps import HOUSE_PRICE_P8V_PIN  # noqa: E402
+from snaps import HOUSE_PRICE_P8V_PIN, p8_guard  # noqa: E402
 from wide25 import mi  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -82,6 +82,7 @@ def w55_dose_asknown(
 
 
 def load_w55() -> tuple[hc.Dose, list[hc.Row], hc.Spec] | None:  # pragma: no cover - cache
+    p8_guard(W55_DIR, "W55")  # P8-origin: reproduction of W55 only (p8-slip-2)
     folder = hc.cache() / W55_DIR
     if not folder.is_dir():
         return None
@@ -91,6 +92,17 @@ def load_w55() -> tuple[hc.Dose, list[hc.Row], hc.Spec] | None:  # pragma: no co
         for f in sorted(folder.glob(f"Q{c}R628BIS_*.csv")):
             v.update(hc.parse_vintages(f.read_text()))
         x[c] = w55_dose_asknown(v, v.get(W55_FIRST_VINTAGE, {}))
+    dose = hc.demean(x)
+    rets, _ = hc.load_rets(0)
+    spec = hc.Spec()
+    return dose, hc.base_rows(hc.excess(rets), dose, spec), spec
+
+
+def load_w55_open() -> tuple[hc.Dose, list[hc.Row], hc.Spec]:  # pragma: no cover - cache
+    """W55's design on the open BIS copy (p8-resource-2): one current vintage, so the dose is
+    the latest-vintage cell's (100 x 3-year log change, L = d - 2), not the as-known dose."""
+    hp = hc.p8r2.load_open("hp", hc.MARKETS)
+    x = {c: hc.dose_fixed(_logs(s), 0, hc.LAST_D) for c, s in hp.items()}
     dose = hc.demean(x)
     rets, _ = hc.load_rets(0)
     spec = hc.Spec()

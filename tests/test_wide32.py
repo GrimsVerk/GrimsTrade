@@ -13,7 +13,7 @@ import wide32 as w  # type: ignore[import-not-found]  # noqa: E402
 
 def test_parse_vintages_keys_by_requested_date_and_skips_blanks() -> None:
     text = (
-        "observation_date,REVOLSL_19961206,REVOLSL_20100630\n"
+        "observation_date,SERIES_19961206,SERIES_20100630\n"
         "1968-01-01,1.4,1.3\n"
         "2010-04-01,,838.0\n"
         "2010-05-01,.,\n"
