@@ -213,9 +213,9 @@ def test_boe_drop_leaves_out_documented_errors() -> None:
     dw = _dw()
     text = (
         "period,year,month,variable_id,variable,value\n"
-        "1857M09,1857,9,usd-gbp-exchange-rate,$/£,4.876\n"
-        "1857M10,1857,10,usd-gbp-exchange-rate,$/£,8.924\n"
-        "1857M11,1857,11,usd-gbp-exchange-rate,$/£,4.843\n"
+        "1857M09,1857,9,usd-gbp-exchange-rate,$/£,4.9\n"
+        "1857M10,1857,10,usd-gbp-exchange-rate,$/£,9.0\n"
+        "1857M11,1857,11,usd-gbp-exchange-rate,$/£,4.8\n"
     )
     s = dw.parse_boe_long_csv(text, "usd-gbp-exchange-rate", "fx", drop=[dw.ym(1857, 10)])
     assert s.months == [dw.ym(1857, 9), dw.ym(1857, 11)]

@@ -11,8 +11,9 @@ results: a cosmetic edit of the time stamp only.) Tables:
 `insure1709` and `insure1` unchanged), tests `tests/test_insurebonds1.py`. Data: Norges Bank
 Historical Monetary Statistics (Klovland 2004 in Eitrheim, Klovland and Qvigstad 2004; short
 rates: Eitrheim and Klovland 2007) and the Bank of England's "A millennium of macroeconomic
-data" v3.1, read locally; only statistics are committed. Contains public sector information
-licensed under the Open Government Licence v3.0.
+data" v3.1, read locally; only statistics are committed. The Bank of England workbook is not
+under the Open Government Licence: free to download; the Bank's website terms allow personal or
+internal non-commercial use; no series republished.
 
 ## The answer on one screen
 

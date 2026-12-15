@@ -401,7 +401,8 @@ def world_acf(segs: Sequence[ins.Seg], y0: int, y1: int) -> tuple[float, int]:
 
 def uk_monthly(path: Path) -> dict[tuple[int, int], float]:
     """Bank of England 'A millennium of macroeconomic data' v3.1, monthly sheet in long CSV form
-    (datahub mirror, OGL v3): spliced monthly share price index weighted by market cap."""
+    (datahub mirror; not OGL: personal or internal non-commercial use, no series republished):
+    spliced monthly share price index weighted by market cap."""
     import csv
 
     out = {}
