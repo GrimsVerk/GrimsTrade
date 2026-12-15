@@ -67,11 +67,16 @@ def _fake_get(urls: list[str]) -> Any:
 
 
 def _rescued_store(root: Path) -> Path:
-    """A synthetic rescued GitHub store in the runner's layout (intraday.collect, ETF hours on)."""
+    """A synthetic rescued GitHub store in the runner's layout (intraday.collect, ETF hours on):
+    BTC holds the 09:00 hour the fake exchange now shows with another close (a revision), the
+    other series only their headers; plus ETF hours, the runner's revisions log and a stray file,
+    none of which the seed may copy."""
     store = root / desktop.RESCUED / "intraday-100-1" / "store"
     header = ",".join(intraday.BAR_FIELDS) + "\n"
-    for p in intraday.CRYPTO:
-        _write(store / "crypto-1h" / f"{p}.csv", header.encode())
+    hour = datetime.fromtimestamp(HOUR_TS, UTC)
+    btc = header + ",".join(intraday._bar(hour, 2.0, 3.0, 1.0, 2.4, 10.0).values()) + "\n"
+    _write(store / "crypto-1h" / "BTC-USD.csv", btc.encode())
+    _write(store / "crypto-1h" / "ETH-USD.csv", header.encode())
     for t in intraday.ETFS:
         _write(store / "etf-1h" / f"{t}.csv", header.encode())
     for s in intraday.PERPS:
@@ -79,22 +84,44 @@ def _rescued_store(root: Path) -> Path:
         _write(store / "open-interest" / f"{s}.csv", (",".join(intraday.OI_FIELDS) + "\n").encode())
     line = {"series": "etf-1h/SPY", "key": "k", "stored": {}, "source_now": {}, "seen_at": "t"}
     _write(store / intraday.REVISIONS, (json.dumps(line) + "\n").encode())
+    _write(store / "crypto-1h" / "SOL-USD.csv", header.encode())  # not a collector series
     return store
 
 
-# What the writer code puts in the store, by class: the seed copies the rescued store (coin
-# series, ETF hours, revisions log); the collector appends coin rows and its run log.
-EXPECTED = {
-    **{f"crypto-1h/{p}.csv": None for p in intraday.CRYPTO},
-    **{f"funding/{s}.csv": None for s in intraday.PERPS},
-    **{f"open-interest/{s}.csv": None for s in intraday.PERPS},
-    "collect-log.jsonl": None,
-    **{f"etf-1h/{t}.csv": "P0" for t in intraday.ETFS},
-    intraday.REVISIONS: "P0",
+def _tree(base: Path) -> dict[str, bytes]:
+    return {p.relative_to(base).as_posix(): p.read_bytes() for p in base.rglob("*") if p.is_file()}
+
+
+# What the writer code puts in the store (desktop-seed-coin-only-1): the seed copies only the coin
+# series; the collector appends coin rows, its run log and its own coin revisions log. All open.
+SEEDED = {
+    *(f"crypto-1h/{p}.csv" for p in intraday.CRYPTO),
+    *(f"funding/{s}.csv" for s in intraday.PERPS),
+    *(f"open-interest/{s}.csv" for s in intraday.PERPS),
 }
+EXPECTED = {*SEEDED, "collect-log.jsonl", desktop.COIN_REVISIONS}
 
 
-def test_every_file_the_desktop_collector_writes_is_classed_by_its_writer(
+def test_the_seed_copies_only_the_coin_series(tmp_path: Path, p8audit: ModuleType) -> None:
+    rescued = _rescued_store(tmp_path)
+    before = _tree(rescued)
+    base = tmp_path / p8audit.DESKTOP_STORE
+    assert desktop.seed(base, rescued) == "intraday-100-1"
+    got = _tree(base)
+    assert set(got) == SEEDED == set(desktop.SEEDED)
+    assert all(got[rel] == before[rel] for rel in got)  # byte copies
+    assert not (base / "etf-1h").exists() and not (base / intraday.REVISIONS).exists()
+    assert _tree(rescued) == before  # a copy: the rescue is untouched
+    assert desktop.seed(base, rescued) is None  # only into an empty store
+    assert desktop.seed(tmp_path / "other", None) is None
+    empty = tmp_path / desktop.RESCUED / "intraday-101-1" / "store"
+    _write(empty / "etf-1h" / "SPY.csv")
+    _write(empty / intraday.REVISIONS)
+    assert desktop.seed(tmp_path / "from-etf-only", empty) is None  # nothing to seed
+    assert not (tmp_path / "from-etf-only").exists()
+
+
+def test_every_file_the_desktop_collector_writes_is_open(
     tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     rescued = _rescued_store(tmp_path)
@@ -103,43 +130,44 @@ def test_every_file_the_desktop_collector_writes_is_classed_by_its_writer(
     entry = desktop.collect(base, NOW, _fake_get(urls), rescued)  # unwatched: the writer's run
     assert entry["seeded_from"] == "intraday-100-1"
     assert not any(r.startswith("error") for r in entry["results"].values()), entry["results"]
+    assert entry["results"]["crypto-1h/BTC-USD"] == "+0"  # stored hour kept as stored
+    assert entry["results"]["crypto-1h/ETH-USD"] == "+1"
     assert {urlparse(u).hostname for u in urls} <= KEYLESS
+    revs = [json.loads(x) for x in (base / desktop.COIN_REVISIONS).read_text().splitlines()]
+    want = [("crypto-1h/BTC-USD", {"close": "2.5"})]
+    assert [(r["series"], r["source_now"]) for r in revs] == want
+    # A later run after the seed: no second seed, same coin rows, the revision logged once.
+    later = desktop.collect(base, NOW + intraday.HOUR, _fake_get(urls), rescued)
+    assert "seeded_from" not in later
+    assert set(later["results"].values()) == {"+0"}
+    assert len((base / desktop.COIN_REVISIONS).read_text().splitlines()) == 1
+    assert len((base / "collect-log.jsonl").read_text().splitlines()) == 2
     written = {p.relative_to(base).as_posix() for p in base.rglob("*") if p.is_file()}
-    assert written == set(EXPECTED)  # a new file name from the writer must enter the table
-    for rel, cls in EXPECTED.items():
-        assert p8audit.desktop_origin(rel)[0] == cls, rel
-    with p8audit.watching(tmp_path), p8audit.expected() as got:
-        for rel, cls in sorted(EXPECTED.items()):
-            f = base / rel
-            if cls is None:
-                assert f.read_bytes()
-                continue
-            for flag in (None, "W27", "ideas-1"):  # a gate's flag never opens runner hours
-                if flag is None:
-                    monkeypatch.delenv(P0, raising=False)
-                else:
-                    monkeypatch.setenv(P0, flag)
-                with pytest.raises(p8audit.P0AuditError) as err:
-                    f.read_bytes()
-                assert str(tmp_path) not in str(err.value)
-            monkeypatch.setenv(P0, "runner-faults-2")  # a replay of the runner's record
-            assert f.read_bytes()
-            monkeypatch.delenv(P0)
+    assert written == EXPECTED  # a new file name from the writer must enter the table
+    for rel in EXPECTED:
+        assert p8audit.desktop_origin(rel)[0] is None, rel
+        assert p8audit.classify(f"{p8audit.DESKTOP_STORE}/{rel}") is None, rel
+    monkeypatch.delenv(P0, raising=False)
+    with p8audit.watching(tmp_path), p8audit.expected() as got:  # the hook opens every file
+        for rel in sorted(EXPECTED):
+            assert (base / rel).read_bytes()
+        for d in ("", "crypto-1h", "funding", "open-interest"):
+            assert os.listdir(base / d)
         assert sorted(os.listdir(base)) == sorted(
-            [
-                "collect-log.jsonl",
-                "crypto-1h",
-                "etf-1h",
-                "funding",
-                "open-interest",
-                "revisions.jsonl",
-            ]
+            ["collect-log.jsonl", desktop.COIN_REVISIONS, "crypto-1h", "funding", "open-interest"]
         )
-        assert sorted(os.listdir(base / "crypto-1h")) == sorted(f"{p}.csv" for p in intraday.CRYPTO)
-        with pytest.raises(p8audit.P0AuditError):
-            os.listdir(base / "etf-1h")
-    assert len(got) == 3 * (len(intraday.ETFS) + 1) + 1
-    assert all(g == "<P0 ETF hours> (P0)" for g in got)
+    assert got == []
+
+
+def test_the_runner_keeps_its_revisions_log_name(tmp_path: Path) -> None:
+    """The daily job calls `intraday.collect` without `revisions`: its log keeps its name."""
+    stored = tmp_path / "crypto-1h" / "BTC-USD.csv"
+    hour = datetime.fromtimestamp(HOUR_TS, UTC)
+    row = intraday._bar(hour, 2.0, 3.0, 1.0, 2.4, 10.0)
+    _write(stored, (",".join(intraday.BAR_FIELDS) + "\n" + ",".join(row.values()) + "\n").encode())
+    intraday.collect(tmp_path, NOW, _fake_get([]), etf_hours=False)
+    assert (tmp_path / intraday.REVISIONS).exists()
+    assert not (tmp_path / desktop.COIN_REVISIONS).exists()
 
 
 @pytest.mark.parametrize(
@@ -151,6 +179,7 @@ def test_every_file_the_desktop_collector_writes_is_classed_by_its_writer(
         ("open-interest/PF_ETHUSD.csv", None),
         ("funding/PF_XBTUSD.csv", None),
         ("collect-log.jsonl", None),
+        ("coin-revisions.jsonl", None),
         ("etf-1h", "P0"),
         ("etf-1h/SPY.csv", "P0"),
         ("revisions.jsonl", "P0"),
@@ -163,6 +192,8 @@ def test_every_file_the_desktop_collector_writes_is_classed_by_its_writer(
         ("collect-log.jsonl\n", "P2"),
         ("crypto-1h\n", "P2"),
         ("revisions.jsonl\n", "P2"),
+        ("coin-revisions.jsonl\n", "P2"),
+        ("crypto-1h/coin-revisions.jsonl", "P2"),
         ("etf-1h/SPY.csv\n", "P0"),
     ],
 )

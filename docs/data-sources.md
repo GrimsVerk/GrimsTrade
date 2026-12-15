@@ -339,9 +339,12 @@ stays a gap.
 `scripts/desktop/install-timers.sh` installs both timers (user units, no sudo,
 `Persistent=true`).
 
-The first collector run seeds the folder with a copy of the newest rescued GitHub entry
-(`<cache root>/actions-cache-rescue/intraday-<run>-<attempt>/store`), so every series continues
-where the GitHub collection stopped.
+The first collector run seeds the folder with a copy of the coin series (`crypto-1h/`, `funding/`,
+`open-interest/`) of the newest rescued GitHub entry
+(`<cache root>/actions-cache-rescue/intraday-<run>-<attempt>/store`), so each continues where the
+GitHub collection stopped. Its ETF hours and revisions log are not copied (desktop-seed-coin-only-1:
+held P0 rows may not feed the RL work, and a copy could never be deleted); they stay in the
+rescues. The collector logs revisions of stored coin rows to its own `coin-revisions.jsonl`.
 
 **The switch, and the rescue order.** This PR sets `INTRADAY_ON_GITHUB: "no"` in `daily.yml`
 (job `env`): the GitHub-side hourly steps stay in the file, skipped, and no new cache entry is

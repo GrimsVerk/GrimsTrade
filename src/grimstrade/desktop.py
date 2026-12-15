@@ -11,8 +11,10 @@ is written into that line. Each series asks its source from its newest stored ro
 hours and open interest page forward from it; funding comes back for the last 12 months the
 exchange serves), so a gap inside the source's window is filled by the next run; a longer one
 stays a gap and the log says so. The first run seeds the
-folder with a copy of the newest GitHub cache entry rescued to
-`<cache root>/actions-cache-rescue/intraday-<run>-<attempt>/store`, so the series continue.
+folder with a copy of the coin series (`crypto-1h/`, `funding/`, `open-interest/`) of the newest
+GitHub cache entry rescued to `<cache root>/actions-cache-rescue/intraday-<run>-<attempt>/store`,
+so they continue; never its ETF hours or revisions log (`seed`). Revisions of stored coin rows go
+to the collector's own `coin-revisions.jsonl` there.
 
 `python -m grimstrade.desktop ledger`: the private ledger. In private mode the public record has
 no cash, units, equity or daily returns; the owner reads them here. Everything it keeps lives under
@@ -138,6 +140,15 @@ def salt_from(cfg: Mapping[str, Any], base: Path = LOCAL.parent) -> str:
 # --- the hourly collector ---
 
 RESCUED = "actions-cache-rescue"  # <cache root>/<this>/intraday-<run>-<attempt>/store
+# The only files the seed copies: the coin series the collector continues (keyless exchanges).
+SEEDED = (
+    *(f"crypto-1h/{p}.csv" for p in intraday.CRYPTO),
+    *(f"{kind}/{s}.csv" for kind in ("funding", "open-interest") for s in intraday.PERPS),
+)
+# The desktop collector's own revisions log: coin series only, never seeded. Not the runner's
+# `intraday.REVISIONS`, whose GitHub-era copy also holds ETF-hour lines (P0) and stays in the
+# rescues.
+COIN_REVISIONS = "coin-revisions.jsonl"
 
 
 def newest_rescue(root: Path) -> Path | None:
@@ -151,12 +162,23 @@ def newest_rescue(root: Path) -> Path | None:
 
 
 def seed(base: Path, rescued: Path | None) -> str | None:
-    """Before the first run: copy (never move) the newest rescued GitHub store into `base`, so
-    every series continues where the GitHub collection stopped. Only into an empty `base`."""
+    """Before the first run: copy (never move) the coin series (`SEEDED`: `crypto-1h/`, `funding/`,
+    `open-interest/`) of the newest rescued GitHub store into `base`, so each continues where the
+    GitHub collection stopped. Nothing else: not the ETF hours (`etf-1h/`, held P0 rows from the
+    old price host, which may never feed the RL work this store is for and, once copied, could
+    never be deleted) and not the runner's `revisions.jsonl` (its ETF-hour lines; the collector
+    keeps its own `COIN_REVISIONS`). Only into an empty `base`. Returns the rescued entry's name
+    if anything was copied."""
     if rescued is None or (base.exists() and any(base.rglob("*.csv"))):
         return None
-    shutil.copytree(rescued, base, dirs_exist_ok=True)
-    return rescued.parent.name
+    copied = False
+    for rel in SEEDED:
+        src = rescued / rel
+        if src.is_file() and not src.is_symlink():
+            (base / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, base / rel)
+            copied = True
+    return rescued.parent.name if copied else None
 
 
 def collect(
@@ -170,7 +192,7 @@ def collect(
     if log.exists() and (lines := log.read_text().splitlines()):
         previous = ledger.parse_time(json.loads(lines[-1])["time"])
     try:
-        results = intraday.collect(base, now, get, etf_hours=False)
+        results = intraday.collect(base, now, get, etf_hours=False, revisions=COIN_REVISIONS)
     except Exception as e:  # noqa: BLE001 - a log line is written whatever happens
         results = {"intraday": f"error: {e!r}"}
     entry: dict[str, Any] = {"time": ledger.iso(now), "results": results}
