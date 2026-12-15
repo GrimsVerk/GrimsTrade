@@ -6,6 +6,12 @@ synthetic doses only. Follows `longpanel-data-1` (#573). Code: `research/lib/lon
 (run under the open-audit hook), tests `tests/test_longpaneldata2.py`; numbers in
 `research/results/longpanel-data-2.json` (counts and power only, no data).
 
+**Status after lead 4's finish (2026-12-15).** Lead 3's ruling (below, "Lead 3's ruling") parks
+both proposals; the sovereign panel serves cross-check cells only. The power code now imports the
+merged `powercalib1` from main. The power figures were already on R1's pooled per-year scale; the
+R1 note's second reading (the direct Sharpe of the implied portfolio) was missing and is added
+("R1 check"); on the lower of the two readings every figure falls by 0.00-0.19.
+
 **Ids retired.** The CoS ruled the three sources OPEN on 2026-12-09 (23:10 UTC, browser round 7
 addendum). The ids P20, P21 and P22 that `longpanel-data-1` proposed are retired; this record names
 the sources instead. The files are never committed.
@@ -28,23 +34,23 @@ The input hashes match the CoS's (206db96e..., 8d9ef01f..., 565ca692...). The la
 ## The answer in plain words
 
 - **On the pooled-IR scale (CoS R1, #575) one source passes the 0.70 line: the four-century
-  commodity panel.** All of its years (1674-2005) give 0.98 at pooled IR 0.30. Its years before
-  1877 alone give **0.77**, simulated on the design against the design's own null critical value.
-  Those are the years the futures-era trend and commodity-style samples never covered.
-- **The 1850-2025 commodity file just misses: 0.65-0.68 at its own critical value** (174 annual
-  periods, own null critical value 3.45 against the bar's 3.21). Its years after about 1877
+  commodity panel.** All of its years (1674-2005) give 0.98 at pooled IR 0.30 (0.94 on the lower
+  of R1's two readings). Its years before 1877 alone give **0.77** (lower reading 0.71-0.77),
+  simulated on the design against the design's own null critical value. Those are the years the
+  futures-era trend and commodity-style samples never covered. But the leg no published trend
+  sample saw, 1675-1799, gives only **0.46** (lower reading): see lead 3's ruling.
+- **The 1850-2025 commodity file misses: 0.65-0.68 at its own critical value, 0.55-0.59 on the
+  lower reading** (174 annual periods, own null critical value 3.45 against the bar's 3.21). Its years after about 1877
   overlap the published commodity trend and style samples. It also covers the same commodities as
   the four-century panel from 1850 on, so it is a cross-check, not extra power.
 - **The sovereign-bond panel fails on its own.** All of it (1822-1980, monthly, 54 borrowers)
-  gives 0.68. The part outside the years P1's source covers (1822-1868 and 1930-1980) gives only
-  0.33. So the independent re-test of p1-bonds-1's credit-slide timing that `longpanel-data-1`
+  gives 0.68 (lower reading **0.50**). The part outside the years P1's source covers (1822-1868
+  and 1930-1980) gives only 0.33 (lower reading 0.25). So the independent re-test of p1-bonds-1's credit-slide timing that `longpanel-data-1`
   planned fails the pooled guard, whatever its cluster count. The deposit has **no prices after
   1980**. Its readme says the vendor part was deleted, and the 1981-1994 rows are empty.
-- **Ranked step-1 proposals that can pass the pooled guard**: (1) commodity time-series trend on
-  the four-century panel before 1877; (2) commodity long-horizon reversal on the same years, which
-  passes the 0.70 line but probably fails the re-test guard's "twice the earlier best" if the lead
-  counts it under bsv-bar-1's commodity value leg. Nothing on the sovereign panel. Details at the
-  end.
+- **Step-1 proposals (both PARKED by lead 3's ruling)**: (1) commodity time-series trend on
+  the four-century panel before 1877; (2) commodity long-horizon reversal on the same years.
+  Nothing on the sovereign panel alone. Details at the end.
 
 ## Readme statements (the sovereign deposit's `_Readme.docx`, read 2026-12-09)
 
@@ -132,8 +138,8 @@ prices.
 ## Power on the pooled scale (CoS R1), before any outcome
 
 Method:
-- `powercalib1.design_power` (PR #575, branch blob f6abdcf5; loaded from a copy until #575
-  merges) is run on each design's **real coverage mask** with a **synthetic dose**. The dose
+- `powercalib1.design_power` (PR #575, merged on main; the first run loaded a copy of the
+  branch blob f6abdcf5, byte-identical to main's module, which the code now imports) is run on each design's **real coverage mask** with a **synthetic dose**. The dose
   persistence and common share are ASSUMED: 0 and 0.3 for one-year doses, 0.8 and 0.3 for
   five-year look-backs, 0.92 and 0.3 for monthly twelve-month doses. These doses are past price
   changes, whose persistence and co-movement are outcome statistics, so step 1 does not
@@ -171,6 +177,61 @@ What the table says:
 - The 1850-2025 file stopped at 2024, because a 2025 annual outcome overlaps the held-out year.
   The four-century file ends in 2005.
 
+### R1 check: scale, and the lower of the mean-t and direct-Sharpe readings (lead 4, 2026-12-15)
+
+**Scale.** The table above is on R1's pooled per-year scale, not per row: each design plants
+per-market IR = pooled IR / ratio, where the ratio comes from `design_power`'s `yardstick_ir`
+(mean t shift / sqrt(years), the per-year scale for annual and monthly designs alike), and the
+power is simulated against the design's own null critical value. So no figure needed a per-row
+recompute. What the first run lacked was the R1 note's second reading (`docs/DECISIONS.md`, the
+dated note under R1): the per-year Sharpe of the portfolio the statistic implies, with the guard
+on the lower of the two powers. These panels are uneven (the sovereign panel has a median of 13 borrowers a
+month before 1869 and about 33 later; the four-century panel 10 to 25 series a year), which is
+where the readings part.
+
+**Method** (`longpaneldata2.both_scales`, code pushed before its numbers, 58086fa3): the same
+real coverage masks and the same assumed synthetic doses as above; `powercalib1`'s own noise,
+plant and DK t (merged module); 1,000 draws per design on a plant grid of per-market IR 0 to
+0.44 in steps of 0.01 (a first run on a 0.02 grid gave every lower figure within 0.01 of these;
+its files are kept in the lane folder). On the
+same draws: (1) mean-t IR = mean t shift / sqrt(years); (2) direct IR = mean over draws of
+Sharpe(plant) - Sharpe(0), where the Sharpe is annualised and the portfolio is, per period,
+sum x~ y / sum |x~| (x~ the dose after market effects), equal weight per period, as
+power-scale-recompute-1 defines it. Power at a target IR is interpolated along each scale;
+the guard reads the lower. Critical value = the larger of the bar 3.209 and the design's own
+null value in the table above. Synthetic only: no price, return or outcome enters.
+
+| Design | Years | Recorded (table above) at 0.30 | Mean-t, this run, at 0.30 | Direct Sharpe at 0.30 | **Lower at 0.30** | Lower at 0.15 |
+|---|---:|---:|---:|---:|---:|---:|
+| Four-century, 1674-2005, 1-year dose | 332 | 0.98 | 0.97 | 0.94 | **0.94** | 0.22 |
+| Four-century, 1678-2005, 5-year look-back | 328 | 0.96 | 0.97 | 0.93 | **0.93** | 0.20 |
+| Four-century, 1674-1876, 1-year dose | 203 | 0.77 | 0.81 | 0.77 | **0.77** | 0.13 |
+| Four-century, 1675-1876, dose skips a year | 202 | 0.77 | 0.78 | 0.71 | **0.71** | 0.11 |
+| Four-century, 1678-1876, 5-year look-back | 199 | 0.78 | 0.79 | 0.75 | **0.75** | 0.12 |
+| Four-century, 1675-1799, dose skips a year (new row: lead 3's untouched leg) | 125 | 0.48 | 0.49 | 0.46 | **0.46** | 0.05 |
+| 1850-2025 file, 1851-2024, 1-year dose | 174 | 0.65 | 0.67 | 0.55 | **0.55** | 0.06 |
+| 1850-2025 file, 1855-2024, 5-year look-back | 170 | 0.68 | 0.68 | 0.59 | **0.59** | 0.08 |
+| Sovereign, 1822-1980, monthly | 158 | 0.68 | 0.69 | 0.50 | **0.50** | 0.06 |
+| Sovereign, outside P1's source years | 98 | 0.33 | 0.37 | 0.25 | **0.25** | 0.03 |
+| Sovereign, 1822-1868 | 47 | 0.10 | 0.11 | 0.09 | **0.09** | 0.02 |
+| Sovereign, 1930-1980 | 51 | 0.13 | 0.12 | 0.09 | **0.09** | 0.01 |
+
+(The 1675-1799 row's "recorded" figure is `design_power` run the same way as the others on
+2026-12-15, 100,000 null draws, own null critical value 3.39, 15 series; it is in the results
+file's `power` list.) The direct reading is the lower one in every row. It costs the even
+four-century designs 0.03-0.07 and the uneven ones more: the 1850-2025 file 0.09-0.12 and the
+whole sovereign panel 0.19 (0.69 to 0.50). The mean-t figures of this run sit within 0.04 of
+the recorded ones (different draws, interpolated plants). Size at IR 0 is at most 0.002 in every
+design (the critical value is the design's own).
+
+**What it means for using these panels.** On the guard's reading only the four-century panel
+reaches 0.70 at pooled IR 0.30, and only over spans that the published trend samples have partly
+seen (1674-1876: 0.71-0.77). Its untouched leg, 1675-1799, has 0.46: no stand-alone gate on it
+can pass the R1 guard, which a gate on long data must meet on the untouched leg. The 1850-2025
+file (0.55-0.59) and the sovereign panel (0.50 whole, 0.25 outside P1's years) cannot carry a
+gate alone. At the realistic live anchor 0.15 every design is at or under 0.22. Restated power
+figures only: no test, no gate, no outcome read, counts unchanged.
+
 ## Candidate doses and outcomes, by source
 
 | Source | Outcome | Dose | Mechanism it would test (nearest in the register) | Pooled power at 0.30 | Guard |
@@ -181,6 +242,9 @@ What the table says:
 | 1850-2025 file | either dose | as above | as above | 0.65-0.68 | fails the 0.70 line; it can serve as a cross-check cell on the four-century design's 1850-1876 years |
 | Sovereign, all years | next month's bond-month return, pooled by borrower | own 12-month return (trend), the world count of default starts (contagion), or current yield (carry) | p1-bonds-1's credit-slide timing (insure line); sovereign carry is the paper's own claim, on its own years | 0.68 | fails narrowly; the 1870-1929 London prices are P1's source again |
 | Sovereign, outside P1's source years | as above | as above | as above | 0.33 | fails |
+
+(Guard column superseded 2026-12-15: lead 3 ruled that the trend row counts as a re-test of
+time-series momentum, and the R1 check above gives lower readings; see lead 3's ruling.)
 
 F1 and F2 for the two commodity rows: the dose is the commodity's own past real price. F2
 (the dose answers the outcome) is not at issue, because the dose ends before the outcome year
@@ -193,7 +257,7 @@ index, not investable returns (no carry, no storage cost, no roll). A pass would
 commodity prices were predictable at annual frequency in 1674-1876. It would not say a futures
 book earned money.
 
-## Ranked step-1 proposals that can pass the pooled guard
+## Ranked step-1 proposals (as written 2026-12-09; both PARKED, see lead 3's ruling below)
 
 1. **`commodity-trend-1674`**: commodity time-series trend on the four-century panel,
    1675-1876, with a one-year skip dose. Simulated power 0.77 at pooled IR 0.30 against its
@@ -219,17 +283,32 @@ book earned money.
 No card is written here. A card for proposal 1 (step 2) waits for the lead's go and the three
 checks above.
 
+## Lead 3's ruling (recorded by lead 4, 2026-12-15)
+
+- **Proposal 1 (commodity trend on the four-century panel, 1675-1876) counts as a re-test of
+  time-series momentum and is PARKED.** Its untouched leg is only 1675-1799 (the later years
+  were seen by published trend samples), and a gate on long data needs the guard met on the
+  untouched leg. On R1's scale that leg has 0.46 at pooled IR 0.30 (lower reading, R1 check
+  above), well under the 0.70 line, before the re-test guard's "twice the earlier best".
+- **Proposal 2 (five-year reversal) is PARKED too.**
+- **The sovereign panel is for cross-check cells only**, inside a card powered elsewhere; never
+  a stand-alone gate.
+- So this lane ends at step 1: no step-2 card is queued from it. The three pre-card checks of
+  proposal 1 stay written above in case a later source (a monthly pre-1800 commodity series, or
+  more untouched years) changes the power.
+
 ## What this lane did not do
 
 There was no outcome statistic: no return, price change, correlation or autocorrelation of any
 price. The tie counts look only at equal consecutive values, and the default-dose properties
 use flags only. There was no card, no gate, no new host and no download. The .do and .gp
 programs were not run. Counts are unchanged: 150 mechanisms, 30 tested, 132 gates, ten kill-only
-passes (`ledgerconsistency1.py` on main 159bdf9b).
+passes (`ledgerconsistency1.py` on main 159bdf9b; the same after merging main 88607ba2, 2026-12-15). Lead 4's finish adds
+restated power figures only (synthetic doses, no outcome).
 
 ## Follow-ups
 
-- DEEPER (before any card on proposal 1): the four-century paper's data appendix (sources per
+- DEEPER (only if proposal 1 is ever unparked): the four-century paper's data appendix (sources per
   series and year; averages or year-end), and the step-1 checks above. The paper is a published
   article; reading it needs the journal page, so the browser route is the CoS's call.
 - WIDER: no open monthly commodity price source before 1960 is known yet (as `longpanel-data-1`

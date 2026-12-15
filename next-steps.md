@@ -3645,7 +3645,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Lead 4 2026-12-15
 
-- IN PROGRESS 2026-12-15 longpanel-data-2-finish: finish PR #584 (powercalib1 from main, lead 3's ruling on the proposals, direct-Sharpe reading under R1); branch longpanel-data-2
+- DONE 2026-12-15 longpanel-data-2-finish (PR #584, branch longpanel-data-2; record `research/longpanel-data-2.md`, sections "R1 check" and "Lead 3's ruling"; counts unchanged):
+  power code imports the merged powercalib1 (was a scratch copy of the same bytes). The power figures were already on R1's pooled per-year scale;
+  the direct-Sharpe reading is added and the guard reads the lower: at pooled IR 0.30 four-century 1674-2005 0.94, 1674-1876 0.71-0.77,
+  untouched leg 1675-1799 0.46; 1850-2025 commodities 0.55-0.59; sovereign 0.50 (0.25 outside P1's years). Lead 3's ruling recorded:
+  proposal 1 (commodity trend 1675-1876) = re-test of time-series momentum, PARKED (untouched leg 1675-1799 only); proposal 2 PARKED;
+  sovereign panel for cross-check cells only. No step-2 card queued from this lane.
 
 ## Lane queue (each from `main`)
 
