@@ -243,3 +243,42 @@ def test_long_x_build_reads_primary_for_public_ids(
     monkeypatch.setenv("GRIMSTRADE_P8_REPRODUCE", "W63")
     with pytest.raises(FileNotFoundError, match="not re-sourced"):
         lb.p8v(us_long)
+
+
+def test_validate_bonds_treasury_yields_come_from_h15(
+    root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """p8-treasury-prefix-1: the ETF checks' daily Treasury yields are the open H.15 series,
+    never a P8 copy (no reproduction flag is needed to read them)."""
+    import long_x_build as lb
+
+    assert sorted(lb.UST_DAILY) == [1, 2, 5, 7, 10, 20, 30]
+    for m, sid in lb.UST_DAILY.items():
+        assert sid in lb.p8sub.COPY_LAST["data-long-3"], sid
+        src = lb.p8sub.SOURCES[sid]
+        assert (src.kind, src.name) == ("h15", f"RIFLGFCY{m:02d}_N.B")
+    monkeypatch.setattr(lb, "root", lambda: root)
+    monkeypatch.delenv("GRIMSTRADE_P8_REPRODUCE", raising=False)
+    monkeypatch.setitem(lb.p8sub.COPY_LAST["data-long-3"], lb.UST_DAILY[10], date(2025, 1, 3))
+    ret = lb.daily_bond(lb.UST_DAILY[10], 10.0)
+    assert [d for d, _ in ret] == [date(2025, 1, 3)]
+    assert (
+        ret[0][1]
+        == lx.bond_returns([(date(2025, 1, 2), 4.57), (date(2025, 1, 3), 4.60)], 10.0)[0][1]
+    )
+
+
+def test_smoothscreen_daily_raw_kinds_are_declared() -> None:
+    """p8-treasury-prefix-1: the daily raw rows' kind is declared, not read off an id prefix;
+    the ten-year yield is screened in first differences, the two exchange rates in logs."""
+    import smoothscreen1_run as sr  # type: ignore[import-not-found]
+
+    assert sr.DAILY_RAW == {
+        "H.15 RIFLGFCY10_N.B": "yield",
+        "H.10 RXI_N.B.JA": "price",
+        "H.10 RXI$US_N.B.UK": "price",
+    }
+    for sid in sr.DAILY_RAW:
+        assert sid in p8sub.COPY_LAST["data-long-3"], sid  # served from the open file
+    it = sr.Item("g", "n", "D", sr.DAILY_RAW["H.15 RIFLGFCY10_N.B"], {0: 4.0, 1: 4.5})
+    assert sr.xdict(it) == {1: 0.5}

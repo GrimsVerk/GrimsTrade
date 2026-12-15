@@ -269,3 +269,14 @@ next lane's card must settle before any number:
 
 One `note` row in `research/tries.md` (idea `data-long-3`). No strategy, no variant, no
 selectable try.
+
+## Correction note (2026-12-15, p8-treasury-prefix-1)
+
+Until 2026-12-15 `long_x_build.validate_bonds` read the seven daily Treasury yields behind the
+ETF checks (the IEF, TLT and SHY rows of the validation table) by P8's own ids, so from the
+retired P8 vintage copies, not from the Board's H.15 file that p8-resource-1 put behind the
+public keys. It now reads `H.15 RIFLGFCY<mm>_N.B` (`long_x_build.UST_DAILY`). The P8 copies it
+opened are the very files p8-resource-1 compared with H.15 (section 3 of that record: every date
+in both, none on one side only, no value differing), so the input series are identical and **no
+number in this record or in `results/data-long-3.{md,json}` changes**. Details:
+`research/p8-treasury-prefix-1.md`.

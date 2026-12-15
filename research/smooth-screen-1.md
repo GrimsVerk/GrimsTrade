@@ -179,3 +179,13 @@ countries above.
 
 `tries.md`: notes (kind `note`, idea `smooth-screen-1`; not selectable, no strategy try).
 Downloads: none. Cache read: about 150 MB of already-cached files.
+
+## Correction note (2026-12-15, p8-treasury-prefix-1)
+
+`load_long_x` chose "yield" or "price" for its daily raw rows by testing P8's id prefix. labels-3
+(2026-12-08) renamed the ten-year key to `H.15 RIFLGFCY10_N.B`, after which the code would have
+screened the ten-year yield as a price (log changes) on a re-run; the committed table predates
+that and shows it as a yield. The kind is now declared (`smoothscreen1_run.DAILY_RAW`). The three
+daily raw rows recomputed from the open H.15 and H.10 files with the corrected code equal the
+committed JSON rows in every field, so **no row, class or count of this record changes**.
+Details: `research/p8-treasury-prefix-1.md`.
