@@ -18,7 +18,9 @@ processes.
 (P1)"; the Railways file of p1-stocks-1's three equity-section files, located through the private
 registry). Non-commercial research use; raw rows, company names and security descriptions never
 printed, committed or redistributed; issuers appear only as an opaque number and a region group.
-Check 1's short rate: Bank of England, "A millennium of macroeconomic data" v3.1 (OGL v3).
+Check 1's short rate: Bank of England, "A millennium of macroeconomic data" v3.1 (not OGL; free
+to download; the Bank's website terms allow personal or internal non-commercial use; no series
+republished).
 
 ## The answer
 
@@ -112,7 +114,7 @@ averaged within linked clusters first. Full tables, every fall and the before-sc
   Fixed by comparing the text without its tail; the report was re-rendered from the cached worlds
   (same numbers; joint verdict also "timing", so the final verdict is unchanged; qualifiers and
   the check-2 flag now shown). The joint `note` row in `tries.md` was written before the fix and
-  shows the card's full text as the final verdict (same meaning). #565's code has the same
+  shows the card's full text as the final verdict (same meaning). #565's code (merged since) has the same
   comparison; its primary was "Too few falls", so its final verdict is unaffected, but its
   fragility-flag and qualifier lines could not fire (for the lead).
 - **Data.** No currency field in the equity-section file: dollar bonds quoted per 100 in percent
@@ -138,14 +140,19 @@ debentures (120 falls in 10 clusters 1875-1926; per fall beyond joint worlds, pe
 statistics, checks 2-8 and the cash-at-discount book of check 1), one `note` row for the joint
 nulls. Null worlds, rotations and controls are re-scorings: no rows. No new mechanism, no gate;
 counts unchanged: 150 mechanisms / 30 tested by a strategy / 132 gates / ten kill-only passes
-(`ledgerconsistency1.py` on this branch after merging main 4e6b277b), bar 0.10/150 = 0.000667.
+(`ledgerconsistency1.py` on this branch after merging main 4e6b277b, and again on 2026-12-15
+after merging main 02bdeb98: same counts), bar 0.10/150 = 0.000667.
 
 ## Follow-ups
 
 - DEEPER: the same issuer pool with a dated default flag (no coupon credited from the first
-  missed payment), since check 2 is the fragility flag here as in #565; it shares the
-  dated-default source question of p1-bonds-1's follow-up 3. A price-only run at the primary's
-  rung (20%) would be post hoc here and is not run.
+  missed payment), since check 2 is the fragility flag here as in #565. Unlike the sovereign
+  pool, this one has a route on disk: p1-default-split-1 (#582) found P1's cleaned bond file
+  carries no dated default notes, but the railway section file this pool reads has a source-note
+  column and the dates of the last four payments (filled on 41% of its rows), which give an
+  arrears clock as London read it at the time. A card fixes that flag from field names and counts
+  before any return. A price-only run at the primary's rung (20%) would be post hoc here and is
+  not run.
 - DEEPER (lower): a cluster rule that does not chain (e.g. clusters cut at gaps of calm months
   across issuers), carded before any count, to get past 10 clusters; and the Misc file's tramway
   and utility debentures as a second issuer pool.
@@ -157,3 +164,13 @@ counts unchanged: 150 mechanisms / 30 tested by a strategy / 132 gates / ten kil
 per-100 screen and opaque labels; the spike rule (a one-month spike is removed, a fall that does
 not revert is kept); the data-break rule and the two-month-gap fill; the issuer index as the
 median over its securities.
+
+## Resumed 2026-12-15 (no number changed)
+
+The lane was cut off on 2026-12-09 after the record. Resumed: merged main (02bdeb98), took the
+"OGL v3" label off the Bank of England workbook (CoS ruling, as #587 did elsewhere), pointed the
+dated-default follow-up at the route #582 found, and re-ran the checks. The power-guard ruling
+(DECISIONS R1: pooled per-year IR, simulated; a gate on long data meets the guard on the untouched
+leg) governs gates and their power guards. This lane has no gate id, no power guard and no pass
+that counts (insurance checks with kill-only joint nulls, like #565 and #399), so R1 does not
+bind it and nothing was re-run.
