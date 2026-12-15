@@ -9,6 +9,10 @@ This tool keeps our own dated copies from now on (record `research/bis-vintage-1
         manifest.jsonl                             one line per file: url, bytes, sha256, UTC
         complete.json                              written last: {file: sha256} of the data
 
+`FLOWS` names seven bulk files since cycle-fx-modern-1 added `WS_XRU` (2026-12-09); a snapshot
+holds the files `FLOWS` named on its date (its `complete.json` lists them), so the first one,
+2026-12-09, holds six and has no `WS_XRU`.
+
 Each run, before any data request: robots.txt of every host is re-read and checked (a path
 disallowed for our agent or for a named Claude/Anthropic agent stops the run; a crawl delay is
 honoured, at least `MIN_DELAY` seconds between requests to one host), and the terms pages must
