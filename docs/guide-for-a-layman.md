@@ -152,9 +152,22 @@ summary-33", recounted unchanged twice on 2026-12-15; `research/SUMMARY.md`, "Ve
   for several months then gains or loses with that slow drift, and the yearly Sharpe the rule
   reads overstates what the test can see. Whether the rule should be read that way is an open
   question, put to the Chief of Staff (2026-12-15); a change would apply to future tests only.
+- **On the same years, designs that hold a position for about a month do have enough power, as
+  the rule is read today** (`research/longdata-shorthold-1.md`; planning only, no result read).
+  For example, one month's rainfall held for one month reaches about 81% where the six-month
+  version reached 38.5%. The lead picked one such design per idea before any result was read; the
+  first (W32's rainfall design) is written up and in review, and none has been run. Each one that
+  is run counts as a new test, whatever it finds. Enough power says nothing about whether the
+  effect is there: such a design needs a large effect in a few months, which is the long shot.
+- **A check on the test itself is open** (`research/r1-persistence-map-1.md`, section 4, as of
+  2026-12-15). When part of the noise is slow and the input persistent, the gates' own test
+  raises false alarms more often than it should (13% instead of 5% in one simulated case with a very persistent input).
+  Which past gates could be affected is being checked (lane `gate-size-persist-1`). No past result
+  has been changed by this; all ten past passes were already killed by their replications.
 - **So, as of 2026-12-15, the project has no near-term way to confirm or refute a modest edge.**
-  The past tests were too weak, long data at the lengths found is closed for such designs under
-  today's reading, and
+  The past tests were too weak, long data at the lengths found is closed for designs that hold
+  for months under today's reading (open only for short-hold designs, one per idea, none run yet),
+  and
   the daily forward record would need decades (section 5).
 
 **Why that is still useful:**
@@ -247,7 +260,7 @@ data that arrives after the freeze (`docs/forward-registry.md`; `docs/DECISIONS.
   (`research/cards/inputs-map-1.md`, rules; `research/SUMMARY.md`, "Data and rule changes of the
   run"; an example: `research/fed-text-1.md`).
 
-## 7. Glossary (32 terms)
+## 7. Glossary (33 terms)
 
 Each term in one or two sentences, with the file that defines it.
 
@@ -347,3 +360,7 @@ Each term in one or two sentences, with the file that defines it.
     less power on the direct-Sharpe reading the rule uses, and loses little on the mean-t reading
     (`research/drought-uk-long-1.md`: 77.2% against 80.2%). `research/short-rate-uk-long-1.md`, `research/drought-uk-long-1.md`,
     `research/cabinet-uk-long-1.md`.
+33. **Size (false-alarm rate).** How often a test passes when there is nothing there. A test set
+    at 5% should pass about 5% of the time on pure noise; one that passes more often
+    "over-rejects", and its passes are weaker evidence than they look. `research/r1-persistence-map-1.md`
+    (section 4).
