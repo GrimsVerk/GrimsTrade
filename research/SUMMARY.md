@@ -3332,6 +3332,15 @@ waiver for information classes are in `docs/DECISIONS.md` (2026-12-08).
   #257, #264, #283, #346, #366, #368, #377, #384, #393, #376, #395, #396, #403, #426, #430,
   #433, #434, #439, #444, #445, #446, #447; who decides and the owner's data rulings
   in #400 (`docs/DECISIONS.md`).
+- 2026-12-09/15 (leads 3 and 4): power on R1's scale `research/power-calib-1.md`,
+  `power-scale-recompute-1.md`, `gate-power-4.md`, `power-floor-1.md` (table in
+  `results/power-floor-1.md`); step 1 `carbon-xc-1.md`, `country-risk-xc-1-step1.md`,
+  `tax-wedge-xc-1-step1.md`, `cycle-fx-modern-1.md`, `ideas-hunt-8.md`, `ideas-hunt-9.md`,
+  `xtsmom-uk-long-1.md`, `short-rate-uk-long-1.md`, `longpanel-data-1.md`, `longpanel-data-2.md`,
+  `p1-default-split-1.md`; P1 credit `p1-credit-bonds-1.md`, `p1-railway-issuer-1.md`,
+  `p1-stale-ownvol-1.md`; custody `held-rows-rebuild-1.md` to `-3.md`, `bea-fetch-1.md`,
+  `hook-replay-1.md`, `p8-gap-3.md`, `restricted-audit-2.md`; methods `tally-12-joint.md`,
+  `combine-xc-1.md`; tools `log-guard-1.md`, `ci-speed-3.md`, `names-ids-5.md`.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
   `jst-autocorr-2.md`, `wide-22.md`, `wide-23.md`, `survey-8.md`, `registry-moments-1.md`,
   `gate-null-2.md`, `data-wide-2.md`, `rl-7.md`, `insure-1709-1.md`, `jst-gates-1.md`,

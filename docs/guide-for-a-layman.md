@@ -2,7 +2,7 @@
 
 Who this is for: someone who has never read this repo and wants to know what it does, how it
 decides whether an idea works, what it has found so far, and what the words in the records mean.
-Every claim below points to the file it comes from; numbers are the ones on `main` on 2026-12-08.
+Every claim below points to the file it comes from; numbers are the ones on `main` on 2026-12-15.
 When a number here and the file disagree, the file wins: counts move fast, so count on `main`
 before quoting (`research/SUMMARY.md`, "Lessons").
 
@@ -83,7 +83,7 @@ The project keeps two counts, each giving a bar:
   strategy test must reach p < 0.10 / 150 = **0.00067** (same section; the rule's origin:
   `research/wide-6.md`, "Family count").
 - **The pick bar, per try.** The register collects every try from every pushed branch: about
-  **5,900 distinct tries** (the exact, current count is in `research/register/BAR.md`, "Counts"),
+  **6,000 distinct tries** (the exact, current count is in `research/register/BAR.md`, "Counts"),
   of which the ones that could have been picked, plus search rows at their
   stated size, plus **12 live strategies**, give **N = 1,761** for a new pick
   (`research/register/BAR.md`, "Counts"). Tries are correlated (average correlation 0.55), so
@@ -107,7 +107,8 @@ check for a step in the input around 2009 that lines up with the outcome's own p
 ## 4. What the record shows so far
 
 **Nothing has passed.** In plain numbers on `main` (`research/gate-null.md`, "Count after
-summary-33"; `research/SUMMARY.md`, "Verdicts of 2026-12-09"):
+summary-33", recounted unchanged on 2026-12-15; `research/SUMMARY.md`, "Verdicts of
+2026-12-09/15"):
 
 - 150 mechanisms written down, 30 tested by a full strategy, none passed.
 - 132 gates run. Ten passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117, W123),
@@ -115,14 +116,30 @@ summary-33"; `research/SUMMARY.md`, "Verdicts of 2026-12-09"):
   R117, R123). W114 and W117 were one survey-confidence signal.
 - The first seven passes, at a rank p near 0.024 each, are "about what chance gives"
   (`research/SUMMARY.md`, "Lessons").
-- Most gates could see only large effects (`research/gate-power-2.md`, `research/gate-power-3.md`):
-  "nothing passed" is good evidence against large effects and weak evidence against small ones
-  (a post hoc reading; after gate-power-custody took out the rows built from P8-origin reads, the
-  kept rows say the same: median power 46% at a partial R^2 of 1% over gate-power-2's 65 kept
-  rows, 41.5% over all 84 kept rows).
+- **The past gates had almost no chance to find an effect of realistic size**
+  (`research/power-floor-1.md`, "Verdict, plainly"; post hoc, nothing re-scored). "Power" is the
+  chance that a test detects an effect that is really there. Measured on the scale the project
+  now uses for it (the yearly Sharpe of the position a gate implies; `docs/DECISIONS.md`,
+  2026-12-09, CoS ruling R1), the 73 past gates that can be put on that scale had a median power
+  of about **2%** to detect an effect as large as published papers report (a yearly Sharpe of
+  0.30), and under 1% for a realistic live one (0.15). None reached 50%. If every one of them had
+  carried an effect of paper size, only about 4 would have been expected to show it.
+- **So "nothing passed" says little about whether the ideas were wrong.** The record still
+  rules out large effects, but it is nearly silent on effects of the size papers report. It does
+  not show that any idea works either: a test too weak to see an effect is no evidence for one
+  (`research/SUMMARY.md`, "What we know now", the power bullet).
+- **What follows** (same bullet): fewer tests, each with its power shown on the card before any
+  result, since every test raises the bar for the next; long data, because on this scale a test
+  needs about 155 years to reach the required 70% power at a paper-sized effect, and only years
+  no earlier study used count; and the daily forward record, which nobody can have fitted but
+  which grows only a year per year (section 5).
 - A dead idea may be tested again only with a design that has real power, shown before any
-  result (`docs/DECISIONS.md`, 2026-12-09). The first two such re-tests (W125, W126) both failed, and so did the two new ideas
-  tested after them (W127 share turnover, W128 top income share).
+  result (`docs/DECISIONS.md`, 2026-12-09). The first two such re-tests (W125, W126) both failed,
+  and so did the two new ideas tested after them (W127 share turnover, W128 top income share).
+  Since the power scale was corrected, no gate has run: every new candidate, including two
+  re-tests on UK data back to the 1750s, stopped before any result was read, because the years
+  no earlier study had seen were too few (`research/xtsmom-uk-long-1.md`,
+  `research/short-rate-uk-long-1.md`, `research/longpanel-data-2.md`).
 
 **Why that is still useful:**
 
@@ -205,7 +222,7 @@ data that arrives after the freeze (`docs/forward-registry.md`; `docs/DECISIONS.
   (`research/cards/inputs-map-1.md`, rules; `research/SUMMARY.md`, "Data and rule changes of the
   run"; an example: `research/fed-text-1.md`).
 
-## 7. Glossary (30 terms)
+## 7. Glossary (31 terms)
 
 Each term in one or two sentences, with the file that defines it.
 
@@ -294,3 +311,8 @@ Each term in one or two sentences, with the file that defines it.
 30. **Post hoc.** A finding made after seeing the data, outside the card; reported as such and
     never a verdict, at most a hypothesis for a new card. `research/protocol.md` (opening lines),
     `research/wide-1.md` (the month-end bond pattern, "a hypothesis for a new card, not a result").
+31. **Power (pooled IR scale).** The chance a test detects an effect that is really there.
+    Since 2026-12-09 it is stated for the yearly Sharpe of the position the test implies, pooled
+    over its markets (the "pooled IR"; 0.30 is paper size, 0.15 realistic live), simulated on the
+    test's own design. `docs/DECISIONS.md` (2026-12-09, CoS ruling R1), `research/power-calib-1.md`,
+    `research/power-floor-1.md`.
