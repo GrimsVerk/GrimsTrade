@@ -15,7 +15,7 @@ replication **R48** fixed below. A second gate, W49 `bank-births`, has its own c
   `0152e943c727e3650db9a2904e5fdc7afa49faa149e9259b072c58d5ab2de713`. Seen: the header, the
   first and last month (1967-01, 2026-09), the row count (717) and the series page's
   "updated Nov 25, 2026" (the 2026-09 value was public at the end of month m+2). No value,
-  growth rate or dose was printed or computed. A probe of `ISRATIO` printed its header and
+  growth rate or dose was printed or computed. A probe of Census total business inventories-to-sales ratio (P8 copy) printed its header and
   first two rows (1992-01 and 1992-02: 1.56, 1.56); it is not used.
 - Ken French monthly and daily factors (cached 2026-11-12): read by other lanes many times,
   never against inventories.

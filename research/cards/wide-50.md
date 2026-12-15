@@ -12,7 +12,7 @@ computed**. What had been read by then:
   forecast file was downloaded and nothing was computed from it);
 - the documentation of the Philadelphia Fed's real-time capacity-utilisation files;
 - **dose-only facts** (no price, no return): P8 `G.17 CAPUTL.B50001.S` as fetched today, counted for how often
-  wide-49's hinge is active (below); coverage of P8 `G.17 CAPUTL.B00004.S`, `MCUMFN`, of P8 vintage `G.17 CAPUTL.B50001.S`
+  wide-49's hinge is active (below); coverage of P8 `G.17 CAPUTL.B00004.S`, G.17 manufacturing capacity utilisation, older SIC basis (P8 copy), of P8 vintage `G.17 CAPUTL.B50001.S`
   vintages and of the real-time workbook `cumMvMd.xlsx` (column labels, first and last observed
   month per vintage, missing-cell counts; no value printed).
 

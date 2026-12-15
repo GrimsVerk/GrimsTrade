@@ -2,8 +2,8 @@
 this script's first run).
 
 Does a country's market lag its peers over the twelve months after its households borrowed
-faster than theirs? Dose: three-year change of BIS household credit to GDP (P8
-`Q<ISO2>HAM770A`), as known at the end of decision quarter d (P8 vintages from 2016Q2;
+faster than theirs? Dose: three-year change of BIS household credit to GDP (P8 copy,
+`snaps.BIS_HH_CREDIT`), as known at the end of decision quarter d (P8 vintages from 2016Q2;
 before that the first vintage 2016-06-06 with L = d - 3), demeaned across markets by quarter.
 Outcome: the country's French USD market minus the other markets' mean, twelve months after d.
 
@@ -39,9 +39,11 @@ import gatenull2  # noqa: E402
 import gatepower as gp  # noqa: E402
 import p8resource2 as p8r2  # noqa: E402
 from snaps import (  # noqa: E402
+    BIS_HH_CREDIT,
     DATA_LONG4_FRENCH_PIN,
     FRENCH_PIN,
     p8_guard,
+    p8_series,
     p8path,  # noqa: E402
 )
 from wide25 import excess, mi, null_stats, parse_block, wsum, ym  # noqa: E402
@@ -347,7 +349,8 @@ def cache() -> Path:
 
 
 def sid(c: str) -> str:
-    return f"Q{c}HAM770A"
+    """P8's own id of market `c`'s series (file names of the P8 copies; private registry)."""
+    return p8_series(BIS_HH_CREDIT, c)
 
 
 def vintage_dates() -> list[str]:

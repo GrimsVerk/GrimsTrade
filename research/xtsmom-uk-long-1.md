@@ -1,4 +1,4 @@
-# xtsmom-uk-long-1 (step 1; STOPPED): the full-span guard passes, but the untouched 1755-1799 leg has power 0.06, so no gate runs: dose-only power 0.93 at pooled IR 0.30 on 1755-2017 against the earlier best 0.27; the unseen part has 0.88 (1755-1979) but only 0.06 before 1800
+# xtsmom-uk-long-1 (step 1; STOPPED): the full-span guard passes, but the untouched 1755-1799 leg has power 0.0555 (0.06 rounded), so no gate runs: dose-only power 0.93 at pooled IR 0.30 on 1755-2017 against the earlier best 0.27; the unseen part has 0.88 (1755-1979) but only 0.06 before 1800
 
 Lane `xtsmom-uk-long-1`, 2026-12-09 (UTC). Branch `xtsmom-uk-long-1` from `main` 4ddf76ab. **Step 1
 only:** card, dose properties, dose-only power. **No share or consol return was read against the
@@ -19,8 +19,8 @@ p < 0.10 / 150 = 0.000667, z 3.209. **This step adds no gate and changes no coun
 
 - **Stopped at step 1 (lead's decision, 2026-12-09).** The CoS rules that a gate runs only if the
   guard holds on the untouched leg alone, with "seen" decided generously: the 1800-2014 multi-asset
-  momentum sample counts as seen, so the untouched leg is 1755-1799, with power 0.06 at pooled IR
-  0.30. No outcome was read, no gate ran, W130 is released, counts are unchanged.
+  momentum sample counts as seen, so the untouched leg is 1755-1799, with power 0.0555 (0.06
+  rounded) at pooled IR 0.30. No outcome was read, no gate ran, W130 is released, counts are unchanged.
 - **The dose is usable.** UK shares and consols give one unbroken monthly design: 3,139 dose
   months (August 1755 to February 2017, outcomes to April 2017), two legs, 6,277 rows, no gap, no
   month on an interpolated source. The 12-month dose is persistent as expected (lag-1
@@ -34,7 +34,7 @@ p < 0.10 / 150 = 0.000667, z 3.209. **This step adds no gate and changes no coun
   2 x 0.268 = 0.536. Both hold.
 - **The unseen part.** 1755-1979 (before the paper's sample) has 0.88. If Geczy and Samonov's
   1800-2014 data count as having seen these years, only 1755-1799 is unseen, and 44 years have
-  **0.06**: on that reading, no part of a step-2 result could be called out of sample with power.
+  **0.0555** (0.06 rounded): on that reading, no part of a step-2 result could be called out of sample with power.
 - **One cell fails.** With a slow-moving noise part (20% of the outcome variance in an AR(1) with
   annual autocorrelation 0.5; power-calib-1's annual-panel stress cell), the 12-lag DK t
   over-rejects (0.60% of null draws past z, null critical value 4.02) and the direct-Sharpe reading
@@ -173,11 +173,11 @@ wide even with serially independent noise (size at z 0.05-0.10% against 0.067% n
 2. At least twice the earlier best: 2 x 0.268 = 0.536 <= 0.926: **holds**.
 3. The lead's go: **not given.** CoS rule (2026-12-09): a gate runs only if the guard is met on
    the untouched leg alone, with "seen" decided generously; Geczy and Samonov's 1800-2014 sample
-   counts as seen, so the untouched leg is 1755-1799, with power **0.06** at pooled IR 0.30 (needs
+   counts as seen, so the untouched leg is 1755-1799, with power **0.0555** (0.06 rounded) at pooled IR 0.30 (needs
    0.70). **Lead's decision: STOP at step 1; no replication run; W130 released.**
 
 Beside the guard, for the lead's decision (not part of the card's rule): the unseen-part power is
-0.88 on 1755-1979 and 0.06 on 1755-1799; the slow-noise cell's lower reading is 0.29.
+0.88 on 1755-1979 and 0.0555 (0.06 rounded) on 1755-1799; the slow-noise cell's lower reading is 0.29.
 
 ## Next
 

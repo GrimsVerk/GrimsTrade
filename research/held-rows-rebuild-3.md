@@ -21,8 +21,8 @@
   1e-10 bar. The card fixed the bar, so W48 stays held. The size of the differences says the P8
   copy joined the two BEA pieces the same way and rounded the rescaled SIC months (the shown
   splice at 1997-12 gives t +0.533, far off). Whether a rounding-level miss like this should count
-  as a reproduction is for the lead to rule (below); this lane does not move the bar after
-  seeing the number.
+  as a reproduction was put to the lead (below); this lane does not move the bar after seeing
+  the number. **Lead's ruling:** see section 4.
 - **Counts.** Mechanisms, gates and the bar do not change (no gate, no re-score). Only the
   gate-power aggregates change, by W96 coming back (section 3). SUMMARY and BAR are not edited.
 
@@ -122,11 +122,13 @@ P8-built and refused; the cured row is this lane's open-copy row. No re-test gua
   lead rules that a gap explained by input rounding below, say, 1e-8 on the dose counts as a
   reproduction, W48 is cured with the same steps as W96 (switch `wide31`'s loader, capture,
   draws, aggregates) in a short follow-up. Until then it stays held.
+  **Ruling.** Lead 4, 2026-12-15: W48 stays NOT cured. The cure bar (t gap < 1e-10) was fixed on the card before any number; the 1.28e-10 miss is at rounding level but loosening the bar after seeing the result would be post hoc. A future change to the cure bar must be made prospectively in DECISIONS and apply only to rebuilds carded after it.
 - **Summary lanes**: gate-power aggregates with W96 back in, as in section 3.
 
 ## Follow-ups
 
-- DEEPER (lead's call first): W48 cure steps if the lead accepts the rounding-level miss.
+- ~~DEEPER (lead's call first): W48 cure steps if the lead accepts the rounding-level miss.~~
+  Closed by the lead's ruling (section 4): W48 stays not cured.
 - WIDER (small): why W97's and W102's P8 copies differ from BEA's table of the same vintage
   (needs a flagged look at the P8 copies; it would not cure them). Rebuilt rows W97-rb and
   W102-rb on the BEA tables (held-rows-rebuild-1's method, outside every aggregate) are possible

@@ -8,7 +8,8 @@ index file was not opened. No gate ran; **W131 is released** (lead's decision af
 B; see "Amendment B result" below). Counts unchanged. Code
 `research/lib/shortrateuklong1.py` (tests `tests/test_shortrateuklong1.py`, 6, offline); numbers
 [`results/short-rate-uk-long-1-step1.md`](results/short-rate-uk-long-1-step1.md) / `.json`. One
-process, about 25 minutes of CPU. Source: ideas-hunt-9 rank 2 (#579).
+process; a re-run (review of #586, 2026-12-15) took about 4 minutes of CPU (the first run's
+"about 25 minutes" may have included other work). Source: ideas-hunt-9 rank 2 (#579).
 
 ## In plain words
 

@@ -314,8 +314,35 @@ def append_rows(rows: Sequence[str]) -> int:
     return len(new)
 
 
+def base_verdict(v: str) -> str:
+    """p1-bonds-1's verdict text without its "(not exposure only)" tail, so it compares with
+    p1-joint-null-1's ORDER (the full text never matched: p1-credit-verdict-fix-1, as #577's
+    p1railissuer1.base_verdict)."""
+    return v.split(" (", 1)[0]
+
+
 def final_verdict(card: str, joint: str) -> str:
-    return jn.weaker(card, joint) if card in jn.ORDER else card
+    c = base_verdict(card)
+    return jn.weaker(c, joint) if c in jn.ORDER else card
+
+
+def card_qualifiers(card: str, prim: yb.Result) -> str:
+    """The card's qualifier text, shown only for a verdict on the joint-null scale."""
+    return prim.qualifiers if base_verdict(card) in jn.ORDER else "-"
+
+
+FLAG_CHECKS = (
+    ("tsmom12m@p1-credit-price-only", "check 2"),
+    ("tsmom12m@p1-credit-yield-flag", "check 3"),
+    ("tsmom12m@p1-credit-lag1", "check 7"),
+)
+
+
+def fragility_flags(card: str, verdicts: dict[str, str]) -> list[str]:
+    """Checks 2, 3, 7 under which a card verdict of the top rung loses that rung."""
+    if base_verdict(card) != jn.ORDER[2]:
+        return []
+    return [lab for key, lab in FLAG_CHECKS if base_verdict(verdicts[key]) != jn.ORDER[2]]
 
 
 ANSWER = {
@@ -463,15 +490,7 @@ def run(log: bool, worlds: int, check_worlds: int, workers: int) -> None:
     joint_v = jn.bond_joint_verdict(pj)
     final = final_verdict(card_v, joint_v)
     wording = jn.bond_wording(pj, pjc, o.p_boot_cl)
-    flags = [
-        lab
-        for key, lab in (
-            ("tsmom12m@p1-credit-price-only", "check 2"),
-            ("tsmom12m@p1-credit-yield-flag", "check 3"),
-            ("tsmom12m@p1-credit-lag1", "check 7"),
-        )
-        if card_v == jn.ORDER[2] and results[key].verdict != jn.ORDER[2]
-    ]
+    flags = fragility_flags(card_v, {k: results[k].verdict for k, _ in FLAG_CHECKS})
 
     # sovereign overlap (description)
     sov = yb.setup()
@@ -491,7 +510,7 @@ def run(log: bool, worlds: int, check_worlds: int, workers: int) -> None:
     sh_h, tot_h, mdd_h = yb.book_stats(bv.hold)
     k1 = sum(e.ins_tb > 0 for e in ev_c.eps)
 
-    quals = prim.qualifiers if card_v in jn.ORDER else "-"
+    quals = card_qualifiers(card_v, prim)
     flag_txt = ", ".join(flags) or "none"
     text = list(HEADER)
     text += [
