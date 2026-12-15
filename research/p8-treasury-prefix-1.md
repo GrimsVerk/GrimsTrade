@@ -86,3 +86,16 @@ interpolated / 43 stale / 56 mildly averaged / 461 raw / 1 too short, stay: the 
 
 Scripts and runs under the lead's scratch folder, prefixed `p8-treasury-prefix-1-` (path check,
 smooth-screen row check, harness outputs of both trees); not committed.
+
+## 6. Correction note (2026-12-15, p8-treasury-prefix-2)
+
+- The card's "so no P8 read is left in that block" holds for the seven daily Treasury yields
+  only. `validate_bonds` still reads one P8 copy: publisher A's US ten-year government bond yield
+  (P12), for the check "publisher A US 10y average vs H.15 month-end". No open re-source of it is
+  on disk (bond-resource-1's hand download is pending), so it stays
+  (`research/p8-treasury-prefix-2.md` section 3). Besides it the block reads the held P0 ETF
+  closes.
+- The card expected "the branch asks for seven fewer restricted files". In the equivalence
+  harness restricted reads went from 233 to 226, but the number of distinct restricted files
+  stayed 101: `coverage()` read the whole P8 vintage folder, the seven Treasury copies included.
+  p8-treasury-prefix-2 removes that (coverage reads re-sourced series from their publishers).
