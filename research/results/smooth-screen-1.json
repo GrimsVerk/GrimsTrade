@@ -4438,7 +4438,7 @@
    "note": ""
   },
   {
-   "group": "P8 vintage",
+   "group": "Board H.15/H.10",
    "series": "H.15 RIFLGFCY10_N.B daily (level)",
    "freq": "D",
    "kind": "yield",
@@ -4477,7 +4477,7 @@
    "note": ""
   },
   {
-   "group": "P8 vintage",
+   "group": "Board H.15/H.10",
    "series": "H.10 RXI_N.B.JA daily (level)",
    "freq": "D",
    "kind": "price",
@@ -4516,7 +4516,7 @@
    "note": ""
   },
   {
-   "group": "P8 vintage",
+   "group": "Board H.15/H.10",
    "series": "H.10 RXI$US_N.B.UK daily (level)",
    "freq": "D",
    "kind": "price",

@@ -238,7 +238,9 @@ _P8_DERIVED = re.compile(
 #     blocked reproduces its true-fit t (research/p8-gap-3.md).
 #   - GP2_HELD: every row gate-power-custody holds (P8 on the row's own path; W63, W66, W78 are
 #     refused everywhere already as bond gates). W82 among them: its open copy does not reproduce
-#     its t (gate-power-cure-1).
+#     its t (gate-power-cure-1). W96 (held-rows-rebuild-3), W97 and W102 (held-rows-cure-4) were
+#     cured on open copies; their open-copy draws live in those lanes' own cache folders, and the
+#     P8-built gate-power-2 files stay refused.
 #   Their other caches (tally lanes, panel-power-1, ...) pass.
 GP2_UNTOUCHED_P8_RUN = ("W58", "W59", "W91", "W95", "W98", "W99", "W100", "W101", "W108")
 GP2_HELD = ("W48", "W51", "W73", "R73", "W82", "W83", "W90", "W96", "W97", "W102", "R99")
@@ -274,6 +276,8 @@ P8_READERS: dict[str, frozenset[str]] = {
     # only that lane's flagged reproduction (heldrebuild3.p8_design) reads the P8 copies
     "wide58": frozenset(("W96",)),
     "wide60": frozenset(("W99", "W100")),
+    # W102's investment and stock: since held-rows-cure-4 wide61 reads BEA's release-archive files
+    # for them, and only flagged reproductions (heldrebuild3.p8_design) read the P8 copies
     "wide61": frozenset(("W101", "W102")),
     # serve no gate: data-long-4 checks, a replication outside the gates, backtests, descriptive
     "long_macro_build": frozenset(),

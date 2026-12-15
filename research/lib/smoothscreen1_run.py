@@ -526,6 +526,9 @@ DAILY_RAW = {
     "H.10 RXI_N.B.JA": "price",
     "H.10 RXI$US_N.B.UK": "price",
 }
+# Their group label: the rows come from the Board's H.15 and H.10 files (p8-resource-1), equal to
+# the P8 vintage copies they were first read from (p8-treasury-prefix-2 relabels "P8 vintage").
+DAILY_RAW_GROUP = "Board H.15/H.10"
 
 
 def load_long_x(root: Path) -> list[Item]:
@@ -570,7 +573,7 @@ def load_long_x(root: Path) -> list[Item]:
         s = lb.p8v(sid)
         out.append(
             Item(
-                "P8 vintage",
+                DAILY_RAW_GROUP,
                 f"{sid} daily (level)",
                 "D",
                 kind,
