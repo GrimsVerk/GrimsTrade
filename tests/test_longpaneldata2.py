@@ -66,3 +66,29 @@ def test_synthetic_dose_follows_the_mask() -> None:
     assert np.isnan(x[:10, 0]).all()
     assert np.isfinite(x[mask]).all()
     assert np.array_equal(x, lp.synthetic_dose(mask, rho=0.5, cg=0.3, seed=1), equal_nan=True)
+
+
+def test_implied_sharpe_equal_weight_per_period() -> None:
+    # two periods, two markets, one draw: P_t = sum x y / sum |x|
+    zz = np.array([[[1.0], [-1.0]], [[2.0], [0.0]]])
+    y = np.array([[[1.0], [-1.0]], [[0.5], [3.0]]])
+    p = np.array([1.0, 0.5])
+    want = p.mean() / p.std(ddof=1) * np.sqrt(12)
+    assert lp.implied_sharpe(zz, y, 12)[0] == pytest.approx(want)
+
+
+def test_power_at_and_lower() -> None:
+    assert lp.power_at([0.0, 0.5, 1.0], [0.0, 0.2, 0.4], 0.30) == pytest.approx(0.75)
+    assert np.isnan(lp.power_at([0.0, 0.5], [0.0, 0.2], 0.30))
+    assert lp.lower(0.7, 0.6) == 0.6 and lp.lower(float("nan"), 0.6) == 0.6
+
+
+def test_both_scales_agree_on_an_even_panel() -> None:
+    mask = np.ones((60, 8), dtype=bool)
+    dose = lp.synthetic_dose(mask, rho=0.0, cg=0.3, seed=3)
+    r = lp.both_scales(dose, 1, 2, 3.3, draws=200, batch=100, grid=(0.0, 0.2, 0.4, 0.6))
+    assert r["crit"] == pytest.approx(3.3)
+    assert r["ir_mean_t"][0] == 0.0 and r["ir_direct"][0] == 0.0
+    # balanced panel, iid noise: the two pooled readings are close
+    assert r["ir_direct"][-1] == pytest.approx(r["ir_mean_t"][-1], rel=0.25)
+    assert r["0.3"]["lower"] <= r["0.3"]["mean_t"]

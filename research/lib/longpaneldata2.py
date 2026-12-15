@@ -22,6 +22,7 @@ names checked, no path outside the target) into NEW empty folders under
     uv run python -I research/lib/p8audit.py research/lib/longpaneldata2.py readme <date>
     uv run python -I research/lib/p8audit.py research/lib/longpaneldata2.py structure <date>
     uv run python -I research/lib/p8audit.py research/lib/longpaneldata2.py power <date>
+    uv run python -I research/lib/p8audit.py research/lib/longpaneldata2.py direct <date>
 """
 
 from __future__ import annotations
@@ -378,19 +379,12 @@ def years_for(power: float, ir: float = 0.30, z: float = Z) -> float:
 
 
 def load_powercalib1() -> Any:
-    """`research/lib/powercalib1.py` (PR #575). Until #575 is on main the module is loaded from the
-    path in LONGPANEL2_POWERCALIB (a copy of the branch's blob f6abdcf5)."""
-    import importlib.util
-    import os
+    """`research/lib/powercalib1.py` as merged on main (#575; the same bytes as the branch blob
+    f6abdcf5 the first run loaded from a copy)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import powercalib1
 
-    here = Path(__file__).resolve().parent / "powercalib1.py"
-    path = here if here.exists() else Path(os.environ["LONGPANEL2_POWERCALIB"])
-    spec = importlib.util.spec_from_file_location("powercalib1", path)
-    assert spec is not None and spec.loader is not None
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["powercalib1"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+    return powercalib1
 
 
 def synthetic_dose(mask: Any, rho: float, cg: float, seed: int) -> Any:
@@ -559,12 +553,115 @@ def power(date: str, names: Sequence[str] = (), draws: int = 1000, null_annual: 
     return res
 
 
+# ------------------------------------------------------------------ R1 note: mean-t and direct-Sharpe readings (lead 4)
+
+DIRECT_GRID = tuple(round(0.02 * i, 2) for i in range(23))  # per-market IR plants 0 .. 0.44
+TARGETS = (0.15, 0.30)
+
+
+def implied_sharpe(zz: Any, y: Any, ppy: int) -> Any:
+    """Annual Sharpe per draw of the portfolio the pooled statistic implies, equal weight per
+    period (R1 note, as power-scale-recompute-1 defines it): P_t = sum_m x~ y / sum_m |x~|, x~ the
+    dose after the design's effects. zz, y (T, M, S), zero off the mask. Periods with no dose
+    weight are skipped."""
+    import numpy as np
+
+    den = np.abs(zz).sum(axis=1)  # (T, S)
+    num = (zz * y).sum(axis=1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        p = np.where(den > 0, num / np.where(den > 0, den, 1.0), np.nan)
+        return np.nanmean(p, axis=0) / np.nanstd(p, axis=0, ddof=1) * math.sqrt(ppy)
+
+
+def power_at(rates: Sequence[float], irs: Sequence[float], target: float) -> float:
+    """Power at a pooled IR, linear along the plant grid; NaN if the grid does not reach it."""
+    import numpy as np
+
+    ir = np.maximum.accumulate(np.asarray(irs, dtype=float))  # a flat stretch never goes back
+    if not ir[0] <= target <= ir[-1]:
+        return math.nan
+    return float(np.interp(target, ir, np.asarray(rates, dtype=float)))
+
+
+def lower(a: float, b: float) -> float:
+    got = [x for x in (a, b) if math.isfinite(x)]
+    return min(got) if got else math.nan
+
+
+def both_scales(dose: Any, ppy: int, lags: int, crit: float, draws: int = 1000, seed: int = 4243,
+                batch: int = 50, grid: Sequence[float] = DIRECT_GRID) -> dict[str, Any]:  # fmt: skip
+    """Simulated power at pooled per-year IR 0.15 and 0.30 on both R1 readings, on the same draws:
+    (1) mean t shift / sqrt(years) (tally-4's yardstick, design_power's scale) and (2) the direct
+    annual Sharpe of the implied portfolio, Sharpe(r) - Sharpe(0) paired by draw. The guard reads
+    the LOWER power. Rejection: DK t >= crit (the larger of the bar and the design's own simulated
+    null value). powercalib1's own noise, plant and DK t: synthetic only, no outcome enters."""
+    import numpy as np
+
+    pc = load_powercalib1()
+    x = np.asarray(dose, dtype=float)
+    mask = np.isfinite(x)
+    tt, mm = x.shape
+    rng = np.random.default_rng([seed, tt, mm])
+    cell = pc.Cell("helper", 0.40, 0.0)
+    sig = pc.noise_sd(pc.synth_noise(rng, tt, mm, 100, cell, ppy), mask, "market")
+    zz = pc.within(np.where(mask, x, 0.0)[:, :, None], mask, "market")
+    d0 = zz / np.sqrt((zz * zz).sum() / mask.sum())  # entering dose at unit SD
+    betas = [ir / math.sqrt(ppy) * sig for ir in grid]
+    ts, ss = [], []
+    for start in range(0, draws, batch):
+        s = min(batch, draws - start)
+        e = np.where(mask[:, :, None], pc.synth_noise(rng, tt, mm, s, cell, ppy), 0.0)
+        ee = pc.within(e, mask, "market")
+        tb, sb = np.empty((len(betas), s)), np.empty((len(betas), s))
+        for i, beta in enumerate(betas):
+            tb[i] = pc.dk_bt(zz, beta * d0 + ee, lags)[1]
+            sb[i] = implied_sharpe(zz, beta * d0 + e, ppy)
+        ts.append(tb)
+        ss.append(sb)
+    t, sh = np.concatenate(ts, axis=1), np.concatenate(ss, axis=1)
+    years = tt / ppy
+    ir_t = ((t - t[0]).mean(axis=1) / math.sqrt(years)).tolist()
+    ir_d = np.nanmean(sh - sh[0], axis=1).tolist()
+    c = max(Z, crit)
+    rates = (np.nan_to_num(t, nan=-np.inf) >= c).mean(axis=1).tolist()
+    out: dict[str, Any] = {"crit": c, "draws": draws, "years": years, "grid": list(grid),
+                           "ir_mean_t": ir_t, "ir_direct": ir_d, "rates": rates, "size": rates[0]}  # fmt: skip
+    for v in TARGETS:
+        a, b = power_at(rates, ir_t, v), power_at(rates, ir_d, v)
+        out[str(v)] = {"mean_t": a, "direct": b, "lower": lower(a, b)}
+    return out
+
+
+def direct(date: str, names: Sequence[str] = ()) -> list[dict[str, Any]]:
+    """both_scales on every design's real coverage mask and the same assumed synthetic dose as
+    `power`; the critical value is the design's own null value recorded by `power` (100,000 annual
+    / 20,000 monthly null draws, the same powercalib1 bytes)."""
+    rec = {r["design"]: r for r in json.loads((RESULTS / f"{LANE}.json").read_text())["power"]}
+    res = []
+    for name, (mask, ppy, lags, note) in masks(date).items():
+        if names and name not in names:
+            continue
+        rho, cg = DOSES[name]
+        dose = synthetic_dose(mask, rho, cg, seed=4242)
+        r = {"design": name, "note": note, "ppy": ppy, "markets": int(mask.shape[1]),
+             "rows": int(mask.sum()), "null_crit": rec[name]["null_crit"],
+             **both_scales(dose, ppy, lags, rec[name]["null_crit"], batch=50 if ppy == 12 else 250)}  # fmt: skip
+        print(json.dumps({k: r[k] for k in ("design", "years", "crit", "0.15", "0.3")}), flush=True)
+        res.append(r)
+    return res
+
+
 if __name__ == "__main__":  # pragma: no cover - CLI
     cmd, date = sys.argv[1], sys.argv[2]
     if cmd == "power":
         res_p = power(date, sys.argv[3:])
         (lane_dir(date) / ("power-" + "-".join(sys.argv[3:] or ["all"]) + ".json")).write_text(
             json.dumps(res_p, indent=1)
+        )
+    elif cmd == "direct":
+        res_d = direct(date, sys.argv[3:])
+        (lane_dir(date) / ("direct-" + "-".join(sys.argv[3:] or ["all"]) + ".json")).write_text(
+            json.dumps(res_d, indent=1)
         )
     elif cmd == "structure":
         res = structure(date)
