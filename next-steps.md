@@ -3793,6 +3793,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - LEAD / CoS: the R1 reading question (direct-Sharpe annualisation in a slow-noise cell for persistent monthly designs) is listed under Still open; the brief's "lag-1 autocorrelation above about 0.7" was written as the measured 0.83-0.94, since no record measures a threshold.
   - Review fixes (review-610): #586 described by its untouched leg (111.5 years, under 70% in every cell, too few unseen years) with its 40.4% marked as full span; headline tied to the longest untouched legs found (about 200 years, #596); the R1 question "an open question, put to the Chief of Staff (2026-12-15)"; glossary 32 limited to the direct-Sharpe reading; #538's heads; origin/main merged, #609 folded (verdict line, INDEX row: 443, tool 86), Still open updated (#608 ready, #609 merged).
 - IN PROGRESS 2026-12-15 held-rows-cure-4: cure check of held rows W97 and W102 on three BEA release-archive files at million precision (card first, bar t gap < 1e-10); branch held-rows-cure-4
+- DONE 2026-12-15 held-rows-cure-4 (PR #613; record `research/held-rows-cure-4.md`, card first; post hoc, no gate, counts unchanged): cure check of W97 and W102 on the CoS's three BEA release-archive files (to the million; NIPA 2026-11-25 sections 2 and 3, Fixed Assets 2025-09-26 section 7). **W97 cured** (944 rows, t gap 0.0) and **W102 cured** (832 rows, t gap 0.0); both power rows re-drawn on the open copies equal the recorded rows; `wide59` / `wide61` read the archive files for these inputs. Gate-power aggregates with W96, W97, W102 in: gate-power-2 68 rows, median at r 1% 47.55%; all kept rows 87, 42.3%. No P8 copy read.
+  - Summary lanes: the aggregates above (record section 3).
+  - WIDER (small): R1-scale columns with W97 and W102 in (power-floor-1's c_syn for the two open-copy designs; gate-power-4's per-row aggregate).
 
 ## Lane queue (each from `main`)
 
