@@ -171,3 +171,11 @@ for the revised current release.
 5. No CoS browser item is needed for step 1 (no Tier 1 or Tier 2 host met). Host ruling for the
    private registry: the WGI's own domain (named in the private ideas-hunt-7 file) is a redirect to
    `www.worldbank.org`, robots open, aggregate estimates CC BY 4.0: it may be moved to "open".
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; post hoc)
+
+The guard figures above are on the **per-row** scale (analytic, N_eff in unit-years). On the
+**pooled per-period scale** of CoS ruling R1 (`docs/DECISIONS.md`, #575) power is about
+Phi(0.30 x sqrt(years) - 3.209): with two as-known return years it is nil, and even the
+revised current release over about three decades of years would sit near 0.05. The guard
+fails on both scales; **the stop stands**, no count changes.

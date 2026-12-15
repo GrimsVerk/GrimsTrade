@@ -856,6 +856,29 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   kept; exact, tested on a scratch repo and on the real checkout). One reading 10.8 s -> 5.3 s CPU; passed counts equal
   (+1 new test). Register bound not done (not provably equal). Follow-up DEEPER: the same rules inside `ledger`
   (runner change: review + dry run) would halve each of the daily run's nine readings.
+- DONE 2026-12-09 ideas-hunt-9 (PR #579; records only, counts unchanged): on the pooled-IR guard (CoS R1, #575) t is about IR x sqrt(years)
+  whatever the frequency, so daily, weekly and event designs gain nothing from more periods; a design needs about 155 years (171 at a null
+  critical value of 3.40). Only the open UK monthly series (BoE millennium, 1709-2017, on disk) clear it with margin; four re-tests of dead
+  mechanisms (guard floor 0.70 binds): xtsmom-uk-long 0.95 (unseen span unverified), short-rate-uk-long 0.90 (under fed-hiking,
+  lead's ruling; unseen part 0.60), credit-spread-uk-long 0.72 (fails at c 3.40), consol-slope-long 0.80 (F2). Record
+  `research/ideas-hunt-9.md`. Follow-ups: step-1 lane for xtsmom-uk-long (F1 accepted; read Geczy and Samonov for the unseen span, then
+  dose-only power with #575's helper); step-1 for short-rate-uk-long (splice months and the usury cap of the short rate).
+- DONE power-scale-recompute-1 (PR #578; post hoc, counts unchanged): gate-power-2 / -3 / custody IR columns were
+  already on the pooled per-period scale (code: mean t shift / sqrt(years of DK periods)); dated notes in the three
+  records. 67 kept rows rebuilt (20,000 shared-phase draws each, all reproduce): at pooled IR 0.30 median power 36.5%
+  (old kill-only rule) -> 15.9% at the bar 3.209 -> 5.0% against each design's own real-null critical value
+  (median 3.99, above the bar in 60 of 67); IR 0.15: 20.2 / 5.2 / 1.2%. On the lower of the mean-t and direct-Sharpe
+  readings (lead's note under R1, now in DECISIONS): 12.8% / 2.6% at IR 0.30, 4.1% / 0.7% at 0.15. Re-read notes (pooled analytic at IR 0.30):
+  W125 0.558, W126 0.058, W128 0.469, carbon-xc-1 0.036 (0.088 simulated); trilemma, top-share, turnover and
+  country-risk stops hold. SUMMARY power bullet: result plus the short-panel DK t sentence (R1 (d)).
+  Lead's rulings at review: W125 / W126 re-read notes only (no re-statement), CX1 does NOT run (pooled bar not
+  met), the 10 code-gate-refused rows stay out until a held-rows rebuild gives an open dose. Follow-ups: finer r grid for W41 / W40 / W18; R1's synthetic floor
+  (`powercalib1.design_power`, on main) beside c_own. The R1 note (per-year Sharpe, uneven designs) is CoS-confirmed (message labelled 23:20 UTC).
+- DONE review-nits-1 (PR #581; housekeeping, counts unchanged): cyclefxmodern1 sha256-checks both BIS files
+  (result byte-identical); dated notes in bis-vintage-1 (six files in the 2026-12-09 snapshot, seven in FLOWS) and
+  cycle-fx-modern-1 ('this dose', not 'any design'); wide-49's credit folder is `credit_dir()` and raises without the
+  private registry; the private-name guard (`tests/test_no_downloaded_data.py`) now FAILS without the registry
+  outside CI (skips only when `CI` is set). Dropped: combinexc1's thread variables (fixed by its own lane, #566).
 - DONE 2026-12-09 longpanel-data-2 (PR #584; record `research/longpanel-data-2.md`; no card, no outcome statistic): structure, coverage and pooled-IR power of the three long panels ruled open (ids P20-P22 retired, sources named). Power at pooled IR 0.30, own null crit: four-century commodities 1674-2005 0.98, before 1877 0.77; 1850-2025 commodities 0.65; sovereign bonds 1822-1980 0.68, outside P1's source years 0.33 (no prices after 1980). Proposals: (1) commodity trend on the four-century panel 1675-1876 (one-year skip dose), card only after the lead's go and three checks (paper's data appendix on early-year construction, averages or year-end, count ruling); (2) five-year reversal, 0.78, likely fails the re-test guard under bsv-bar-1. Sovereign: cross-check cells only.
   - DEEPER: read the four-century paper's data appendix (CoS browser item if the journal page needs it). WIDER: an open monthly commodity source before 1877.
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
@@ -941,6 +964,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER: the same robust filter on p1-bonds-1's sovereign pool and p1-credit-bonds-1's corporate pool (card first).
   - DEEPER: a skip-a-month signal on the robust index (#415 check 7 form) to remove carry-over by design.
   - Own-vol on P1: not recommended (too smooth for a sigma-sized rule, low power); left unspent.
+- DONE restricted-audit-2 (PR #558; `research/restricted-audit-2.md`): the open-audit hook `research/lib/p8audit.py`
+  now also refuses held P0 paths (unless `GRIMSTRADE_P0_REPRODUCE` names one of the 116 gates and replications run before
+  the ruling, `snaps.P0_RECORDS`, or a held-version lane), runner-written P0 copies (only a replay of that run,
+  `P0_RUNNER_RECORDS`), P10 (`GRIMSTRADE_P10_REPRODUCE`, `P10_RECORDS`; CoS ruling 2026-12-09 23:20 UTC), and P2 rows,
+  the private ledger, the desktop hourly store, the P2-built table, copies of unknown writer and key files (no flag).
+  Classified by writer (CoS 23:25 UTC); coin bars stay open. Full suite, real cache root, flags unset: 0 refusals.
+  - Open: two data-exit-1 dry-run copies are P2 until their writer is established (private custody note
+    `restricted-audit-2-unknown-writers.md`). Lane-common wording: record, last section.
 - [folded: summary-33] DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
   `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest; robots and terms re-read and saved each run; idempotent);
@@ -3606,6 +3637,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CLOSED. Lead 2026-12-09: no-go on the G.19 archive fetch; W51 stays held with no open route (the Board publishes no vintage file; a chained dose would miss unprinted back revisions).
   - W73 / R73: only publisher A's revisions database is left (fetch-list item 5, owner by hand).
 
+- DONE 2026-12-09 p1-default-split-1 (PR #582; record `research/p1-default-split-1.md`; step A only, no card, no return read): P1's cleaned bond file carries no dated default or arrears notes (no note or payment column; keyword hits only in loan names, which date settlements, not defaults; the printed-yield flag is missing on the whole pool through 1869-1879, where the 1875-77 cluster sits). Lane stopped as the brief says. Counts unchanged.
+  - CoS browser item: P1's original section file for government loans (same host and way as the three section files of 2026-12-07; page in the lead's hand-back). The cached railway, bank and miscellaneous sections carry a source-note column and month-dated last-payment fields: if the government section does too, it gives a hindsight-free arrears clock.
+  - DEEPER (after the file lands): step A again on it (columns, fill, payment-date shape, match to the cleaned loans), then a split card on #399's plain index; at most one of the two groups can reach #399's 8-cluster line (13 clusters in all).
+- DONE 2026-12-09 p8-gap-3 (record `research/p8-gap-3.md`; custody fix, no card by the brief, method pushed before the audit): h8cell1's P8 vintage read is guarded (W100; replay refused unflagged, byte-identical with the flag); h8-cell-1's post-rule P8 reads: comparisons allowed; its re-run of cells 2 and 2c on P8 a minor slip, no new value (CoS ruling 23:36 UTC; slip sentence in the record, no private note). W59 untouched (rebuilt alone reproduces with no P8 open), joins GP2_UNTOUCHED_P8_RUN (draws refused), aggregates unchanged. Run-time audit of the 62 kept power rows no audit had covered: none touched P8. W33 untouched; parkedgates1 labels-3 key mismatch fixed.
+  - Done here: the three hook-replay-1 corrections are a dated note in `research/hook-replay-1.md` (#572 merged meanwhile).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
@@ -4132,3 +4169,34 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    cached copy. publisher D's data host's robots.txt disallows every agent (not only in the cloud): publisher D
    files stay manual downloads (queue 1, 3(c); since 2026-12-07 fetched by the CoS browser agent);
    BLS keeps queue 4's contact-e-mail caveat (resolved 2026-12-07: the project contact, queue 4).
+
+## Hand-over lead 3 (usage run 2026-12-07..10 ended 2026-12-10 09:00 UTC)
+- No daily run on 2026-12-10 before 09:00 UTC (last: 2026-12-09 06:55 UTC, success). None was dispatched by hand.
+- Runner slots: none was used in this run. Order, one change per slot, each after a finished daily run with none queued:
+  (1) #538 register-redact-3 held step (plan in the CoS's notes); (2) #522 log-guard-1; (3) #552 visible-speed-1
+  (re-run its two-state replay on the latest run first). OWNER of all three slots: the next GrimsTrade lead the CoS
+  starts. Until then nobody merges a runner PR.
+- Open PRs:
+  - #583 bea-fetch-1: its review was cut off; review again.
+  - #584 longpanel-data-2: review cut off. Known fix: import the merged powercalib1 instead of the scratch blob.
+    Lead's ruling: proposal 1 (commodity trend 1675-1876) counts as a re-test of time-series momentum and is parked,
+    because its untouched leg is only 1675-1799. Proposal 2 is parked too. The sovereign panel is for cross-check
+    cells only.
+  - #585 xtsmom-uk-long-1: STOPPED at step 1 (untouched leg 1755-1799 has power 0.06; W130 released). Text only.
+    Its review was cut off.
+  - #586 short-rate-uk-long-1: STOPPED at step 1. Full-span power is 40.4%; the untouched leg alone is 14.3%;
+    both are short of 70%. W131 is released. Its own next-steps entry predates the 14.3% figure.
+  - #587 boe-workbook-sweep-1 (draft, unfinished): take "OGL v3" off the BoE millennium workbook in older records
+    (correct line: free to download; website terms allow personal or internal non-commercial use; no series
+    public) and count any public series.
+  - #577 p1-railway-issuer-1 and #570 gate-power-4: drafts, unfinished.
+  - #477: owner item.
+- Follow-ups:
+  - Origin-table fix for intraday-desktop/ (CoS 2026-12-10). The collector's coin rows are open. The first-run seed
+    of ETF hours is P0-origin. Files written with the private feed's key are P2.
+  - held-rows-rebuild-3 on the BEA tables: W96, W97 and W102 (today's vintage, open). W48 also needs a splice rule
+    on its card.
+  - Read the terms of the BEA histdatacore archive. It is the only route to as-known doses.
+  - Run #456's joint-draw null on the stale-filtered P1 index (DEEPER).
+  - Add parse_once to ledger (a runner change, so it needs a slot).
+  - P1 government-loan section file: a CoS browser item, after Christmas.

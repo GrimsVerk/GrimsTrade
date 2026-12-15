@@ -311,3 +311,12 @@ the card outline states the assumed N_eff. Rulings:
   filters (quality and the paper's panel) and say so; a gain over JST alone is not given. Adding
   the fiscal series of the JKP markets outside JST (28 have one; CAN, NZL, IND, KOR long) is the
   place where extra rows can come from.
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; post hoc)
+
+The figures above (0.47 at IR 0.30, and W128's later 0.826 against the lead's 0.60 rule,
+`top-share-xc-2.md`) are on the **per-row** scale. On the **pooled per-period scale** of CoS ruling
+R1 (`docs/DECISIONS.md`, #575): P = Phi(0.30 x sqrt(109 years) - 3.209) = **0.469** for W128's
+design, below both 0.60 and 0.70. The re-test guard under W38 failed on both scales; W128 ran as a
+new mechanism under the per-row rule of its day. **Results stand and count as counted** (W128,
++1 mechanism, +1 gate, failed).

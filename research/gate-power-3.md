@@ -160,3 +160,29 @@ surrogates; rule (d) was not run for the own-statistic rows.
   early own-statistic gates (most need a dose definition first: several records give no t or side).
 - DEEPER (lead's call): the re-test guard cites analytic power; for R106 the simulated upper bound
   at IR 0.30 is 0.71 against the analytic 0.89. A guard could state both, or fix one method.
+
+## Scale note (power-scale-recompute-1, 2026-12-09)
+
+**Which IR scale the IR columns here are on, read from the code: the pooled per-period scale,
+not per row.** `research/lib/gatepower2.py`: `ir_at` divides the mean planted shift of the gate's
+DK t (predicted side, paired within draws) by `sqrt(years)`, and `years_of` is the calendar years
+spanned by the gate's DK periods; the number of markets or rows never enters. gate-power-3
+(`gatepower3.report`, `ir_power`) and the custody recompute (`gpcustody_recompute.ir_of`) reuse
+these two functions unchanged. This is tally-4's yardstick: the annual IR of the gate's pooled
+position as its DK t sees it (mean t = IR x sqrt(years)), the scale of the 0.15 / 0.30 anchors
+and of the CoS ruling R1 of 2026-12-09 (`docs/DECISIONS.md`, power-calib-1, #575). So these
+columns do **not** overstate power on the pooled scale the way a per-row reading would. One
+caveat from #575's review: on 22-24 periods the DK-t yardstick runs about 15% above the true
+Sharpe of the pooled position, so on short panels an IR read here is a slightly high reading of
+the true pooled Sharpe (power at a true pooled IR is a little lower than the column says).
+The per-row (market-year) scale belongs to the cards' analytic guard formula. What the
+columns give is the gate's kill-only rule (|t| >= 2 with the rank, an upper
+bound), not power at the bar. Power at pooled IR 0.15 / 0.30 at the bar (3.209) and against
+each design's own null critical value from 20,000 real shared-phase surrogates (R1 (b)'s
+real-null value; R1's synthetic value is a floor under it, not computed there), for the kept rows:
+`research/power-scale-recompute-1.md`. On the direct per-year Sharpe of the implied portfolio (the lead's clarification of R1, a
+dated note under R1 in `docs/DECISIONS.md`) the mean-t yardstick reads far high for sparse event
+and single-series rows (IR at r 1%: W40 8.09 against 0.49, W18 8.99 against 1.46, W118 0.60
+against 0.10; the weekly W84, W85, W87) and low for the survey panels (W114, R114, W117, R117);
+median power at the bar at pooled IR 0.30 falls from 15.9% to 12.8% on the lower of the two
+readings (`research/power-scale-recompute-1.md`, section 2b). Nothing here is re-scored; counts unchanged.

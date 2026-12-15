@@ -175,3 +175,10 @@ All runs under `research/lib/p8audit.py` (exit 0, nothing refused).
   section 4, `verify` "2026-12-09 ok". `compare` gives the same counts as section 5 (0 values
   differing in all four files). Snapshots on disk: one (2026-12-09). The next new folder is the
   first run on a later UTC date, near 2027-01-12.
+- **2026-12-09 (review-nits-1): six then, seven now.** Section 1's "six bulk files" is right for
+  the 2026-12-09 snapshot, which holds six. Since cycle-fx-modern-1 added `WS_XRU` (US-dollar
+  exchange rates) to `FLOWS` the tool fetches seven, so the next new folder holds seven (about
+  10 MB more); the 2026-12-09 folder stays as it is and has no `WS_XRU` (`file_for(..., "WS_XRU")`
+  on it raises). Section 8's WIDER item for `WS_XRU` is done; `WS_GLI` is still open. The
+  docstring of `research/lib/bisvintage.py` now says so. Re-checked under `p8audit.py` (exit 0):
+  `verify` "2026-12-09 ok" and `compare 2026-12-09` gives section 5's counts unchanged.
