@@ -37,7 +37,6 @@ from snaps import (  # noqa: E402
     PUBB_WHEAT,
     YAHOO_1D_PIN,
     p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
-    p8_key,
     p8_label,
     p8path,
 )
@@ -357,7 +356,9 @@ def validate_bonds() -> dict[str, Any]:
     gs = lx.bond_returns(lx.consecutive(p8v("H.15 RIFLGFCY10_N.M")), 10.0, monthly=True)
     out["H.15 RIFLGFCY10_N.M average vs H.15 RIFLGFCY10_N.B month-end"] = pair(gs, ex, 12)
     # publisher A US long rate (the input type of the foreign bonds) against H.15 RIFLGFCY10_N.B
-    # month-end
+    # month-end. This block's one remaining P8 read: publisher A's open copy (bond-resource-1's
+    # hand download) is not on disk and `bondres1.SWITCHED` is empty, so `p8v` still serves the
+    # retired copy (research/p8-treasury-prefix-2.md).
     oe = lx.bond_returns(lx.consecutive(p8v(p8_label(PUBA_LONG, "US"))), 10.0, monthly=True)
     out["publisher A US 10y average vs H.15 RIFLGFCY10_N.B month-end"] = pair(oe, ex, 12)
     out["damodaran"] = damodaran_check(ex)
@@ -511,17 +512,32 @@ def correlations(p: Sequence[Entry], since: date = date(1977, 3, 1)) -> dict[str
     }
 
 
+# The series held in the P8 vintage folder (2025-11-10), by public key: long_x_fetch's plan less
+# publisher B's discount and bill rates for the four markets with no copy (CH, NZ, SE, NO: 404
+# at fetch time). p8-treasury-prefix-2: listed here, so `coverage()` no longer lists that folder.
+PUBB_HELD = ("JP", "GB", "CA", "DE", "AU", "US")
+COVERAGE_SERIES = (
+    *fx.RATES_US,
+    *fx.FX,
+    *fx.PUB_A,
+    *fx.COMMOD,
+    *(p8_label(k, c) for k in (PUBB_DISCOUNT, PUBB_TBILL) for c in PUBB_HELD),
+    *fx.PUB_B_PCPS,
+)
+
+
 def coverage() -> list[dict[str, Any]]:
+    """First day, last day and observation count of each series of the P8 vintage folder, cut at
+    2025-10-31, in the folder's file order (resolved through the registry; no file opened). Since
+    p8-treasury-prefix-2 every series with an open re-source (`p8sub.COPY_LAST`, cut at the copy's
+    last day, or `bondres1.SWITCHED`) is read from its publisher through `p8v`; only the others
+    read the retired copy, under `p8_guard` (research/p8-treasury-prefix-2.md)."""
     rows = []
-    for p in sorted(
-        p8_guard(root() / p8path(f"data-long-3/<P8V>/{fx.VINTAGE}"), reader="long_x_build").glob(
-            "*.csv"
-        )
-    ):
-        s = lx.parse_p8v(p.read_text())
+    for sid in sorted(COVERAGE_SERIES, key=lambda k: p8path(f"{k}.csv")):
+        s = p8v(sid)
         rows.append(
             {
-                "id": p8_key(p.stem),
+                "id": sid,
                 "first": s[0][0].isoformat(),
                 "last": s[-1][0].isoformat(),
                 "obs": len(s),
@@ -633,7 +649,8 @@ def render(res: dict[str, Any]) -> str:
         L.append(f"| {cc} | " + "; ".join(f"{i}: {a[:7]}..{b[:7]}" for i, a, b in used) + " |")
     L += [
         "",
-        "## Coverage of the cached P8 vintage files (vintage 2025-11-10, cut at 2025-10-31)",
+        "## Coverage of the P8 vintage series (vintage 2025-11-10, cut at 2025-10-31; re-sourced "
+        "series read from their publishers)",
         "",
         "| Series | First | Last | Observations |",
         "|---|---|---|---:|",
