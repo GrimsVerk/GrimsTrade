@@ -4408,10 +4408,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
      at opening; if not, follow the forward-only rule. Needs a dry run plus a fresh and an inverting review.
 - W32 short-hold re-test, design B1 (#616, `drought-uk-short-1`):
   - Step 1 passed: lowest 80.3-81.7% over 4 seeds; 80.0% on the seed-stable 50,000-draw probe (review-616).
-  - The card review found seven open choices (a-g). The lane is closing them with a card amendment (dose only,
-    before step 2).
-  - NEXT LEAD: a fresh review of the amendment, then step 2. Booking: +1 gate in N when step 2 runs, whatever it
-    finds.
+  - The card review found seven open choices (a-g). Amendment A (750c5f6f, dose only, pushed before the
+    binding probe re-run) closes them; its delta review found no fork left. The binding 50,000-draw guard is
+    80.0%. Merged as #616.
+  - NEXT LEAD: step 2 may run as carded (critical value = the largest of z on the day, 3.311 and the
+    real-null bootstrap value). Merge this hand-over (#617) first, because the card cites the DECISIONS booking
+    rule. Booking: +1 gate in N when step 2 runs, whatever it finds.
+  - Optional wording nit for the step-2 lane: amendment (b)'s "Critical value = ..." means the real-null term
+    only, not a replacement of c.
   - W41 A1: border (73.5% lowest over 3 seeds). Card it only if step 1 clears on the seed-stable probe.
   - B2 and B3 are never carded.
 - Q3 (R1 reading under persistent doses), for the CoS ruling.
@@ -4432,8 +4436,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `gate-size-persist-1` checks which past gates and passes are affected (see its record and PR). Until the CoS
   rules, nothing changes. Lead's proposal for future gates with dose acf1 >= 0.5: the critical value must come
   from a null that contains a slow cell, or from a real null that keeps the outcome's persistence.
-- Open PRs other than the runner queue: #616 (above); #617 (this hand-over); summary-36 and gate-size-persist-1
-  if they are not merged by the stop; #477 (owner's).
+- Open PRs other than the runner queue: #617 (this hand-over); gate-size-persist-1 if it is not merged by the
+  stop; #477 (owner's). Merged in this run's evening: #611-#616 and #619 summary-36 (SUMMARY: long data open
+  for short-hold doses only, none run yet; validity line on the gate's own size).
 - CoS items handled or pending:
   - Browser round 9: the Allen-Unger deposit is Tier 2 (robots closed); the CoS can preview up to 15 files.
   - The Ellison-Scott gilt panel is on the owner's hand list.
