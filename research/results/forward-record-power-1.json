@@ -3451,15 +3451,20 @@
     "xs_momentum",
     "vol_target_spy",
     "risk_parity",
-    "crypto_mean_reversion",
     "preset_careful",
     "preset_middle",
     "own_vol_70"
    ],
-   "dropped": [],
-   "c_bar": 0.674507004402661,
-   "participation_ratio": 1.6486568129407113,
+   "dropped": [
+    "crypto_mean_reversion"
+   ],
+   "c_bar": 0.796661293425583,
+   "participation_ratio": 1.4116029881776868,
    "k": 12,
+   "all_cash": [
+    "crypto_mean_reversion"
+   ],
+   "c_bar_with_all_cash": 0.674507004402661,
    "common_days_min": 19
   },
   "b": {
@@ -3468,15 +3473,17 @@
     "xs_momentum",
     "vol_target_spy",
     "risk_parity",
-    "crypto_mean_reversion",
     "preset_careful",
     "preset_middle",
     "own_vol_70"
    ],
-   "dropped": [],
-   "c_bar": 0.6989453656864425,
-   "participation_ratio": 1.5073662603023372,
+   "dropped": [
+    "crypto_mean_reversion"
+   ],
+   "c_bar": 0.6641886208109827,
+   "participation_ratio": 1.5524628338992212,
    "k": 8,
+   "c_bar_with_all_cash": 0.6989453656864425,
    "common_days_min": 19
   }
  }

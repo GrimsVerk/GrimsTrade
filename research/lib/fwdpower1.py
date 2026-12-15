@@ -254,11 +254,28 @@ def daily_returns(eq: Mapping[str, float]) -> dict[str, float]:
     return {d1: eq[d1] / eq[d0] - 1.0 for d0, d1 in zip(days, days[1:], strict=False)}
 
 
+def all_cash_books(snaps: Sequence[Mapping[str, Mapping[str, Any]]]) -> list[str]:
+    """Books that held no instrument in any published snapshot (empty `positions` every time).
+    Their published "returns" are the cash rate's accrual only, so they carry no variance of
+    their own: the card's "zero variance, e.g. one all in cash so far" (review of #594)."""
+    held: dict[str, bool] = {}
+    for snap in snaps:
+        for book, st in snap.items():
+            if isinstance(st, Mapping) and "positions" in st:
+                held[book] = held.get(book, False) or bool(st["positions"])
+    return sorted(b for b, h in held.items() if not h)
+
+
 def corr_of(
-    rets: Mapping[str, Mapping[str, float]], names: Sequence[str]
+    rets: Mapping[str, Mapping[str, float]], names: Sequence[str], cash: Sequence[str] = ()
 ) -> tuple[np.ndarray, list[str]]:
-    """Pairwise correlation over common days; books with zero variance are dropped (returned)."""
-    keep = [b for b in names if len(rets[b]) > 2 and float(np.std(list(rets[b].values()))) > 1e-12]
+    """Pairwise correlation over common days; books with zero variance, or all in cash so far
+    (`cash`, from `all_cash_books`), are dropped (returned)."""
+    keep = [
+        b
+        for b in names
+        if b not in cash and len(rets[b]) > 2 and float(np.std(list(rets[b].values()))) > 1e-12
+    ]
     dropped = [b for b in names if b not in keep]
     k = len(keep)
     c = np.full((k, k), np.nan)
@@ -298,14 +315,17 @@ def run_record() -> dict[str, Any]:  # pragma: no cover - reads the public paper
     for b, y in BOOKS.items():
         if y is not None:
             act[b] = {d: r - rets[y][d] for d, r in rets[b].items() if d in rets[y]}
-    ca, drop_a = corr_of(rets, list(BOOKS))
-    cb, drop_b = corr_of(act, list(act))
+    cash = all_cash_books(snaps)
+    ca, drop_a = corr_of(rets, list(BOOKS), cash)
+    cb, drop_b = corr_of(act, list(act), cash)
     out = {"commits": len(shas), "last_marked_on": last, "books": books,
            "a": {"books": [b for b in BOOKS if b not in drop_a], "dropped": drop_a, "c_bar": mean_offdiag(ca),
-                 "participation_ratio": participation_ratio(ca), "k": len(BOOKS),
+                 "participation_ratio": participation_ratio(ca), "k": len(BOOKS), "all_cash": cash,
+                 "c_bar_with_all_cash": mean_offdiag(corr_of(rets, list(BOOKS))[0]),
                  "common_days_min": min(len(set(rets[a]) & set(rets[b])) for a in BOOKS for b in BOOKS if a != b)},
            "b": {"books": [b for b in act if b not in drop_b], "dropped": drop_b, "c_bar": mean_offdiag(cb),
                  "participation_ratio": participation_ratio(cb), "k": len(act),
+                 "c_bar_with_all_cash": mean_offdiag(corr_of(act, list(act))[0]),
                  "common_days_min": min(len(set(act[a]) & set(act[b])) for a in act for b in act if a != b)}}  # fmt: skip
     return out
 
@@ -401,7 +421,9 @@ def report_md(res: Mapping[str, Any]) -> str:
         out += ["", f"Combined ({side}): {len(s['books'])} books used, dropped {s['dropped'] or 'none'}; mean pairwise correlation "
                 f"{s['c_bar']:.2f} (fewest common days {s['common_days_min']}); K_eff {k_eff(len(s['books']), s['c_bar']):.2f} "
                 f"(c_bar -0.2: {k_eff(len(s['books']), max(s['c_bar'] - 0.2, -1 / (len(s['books']) - 1) + 1e-9)):.2f}, "
-                f"+0.2: {k_eff(len(s['books']), min(s['c_bar'] + 0.2, 1.0)):.2f}); participation ratio {s['participation_ratio']:.2f}."]  # fmt: skip
+                f"+0.2: {k_eff(len(s['books']), min(s['c_bar'] + 0.2, 1.0)):.2f}); participation ratio {s['participation_ratio']:.2f}; "
+                f"all in cash so far (left out): {', '.join(s.get('all_cash', rec['a'].get('all_cash', []))) or 'none'}; "
+                f"with them kept, mean correlation {s.get('c_bar_with_all_cash', float('nan')):.2f}."]  # fmt: skip
     return "\n".join(out) + "\n"
 
 

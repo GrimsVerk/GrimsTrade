@@ -333,6 +333,6 @@ Last published run marked 2026-12-14; 34 daily-run commits.
 | preset_middle | equal_weight | 2026-11-13 | 2026-11-13 | 0.085 |
 | own_vol_70 | equal_weight | 2026-11-25 | 2026-11-25 | 0.052 (own-vol record 0) |
 
-Combined (a): 12 books used, dropped none; mean pairwise correlation 0.67 (fewest common days 19); K_eff 1.43 (c_bar -0.2: 1.93, +0.2: 1.13); participation ratio 1.65.
+Combined (a): 11 books used, dropped ['crypto_mean_reversion']; mean pairwise correlation 0.80 (fewest common days 19); K_eff 1.23 (c_bar -0.2: 1.58, +0.2: 1.00); participation ratio 1.41; all in cash so far (left out): crypto_mean_reversion; with them kept, mean correlation 0.67.
 
-Combined (b): 8 books used, dropped none; mean pairwise correlation 0.70 (fewest common days 19); K_eff 1.36 (c_bar -0.2: 1.78, +0.2: 1.10); participation ratio 1.51.
+Combined (b): 7 books used, dropped ['crypto_mean_reversion']; mean pairwise correlation 0.66 (fewest common days 19); K_eff 1.40 (c_bar -0.2: 1.85, +0.2: 1.13); participation ratio 1.55; all in cash so far (left out): crypto_mean_reversion; with them kept, mean correlation 0.70.

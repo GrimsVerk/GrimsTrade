@@ -72,3 +72,23 @@ def test_record_helpers_take_last_snapshot_per_day() -> None:
     }
     c, dropped = fp.corr_of(flat, ["x", "y"])
     assert dropped == ["x"] and c.shape == (1, 1)
+
+
+def test_all_cash_book_is_left_out_of_the_correlation() -> None:
+    snaps = [
+        {"cash": {"positions": {}}, "held": {"positions": {}}},
+        {"cash": {"positions": {}}, "held": {"positions": {"SPY": 1.0}}},
+    ]
+    assert fp.all_cash_books(snaps) == ["cash"]
+    rets = {
+        "cash": {"d1": 1e-4, "d2": 0.0, "d3": 1e-4, "d4": 0.0},
+        "y": {"d1": 0.1, "d2": -0.1, "d3": 0.2, "d4": 0.0},
+        "z": {"d1": 0.05, "d2": -0.02, "d3": 0.1, "d4": 0.01},
+    }
+    c, dropped = fp.corr_of(rets, ["cash", "y", "z"], fp.all_cash_books(snaps))
+    assert dropped == ["cash"] and c.shape == (2, 2)
+    c_all, dropped_all = fp.corr_of(rets, ["cash", "y", "z"])
+    assert dropped_all == [] and c_all.shape == (
+        3,
+        3,
+    )  # accrual has variance: only the cash test drops it

@@ -26,21 +26,29 @@ one-sided 5%, a book with a paper-size edge (pooled IR 0.30) needs about 30 year
 record; with a realistic live edge (0.15) about 120 years; with a large one (0.50) about 11. At
 the research bar (z 3.209, p < 0.10 / 150) the same figures are 114, 458 and 41 years; for 80%
 power multiply roughly by 1.6 to 2.3.** Every live book has 0.05 to 0.09 years. Pooling all
-books helps little, because they move together (mean correlation of their daily returns so far
-0.67, about 1.4 independent books), so the equal-weight pool of all books still needs about 21
-years at IR 0.30 per book for 50% at 5%. Measured against their yardsticks the books are just
-as correlated (0.70), so the active-return pool gets the same small help.
+books helps little, because they move together: leaving out the one book that has been all in
+cash so far (the card's rule), the mean correlation of the other 11 books' daily returns is
+0.80, about 1.2 independent books, so the equal-weight pool still needs about 24.5 years at IR
+0.30 per book for 50% at 5%. Measured against their yardsticks the 7 books are nearly as
+correlated (0.66, about 1.4 independent books: 21.4 years). (With the all-cash book kept the
+figures would be 0.67 and 0.70; its "returns" are only the cash accrual.)
 
 So, read as a test, the forward record cannot confirm or refute an edge of any plausible size
-within the project's horizon, at either level; not in this decade, and at the research bar not
-in this century. It can still do other things: show that the books run as written (no
+within the project's horizon, at either level: not in this decade, and at the research bar,
+for an edge of IR 0.30 or less, not in this century (at IR 0.50 the bar needs 41 years for an
+even chance, 66 for 80%). It can still do other things: show that the books run as written (no
 look-ahead, fills, costs, data faults), catch a broken or disastrous rule quickly (a large
 negative surprise needs far less evidence than a small positive one), and keep an honest
 out-of-sample trail. If the purpose is "confirm an edge", it is a decades-long project; the
 purpose that the record can meet in years is "operate the books correctly and catch failures".
 This is a plain consequence of the effect sizes, not a finding about any book: even buying the
-US stock market, whose long-run Sharpe is often quoted near 0.4, would need about 17 years of
-record for a 50% chance at 5%.
+US stock market, whose long-run Sharpe is about 0.3-0.4, would need about 17-30 years of record
+for a 50% chance at 5%.
+
+Applying the research bar (the family bar p < 0.10 / 150, built for the project's many
+mechanism gates) to a single forward test of one book is a convention for comparison with the
+gates' power tables, not a rule: a forward test of a book chosen in advance needs at most a
+correction for the number of books and looks.
 
 ## 1. Years needed (pooled per-year IR; daily record, normal noise, no autocorrelation)
 
@@ -55,8 +63,9 @@ rounding, below).
 | 0.50 | 10.8 | 24.7 | 41.2 | 65.6 |
 
 - Every daily figure lies past the daily grid (5 years), so it is the analytic value with the
-  normal z; the daily null critical values at 1-5 years are 1.65-1.72 at 5% and 3.19-3.46 at
-  the bar, converging to z (results section 3).
+  normal z; for the table's own cells (normal noise, no autocorrelation) the daily null critical
+  values at 1-5 years are 1.65-1.68 at 5% and 3.19-3.36 at the bar, converging to z (all daily
+  cells, t(4) and rho 0.10 included: 1.65-1.72 and 3.19-3.46; results section 3).
 - **Pick bar** (register, z 4.84; analytic): IR 0.15 1,041 / 1,435 years, IR 0.30 260 / 359,
   IR 0.50 94 / 129 (50% / 80%).
 
@@ -80,8 +89,8 @@ the scoreboard's "Since" for every book).
 | preset_careful | daily, 365 | equal_weight | 0.085 | 10.8 / 30.1 / 120 | 182 | 0.8% |
 | preset_middle | daily, 365 | equal_weight | 0.085 | 10.8 / 30.1 / 120 | 182 | 0.8% |
 | own_vol_70 | daily, 365 (decides Fridays) | equal_weight | **0** for the own-vol rule (starts about 2027-01); 0.052 fixed-70% stretch, not the rule | 10.8 / 30.1 / 120 | 182 | 0% |
-| **Equal-weight pool of all 12, (a)** | daily | - | 0.09 | 7.5 / 21.0 / 84 (each book at that IR; K_eff 1.43) | 127 | 1.2% |
-| **Equal-weight pool of the 8, (b)** | daily | own yardsticks | 0.09 | 7.9 / 22.1 / 88 (K_eff 1.36) | 134 | 1.1% |
+| **Equal-weight pool of 11 books, (a)** (all-cash book left out) | daily | - | 0.09 | 8.8 / 24.5 / 98 (each book at that IR; K_eff 1.23) | 149 | 1.0% |
+| **Equal-weight pool of 7 books, (b)** (all-cash book left out) | daily | own yardsticks | 0.09 | 7.7 / 21.4 / 86 (K_eff 1.40) | 130 | 1.2% |
 
 - "Record sampling" is the book's own daily record. In private mode (off today) the ETF books
   would publish no performance at all, so a test of them would run on the full private daily
@@ -113,14 +122,19 @@ the scoreboard's "Since" for every book).
 
 ## 4. The combined line (descriptive, not a gate)
 
-- Mean pairwise correlation of the books' published daily returns over the record so far:
-  **(a) 0.67** over all 12 books (fewest common days 19), K_eff 1.43 (participation ratio 1.65);
-  **(b) 0.70** over the 8 books' active returns, K_eff 1.36 (1.51). At c_bar -0.2 / +0.2 K_eff
-  is 1.93 / 1.13 (a) and 1.78 / 1.10 (b).
-- crypto_mean_reversion has been all cash (no fill), so its (a) series is the cash rate (mean
-  correlation with the others 0.06); the card's rule (drop only zero variance) keeps it. Without
-  it (a) is 0.80 over 11 books, K_eff 1.23. own_vol_70 enters with its fixed-70% stretch (19
-  common days).
+- Mean pairwise correlation of the books' published daily returns over the record so far, the
+  all-cash book left out (card: "a book with zero variance in the record, e.g. one all in cash
+  so far, is left out"): **(a) 0.80** over 11 books (fewest common days 19), K_eff 1.23
+  (participation ratio 1.41); **(b) 0.66** over 7 books' active returns, K_eff 1.40 (1.55). At
+  c_bar -0.2 / +0.2 K_eff is 1.58 / 1.00 (a) and 1.85 / 1.13 (b).
+- The book left out: crypto_mean_reversion, which has held no instrument in any published
+  snapshot (`fwdpower1.all_cash_books`: empty positions every day). Its published "returns" are
+  the cash rate's accrual only (zero on some days, about 1e-4 on others), so its correlation
+  with the others (0.06) is an accrual-timing artefact. The first version of this lane kept it,
+  because the code's cut-off was exact zero variance; the review of #594 applied the card's own
+  example, and the code now tests for an all-cash book. With it kept: (a) 0.67 over 12, K_eff
+  1.43; (b) 0.70 over 8, K_eff 1.36. own_vol_70 enters with its fixed-70% stretch (19 common
+  days).
 - **This is a descriptive statistic of our own published results, not a gate, and reads no
   outcome beyond what is public.** About a month of data makes it noisy; the books share most
   of their assets, so a high correlation is expected on any sample.
@@ -154,5 +168,5 @@ the scoreboard's "Since" for every book).
 
 ## Rows in `tries.md`
 
-None: no configuration was run through the harness and no gate was run (protocol, "Counting
-tries").
+One `note` row (no configuration run through the harness, no gate; as power-calib-1,
+power-floor-1 and gate-power-2/3/4 log theirs), added after the review of #594.
