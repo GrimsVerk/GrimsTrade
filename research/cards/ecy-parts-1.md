@@ -11,7 +11,7 @@ the runner or the live strategies. The protocol's held-out year (2025-11..2026-1
 
 `ecy-trend` (invest-1) is parked: it beat the trend rule `tsmom12-m` in train 1927-1989 by
 +0.09 excess Sharpe (p 0.002) but not out of sample 1990-2025 (+0.04, p 0.13). invest-rescore-1
-showed the train edge survives without Shiller's interpolated pre-1953 GS10: January points (b)
+showed the train edge survives without Shiller's interpolated pre-1953 10-year yield: January points (b)
 +0.11 (p 0.001); post-1953 only (a) +0.06 (p 0.099). The rule mixes four inputs:
 
     ecy = ey - (y - infl10)            ey = 1/CAPE (P / CPI(t-2) over 10-year mean real E to t-6)

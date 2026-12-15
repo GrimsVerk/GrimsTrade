@@ -50,6 +50,10 @@ from grimstrade.strategies import BENCHMARKS, CONTINUOUS, DISCRETE, LIVE, NOTES,
 
 # The books of coins and cash (what `grimstrade.pricesource` finds on these records; the runner
 # derives it from the code, this list is the test's expectation).
+# ci-speed-2: the public-mode switch day of every record here replays the live strategies over the
+# same early bars (`backtest_memo`, tests/conftest.py, reuses only decisions that cannot differ).
+pytestmark = pytest.mark.usefixtures("backtest_memo")
+
 COIN_ONLY = frozenset({"buy_hold_btc", "crypto_mean_reversion"})
 
 START = date(2025, 1, 1)
@@ -170,7 +174,9 @@ def nudged(bars: Path_, seed: int = 11) -> Path_:
 
 
 @pytest.fixture(scope="module")
-def trails(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path, Path]:
+def trails(
+    tmp_path_factory: pytest.TempPathFactory, backtest_memo: None
+) -> tuple[Path, Path, Path]:
     mp = pytest.MonkeyPatch()  # the autouse p2_config fixture is function-scoped
     from test_private_record import CONFIG
 

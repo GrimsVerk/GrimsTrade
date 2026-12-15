@@ -9,7 +9,7 @@ Shiller, French, P8 and Yahoo files only. Held-out year not loaded. Research onl
 
 ## Why
 
-smooth-screen-1 (#246) found that Shiller's `Rate GS10` before 1953-04 is a straight line between
+smooth-screen-1 (#246) found that Shiller's 10-year yield column before 1953-04 is a straight line between
 January values, so a monthly yield carries part of the next January's value (look-ahead).
 invest-1 (2026-11-13) built its train-period (1927-1989) bond returns and the yield inputs of
 `ecy`, `term`, `real`, bond `mom12` / `sma10` and `xmom` from it. Checked here on the cached

@@ -1,5 +1,15 @@
 # gate-power-2: most gates could see only effects of in-sample paper size or larger; at a realistic live effect (IR about 0.15, a post-hoc yardstick) the median gate had about 20% power, so 0 real passes in 118 says little about small true effects
 
+**Custody (gate-power-custody, 2026-12-09):** a run-time audit found 15 rows whose capture read
+P8-origin copies after #406 on the row's own path. **Held** (figures below kept, marked here, out
+of every aggregate until an open copy is on disk and a cure lane rebuilds them): W48, W51, W63,
+W66, W73, R73, W78, W82, W83, W90, W96, W97, W102, R99. **Withdrawn** (no open route): R36.
+W50 and W53-W55 are withdrawn by p8-slip-3. The aggregates below are as first recorded; the
+recomputed ones (65 gate-power-2 rows: median 46.3% at r 1%, 17 of 65 above 6% at r 0, classes
+29 / 10 / 26, expected passes 3.1 / 21.7 / 30.7 / 41.2 / 50.2, rule (d) median 28.6%; 19
+gate-power-3 rows; all 84 kept rows 41.5%) and the audit table are in
+`research/gate-power-custody.md`.
+
 Method / meta lane `gate-power-2`, 2026-12-08 (UTC; descriptive, **post hoc by construction**;
 desktop cache). Branch `gate-power-2` from `main` 7733302c, PR #489. Finishes the per-gate power
 table that `research/gate-power.md` (2026-11-19) planned and was cut off from after W25
@@ -20,6 +30,8 @@ in-process); per-draw summaries in the local cache (`gate-power-2/`).
   `results/gate-power.json`.
 - Machine: up to 8 processes, one BLAS thread each, peak RSS well under 8 GB; rule (b) a few
   seconds per gate (the two daily panels a few minutes), rule (d) about 1-20 minutes per gate.
+
+**Slip (p8-slip-3, 2026-12-09):** this lane re-ran W50 and W53-W55 by reading P8-origin files after p8-exit-1 (#406; captures 2026-12-08 22:01 UTC, draws 22:10-22:44 UTC), so their power figures are withdrawn (P8-origin, p8-exit-1); W56's stand (its draws use only its own open-data design, `research/p8-slip-3.md`), and the counts, medians and sums below still include the four withdrawn rows, left as recorded for the lead.
 
 ## What was done (the card's method, as run)
 
@@ -62,14 +74,14 @@ in-process); per-draw summaries in the local cache (`gate-power-2/`).
 
 ## Result (rule (b), the upper bound; full table in `results/gate-power.md`)
 
-- **Size at r 0**: median 4.0%; 23 of 83 above 6% (W69 32% with 46 rows; W53 12%, W56 12%, R73
+- **Size at r 0**: median 4.0%; 23 of 83 above 6% (W69 32% with 46 rows; W53 withdrawn (P8-origin, p8-exit-1); W56 12%, R73
   12%, W73 10%, W26 10%): the DK t is oversized on short or persistent designs, as
   panel-dk-size-1 found.
 - **Power, median over the 83 gates**: 4.0% (r 0), 29% (0.5%), **46% (1%)**, 72% (2%), 92% (4%).
 - **Classes (card's reading)**: realistic (power >= 50% at r 1%) 39; moderate 11; large only
   (power < 80% even at r 4%) 33.
-  - Realistic: W22, W25, W26, W28, W30, W33, W34, W35, W36, W40, W41, W18, W50, W53, R53,
-    W54-W59, W63, W113, W83, W90, W89, W93, W96-W99, W101-W104, W106, W111, R111, R106b.
+  - Realistic: W22, W25, W26, W28, W30, W33, W34, W35, W36, W40, W41, W18, W50 and W53 (withdrawn (P8-origin, p8-exit-1)), R53,
+    W54 and W55 (withdrawn (P8-origin, p8-exit-1)), W56-W59, W63, W113, W83, W90, W89, W93, W96-W99, W101-W104, W106, W111, R111, R106b.
   - Large only: W24, W32, R32, W38, W44, W45, R45, W46-W49, W51, W60, W62, W65, W66, W68, W69,
     W71-W75, R73, W77, W78, W116, W82, W84, W86, W87, W91, W107.
 - **Family-bar t (>= 3.19 on the predicted side)** reached in at least half the draws at r 1%
@@ -104,12 +116,13 @@ W101-W104, W106, W111, R111) and 39 stay below 80% at r 4%. Expected passes if e
 r 1%: about 28 (r 0: 1.6).
 
 **Check 2 against the tally lanes (rule (d), r 1%)**: W38 23.3 vs 23.7, W41 100 vs 100, W41n 28.6
-vs 27.6, W50 43.6 vs 44.6, W53 38.1 vs 35.8, W54 40.5 vs 39.1, W56 32.0 vs 31.5, W57 46.8 vs 44.7,
-W66 22.8 vs 22.9; within about 3 points (the simulation error at 1,000 draws), with W55 (36.9 vs
-43.2), W59 (58.9 vs 53.8), W63 (40.6 vs 36.1) and W78 (11.6 vs 14.6) at 3-6 points (different
-seeds; W57 also has only 11 of its 20 shifts recovered). Rules (c) agree as closely (W53 57.5 vs
-52.9, W54 53.3 vs 53.1, W56 57.3 vs 56.4). A diagnostic run with the surrogate dose demeaned by
-period, as tally-1 did (W54, W55, W59), moved rule (d) power by at most 1.2 points. **W39 is the
+vs 27.6, W50, W53 and W54 withdrawn (P8-origin, p8-exit-1) (tally lanes 44.6, 35.8, 39.1), W56 32.0 vs 31.5, W57 46.8 vs 44.7,
+W66 22.8 vs 22.9; within about 3 points (the simulation error at 1,000 draws), with W55 (withdrawn (P8-origin, p8-exit-1); tally
+lane 43.2), W59 (58.9 vs 53.8), W63 (40.6 vs 36.1) and W78 (11.6 vs 14.6) at 3-6 points (different
+seeds; W57 also has only 11 of its 20 shifts recovered). Rules (c) agree as closely (W53 and W54
+withdrawn (P8-origin, p8-exit-1); W56 57.3 vs 56.4). A diagnostic run with the surrogate dose demeaned by
+period, as tally-1 did (W54, W55, W59), moved rule (d) power by: withdrawn (P8-origin, p8-exit-1) (two of
+its three gates are W54 and W55). **W39 is the
 exception**: no captured fit reproduces the gate together with its own 21 shifts; the adapter took
 a neighbouring fit with the same two-decimal t (351 rows, 6 shifts) and gives 27.6 against
 tally-1's 54.5, so for W39 tally-1's number stands and this lane's row is not used in the reading
@@ -172,3 +185,29 @@ the median rule (b) power at r 1% is 47.6% instead of 46.3%, expected passes 38.
 - DEEPER: card rule for new gates, proposed for the lead (not adopted here): a gate card states
   its rule (b) power at IR 0.15 and 0.30 from this harness before it runs; a design under, say,
   50% at IR 0.30 is labelled "can only kill large effects" in advance.
+
+## Scale note (power-scale-recompute-1, 2026-12-09)
+
+**Which IR scale the IR columns here are on, read from the code: the pooled per-period scale,
+not per row.** `research/lib/gatepower2.py`: `ir_at` divides the mean planted shift of the gate's
+DK t (predicted side, paired within draws) by `sqrt(years)`, and `years_of` is the calendar years
+spanned by the gate's DK periods; the number of markets or rows never enters. gate-power-3
+(`gatepower3.report`, `ir_power`) and the custody recompute (`gpcustody_recompute.ir_of`) reuse
+these two functions unchanged. This is tally-4's yardstick: the annual IR of the gate's pooled
+position as its DK t sees it (mean t = IR x sqrt(years)), the scale of the 0.15 / 0.30 anchors
+and of the CoS ruling R1 of 2026-12-09 (`docs/DECISIONS.md`, power-calib-1, #575). So these
+columns do **not** overstate power on the pooled scale the way a per-row reading would. One
+caveat from #575's review: on 22-24 periods the DK-t yardstick runs about 15% above the true
+Sharpe of the pooled position, so on short panels an IR read here is a slightly high reading of
+the true pooled Sharpe (power at a true pooled IR is a little lower than the column says).
+The per-row (market-year) scale belongs to the cards' analytic guard formula. What the
+columns give is the gate's kill-only rule (|t| >= 2 with the rank, an upper
+bound), not power at the bar. Power at pooled IR 0.15 / 0.30 at the bar (3.209) and against
+each design's own null critical value from 20,000 real shared-phase surrogates (R1 (b)'s
+real-null value; R1's synthetic value is a floor under it, not computed there), for the kept rows:
+`research/power-scale-recompute-1.md`. On the direct per-year Sharpe of the implied portfolio (the lead's clarification of R1, a
+dated note under R1 in `docs/DECISIONS.md`) the mean-t yardstick reads far high for sparse event
+and single-series rows (IR at r 1%: W40 8.09 against 0.49, W18 8.99 against 1.46, W118 0.60
+against 0.10; the weekly W84, W85, W87) and low for the survey panels (W114, R114, W117, R117);
+median power at the bar at pooled IR 0.30 falls from 15.9% to 12.8% on the lower of the two
+readings (`research/power-scale-recompute-1.md`, section 2b). Nothing here is re-scored; counts unchanged.

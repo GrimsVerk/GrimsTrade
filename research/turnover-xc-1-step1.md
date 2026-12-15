@@ -250,3 +250,10 @@ off-book trading; the own-past demeaning absorbs it inside a vintage.
    named file list at a 10-second minimum gap after reading the terms; a separate lane does it.
 3. If the card lane wants monthly as-known dating, fetch the remaining archive vintages (107
    files, about 610 MB at 5.7 MB each) with the same script, still under the 2 GB lane budget.
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; post hoc)
+
+The figures above (0.66 / 0.08 at IR 0.30 / 0.15) are on the **per-row** scale. On the **pooled
+per-period scale** of CoS ruling R1 (`docs/DECISIONS.md`, #575): P = Phi(0.30 x sqrt(24 years) -
+3.209) = **0.041**. The conditional re-test guard fails on both scales. W127 ran later as a new
+mechanism, stated under-powered; **its result stands and counts as counted**.

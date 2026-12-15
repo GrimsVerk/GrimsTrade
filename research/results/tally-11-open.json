@@ -1,0 +1,2625 @@
+{
+ "bound_tally8": [
+  [
+   "R106",
+   "W39"
+  ],
+  [
+   "R106",
+   "W64"
+  ],
+  [
+   "R106",
+   "R106b"
+  ],
+  [
+   "R111",
+   "R117"
+  ]
+ ],
+ "bound_same": [
+  [
+   "W125",
+   "R53"
+  ],
+  [
+   "R114",
+   "R111"
+  ],
+  [
+   "R114",
+   "R117"
+  ]
+ ],
+ "bound_cross": [
+  [
+   "R111",
+   "W115"
+  ],
+  [
+   "R117",
+   "R106"
+  ],
+  [
+   "W121",
+   "W56"
+  ],
+  [
+   "R114",
+   "W39"
+  ],
+  [
+   "R114",
+   "R53"
+  ]
+ ],
+ "w115_bound": true,
+ "out": [
+  "W50",
+  "W53",
+  "W54",
+  "W55"
+ ],
+ "pair": {
+  "W56": {
+   "J": [
+    0.043,
+    0.161,
+    0.252,
+    0.338,
+    0.413,
+    0.483,
+    0.555,
+    0.651,
+    0.814,
+    0.917
+   ],
+   "J3": [
+    0.043,
+    0.142,
+    0.204,
+    0.274,
+    0.335,
+    0.394,
+    0.44,
+    0.521,
+    0.697,
+    0.843
+   ],
+   "draws_J": 1000,
+   "draws_J3": 1000
+  },
+  "W59": {
+   "J": [
+    0.02,
+    0.196,
+    0.338,
+    0.459,
+    0.561,
+    0.644,
+    0.727,
+    0.851,
+    0.95,
+    0.98
+   ],
+   "J3": [
+    0.02,
+    0.196,
+    0.333,
+    0.46,
+    0.563,
+    0.649,
+    0.73,
+    0.853,
+    0.949,
+    0.979
+   ],
+   "draws_J": 1000,
+   "draws_J3": 1000
+  }
+ },
+ "pair_years": {
+  "W56": {
+   "years": 37.75,
+   "tally4": 37.75
+  },
+  "W59": {
+   "years": 45.25,
+   "tally4": 45.25
+  }
+ },
+ "readings": [
+  {
+   "fam": "equity common r",
+   "name": "main / r95",
+   "tally9": 0.001,
+   "tally9_ordinary": 0.0017,
+   "after": 0.001,
+   "after_ordinary": 0.0019,
+   "custody_only": 0.001,
+   "ir": false,
+   "tally9_nocross": 0.0008,
+   "after_nocross": 0.0009,
+   "change": 0.0,
+   "change_custody": 0.0,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity common r",
+   "name": "main / r90",
+   "tally9": 0.0007,
+   "tally9_ordinary": 0.0012,
+   "after": 0.0008,
+   "after_ordinary": 0.0014,
+   "custody_only": 0.0008,
+   "ir": false,
+   "tally9_nocross": 0.0006,
+   "after_nocross": 0.0007,
+   "change": 0.14285714285714302,
+   "change_custody": 0.14285714285714302,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity common r",
+   "name": "without W41 / r95",
+   "tally9": 0.0047,
+   "tally9_ordinary": 0.0047,
+   "after": 0.0063,
+   "after_ordinary": 0.0056,
+   "custody_only": 0.0063,
+   "ir": false,
+   "tally9_nocross": 0.0033,
+   "after_nocross": 0.0041,
+   "change": 0.34042553191489366,
+   "change_custody": 0.34042553191489366,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity common r",
+   "name": "without W41 / r90",
+   "tally9": 0.0035,
+   "tally9_ordinary": 0.0035,
+   "after": 0.0048,
+   "after_ordinary": 0.0043,
+   "custody_only": 0.0048,
+   "ir": false,
+   "tally9_nocross": 0.0023,
+   "after_nocross": 0.003,
+   "change": 0.3714285714285712,
+   "change_custody": 0.3714285714285712,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity common r",
+   "name": "without W41, calibrated / r95",
+   "tally9": 0.005,
+   "tally9_ordinary": 0.005,
+   "after": 0.0065,
+   "after_ordinary": 0.0056,
+   "custody_only": 0.0065,
+   "ir": false,
+   "tally9_nocross": 0.0033,
+   "after_nocross": 0.0041,
+   "change": 0.2999999999999998,
+   "change_custody": 0.2999999999999998,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity common r",
+   "name": "without W41, calibrated / r90",
+   "tally9": 0.0036,
+   "tally9_ordinary": 0.0036,
+   "after": 0.005,
+   "after_ordinary": 0.0043,
+   "custody_only": 0.005,
+   "ir": false,
+   "tally9_nocross": 0.0024,
+   "after_nocross": 0.0031,
+   "change": 0.38888888888888906,
+   "change_custody": 0.38888888888888906,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity common r",
+   "name": "without W41, E-S2 / r95",
+   "tally9": 0.0152,
+   "tally9_ordinary": 0.0152,
+   "after": 0.0152,
+   "after_ordinary": 0.0152,
+   "custody_only": 0.0152,
+   "ir": false,
+   "tally9_nocross": 0.0058,
+   "after_nocross": 0.007,
+   "change": 0.0,
+   "change_custody": 0.0,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity common r",
+   "name": "without W41, E-S2 / r90",
+   "tally9": 0.012,
+   "tally9_ordinary": 0.012,
+   "after": 0.0121,
+   "after_ordinary": 0.0121,
+   "custody_only": 0.0121,
+   "ir": false,
+   "tally9_nocross": 0.0044,
+   "after_nocross": 0.0055,
+   "change": 0.008333333333333304,
+   "change_custody": 0.008333333333333304,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity common r",
+   "name": "without W41, new gates without R111 (post hoc) / r95",
+   "tally9": 0.0047,
+   "tally9_ordinary": 0.0047,
+   "after": 0.0057,
+   "after_ordinary": 0.0057,
+   "custody_only": 0.0057,
+   "ir": false,
+   "tally9_nocross": 0.0035,
+   "after_nocross": NaN,
+   "change": 0.2127659574468086,
+   "change_custody": 0.2127659574468086,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity common r",
+   "name": "without W41, new gates without R111 (post hoc) / r90",
+   "tally9": 0.0035,
+   "tally9_ordinary": 0.0035,
+   "after": 0.0044,
+   "after_ordinary": 0.0044,
+   "custody_only": 0.0044,
+   "ir": false,
+   "tally9_nocross": 0.0027,
+   "after_nocross": NaN,
+   "change": 0.2571428571428571,
+   "change_custody": 0.2571428571428571,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "J3 / tally-2 set",
+   "name": "J3 main / r95",
+   "tally9": 0.0058,
+   "tally9_ordinary": 0.0058,
+   "after": 0.007,
+   "after_ordinary": 0.007,
+   "custody_only": 0.007,
+   "ir": false,
+   "tally9_nocross": 0.0041,
+   "after_nocross": 0.0048,
+   "change": 0.20689655172413812,
+   "change_custody": 0.20689655172413812,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "J3 / tally-2 set",
+   "name": "J3 main / r90",
+   "tally9": 0.0043,
+   "tally9_ordinary": 0.0043,
+   "after": 0.0054,
+   "after_ordinary": 0.0054,
+   "custody_only": 0.0054,
+   "ir": false,
+   "tally9_nocross": 0.003,
+   "after_nocross": 0.0036,
+   "change": 0.2558139534883721,
+   "change_custody": 0.2558139534883721,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "J3 / tally-2 set",
+   "name": "J3 S1 / r95",
+   "tally9": 0.0065,
+   "tally9_ordinary": 0.0065,
+   "after": 0.008,
+   "after_ordinary": 0.008,
+   "custody_only": 0.008,
+   "ir": false,
+   "tally9_nocross": 0.0045,
+   "after_nocross": 0.0053,
+   "change": 0.23076923076923084,
+   "change_custody": 0.23076923076923084,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "J3 / tally-2 set",
+   "name": "J3 S1 / r90",
+   "tally9": 0.0049,
+   "tally9_ordinary": 0.0049,
+   "after": 0.0062,
+   "after_ordinary": 0.0062,
+   "custody_only": 0.0062,
+   "ir": false,
+   "tally9_nocross": 0.0033,
+   "after_nocross": 0.004,
+   "change": 0.26530612244897966,
+   "change_custody": 0.26530612244897966,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "J3 / tally-2 set",
+   "name": "tally-2 calibrated eight / r95",
+   "tally9": 0.0058,
+   "tally9_ordinary": 0.0058,
+   "after": 0.0061,
+   "after_ordinary": 0.0061,
+   "custody_only": 0.0061,
+   "ir": false,
+   "tally9_nocross": 0.0041,
+   "after_nocross": 0.0048,
+   "change": 0.0517241379310347,
+   "change_custody": 0.0517241379310347,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "J3 / tally-2 set",
+   "name": "tally-2 calibrated eight / r90",
+   "tally9": 0.0043,
+   "tally9_ordinary": 0.0043,
+   "after": 0.0047,
+   "after_ordinary": 0.0047,
+   "custody_only": 0.0047,
+   "ir": false,
+   "tally9_nocross": 0.0031,
+   "after_nocross": 0.0036,
+   "change": 0.09302325581395343,
+   "change_custody": 0.09302325581395343,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity IR",
+   "name": "equity main (eleven) / IR95",
+   "tally9": 0.224,
+   "tally9_ordinary": 0.224,
+   "after": 0.249,
+   "after_ordinary": 0.249,
+   "custody_only": 0.249,
+   "ir": true,
+   "tally9_nocross": 0.199,
+   "after_nocross": NaN,
+   "change": 0.1116071428571428,
+   "change_custody": 0.1116071428571428,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity IR",
+   "name": "equity main (eleven) / IR90",
+   "tally9": 0.188,
+   "tally9_ordinary": 0.188,
+   "after": 0.212,
+   "after_ordinary": 0.212,
+   "custody_only": 0.212,
+   "ir": true,
+   "tally9_nocross": 0.161,
+   "after_nocross": NaN,
+   "change": 0.12765957446808507,
+   "change_custody": 0.12765957446808507,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity IR",
+   "name": "equity without W41 (ten) / IR95",
+   "tally9": 0.244,
+   "tally9_ordinary": 0.244,
+   "after": 0.271,
+   "after_ordinary": 0.271,
+   "custody_only": 0.271,
+   "ir": true,
+   "tally9_nocross": 0.216,
+   "after_nocross": NaN,
+   "change": 0.11065573770491821,
+   "change_custody": 0.11065573770491821,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity IR",
+   "name": "equity without W41 (ten) / IR90",
+   "tally9": 0.208,
+   "tally9_ordinary": 0.208,
+   "after": 0.235,
+   "after_ordinary": 0.235,
+   "custody_only": 0.235,
+   "ir": true,
+   "tally9_nocross": 0.18,
+   "after_nocross": NaN,
+   "change": 0.1298076923076923,
+   "change_custody": 0.1298076923076923,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity IR",
+   "name": "equity with additions / IR95",
+   "tally9": 0.213,
+   "tally9_ordinary": 0.213,
+   "after": 0.237,
+   "after_ordinary": 0.237,
+   "custody_only": 0.237,
+   "ir": true,
+   "tally9_nocross": 0.189,
+   "after_nocross": NaN,
+   "change": 0.11267605633802824,
+   "change_custody": 0.11267605633802824,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity IR",
+   "name": "equity with additions / IR90",
+   "tally9": 0.178,
+   "tally9_ordinary": 0.178,
+   "after": 0.2,
+   "after_ordinary": 0.2,
+   "custody_only": 0.2,
+   "ir": true,
+   "tally9_nocross": 0.151,
+   "after_nocross": NaN,
+   "change": 0.12359550561797761,
+   "change_custody": 0.12359550561797761,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity IR",
+   "name": "equity with additions, without W41 / IR95",
+   "tally9": 0.232,
+   "tally9_ordinary": 0.232,
+   "after": 0.258,
+   "after_ordinary": 0.258,
+   "custody_only": 0.258,
+   "ir": true,
+   "tally9_nocross": 0.206,
+   "after_nocross": NaN,
+   "change": 0.11206896551724133,
+   "change_custody": 0.11206896551724133,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity IR",
+   "name": "equity with additions, without W41 / IR90",
+   "tally9": 0.196,
+   "tally9_ordinary": 0.196,
+   "after": 0.222,
+   "after_ordinary": 0.222,
+   "custody_only": 0.222,
+   "ir": true,
+   "tally9_nocross": 0.169,
+   "after_nocross": NaN,
+   "change": 0.13265306122448983,
+   "change_custody": 0.13265306122448983,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity IR",
+   "name": "equity with additions, E-S2 / IR95",
+   "tally9": 0.474,
+   "tally9_ordinary": 0.474,
+   "after": 0.474,
+   "after_ordinary": 0.474,
+   "custody_only": 0.474,
+   "ir": true,
+   "tally9_nocross": 0.32,
+   "after_nocross": NaN,
+   "change": 0.0,
+   "change_custody": 0.0,
+   "tightens": false,
+   "tightens_custody": false
+  },
+  {
+   "fam": "equity IR",
+   "name": "equity with additions, E-S2 / IR90",
+   "tally9": 0.408,
+   "tally9_ordinary": 0.408,
+   "after": 0.408,
+   "after_ordinary": 0.408,
+   "custody_only": 0.408,
+   "ir": true,
+   "tally9_nocross": 0.281,
+   "after_nocross": NaN,
+   "change": 0.0,
+   "change_custody": 0.0,
+   "tightens": false,
+   "tightens_custody": false
+  }
+ ],
+ "tightened": [],
+ "tightened_custody": [],
+ "F2": {
+  "F2": [
+   0.94,
+   0.704,
+   0.544,
+   0.413,
+   0.315,
+   0.231,
+   0.165,
+   0.085,
+   0.022,
+   0.005
+  ],
+  "F2_ind": [
+   0.9378599999999999,
+   0.674556,
+   0.49517599999999995,
+   0.3581419999999999,
+   0.25769299999999995,
+   0.184052,
+   0.121485,
+   0.052001000000000006,
+   0.009300000000000011,
+   0.0016600000000000007
+  ],
+  "CAL": [
+   0.94,
+   0.7199427890345649,
+   0.5832815160670147,
+   0.4520902882097046,
+   0.3552311277372689,
+   0.2669630647860387,
+   0.20535868625756273,
+   0.11509595969308282,
+   0.036555483870967735,
+   0.009930722891566272
+  ],
+  "F2_J3": [
+   0.94,
+   0.715,
+   0.565,
+   0.428,
+   0.322,
+   0.241,
+   0.177,
+   0.083,
+   0.027,
+   0.008
+  ]
+ },
+ "mc": {
+  "HM common r without W41": [
+   0.0062,
+   0.0063,
+   0.0065
+  ],
+  "common r without W41": [
+   0.0055,
+   0.0056,
+   0.0058
+  ],
+  "J3 main": [
+   0.0068,
+   0.007,
+   0.0071
+  ],
+  "IR with additions": [
+   0.234,
+   0.237,
+   0.239
+  ],
+  "IR eleven": [
+   0.246,
+   0.249,
+   0.252
+  ]
+ },
+ "mc_resampled": [
+  "W56",
+  "W59",
+  "R106",
+  "R111",
+  "R117",
+  "W121",
+  "W125",
+  "R114",
+  "W115"
+ ],
+ "mc_tally9": {
+  "HM common r without W41": [
+   0.0046,
+   0.0047,
+   0.0048
+  ],
+  "common r without W41": [
+   0.0046,
+   0.0047,
+   0.0048
+  ],
+  "J3 main": [
+   0.0057,
+   0.0058,
+   0.0059
+  ],
+  "IR with additions": [
+   0.212,
+   0.213,
+   0.215
+  ],
+  "IR eleven": [
+   0.222,
+   0.224,
+   0.226
+  ]
+ },
+ "loo": {
+  "HM common r without W41": {
+   "F2": 0.0069,
+   "W115": 0.0063,
+   "W38": 0.0068,
+   "W39": 0.007,
+   "W57": 0.0072,
+   "W41n": 0.0068,
+   "R106b": 0.0067,
+   "R106": 0.0063,
+   "R111": 0.0063,
+   "R117": 0.0063,
+   "W121": 0.0063,
+   "W125": 0.0089,
+   "R114": 0.0063
+  },
+  "equity main (eleven)": {
+   "W56": 0.252,
+   "W59": 0.252,
+   "W38": 0.258,
+   "W39": 0.261,
+   "W57": 0.265,
+   "W41": 0.271,
+   "W41n": 0.257,
+   "W115": 0.249,
+   "R106b": 0.257,
+   "R106": 0.249,
+   "R111": 0.249,
+   "R117": 0.249,
+   "W121": 0.249,
+   "W125": 0.288,
+   "R114": 0.249
+  },
+  "equity with additions": {
+   "W56": 0.24,
+   "W59": 0.24,
+   "W38": 0.245,
+   "W39": 0.258,
+   "W57": 0.251,
+   "W41": 0.258,
+   "W41n": 0.244,
+   "R53": 0.237,
+   "W64": 0.246,
+   "R64": 0.24,
+   "W115": 0.237,
+   "R106b": 0.244,
+   "R106": 0.237,
+   "R111": 0.237,
+   "R117": 0.237,
+   "W121": 0.237,
+   "W125": 0.245,
+   "R114": 0.237
+  }
+ },
+ "loo_base": {
+  "HM common r without W41": 0.0063,
+  "equity main (eleven)": 0.249,
+  "equity with additions": 0.237
+ },
+ "carried": {
+  "HM common r without W41": [
+   "W125"
+  ],
+  "equity main (eleven)": [],
+  "equity with additions": []
+ },
+ "loo_tally9": {
+  "base": {
+   "HM common r without W41": 0.0047,
+   "equity main (eleven)": 0.224,
+   "equity with additions": 0.213
+  },
+  "carried": {
+   "HM common r without W41": [
+    "F5",
+    "W125"
+   ],
+   "equity main (eleven)": [],
+   "equity with additions": []
+  }
+ },
+ "trace": {
+  "W56, W59 (rebuilt)": {
+   "globs": [
+    "tally-11-open/q2-W5[69]-J-[0-9][0-9][0-9].npz",
+    "tally-11-open/q2-W5[69]-J3-[0-9][0-9][0-9].npz"
+   ],
+   "files": 160,
+   "set_sha256": "5024f02c8d15d4de1a75c56fdb62a2589ee22da5289dc76b2056b07fe685cc1f",
+   "builder": "tally11open.open_designs (houseval1, wide34, hhcredit1.load_rets)",
+   "inputs": [
+    "data-long-4/french",
+    "french/2026-11-12",
+    "house-value-1/raw"
+   ],
+   "refused": null
+  },
+  "W38": {
+   "globs": [
+    "tally-1/W38-PS-[0-9][0-9][0-9].npz",
+    "tally-joint-1/W38-J3-[0-9][0-9][0-9].npz",
+    "tally-5/A-W38.npz"
+   ],
+   "files": 81,
+   "set_sha256": "ed5facb42f39d7c0180cdd4d0b5372f11c7532712480dc427f9110b7b705e6f7",
+   "builder": "tally1.load (dksmallt1, panelsnull2)",
+   "inputs": [
+    "data-long-4/jst"
+   ],
+   "refused": null
+  },
+  "W39": {
+   "globs": [
+    "panel-power-1/W39-PS-[0-9][0-9][0-9].npz",
+    "tally-joint-1/W39-J3-[0-9][0-9][0-9].npz",
+    "tally-5/A-W39.npz"
+   ],
+   "files": 81,
+   "set_sha256": "5dcbb420b38093ee51347207b5a4decf0d75208d512820f61332b68c4a4f2041",
+   "builder": "panelpower1.load (dksmallt1, panelsnull2)",
+   "inputs": [
+    "data-long-4/jst"
+   ],
+   "refused": null
+  },
+  "W57": {
+   "globs": [
+    "tally-1/W57-PS-[0-9][0-9][0-9].npz",
+    "tally-5/A-W57.npz"
+   ],
+   "files": 41,
+   "set_sha256": "34726ae86f2aa0e05765de0af76a7a810eb4f424200d4843ca1f3ce5695aca14",
+   "builder": "tally1.load -> paneldksize1.load_gate W57 branch (wide33, patentgate1.load_rets)",
+   "inputs": [
+    "data-long-4/french",
+    "wide-33/wb"
+   ],
+   "refused": null
+  },
+  "W41": {
+   "globs": [
+    "tally-6/W41-PS-[0-9][0-9][0-9].npz",
+    "tally-5/A-W41.npz"
+   ],
+   "files": 41,
+   "set_sha256": "a95d070c3ab6a02eede64f0672897ac9a63bcbe5eacf16e03287bdab65e9a548",
+   "builder": "tally3.load (panelsnull2)",
+   "inputs": [
+    "data-long-4/french",
+    "wide-25/parlgov"
+   ],
+   "refused": null
+  },
+  "W41n": {
+   "globs": [
+    "tally-6/W41n-PS-[0-9][0-9][0-9].npz",
+    "tally-6/W41n-J3-[0-9][0-9][0-9].npz",
+    "tally-5/A-W41n.npz"
+   ],
+   "files": 81,
+   "set_sha256": "3299cf7e8639082999d74455a7561e9b6fdbc5a87fa97e8971dfb290d7e1a70e",
+   "builder": "tally3.load (panelsnull2)",
+   "inputs": [
+    "data-long-4/jst",
+    "wide-25/parlgov"
+   ],
+   "refused": null
+  },
+  "W115": {
+   "globs": [
+    "tally-calendar-adapters/W115-[0-9][0-9][0-9].npz",
+    "tally-calendar-adapters/A-W115.npz"
+   ],
+   "files": 41,
+   "set_sha256": "7d60868cf0bb85782b7ed3751bfa8660f967bb48fe7eeb7961207e065d406255",
+   "builder": "tallycaladapt.build_w115 (lendstd1)",
+   "inputs": [
+    "data-wide-3/jkp",
+    "french/2026-11-12",
+    "lending-standards-1/2026-12-08"
+   ],
+   "refused": null
+  },
+  "W115 (k = 0 draws, decomposition only)": {
+   "globs": [
+    "tally-7/W115-[0-9][0-9][0-9].npz",
+    "tally-7/A-W115.npz"
+   ],
+   "files": 41,
+   "set_sha256": "f08bde519c6d96f00b738629cd648c75a28033d0d2d7828821b7c8e9af879607",
+   "builder": "tally7.load_w115 (lendstd1)",
+   "inputs": [
+    "data-wide-3/jkp",
+    "french/2026-11-12",
+    "lending-standards-1/2026-12-08"
+   ],
+   "refused": null
+  },
+  "R106b": {
+   "globs": [
+    "tally-7/R106b-[0-9][0-9][0-9].npz",
+    "tally-7/A-R106b.npz"
+   ],
+   "files": 41,
+   "set_sha256": "5acddc7f1977b22b85bede4c63b4fd321db7946e3d0e8ec9e112d0a34796fa7e",
+   "builder": "tally7.load_r106b",
+   "inputs": [
+    "data-long-4/jst",
+    "inputs-wide-1/2026-12-08"
+   ],
+   "refused": null
+  },
+  "R106": {
+   "globs": [
+    "tally-8/R106-[0-9][0-9][0-9].npz",
+    "tally-8/A-R106.npz",
+    "tally-8/dose-R106.json"
+   ],
+   "files": 42,
+   "set_sha256": "b1c68492bc99be5ae1ef76c137e95963e0d4e6de8f566c0f770780c244d9e244",
+   "builder": "tally8.load_new R106",
+   "inputs": [
+    "data-long-4/jst"
+   ],
+   "refused": null
+  },
+  "R111": {
+   "globs": [
+    "tally-8/R111-[0-9][0-9][0-9].npz",
+    "tally-8/A-R111.npz",
+    "tally-8/dose-R111.json"
+   ],
+   "files": 42,
+   "set_sha256": "7af1f710a232b0551e22d9618ea99e3a38636962c1dbd6ce48e44e18d9a5c49f",
+   "builder": "tally8.load_new R111",
+   "inputs": [
+    "data-wide-3/jkp",
+    "r111-1/2026-12-08"
+   ],
+   "refused": null
+  },
+  "R117": {
+   "globs": [
+    "tally-calendar-adapters/R117-[0-9][0-9][0-9].npz",
+    "tally-calendar-adapters/A-R117.npz",
+    "tally-8/dose-R117.json"
+   ],
+   "files": 42,
+   "set_sha256": "499973b4125f1cc6540f17f598d9be9e0a8cfe6fb0d354d1c32759500082645d",
+   "builder": "tallycaladapt.build_r117 (ecindustryrep1, sentimenteu1)",
+   "inputs": [
+    "data-wide-3/jkp",
+    "inputs-wide-1/2026-12-08",
+    "sentiment-eu-1/2026-12-08",
+    "sentiment-eu-rep-1/2026-12-08"
+   ],
+   "refused": null
+  },
+  "R117 (k = 0 draws, decomposition only)": {
+   "globs": [
+    "tally-8/R117-[0-9][0-9][0-9].npz",
+    "tally-8/A-R117.npz"
+   ],
+   "files": 41,
+   "set_sha256": "4dea11d6312f2a2ae58533313b2139a02c1a2848987039d4c44b44938296b436",
+   "builder": "tally8.load_new R117",
+   "inputs": [
+    "data-wide-3/jkp",
+    "inputs-wide-1/2026-12-08",
+    "sentiment-eu-1/2026-12-08",
+    "sentiment-eu-rep-1/2026-12-08"
+   ],
+   "refused": null
+  },
+  "R114": {
+   "globs": [
+    "tally-r114/R114-[0-9][0-9][0-9].npz",
+    "tally-r114/A-R114.npz",
+    "tally-8/dose-R114.json"
+   ],
+   "files": 42,
+   "set_sha256": "31e8650aeaac5bba4eddf3d7fbe5bd9a0ef58dafbb481a58f3c52abee134fafb",
+   "builder": "tallyr114.build",
+   "inputs": [
+    "data-wide-3/jkp",
+    "inputs-wide-1/2026-12-08",
+    "sentiment-eu-1/2026-12-08",
+    "sentiment-eu-rep-1/2026-12-08"
+   ],
+   "refused": null
+  },
+  "W121": {
+   "globs": [
+    "tally-8/W121-[0-9][0-9][0-9].npz",
+    "tally-8/A-W121.npz",
+    "tally-8/dose-W121.json"
+   ],
+   "files": 42,
+   "set_sha256": "86bcee9dd218237ea25694c06f92f1422affcf3e6c3e90b3d6bdb379af7815f5",
+   "builder": "tally8.load_new W121",
+   "inputs": [
+    "data-long-4/french",
+    "wide-25/parlgov"
+   ],
+   "refused": null
+  },
+  "W125": {
+   "globs": [
+    "tally-9/W125-[0-9][0-9][0-9].npz",
+    "tally-9/A-W125.npz",
+    "tally-9/dose-W125.json"
+   ],
+   "files": 42,
+   "set_sha256": "8256215f8414c48089165650157769b39a516668decf680376170107f617ed0e",
+   "builder": "tally9.load_w125 (investratexc1)",
+   "inputs": [
+    "data-long-4/jst"
+   ],
+   "refused": null
+  },
+  "R53": {
+   "globs": [
+    "tally-5/R53-[0-9][0-9][0-9].npz",
+    "tally-5/A-R53.npz"
+   ],
+   "files": 41,
+   "set_sha256": "b517e696d836f0d50ae43ac9af3dceead4a1feb18416e611c382e8acc3f1e085",
+   "builder": "tally5.src_r53",
+   "inputs": [
+    "data-long-4/jst"
+   ],
+   "refused": null
+  },
+  "W64": {
+   "globs": [
+    "tally-5/W64-[0-9][0-9][0-9].npz",
+    "tally-5/A-W64.npz"
+   ],
+   "files": 41,
+   "set_sha256": "57d1c86dd980cdc9b81607f54c9aa7d2c31618117376d0974f29fbc5f75a7184",
+   "builder": "tally5.src_w64",
+   "inputs": [
+    "data-long-4/jst"
+   ],
+   "refused": null
+  },
+  "R64": {
+   "globs": [
+    "tally-5/R64-[0-9][0-9][0-9].npz",
+    "tally-5/A-R64.npz"
+   ],
+   "files": 41,
+   "set_sha256": "7ac0a9d204f0c819641db0803105af9226dd040c762ac68d906b7120395ee30b",
+   "builder": "tally5.src_r64",
+   "inputs": [
+    "insure-2/raw-2026-11-18",
+    "reversal-3rd-1/bis"
+   ],
+   "refused": null
+  },
+  "shared": {
+   "globs": [
+    "tally-8/check-ok.json",
+    "tally-5/check-ok.json",
+    "tally-9/hmap.json"
+   ],
+   "files": 3,
+   "set_sha256": "b94f96e904cadc984c9158c9461ac1ac21a53a4c75d7cea08cb06cda28b4142c"
+  }
+ },
+ "checkE": {
+  "W115~W56": {
+   "rho": 0.20144603004406772,
+   "n": 232,
+   "how": "bound",
+   "kind": "same calendar (quarterly; tally-7's fixed factor)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "W115~W59": {
+   "rho": -0.1370486327573146,
+   "n": 232,
+   "how": "independent",
+   "kind": "same calendar (quarterly; tally-7's fixed factor)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "W125~W38": {
+   "rho": 0.193039869745277,
+   "n": 724,
+   "how": "independent",
+   "kind": "same calendar (annual)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": 0.193039869745277,
+   "tally9_n": 724
+  },
+  "W125~W39": {
+   "rho": -0.012240513372751956,
+   "n": 1712,
+   "how": "independent",
+   "kind": "same calendar (annual)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": -0.012240513372751956,
+   "tally9_n": 1712
+  },
+  "W125~W41n": {
+   "rho": 0.02130391155418296,
+   "n": 327,
+   "how": "independent",
+   "kind": "same calendar (annual)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": 0.02130391155418296,
+   "tally9_n": 327
+  },
+  "W125~R53": {
+   "rho": 0.22958794262320278,
+   "n": 1092,
+   "how": "bound",
+   "kind": "same calendar (annual)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": 0.22958794262320278,
+   "tally9_n": 1092
+  },
+  "W125~W64": {
+   "rho": 0.159703825521726,
+   "n": 916,
+   "how": "independent",
+   "kind": "same calendar (annual)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": 0.159703825521726,
+   "tally9_n": 916
+  },
+  "W125~R64": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "same calendar (annual)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "W125~R106b": {
+   "rho": -0.06595315684509377,
+   "n": 427,
+   "how": "independent",
+   "kind": "same calendar (annual)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": -0.06595315684509377,
+   "tally9_n": 427
+  },
+  "W125~R106": {
+   "rho": -0.12488313549214668,
+   "n": 1562,
+   "how": "independent",
+   "kind": "same calendar (annual)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": -0.12488313549214668,
+   "tally9_n": 1562
+  },
+  "R114~R111": {
+   "rho": -0.31256432395709277,
+   "n": 272,
+   "how": "bound",
+   "kind": "same calendar (monthly)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": -0.313,
+   "tally9_n": 272
+  },
+  "R114~R117": {
+   "rho": 0.574049422054726,
+   "n": 5534,
+   "how": "bound",
+   "kind": "same calendar (monthly)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": 0.574,
+   "tally9_n": 5534
+  },
+  "R114~W121": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "same calendar (monthly)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R114~W41": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "same calendar (monthly)",
+   "sens": [],
+   "sens_bound": [],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R111~W56": {
+   "rho": 0.05775486495210831,
+   "n": 128,
+   "how": "independent",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     0.06793846015738025,
+     128
+    ],
+    [
+     0.08490519885395988,
+     128
+    ],
+    [
+     0.03268528764935888,
+     128
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": 0.05775486495210831,
+   "tally9_n": 128
+  },
+  "R111~W59": {
+   "rho": 0.10360655859530375,
+   "n": 128,
+   "how": "independent",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     0.07842472411444795,
+     128
+    ],
+    [
+     0.04958547656273063,
+     128
+    ],
+    [
+     0.07462756593407563,
+     128
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": 0.10360655859530375,
+   "tally9_n": 128
+  },
+  "R111~W115": {
+   "rho": 0.44797341120881934,
+   "n": 101,
+   "how": "bound",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     0.3491706735935511,
+     101
+    ],
+    [
+     0.36994330607120735,
+     102
+    ],
+    [
+     0.5115514139900189,
+     100
+    ]
+   ],
+   "sens_bound": [
+    "bound",
+    "bound",
+    "bound"
+   ],
+   "tally9_rho": 0.44797341120881934,
+   "tally9_n": 101
+  },
+  "R111~W38": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R111~W39": {
+   "rho": 0.007229524982766283,
+   "n": 187,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.023117510637943296,
+     179
+    ],
+    [
+     -0.019830918751561084,
+     179
+    ],
+    [
+     -0.05010103980160235,
+     195
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": 0.007229524982766283,
+   "tally9_n": 187
+  },
+  "R111~W57": {
+   "rho": -0.05821104755558946,
+   "n": 125,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.0013861192998318613,
+     121
+    ],
+    [
+     -0.2577549476576142,
+     126
+    ],
+    [
+     -0.03196888729366527,
+     124
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "bound",
+    "independent"
+   ],
+   "tally9_rho": -0.05821104755558946,
+   "tally9_n": 125
+  },
+  "R111~W41n": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R111~R106b": {
+   "rho": 0.46107122303196707,
+   "n": 18,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.25503142150145874,
+     14
+    ],
+    [
+     0.4771975218598068,
+     14
+    ],
+    [
+     0.10083796423746397,
+     21
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": 0.46107122303196707,
+   "tally9_n": 18
+  },
+  "R111~R106": {
+   "rho": -0.01402597922216978,
+   "n": 227,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.01108475416961509,
+     218
+    ],
+    [
+     0.0748957369112507,
+     218
+    ],
+    [
+     -0.1580457991913456,
+     236
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": -0.01402597922216978,
+   "tally9_n": 227
+  },
+  "R111~R53": {
+   "rho": 0.0701078790856298,
+   "n": 236,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.11262918816148666,
+     227
+    ],
+    [
+     0.05700786952446839,
+     227
+    ],
+    [
+     0.03952964461849688,
+     245
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": 0.0701078790856298,
+   "tally9_n": 236
+  },
+  "R111~W64": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R111~R64": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R111~W125": {
+   "rho": 0.15917241862953146,
+   "n": 170,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.07117744237467938,
+     163
+    ],
+    [
+     0.09122316061727473,
+     163
+    ],
+    [
+     0.18104721294522966,
+     177
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": 0.15917241862953146,
+   "tally9_n": 170
+  },
+  "R117~W56": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R117~W59": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R117~W115": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R117~W38": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R117~W39": {
+   "rho": 0.18503391858187437,
+   "n": 34,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.32735888299715354,
+     33
+    ],
+    [
+     0.2070419635444065,
+     33
+    ],
+    [
+     0.10508915270652128,
+     35
+    ]
+   ],
+   "sens_bound": [
+    "bound",
+    "bound",
+    "independent"
+   ],
+   "tally9_rho": 0.18503391858187437,
+   "tally9_n": 34
+  },
+  "R117~W57": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R117~W41n": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R117~R106b": {
+   "rho": -0.24069935840883205,
+   "n": 13,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.2182716814381356,
+     12
+    ],
+    [
+     -0.34794357444291,
+     12
+    ],
+    [
+     0.058683742558409864,
+     14
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": -0.24069935840883205,
+   "tally9_n": 13
+  },
+  "R117~R106": {
+   "rho": 0.23294769989766098,
+   "n": 35,
+   "how": "bound",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.28105753307582093,
+     34
+    ],
+    [
+     0.2247047301412286,
+     34
+    ],
+    [
+     0.0648158360037341,
+     36
+    ]
+   ],
+   "sens_bound": [
+    "bound",
+    "bound",
+    "independent"
+   ],
+   "tally9_rho": 0.23294769989766098,
+   "tally9_n": 35
+  },
+  "R117~R53": {
+   "rho": -0.06200242177930686,
+   "n": 36,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.06556376713031414,
+     35
+    ],
+    [
+     -0.02486887002999481,
+     35
+    ],
+    [
+     -0.021564848850782043,
+     37
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": -0.06200242177930686,
+   "tally9_n": 36
+  },
+  "R117~W64": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R117~R64": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "R117~W125": {
+   "rho": -0.08550084451499743,
+   "n": 36,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.08048298835898433,
+     35
+    ],
+    [
+     0.05922391646270273,
+     35
+    ],
+    [
+     -0.2201969599886447,
+     37
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "bound"
+   ],
+   "tally9_rho": -0.08550084451499743,
+   "tally9_n": 36
+  },
+  "W121~W56": {
+   "rho": 0.21900059431173333,
+   "n": 143,
+   "how": "bound",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     0.2153164726896558,
+     144
+    ],
+    [
+     0.20775046603519592,
+     144
+    ],
+    [
+     0.23230228302541012,
+     142
+    ]
+   ],
+   "sens_bound": [
+    "bound",
+    "bound",
+    "bound"
+   ],
+   "tally9_rho": 0.21900059431173333,
+   "tally9_n": 143
+  },
+  "W121~W59": {
+   "rho": -0.041703998222772175,
+   "n": 178,
+   "how": "independent",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     -0.013419241644383994,
+     179
+    ],
+    [
+     -0.0438627680494304,
+     179
+    ],
+    [
+     -0.00844096454496281,
+     177
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": -0.041703998222772175,
+   "tally9_n": 178
+  },
+  "W121~W115": {
+   "rho": 0.0673011646575282,
+   "n": 90,
+   "how": "independent",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     0.06360044407401011,
+     91
+    ],
+    [
+     0.06360044407401011,
+     91
+    ],
+    [
+     0.16332310899335598,
+     89
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": 0.0673011646575282,
+   "tally9_n": 90
+  },
+  "W121~W38": {
+   "rho": -0.0675942822000513,
+   "n": 448,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.0974812739111451,
+     447
+    ],
+    [
+     -0.09768728267901058,
+     437
+    ],
+    [
+     -0.05469064566762796,
+     463
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": -0.0675942822000513,
+   "tally9_n": 448
+  },
+  "W121~W39": {
+   "rho": -0.07493184965540856,
+   "n": 1458,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.08194663398311268,
+     1459
+    ],
+    [
+     -0.07863022305792963,
+     1445
+    ],
+    [
+     -0.05435449707678201,
+     1472
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": -0.07493184965540856,
+   "tally9_n": 1458
+  },
+  "W121~W57": {
+   "rho": 0.021236677995525064,
+   "n": 389,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.014118373888254012,
+     401
+    ],
+    [
+     0.014666979331225473,
+     400
+    ],
+    [
+     0.031878395092362725,
+     378
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": 0.021236677995525064,
+   "tally9_n": 389
+  },
+  "W121~W41n": {
+   "rho": -0.09558796749925345,
+   "n": 674,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.08947644553167479,
+     676
+    ],
+    [
+     -0.09244734696855565,
+     662
+    ],
+    [
+     -0.06364788703757099,
+     674
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": -0.09558796749925345,
+   "tally9_n": 674
+  },
+  "W121~R106b": {
+   "rho": -0.0027380319392032357,
+   "n": 385,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.005467096307139173,
+     386
+    ],
+    [
+     -0.035717345609239226,
+     384
+    ],
+    [
+     0.013062042691757206,
+     386
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": -0.0027380319392032357,
+   "tally9_n": 385
+  },
+  "W121~R106": {
+   "rho": -0.03964219681315814,
+   "n": 1436,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.037646743136699044,
+     1435
+    ],
+    [
+     -0.04103935722335624,
+     1425
+    ],
+    [
+     -0.0469077576866229,
+     1449
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": -0.03964219681315814,
+   "tally9_n": 1436
+  },
+  "W121~R53": {
+   "rho": -0.049337897738208854,
+   "n": 1066,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.03454150879156819,
+     1066
+    ],
+    [
+     -0.05142984555418238,
+     1062
+    ],
+    [
+     -0.06532132915637813,
+     1054
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": -0.049337897738208854,
+   "tally9_n": 1066
+  },
+  "W121~W64": {
+   "rho": 0.00011083018916778321,
+   "n": 602,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.004497232050523606,
+     603
+    ],
+    [
+     0.04643204947834168,
+     596
+    ],
+    [
+     -0.02010499857098836,
+     607
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": 0.00011083018916778321,
+   "tally9_n": 602
+  },
+  "W121~R64": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": NaN,
+   "tally9_n": 0
+  },
+  "W121~W125": {
+   "rho": 0.0009474908903864547,
+   "n": 1178,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.011088695770509827,
+     1181
+    ],
+    [
+     0.007369035268298038,
+     1172
+    ],
+    [
+     -0.013268719484661656,
+     1171
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": 0.0009474908903864547,
+   "tally9_n": 1178
+  },
+  "R114~W56": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R114~W59": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R114~W115": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> quarterly",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R114~W38": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R114~W39": {
+   "rho": 0.37662341989963255,
+   "n": 34,
+   "how": "bound",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.5193913840695069,
+     34
+    ],
+    [
+     0.45218940748084047,
+     33
+    ],
+    [
+     0.3221943885953918,
+     35
+    ]
+   ],
+   "sens_bound": [
+    "bound",
+    "bound",
+    "bound"
+   ],
+   "tally9_rho": 0.377,
+   "tally9_n": 34
+  },
+  "R114~W57": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R114~W41n": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R114~R106b": {
+   "rho": -0.2248808682356379,
+   "n": 13,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.2851224777169251,
+     13
+    ],
+    [
+     -0.4962219368986112,
+     12
+    ],
+    [
+     0.14381641114320404,
+     14
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R114~R106": {
+   "rho": -0.014598850292253348,
+   "n": 35,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.0861794927605334,
+     35
+    ],
+    [
+     -0.176113193097918,
+     34
+    ],
+    [
+     0.12098422364094248,
+     36
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R114~R53": {
+   "rho": -0.2850618969808555,
+   "n": 36,
+   "how": "bound",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     -0.30496774701155044,
+     36
+    ],
+    [
+     -0.26468451632268003,
+     35
+    ],
+    [
+     -0.23055435830492096,
+     37
+    ]
+   ],
+   "sens_bound": [
+    "bound",
+    "bound",
+    "bound"
+   ],
+   "tally9_rho": -0.285,
+   "tally9_n": 36
+  },
+  "R114~W64": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R114~R64": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "R114~W125": {
+   "rho": -0.011411133203183679,
+   "n": 36,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.14718039097601301,
+     36
+    ],
+    [
+     0.3026509290157429,
+     35
+    ],
+    [
+     -0.2742341287772479,
+     37
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "bound",
+    "bound"
+   ],
+   "tally9_rho": null,
+   "tally9_n": null
+  },
+  "W125~W41": {
+   "rho": 0.035214306255074185,
+   "n": 1193,
+   "how": "independent",
+   "kind": "monthly -> annual",
+   "sens": [
+    [
+     0.05436632480051572,
+     1192
+    ],
+    [
+     0.061142015833415046,
+     1186
+    ],
+    [
+     0.0067814240417161725,
+     1186
+    ]
+   ],
+   "sens_bound": [
+    "independent",
+    "independent",
+    "independent"
+   ],
+   "tally9_rho": 0.035214306255074185,
+   "tally9_n": 1193
+  }
+ },
+ "opened_folders": [
+  "data-long-4",
+  "french",
+  "house-value-1",
+  "panel-power-1",
+  "tally-1",
+  "tally-11-open",
+  "tally-5",
+  "tally-6",
+  "tally-7",
+  "tally-8",
+  "tally-9",
+  "tally-calendar-adapters",
+  "tally-joint-1",
+  "tally-r114"
+ ]
+}

@@ -89,10 +89,20 @@ print(json.dumps({"grew": grew, "broken": broken, "universe": data.UNIVERSE}))
 
 
 def test_importing_every_research_module_keeps_the_live_universe() -> None:
-    """No research/lib module adds to (or changes) the global universe when imported."""
-    env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
+    """No research/lib module adds to (or changes) the global universe when imported. The
+    subprocess runs under the open audit (p8-audit-ci, restricted-audit-2), flags unset:
+    importing any module reads no P8, P0 or P2 path (a refusal lands in `broken`, or exits 3 if a
+    module swallowed it)."""
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith("PYTEST_")
+        and k
+        not in ("GRIMSTRADE_P8_REPRODUCE", "GRIMSTRADE_P0_REPRODUCE", "GRIMSTRADE_P10_REPRODUCE")
+    }
+    lib = REPO / "research" / "lib"
     out = subprocess.run(
-        [sys.executable, "-c", _IMPORT_ALL, str(REPO / "research" / "lib")],
+        [sys.executable, str(lib / "p8audit.py"), "-c", _IMPORT_ALL, str(lib)],
         capture_output=True,
         text=True,
         check=True,

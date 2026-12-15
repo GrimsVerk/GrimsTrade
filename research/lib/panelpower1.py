@@ -41,6 +41,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull5 as g5  # noqa: E402
 import paneldksize1 as pdk  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SEED = 9348
@@ -342,7 +343,7 @@ def run(name: str, cell: str, n: int, n_in: int = N_IN, tag: str = "") -> None: 
 
 def load_cell(name: str, cell: str, tag: str = "") -> dict[str, np.ndarray]:  # pragma: no cover
     fs = sorted(cache_dir().glob(f"{name}-{cell}{tag}-[0-9][0-9][0-9].npz"))
-    zs = [np.load(f) for f in fs]
+    zs = [np.load(p8_guard(f)) for f in fs]
     if not zs:
         return {}
     out = {}
@@ -427,11 +428,11 @@ def check() -> str:  # pragma: no cover - needs the cache
         p = d.p
         dz = np.concatenate(outer_batches(d, "PS", 1000), axis=2)
         st = dk_lin(p, 0, row0(d, dz), row0(d, dz)).t(0.0)
-        sd = float(np.max(np.abs(st - np.load(d.s_file)["t"][:1000])))
+        sd = float(np.max(np.abs(st - np.load(p8_guard(d.s_file))["t"][:1000])))
         if d.si_file is not None and d.si_file.exists():
             dzi = np.concatenate(outer_batches(d, "PI", 500), axis=2)
             sti = dk_lin(p, 0, row0(d, dzi), row0(d, dzi)).t(0.0)
-            si = float(np.max(np.abs(sti - np.load(d.si_file)["t"][:500])))
+            si = float(np.max(np.abs(sti - np.load(p8_guard(d.si_file))["t"][:500])))
         else:
             si = math.nan
         # linear form against dk_t, at beta 0 and on an explicit planted outcome

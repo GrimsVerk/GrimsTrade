@@ -68,13 +68,15 @@ def test_contradicting_cells_are_an_error() -> None:
 
 # --- the simulated record ---
 
+pytestmark = pytest.mark.usefixtures("backtest_memo")  # ci-speed-2, as test_private_publish
+
 SWITCH = datetime(2026, 9, 26, 22, 30, tzinfo=UTC)
 RUNS = [SWITCH + timedelta(days=n) for n in range(1, 100, 7)]  # weekly to 2027-01-03
 PRIVATE_MONTHS = ("2026-10", "2026-11", "2026-12")
 
 
 @pytest.fixture(scope="module")
-def record(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+def record(tmp_path_factory: pytest.TempPathFactory, backtest_memo: None) -> tuple[Path, Path]:
     """The real runner, switched to private mode in late September and run weekly to January
     (October to December complete). Returns the record and a clone with the private rows
     re-fetched (as the desktop does), where the true numbers can be computed."""

@@ -1,5 +1,15 @@
 # gate-power-3: 20 more gates in the power table; the new rows look like gate-power-2's (median 36% power at r 1%, most "moderate" or "large only"), and R106, the gate the re-test rule leans on, has 52% at r 1% and about 71% at IR 0.30 (post hoc; simulated upper bound, against the analytic 0.89)
 
+**Custody (gate-power-custody, 2026-12-09):** a run-time audit found 15 rows whose capture read
+P8-origin copies after #406 on the row's own path. **Held** (figures below kept, marked here, out
+of every aggregate until an open copy is on disk and a cure lane rebuilds them): W48, W51, W63,
+W66, W73, R73, W78, W82, W83, W90, W96, W97, W102, R99. **Withdrawn** (no open route): R36.
+W50 and W53-W55 are withdrawn by p8-slip-3. The aggregates below are as first recorded; the
+recomputed ones (65 gate-power-2 rows: median 46.3% at r 1%, 17 of 65 above 6% at r 0, classes
+29 / 10 / 26, expected passes 3.1 / 21.7 / 30.7 / 41.2 / 50.2, rule (d) median 28.6%; 19
+gate-power-3 rows; all 84 kept rows 41.5%) and the audit table are in
+`research/gate-power-custody.md`.
+
 **Verdict, plainly:** the gates gate-power-2 could not re-run were no stronger than the ones it
 did. Of 20 new rows, 4 could have passed an effect of realistic size on the card's reading, and two
 of those four (W123 and R123, daily rows) only because a partial R^2 of 1% on thousands of days is
@@ -59,7 +69,7 @@ bars (P0) were not needed for any gate run here. Per-draw summaries in the local
 | Gate | rows | main rule | size r 0 | power r 1% | power r 4% | rule (d) r 1% | class |
 |---|---|---|---:|---:|---:|---:|---|
 | R106 | 1,095 country-years | (b), 25 shifts | 2.8 | **51.6** | 97.8 | 45.3 | realistic |
-| R36 | 357 months | (b) | 2.8 | 40.4 | 92.4 | 33.0 | moderate |
+| R36 | withdrawn (P8-origin, p8-exit-1) | | | | | | |
 | W61 | 405 months | (b) | 4.2 | 17.6 | 39.2 | 10.2 | large only |
 | W64 | 1,056 market-years | (a) | **28.7** | 63.8 | 89.6 | 30.0 | realistic (size artefact) |
 | R64 | 157 market-years | (a) | 11.6 | 31.0 | 53.8 | 10.7 | large only |
@@ -150,3 +160,29 @@ surrogates; rule (d) was not run for the own-statistic rows.
   early own-statistic gates (most need a dose definition first: several records give no t or side).
 - DEEPER (lead's call): the re-test guard cites analytic power; for R106 the simulated upper bound
   at IR 0.30 is 0.71 against the analytic 0.89. A guard could state both, or fix one method.
+
+## Scale note (power-scale-recompute-1, 2026-12-09)
+
+**Which IR scale the IR columns here are on, read from the code: the pooled per-period scale,
+not per row.** `research/lib/gatepower2.py`: `ir_at` divides the mean planted shift of the gate's
+DK t (predicted side, paired within draws) by `sqrt(years)`, and `years_of` is the calendar years
+spanned by the gate's DK periods; the number of markets or rows never enters. gate-power-3
+(`gatepower3.report`, `ir_power`) and the custody recompute (`gpcustody_recompute.ir_of`) reuse
+these two functions unchanged. This is tally-4's yardstick: the annual IR of the gate's pooled
+position as its DK t sees it (mean t = IR x sqrt(years)), the scale of the 0.15 / 0.30 anchors
+and of the CoS ruling R1 of 2026-12-09 (`docs/DECISIONS.md`, power-calib-1, #575). So these
+columns do **not** overstate power on the pooled scale the way a per-row reading would. One
+caveat from #575's review: on 22-24 periods the DK-t yardstick runs about 15% above the true
+Sharpe of the pooled position, so on short panels an IR read here is a slightly high reading of
+the true pooled Sharpe (power at a true pooled IR is a little lower than the column says).
+The per-row (market-year) scale belongs to the cards' analytic guard formula. What the
+columns give is the gate's kill-only rule (|t| >= 2 with the rank, an upper
+bound), not power at the bar. Power at pooled IR 0.15 / 0.30 at the bar (3.209) and against
+each design's own null critical value from 20,000 real shared-phase surrogates (R1 (b)'s
+real-null value; R1's synthetic value is a floor under it, not computed there), for the kept rows:
+`research/power-scale-recompute-1.md`. On the direct per-year Sharpe of the implied portfolio (the lead's clarification of R1, a
+dated note under R1 in `docs/DECISIONS.md`) the mean-t yardstick reads far high for sparse event
+and single-series rows (IR at r 1%: W40 8.09 against 0.49, W18 8.99 against 1.46, W118 0.60
+against 0.10; the weekly W84, W85, W87) and low for the survey panels (W114, R114, W117, R117);
+median power at the bar at pooled IR 0.30 falls from 15.9% to 12.8% on the lower of the two
+readings (`research/power-scale-recompute-1.md`, section 2b). Nothing here is re-scored; counts unchanged.

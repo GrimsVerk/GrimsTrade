@@ -39,6 +39,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull5 as g5  # noqa: E402
 import paneldksize1 as pdk  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SEED = 8102
@@ -383,7 +384,7 @@ def check() -> str:  # pragma: no cover - needs the cache
         rank = int(rank_side(np.array([d.real_t]), d.real_shift_t[None, :], -1)[0])
         dz = np.concatenate(s_batches(d, 1000), axis=2)
         _, st = g5.dk_t(d.p, 0, g5.row_values(d.p, dz, 0))
-        sd = float(np.max(np.abs(st - np.load(d.s_file)["t"][:1000])))
+        sd = float(np.max(np.abs(st - np.load(p8_guard(d.s_file))["t"][:1000])))
         ok = diff < TOL and sd < 1e-8
         ok_all &= ok
         lines.append(
@@ -399,7 +400,7 @@ def check() -> str:  # pragma: no cover - needs the cache
 
 
 def load_cell(name: str, cell: str) -> dict[str, np.ndarray]:  # pragma: no cover
-    z = np.load(cache_dir() / f"{name}-{cell}.npz")
+    z = np.load(p8_guard(cache_dir() / f"{name}-{cell}.npz"))
     return {k: z[k] for k in z.files}
 
 

@@ -32,6 +32,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paneldksize1 as pdk  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SEED = 1442
@@ -368,7 +369,7 @@ def report() -> str:  # pragma: no cover - needs the cache
             continue
         g = load_gate(name)
         _, t0, n0 = g.fit(g.rows, g.dose, 0)
-        z = np.load(path)
+        z = np.load(p8_guard(path))
         b, t, sh = z["b"], z["t"], z["shift_t"]
         su = z["surr_t"] if z["surr_t"].size else None
         n = len(t)
@@ -431,7 +432,7 @@ def posthoc_w38() -> str:  # pragma: no cover - needs the cache
     hyper = {i: jg.hyper_years(c) for i, c in jst["cpi"].items()}
     w38, _ = jg.gates(jst)
     des = jg.Design(list(g.rows), jst["eq_dp"], None)
-    z = np.load(cache_dir() / "W38-S.npz")
+    z = np.load(p8_guard(cache_dir() / "W38-S.npz"))
     mk, p0, grid, mask = dose_grid(g.dose)
     rng_d = np.random.default_rng([SEED, 0, 1])
     n = len(z["t"])

@@ -179,7 +179,7 @@
   },
   {
    "group": "Shiller",
-   "series": "GS10 long rate",
+   "series": "10-year long rate",
    "freq": "M",
    "kind": "yield",
    "period": "1871-1953-03",
@@ -222,7 +222,7 @@
   },
   {
    "group": "Shiller",
-   "series": "GS10 long rate",
+   "series": "10-year long rate",
    "freq": "M",
    "kind": "yield",
    "period": "1953-04-",

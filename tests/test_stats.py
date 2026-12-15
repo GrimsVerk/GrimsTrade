@@ -1,5 +1,6 @@
 """Deflated Sharpe and the count of strategies tried (the record's plus the research lane's)."""
 
+import dataclasses
 import json
 import math
 import subprocess
@@ -200,6 +201,196 @@ def _table(*rows: str) -> str:
     return head + "".join(
         f"| 2026-11-14 01:00 | {r} | variant | train | 2020 | 2023 | 0.7 |\n" for r in rows
     )
+
+
+def test_the_test_memo_of_the_research_tally_reads_every_change(tmp_path: Path) -> None:
+    """ci-speed-1: `research_memo` (tests/conftest.py) hands the daily-run tests one reading of
+    the research tally per repo state. It must read afresh whenever any input changes: a
+    working-tree file, a new branch, a branch moved to another commit, a deleted file."""
+    from conftest import memo_research
+
+    calls: list[Path] = []
+
+    def real(repo: Path) -> dict[ledger.Key, float | None]:
+        calls.append(repo)
+        return ledger._visible_research(repo)
+
+    visible = memo_research(real)
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "start")
+    assert visible(tmp_path) == {} and visible(tmp_path) == {} and len(calls) == 1
+    _branch_with_tries(tmp_path, "lane-1", _table("lane"))  # a new branch
+    assert set(visible(tmp_path)) == {("lane", "variant")} and len(calls) == 2
+    git(tmp_path, "checkout", "-q", "lane-1")  # the same branch moved to a new commit
+    (tmp_path / "research" / "tries.md").write_text(_table("moved"))
+    git(tmp_path, "commit", "-qam", "moved")
+    git(tmp_path, "checkout", "-q", "main")
+    got = visible(tmp_path)
+    assert set(got) == {("moved", "variant")} and len(calls) == 3
+    got.clear()  # each caller gets its own copy
+    assert visible(tmp_path) and len(calls) == 3
+    (tmp_path / "research").mkdir()
+    (tmp_path / "research" / "tries.md").write_text(_table("tree"))  # a working-tree file
+    assert ("tree", "variant") in visible(tmp_path) and len(calls) == 4
+    (tmp_path / "research" / "tries.md").write_text(_table("tree2"))  # changed in place
+    assert ("tree2", "variant") in visible(tmp_path) and len(calls) == 5
+    (tmp_path / "research" / "tries.md").unlink()  # deleted: back to an earlier state
+    assert set(visible(tmp_path)) == {("moved", "variant")} and len(calls) == 5
+    assert visible(tmp_path) == real(tmp_path)
+
+
+def test_the_test_memo_parses_the_research_tally_once_with_the_same_result(tmp_path: Path) -> None:
+    """ci-speed-3: `parse_once` (tests/conftest.py, used by `research_memo`) parses each distinct
+    line and applies each distinct row once. Its tally must equal the real one key for key, Sharpe
+    for Sharpe and in the same order, on texts built to break it: repeated rows on several
+    branches, a key logged first without a Sharpe and later with one, the same line under two
+    different headers, a row split by a literal bar, a video link, the register and ideas.md.
+    Afterwards `ledger`'s own functions are back."""
+    from conftest import parse_once
+
+    head = "| UTC time | Idea | Variant | Kind | Period | From | To | Sharpe | Return | DD | T |\n"
+    head += "|---|---|---|---|---|---|---|---:|---:|---:|---:|\n"
+
+    def row(idea: str, variant: str, sharpe: str, kind: str = "variant") -> str:
+        return f"| 2026-11-14 01:00 | {idea} | {variant} | {kind} | train | 2020 | 2023 | {sharpe} | 1% | 2% | 3 |\n"  # noqa: E501
+
+    other_head = "| Idea | Sharpe | Variant |\n|---|---|---|\n"  # same line, other cells
+    shared = row("a", "v1", "n/a") + row("b", "v2", "0.4") + row("a", "v1", "n/a")
+    video = row("c", "see https://youtu.be/xyz", "0.2")
+    split = "| 2026-11-14 01:00 | d | x | y | variant | train | 2020 | 2023 | 0.3 | 1% | 2% | 3 |\n"
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "start")
+    _branch_with_tries(tmp_path, "lane-1", head + shared + video)
+    _branch_with_tries(tmp_path, "lane-2", head + shared + row("a", "v1", "0.9") + split)
+    _branch_with_tries(
+        tmp_path, "lane-3", other_head + "| a | 0.5 | v1 |\n" + row("q", "v", "0.8") + head + shared
+    )
+    _branch_with_tries(tmp_path, "lane-7", head + row("q", "v", "0.8"))
+    _branch_with_tries(tmp_path, "lane-4", head + row("b", "v2", "0.4", "baseline") + shared)
+    register = [
+        {"idea": "a", "variant": "v1", "sharpe": 0.6, "line": row("a", "v1", "0.6")},
+        {"idea": "e", "variant": "w", "sharpe": None, "line": row("e", "w", "")},
+        {"idea": "e", "variant": "w", "sharpe": 0.1, "line": row("e", "w", "0.1")},
+        {"idea": "d", "variant": "x", "sharpe": 0.3, "line": split},
+    ]
+    _branch_with_tries(
+        tmp_path, "lane-5", "".join(json.dumps(r) + "\n" for r in register),
+        "research/register/tries.jsonl",
+    )  # fmt: skip
+    ideas = "| Idea | Status |\n|---|---|\n| a | tested |\n| f | new |\n| g | dead |\n"
+    _branch_with_tries(tmp_path, "lane-6", ideas, "research/ideas.md")
+    (tmp_path / "research").mkdir()
+    (tmp_path / "research" / "tries.md").write_text(head + row("z", "tree", "0.1") + shared)
+
+    real = ledger._visible_research(tmp_path)
+    all_rows = ledger._variant_rows(tmp_path)
+    functions = (ledger._cells, ledger._is_separator, ledger.opaque_variant, ledger._variant_rows)
+    with parse_once():
+        fast = ledger._visible_research(tmp_path)
+        assert len(ledger._variant_rows(tmp_path)) < len(all_rows)  # repeats were dropped
+    assert list(fast.items()) == list(real.items())
+    assert (ledger._cells, ledger._is_separator, ledger.opaque_variant, ledger._variant_rows) == (
+        functions
+    )
+    # The cases are really there: a key logged without a Sharpe and elsewhere with one, one line
+    # read under two headers, the split row keyed by its whole line, a video id, ideas.
+    assert real[("a", "v1")] is not None and real[("b", "v2")] == 0.4 and ("z", "tree") in real
+    assert real[("q", "v")] == 0.8  # and under the 3-cell header, a row keyed by its whole line:
+    assert real[("2026-11-14 01:00", row("q", "v", "0.8").strip().lower())] is None
+    assert ("d", split.strip().lower()) in real
+    assert any(k[1] and k[1].startswith(ledger.OPAQUE_PREFIX) for k in real)
+    assert ("g", None) in real and ("f", None) not in real and real[("e", "w")] == 0.1
+
+
+def test_the_test_memo_of_the_backtest_reuses_only_decisions_that_cannot_differ() -> None:
+    """ci-speed-2: `backtest_memo` (tests/conftest.py) reuses earlier decisions of a strategy only
+    for days whose visible bars are the same bar for bar; every answer equals a fresh
+    `gym.backtest`, and only the days it could not reuse are replayed."""
+    from conftest import memo_backtest
+
+    from grimstrade import gym
+    from grimstrade.data import Bar, History, Universe
+
+    calls: list[tuple[date, date]] = []
+
+    def real(
+        strategy: gym.Strategy,
+        history: History,
+        start: date,
+        end: date,
+        universe: Universe | None = None,
+    ) -> list[gym.Decision]:
+        calls.append((start, end))
+        return gym.backtest(strategy, history, start, end, universe)
+
+    def decide(h: History) -> tuple[dict[str, float], str]:
+        return {s: sum(b.close for b in bars) for s, bars in h.items()}, "sums"
+
+    def other(h: History) -> tuple[dict[str, float], str]:
+        return {s: float(len(bars)) for s, bars in h.items()}, "counts"
+
+    d0 = date(2026, 1, 1)
+
+    def bars(days: int, etf_days: bool, bump: tuple[int, float] = (-1, 0.0)) -> list[Bar]:
+        out = []
+        for i in range(days):
+            d = d0 + timedelta(days=i)
+            if etf_days and d.weekday() >= 5:
+                continue
+            c = 100.0 + i + (bump[1] if i == bump[0] else 0.0)
+            out.append(Bar(d, c, c, c, c, 1.0))
+        return out
+
+    def hist(days: int, bump: tuple[int, float] = (-1, 0.0)) -> dict[str, list[Bar]]:
+        return {"BTC": bars(days, False, bump), "SPY": bars(days, True)}
+
+    memo = memo_backtest(real)
+    first, last = d0 + timedelta(days=5), d0 + timedelta(days=40)
+    h40, h70 = hist(41), hist(71)
+    end70 = d0 + timedelta(days=70)
+
+    def same(
+        strategy: gym.Strategy,
+        history: History,
+        start: date,
+        end: date,
+        want_calls: list[tuple[date, date]],
+    ) -> list[gym.Decision]:
+        calls.clear()
+        got = memo(strategy, history, start, end)
+        assert calls == want_calls
+        assert got == gym.backtest(strategy, history, start, end)
+        return got
+
+    same(decide, h40, first, last, [(first, last)])
+    got = same(decide, h40, first, last, [])  # the same question: nothing replayed
+    got[0].weights.clear()  # each caller gets its own copy
+    same(decide, h40, first, last, [])
+    # A longer record with the same early bars: only the new days are replayed.
+    same(decide, h70, first, end70, [(last + timedelta(days=1), end70)])
+    same(decide, h70, first, d0 + timedelta(days=20), [])  # a shorter question: all reused
+    # One early bar moved: the bars seen differ, so everything is replayed.
+    same(decide, hist(71, (10, 0.5)), first, end70, [(first, end70)])
+    # A missing bar: the days decided before it closed are reused (the shorter question above
+    # ended on day 20, when the bar of day 20 had not closed), the rest replayed.
+    gap = hist(71)
+    del gap["BTC"][20]
+    same(decide, gap, first, end70, [(d0 + timedelta(days=21), end70)])
+    gap = hist(71)
+    del gap["BTC"][10]
+    same(decide, gap, first, end70, [(first, end70)])
+    same(other, h70, first, end70, [(first, end70)])  # another strategy
+    later = first + timedelta(days=1)
+    same(decide, h70, later, end70, [(later, end70)])  # another start
+    same(decide, {"BTC": h70["BTC"]}, first, end70, [(first, end70)])  # another symbol set
+    assert same(decide, h70, last, first, [(last, first)]) == []  # an empty range: as `real`
+    # Review of #548: a bar equal in close but not in another field is a different bar.
+    other_volume = hist(71)
+    other_volume["BTC"][10] = dataclasses.replace(other_volume["BTC"][10], volume=2.0)
+    same(decide, other_volume, first, end70, [(first, end70)])
+    # An empty range asks no asset class, as `gym.backtest` (a symbol outside the universe).
+    calls.clear()
+    assert memo(decide, {"NOT_LISTED": []}, last, first) == []
 
 
 def test_research_tries_read_every_branch_whatever_its_name(tmp_path: Path) -> None:

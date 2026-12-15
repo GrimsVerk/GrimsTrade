@@ -33,13 +33,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    FRENCH_PIN,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8path,
+)
 from wide27 import mi, null_stats, ym  # noqa: E402
 from wide28 import Spec, build, fit  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-VINT_DIR = p8path("<P8>/api/vintages")
+VINT_DIR = p8path("<P8>/api/vintages")  # file names: p8path of the full path (P8 ids)
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 LAST = mi(2025, 10)  # last return month (train)
@@ -287,7 +291,11 @@ def load() -> tuple[dict[str, Vint], dict[int, float], dict[int, float], dict[in
 
     root = cache_root()
     vint = {
-        s: parse_vint(json.loads((root / VINT_DIR / f"{s}.json").read_text()))
+        s: parse_vint(
+            json.loads(
+                p8_guard(root / p8path(f"<P8>/api/vintages/{s}.json"), reader="wide51").read_text()
+            )
+        )
         for s in ("BLS LNS14000000", "G.17 IP.B50001.S")
     }
     with zipfile.ZipFile(root / FACTORS) as z:
