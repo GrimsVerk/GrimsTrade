@@ -365,6 +365,116 @@ def run_probe(workers: int = 4) -> list[dict[str, Any]]:  # pragma: no cover - c
     return out
 
 
+# ------------------------------------------------------------------ report
+
+
+def _pct(v: float) -> str:
+    return f"{100 * v:.1f}"
+
+
+def _rows(m: Sequence[Mapping[str, Any]], cell: str, years: int) -> list[Mapping[str, Any]]:
+    return sorted((r for r in m if r["cell"] == cell and r["years"] == years), key=lambda r: r["rho"])
+
+
+def report_map(m: Sequence[Mapping[str, Any]]) -> list[str]:
+    years = sorted({r["years"] for r in m})
+    rhos = sorted({r["rho"] for r in m})
+    cells = [c.name for c in CELLS if any(r["cell"] == c.name for r in m)]
+    by = {(r["cell"], r["rho"], r["years"]): r for r in m}
+    L = ["## Map: power at pooled IR 0.30, R1's basis (DK t >= the cell's own simulated bar critical value, 100,000 null draws)", "",
+         "Each entry: reading (i) mean-t / reading (ii) direct Sharpe x sqrt(12), in %. 20,000 draws per point (power SE <= 0.35 pp).", ""]
+    for c in cells:
+        L += [f"### {c}", "", "| dose acf1 | " + " | ".join(f"{y} y" for y in years) + " |", "|---|" + "---|" * len(years)]
+        for rho in rhos:
+            cells_ = [f"{_pct(by[c, rho, y]['power_bar']['i'])} / {_pct(by[c, rho, y]['power_bar']['ii'])}" if (c, rho, y) in by else "-" for y in years]
+            L.append(f"| {rho:g} | " + " | ".join(cells_) + " |")
+        L.append("")
+    L += ["## Where reading (ii) falls through 0.70 (linear interpolation in dose acf1; '-' none in the grid)", "",
+          "| cell | " + " | ".join(f"{y} y" for y in years) + " |", "|---|" + "---|" * len(years)]
+    for c in cells:
+        xs = []
+        for y in years:
+            cr = crossing(m, c, y, "ii")
+            first = _rows(m, c, y)
+            below = first and first[0]["power_bar"]["ii"] < 0.70
+            xs.append(", ".join(f"{v:.3f}" for v in cr) if cr else ("below at 0" if below else "-"))
+        L.append(f"| {c} | " + " | ".join(xs) + " |")
+    L.append("")
+    L += ["## All four readings at 200 years (power at the bar value, %; then the plant ratio yardstick / 0.30 per reading)", ""]
+    for c in cells:
+        rs = _rows(m, c, 200)
+        if not rs:
+            continue
+        L += [f"### {c}, 200 years", "", "| dose acf1 | c_bar | (i) | (ii) | (iii) | (iv) | ratio (i) | ratio (ii) | ratio (iii) | ratio (iv) |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for r in rs:
+            L.append(f"| {r['rho']:g} | {r['c_bar']:.3f} | " + " | ".join(_pct(r["power_bar"][k]) for k in READINGS) + " | " + " | ".join(f"{r['ratio'][k]:.3f}" for k in READINGS) + " |")
+        L.append("")
+    L += ["## Size held at 5%: power at pooled IR 0.30 against the cell's own simulated 5% value c_05 (%), 200 years", "",
+          "| cell | dose acf1 | c_05 | (i) | (ii) | (iii) | (iv) |", "|---|---|---|---|---|---|---|"]
+    for c in cells:
+        for r in _rows(m, c, 200):
+            L.append(f"| {c} | {r['rho']:g} | {r['c_05']:.3f} | " + " | ".join(_pct(r["power_05"][k]) for k in READINGS) + " |")
+    L.append("")
+    L += ["## False-positive checks: size at nominal one-sided 5% on the 100,000 null draws (%)", "",
+          "T1 the gate's DK t (12 lags) >= 1.645 (goes with reading (i)); T2 the iid Sharpe t mean / SD x sqrt(T) >= 1.645 (the test reading (ii)'s sqrt(12) presumes); "
+          "T3 the annual-sum t >= Student-t(years - 1) 95% (reading (iii)); T4 the HAC-Sharpe t, 12 lags, >= 1.645 (reading (iv)). MC SE about 0.07 pp at 5%.", ""]
+    for y in years:
+        L += [f"### {y} years", "", "| dose acf1 | " + " | ".join(f"{c} T1 / T2 / T3 / T4" for c in cells) + " |", "|---|" + "---|" * len(cells)]
+        for rho in rhos:
+            e = []
+            for c in cells:
+                r = by.get((c, rho, y))
+                e.append(" / ".join(_pct(r["size"][k]) for k in ("T1", "T2", "T3", "T4")) if r else "-")
+            L.append(f"| {rho:g} | " + " | ".join(e) + " |")
+        L.append("")
+    return L
+
+
+def report_probe(pr: Sequence[Mapping[str, Any]]) -> list[str]:
+    L = ["## (a) guard_power's ratio probe: 500 draws (5 probe seeds; the first is the recorded one) against 50,000 draws (3 probe seeds)", "",
+         "Main run as recorded (seed 1313, 2,000 draws, 100,000 null draws), so the critical value and the power draws are the recorded run's; only the plant moves. Power at pooled IR 0.30 against the own critical value, %.", "",
+         "| design | cell | years | crit | recorded probe: ratio_t / ratio_s | mean-t | direct Sharpe | 500 draws, 5 seeds: ratio_t range | mean-t range | direct Sharpe range | 50,000 draws, 3 seeds: ratio_t range | mean-t range | direct Sharpe range |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    guards: dict[str, dict[tuple[int, int], float]] = {}
+    for r in pr:
+        st = r["settings"]
+        rec = st[0]
+        old = [x for x in st if x["probe_draws"] == 500]
+        new = [x for x in st if x["probe_draws"] != 500]
+
+        def rng(xs: Sequence[Mapping[str, Any]], k: str, pct: bool) -> str:
+            v = [x[k] for x in xs]
+            f = _pct if pct else (lambda z: f"{z:.4f}")
+            return f"{f(min(v))}-{f(max(v))}"
+
+        L.append(f"| #{ {'586': 586, '604': 604, '607': 607}[r['design']] } | {r['cell']} | {r['years']:.1f} | {r['null_crit']:.3f} | {rec['ratio_t']:.4f} / {rec['ratio_s']:.4f} | {_pct(rec['power_t'])} | {_pct(rec['power_s'])} | "
+                 f"{rng(old, 'ratio_t', False)} | {rng(old, 'power_t', True)} | {rng(old, 'power_s', True)} | {rng(new, 'ratio_t', False)} | {rng(new, 'power_t', True)} | {rng(new, 'power_s', True)} |")
+        g = guards.setdefault(r["design"], {})
+        for x in st:
+            key = (x["probe_draws"], x["probe_seed"])
+            g[key] = min(g.get(key, 1.0), x["power_t"], x["power_s"])
+    L += ["", "Guard figure (lowest over the design's cells and both readings) per probe setting, %:", "",
+          "| design | 500 draws, per probe seed | 50,000 draws, per probe seed |", "|---|---|---|"]
+    for d, g in guards.items():
+        o = ", ".join(_pct(v) for (pdr, _), v in sorted(g.items()) if pdr == 500)
+        n = ", ".join(_pct(v) for (pdr, _), v in sorted(g.items()) if pdr != 500)
+        L.append(f"| #{d} | {o} | {n} |")
+    L.append("")
+    return L
+
+
+def report() -> str:  # pragma: no cover - reads results
+    L = ["# r1-persistence-map-1: results (generated by `research/lib/r1persist1.py report`)", "",
+         "Synthetic only; card `research/cards/r1-persistence-map-1.md`. Record: `research/r1-persistence-map-1.md`.", ""]
+    pf = RESULTS / "r1-persistence-map-1-probe.json"
+    if pf.exists():
+        L += report_probe(json.loads(pf.read_text()))
+    mf = RESULTS / "r1-persistence-map-1-map.json"
+    if mf.exists():
+        L += report_map(json.loads(mf.read_text()))
+    return "\n".join(L) + "\n"
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
     what = argv[0] if argv else "map"
     workers = int(argv[1]) if len(argv) > 1 else 4
@@ -381,6 +491,8 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
     elif what == "probe":
         res = run_probe(workers)
         (RESULTS / "r1-persistence-map-1-probe.json").write_text(json.dumps(res, indent=1) + "\n")
+    elif what == "report":
+        (RESULTS / "r1-persistence-map-1.md").write_text(report())
     else:
         raise SystemExit(f"unknown command {what!r}")
 
