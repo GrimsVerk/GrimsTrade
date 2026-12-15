@@ -3804,6 +3804,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - LEAD DECISION (2026-12-15, by the lead, on dose-only power before any outcome): W32 gets B1 (lowest 80.7%, the larger margin, stable over three seeds 80.3-81.7%); B2 and B3 are not to be carded for W32. W41 gets A1 only, a border case (lowest 73.5% over three seeds), so it waits for r1-persistence-map-1's seed-stable probe before any card. Rules: each re-test card counts +1 gate in N, whatever it finds; only ONE design per mechanism may go to step 2; the choice was made on 2026-12-15 by the lead, before any outcome.
   - DEEPER: C1 needs NOAA NCEI's terms read and one named reconstruction fetched, then a re-run with the real dose and a one-year skip; A1's 4-point margin is about one seed move (re-run with r1-persistence-map-1's probe).
   - WIDER (longdata-hunt-1 follow-up): CoS ruling applied: commodity trend before 1800 counts as already looked at (trend book's market list), so #584's 1675-1799 leg is seen; Allen-Unger deposit host robots `Disallow: /` (Tier 2), spans unknown.
+- IN PROGRESS 2026-12-15 drought-uk-short-1: card and step 1 only for W32's short-hold re-test, design B1 (one month's England-Wales rainfall held one month, untouched leg 1767-1961); no step 2, no outcome; branch drought-uk-short-1
 
 ## Lane queue (each from `main`)
 
