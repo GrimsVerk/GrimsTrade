@@ -25,7 +25,7 @@ marked (doc) it was not yet read from the file header.
 | World Gold Council Goldhub | https://www.gold.org/goldhub/data/gold-prices | gold price, many currencies | 1978-now daily, 1971 monthly-ish (doc) | daily | price | free with a **Goldhub account** (excluded: no accounts) | page yes |
 | MeasuringWorth gold | https://www.measuringworth.com/datasets/gold/ | US/UK gold price | 1257-now (US from 1786) | annual | price | free for research, cite; no bulk API | yes (html form) |
 | datahub.io core/gold-prices | https://datahub.io/core/gold-prices | monthly gold USD (from Bundesbank/World Bank); CSV at https://datahub.io/core/gold-prices/r/monthly.csv | **1833-01 to 2026-10, read from file** | monthly | price | ODC PDDL (public domain) | yes (csv read) |
-| Bank of England "A millennium of macroeconomic data" | https://www.bankofengland.co.uk/statistics/research-datasets | UK consols yield, gilt yields, commodity prices, many UK series | 1200s-2016 | annual/monthly | yield / price | Open Government Licence | page yes |
+| Bank of England "A millennium of macroeconomic data" | https://www.bankofengland.co.uk/statistics/research-datasets | UK consols yield, gilt yields, commodity prices, many UK series | 1200s-2016 | annual/monthly | yield / price | not OGL: free to download; website terms allow personal or internal non-commercial use; no series republished | page yes |
 
 Paid, listed only: a paid yearbook's long-term govt bond TR 1926-now (yearbook
 ~USD 200-300/yr edition); A paid historical database (subscription, price on request, thousands/yr);

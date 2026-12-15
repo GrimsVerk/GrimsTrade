@@ -14,7 +14,7 @@ in `MANIFEST.sha256` beside it). Every run went through the open-audit hook
 **Data: private dataset P1** ("London-listed corporate and railway bonds 1869-1929 (P1)"; the
 same all-securities file as p1-bonds-1, located through the private registry). Non-commercial
 research use; raw rows never printed, committed or redistributed; only statistics leave the
-cache. Check 1's short rate: Bank of England, "A millennium of macroeconomic data" v3.1 (OGL v3).
+cache. Check 1's short rate: Bank of England, "A millennium of macroeconomic data" v3.1 (not OGL; free to download; the Bank's website terms allow personal or internal non-commercial use; no series republished).
 
 ## The answer
 

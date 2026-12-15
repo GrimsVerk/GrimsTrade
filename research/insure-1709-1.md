@@ -7,7 +7,7 @@ number on these series; its text says "~22:25", which is wrong: it was written 2
 Before-scoring table: commit 763d373 (22:14), before any rule position or episode. Tables:
 [`results/insure-1709-1.md`](results/insure-1709-1.md). Code: `lib/insure1709.py`, tests
 `tests/test_insure1709.py`. Data: Bank of England, "A millennium of macroeconomic data for the
-UK" v3.1 (Open Government Licence v3), read locally; only statistics are committed.
+UK" v3.1 (not OGL; free to download; the Bank's website terms allow personal or internal non-commercial use; no series republished), read locally; only statistics are committed.
 
 ## The answer on one screen
 

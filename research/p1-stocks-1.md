@@ -17,7 +17,7 @@ registry via `private_dir`). P1's three equity-section files (Railways, Banks, M
 cleaned security-type table. Non-commercial research use; raw files never committed or
 redistributed; the files are streamed, a compact parsed copy lives in the cache only; agents saw
 statistics only, never raw rows. Check 1's short rate: Bank of England, "A millennium of
-macroeconomic data" (OGL v3), as p1-bonds-1.
+macroeconomic data" (not OGL; free to download; the Bank's website terms allow personal or internal non-commercial use; no series republished), as p1-bonds-1.
 
 ## The answer on one screen
 
