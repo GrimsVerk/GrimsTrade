@@ -60,6 +60,14 @@ def wording(p_j: float, p_jcl: float, p_boot_cl: float) -> str:
     return jn.bond_wording(p_j, p_jcl, p_boot_cl)
 
 
+def wording_note(res: dict[str, object]) -> str:
+    """Card: if JBB does not cluster more than BB, the construction failed its purpose on this
+    index and no wording changes."""
+    if jn.valid(res):
+        return "validity check passed: the wording outcome applies."
+    return "**validity check failed: no wording change** (card)."
+
+
 def plumbing_ok(obs: dict[str, float], p_ar1: float, p_bb: float, pc: dict[str, float]) -> bool:
     """The record's own nulls and observed values reproduce #571 at 3 decimals."""
     vals = {"g": obs["g"], "gcl": obs["gcl"], "p_boot_cl": obs["p_boot_cl"]}
@@ -132,7 +140,8 @@ def verdict_lines(data: dict[str, dict[str, object]]) -> list[str]:
         f"- Validity (JBB median falls a cluster above BB's): {jn.valid(res)}.",
         f"- Robust index, d 20%: p_J G {a:.3f}, p_J G_cl {c:.3f}, p_boot_cl {o.p_boot_cl:.3f}. "
         f"Joint verdict: {joint}; record: {RECORD}; final (weaker): "
-        f"**{final_verdict(RECORD, joint)}**. Wording outcome **({wording(a, c, o.p_boot_cl)})**.",
+        f"**{final_verdict(RECORD, joint)}**. Wording outcome by the p rule "
+        f"({wording(a, c, o.p_boot_cl)}); {wording_note(res)}",
     ]
     for k in ORDER_KEYS[1:]:
         r = data[k]
@@ -171,7 +180,9 @@ def note_row(data: dict[str, dict[str, object]], now: str) -> str:
         f"{a:.3f}, G_cl {o.gcl:+.3f} p_J_cl {c:.3f}, p_boot_cl {o.p_boot_cl:.3f} (larger of JAR1 "
         f"and JBB, {len(res['jbb'])} worlds each); joint verdict {joint}; final "  # type: ignore[arg-type]
         f"{final_verdict(RECORD, joint)} (record: {RECORD}); wording outcome "
-        f"({wording(a, c, o.p_boot_cl)}); research/p1-joint-null-2.md"
+        f"({wording(a, c, o.p_boot_cl)}) by the p rule; validity check (JBB clusters more than "
+        f"BB) {'passed' if jn.valid(res) else 'failed, so no wording change'}; "
+        "research/p1-joint-null-2.md"
         " | note | train | - | - | - | - | - | - |\n"
     )
 

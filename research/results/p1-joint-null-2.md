@@ -6,7 +6,7 @@ Card: `cards/p1-joint-null-2.md`. Written by `lib/p1jointnull2.py`. Data: privat
 
 - Plumbing: observed G +0.277, G_cl +0.269, p_boot_cl 0.000; record's nulls p G 0.000 / 0.000, p G_cl 0.001 / 0.001: reproduce #571.
 - Validity (JBB median falls a cluster above BB's): False.
-- Robust index, d 20%: p_J G 0.001, p_J G_cl 0.001, p_boot_cl 0.000. Joint verdict: Holds, timing beyond autocorrelation; record: Holds, timing beyond autocorrelation; final (weaker): **Holds, timing beyond autocorrelation**. Wording outcome **(A)**.
+- Robust index, d 20%: p_J G 0.001, p_J G_cl 0.001, p_boot_cl 0.000. Joint verdict: Holds, timing beyond autocorrelation; record: Holds, timing beyond autocorrelation; final (weaker): **Holds, timing beyond autocorrelation**. Wording outcome by the p rule (A); **validity check failed: no wording change** (card).
 - Description, robust (both ends traded), d 25%: p_J G 0.006, p_J G_cl 0.010 (no verdict change).
 - Description, base-A4z (unfiltered), d 20%: p_J G 0.002, p_J G_cl 0.012 (no verdict change).
 
