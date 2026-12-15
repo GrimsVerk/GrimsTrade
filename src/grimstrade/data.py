@@ -6,6 +6,7 @@ or before T; an order decided at T fills at the open of the first bar that opens
 
 from __future__ import annotations
 
+import bisect
 import csv
 import io
 import json
@@ -87,6 +88,36 @@ def visible_history(
 ) -> dict[str, list[Bar]]:
     u = UNIVERSE if universe is None else universe
     return {s: visible(bars, u[s], at) for s, bars in history.items()}
+
+
+class VisibleHistory:
+    """`visible_history(history, at, universe)` for many `at`, without filtering every bar each
+    time (visible-speed-1): each symbol's close times are computed once, and where they never
+    fall along the list (stored bars are in date order, see `load`) the bars visible at `at` are
+    the list's first `bisect_right(close times, at)` bars, the same bars in the same order as the
+    filter keeps. A symbol whose close times fall somewhere keeps the filter (`visible`). Reads
+    `history` once, here: a later change to its lists is not seen."""
+
+    def __init__(self, history: History, universe: Universe | None = None) -> None:
+        u = UNIVERSE if universe is None else universe
+        self._symbols: list[tuple[str, list[Bar], str, list[datetime] | None]] = []
+        for s, seq in history.items():
+            c = u[s]
+            # A copy: later changes to the caller's list are not seen, and any Sequence (a deque
+            # cannot be sliced) slices as a list.
+            bars = list(seq)
+            times = [close_time(c, b.date) for b in bars]
+            in_order = all(a <= b for a, b in zip(times, times[1:], strict=False))
+            self._symbols.append((s, bars, c, times if in_order else None))
+
+    def at(self, at: datetime) -> dict[str, list[Bar]]:
+        out: dict[str, list[Bar]] = {}
+        for s, bars, c, times in self._symbols:
+            if times is None:
+                out[s] = visible(bars, c, at)
+                continue
+            out[s] = bars[: bisect.bisect_right(times, at)]
+        return out
 
 
 def settled(bars: Iterable[Bar], asset_class: str, now: datetime) -> list[Bar]:

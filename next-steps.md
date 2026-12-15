@@ -1020,6 +1020,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   bars are identical; cache-picks parses once. Offline suite 377 s -> 221 s (2943 -> 2944 passed, one new memo test).
   Follow-up DEEPER: `data.visible` is days x bars per replay; a bisect would make it linear (src change: review +
   dry run).
+- DONE visible-speed-1 (PR #552, runner change, NOT merged: the lead merges it in a slot after a daily run;
+  `research/visible-speed-1.md`): `gym.backtest` finds each day's visible bars by a bisect on close time
+  (`data.VisibleHistory`). Offline replay of the 2026-12-09 run, main vs branch: all published files
+  byte-identical; the run 70-73 s to 60 s; the 12 live backtests 8.5 s to 1.4 s; suite 221.6 s to 178.0 s.
+  WIDER: share a `VisibleHistory` in `reconcile.check_lines` / `research/lib/reconcile1.py` / `latecron1.py`.
+  DEEPER: measure whether the ci-speed-2 test memo of `gym.backtest` still pays for itself.
 - [folded: summary-33] DONE p8-audit-ci (PR #551; `research/p8-audit-ci.md`): open-audit hook `research/lib/p8audit.py` refuses P8-origin opens/listings without `GRIMSTRADE_P8_REPRODUCE` naming an allowed gate; installed by `tests/conftest.py` for every session (CI too; a swallowed refusal still fails the test); lane runs: `uv run python -I research/lib/p8audit.py <script> [args]` (exit 3 on any refusal). Full suite, real cache root, flag unset: 3005 passed, 509 cache-root opens, 0 P8-origin. Lead: paste the record's lane-common wording into the lane brief. Follow-up: run the gate-power/tally capture scripts under the hook; WIDER: same hook for P0/P10.
 - [folded: summary-33] DONE gate-power-cure-1 (PR #554, first based on #550's branch, now on main after #550; `research/gate-power-cure-1.md`): W82 not
   cured: the RTDS unemployment vintages are quarterly (the on-disk 2026-11-12 file was a 404 page;
@@ -3838,6 +3844,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Summary lanes: fold W133 into SUMMARY and INDEX (no headline changed by this lane).
 - IN PROGRESS 2026-12-15 summary-38: fold #621 and #623 (W41 A1; gate W133) into SUMMARY, the layman guide and INDEX; branch summary-38
 - DONE 2026-12-15 summary-38 (PR #624; text only, no statistic): SUMMARY folds #621 and #623 in a new "Verdicts of 2026-12-15 (lead 4, night)"; the power bullet of "What we know now" now says the two short-hold designs run so far (W32 B1 as W132, W41 A1 as W133), each with at least 73.5% power at pooled IR 0.30, both failed, and both mechanisms' short-hold routes are used (one design per mechanism); W133 as recorded: t +2.197 against c 3.608 (own value binds), rank 2 of 41, 2,589 rows, "Fail: W41 stays dead"; did not reject, with 73.5% power at pooled IR 0.30 an effect of that size would likely have been detected, a smaller one not ruled out; shown only: a kill-only pass under the old t >= 2 rule, t weaker after 1825 as the sample halves, slope the same. Lesson: a pre-set bar above t >= 2 turned an old-rule kill-only pass into a fail, the R1 bar working as designed, not evidence of an edge. Lead ruling from review-621 (re-tests keep the original placebo-rank condition, R1's bar adds; W132 unaffected) recorded as not yet in DECISIONS, and its write-up added to Still open; W41 A1 dropped from Still open. Layman guide section 4. INDEX: 1 row (451; cabinet-uk-short-1, fail, W133, #621, #623), tallies recounted (154 data, 150 fail, 87 tool, 32 killed, 12 pass, 10 open, 6 parked), separators checked. Counts recounted with ledgerconsistency1 on c71100ee: 150 / 30 / 134 / ten kill-only, bar 0.10/150 = 0.00067; register re-run: 6,020 tries, N 1,761, N_eff 798, z 4.84 (unchanged; no try added or removed).
+- DONE 2026-12-15 slot-552-prep (PR #552, branch visible-speed-1; NOT merged, runner slot after #538; record
+  `research/visible-speed-1.md` section 5): merged main a62ed8a4 (no change near `gym.backtest`); two-state replay of
+  paper-trail 8b86da90, main vs branch: R0/R1/R4/R5 PASS, all 20 trail files byte-identical; documented offline daily
+  dry run (clock 2026-12-15T10:06Z, requests refused): byte-identical. 12 live backtests 9.2 s to 1.5 s.
 
 ## Lane queue (each from `main`)
 

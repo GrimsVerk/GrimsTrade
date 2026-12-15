@@ -114,6 +114,14 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   Why: the P0, P2 and P10 rules were written but checked by nobody; the hook makes every test
   session and lane run its own proof, as for P8. Record `research/restricted-audit-2.md`.
 - 2026-12-09 (decided by the agents, lane `bis-vintage-1`, PR #555): **open BIS vintages are our own dated snapshots of the BIS bulk files, read through an as-of reader that never falls back silently.** `research/lib/bisvintage.py snapshot` keeps total credit, property prices, long CPI, policy rates, debt service and credit gaps under `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest, robots and terms re-read and saved each run); `bisvintage.file_for(as_of, flow)` gives the newest complete snapshot on or before `as_of` and raises when there is none, it is incomplete or a hash fails. A snapshot's date is our fetch day, so values are stale by at most the snapshot gap, never early; a rule deciding at the open of day D reads as-of D - 1. Why: the BIS bulk file holds only current values (p8-resource-2), so W53-W55 stay reproduction-only and only snapshots taken from now on give later gates open as-known BIS inputs. First vintage 2026-12-09 (byte-identical to the held copies). Cadence (monthly desktop timer or manual habit; not a GitHub workflow, owner data rule 2) is open for the CoS: `research/bis-vintage-1.md` section 6.
+- 2026-12-09 (decided by the agents, lane `visible-speed-1`): **`gym.backtest` finds each day's
+  visible bars by a bisect on close time** (`data.VisibleHistory`): close times are computed once
+  per symbol and, where they are in order (always, for stored bars), each day's visible bars are
+  the list's prefix up to `bisect_right(close times, t)`; a symbol out of order keeps the old
+  filter. Same bars, same order, fresh lists, same errors; the backtest reads the history once at
+  its start. Why: the filter made every backtest days x bars Python calls. Proven by property
+  tests and an offline replay of the 2026-12-09 run (published files byte-identical); record
+  `research/visible-speed-1.md`.
 - 2026-12-09 (CoS brief 14:25 UTC, lane `p8-audit-ci`, PR #551): **the P8 rule is checked by an
   open-audit hook, not by static search.** `research/lib/p8audit.py` installs a `sys.addaudithook`
   hook (events `open`, `os.listdir`, `os.scandir`) that refuses a P8-origin path (`snaps.p8_origin`,
