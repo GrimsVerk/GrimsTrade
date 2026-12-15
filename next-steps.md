@@ -3648,6 +3648,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-09 p8-gap-3 (record `research/p8-gap-3.md`; custody fix, no card by the brief, method pushed before the audit): h8cell1's P8 vintage read is guarded (W100; replay refused unflagged, byte-identical with the flag); h8-cell-1's post-rule P8 reads: comparisons allowed; its re-run of cells 2 and 2c on P8 a minor slip, no new value (CoS ruling 23:36 UTC; slip sentence in the record, no private note). W59 untouched (rebuilt alone reproduces with no P8 open), joins GP2_UNTOUCHED_P8_RUN (draws refused), aggregates unchanged. Run-time audit of the 62 kept power rows no audit had covered: none touched P8. W33 untouched; parkedgates1 labels-3 key mismatch fixed.
   - Done here: the three hook-replay-1 corrections are a dated note in `research/hook-replay-1.md` (#572 merged meanwhile).
 
+## Lead 4 2026-12-15
+
+- IN PROGRESS 2026-12-15 held-rows-rebuild-3: rebuild the held rows W96, W97, W102 (and W48 with a fixed splice rule) from the cached BEA tables and check whether the recorded numbers reproduce; branch held-rows-rebuild-3
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
