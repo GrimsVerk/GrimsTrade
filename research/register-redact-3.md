@@ -61,7 +61,8 @@ variant-less line; 7 register rows; 7 rows of `research/tries.md`; its row in `r
   `register.clean_log`, `python -m grimstrade.register --clean-log`): the 141 rows whose key the
   record keeps as a listed id get that id in the Variant cell (and the idea's id in the Idea cell
   for the 7 rows of the idea); every other character of each row stays (checked: 0 rows with any
-  other cell changed). Each row is pinned by line number with the SHA-256 of the stripped line
+  other cell changed). A Variant that starts with a gate id keeps it in front of the id
+  (`W48 src-...`, 27 rows; section "Fix: the clean-up keeps the gate id" below). Each row is pinned by line number with the SHA-256 of the stripped line
   before and after; `clean_log` changes a row only from its exact old form to its exact pinned new
   form and stops on a row in neither. A cleaned row keeps the register id of the line it replaced
   (`register.LOG_ALIASES`, used by `register.parse`), so the census of a branch that still holds
@@ -172,8 +173,9 @@ Exact post-run steps (whoever merges; nothing else may be in that commit):
    exactly 141 lines (the pinned ones); the register changes exactly the 77 stage-3 rows (same ids,
    same order) plus any rows new from lane branches; `BAR.md` equals main's code's regeneration on
    the same refs byte for byte (N, N_eff, pick bar unchanged); `uv run pytest tests/test_register_redact1.py
-   tests/test_register_redact2.py tests/test_register_redact3.py tests/test_tries_rows.py tests/test_no_downloaded_data.py`
-   passes with the private registry.
+   tests/test_register_redact2.py tests/test_register_redact3.py tests/test_tries_rows.py tests/test_no_downloaded_data.py
+   tests/test_ledgerconsistency1.py` passes with the private registry (the guard running, not skipped), and
+   the full suite in one process (2026-12-15: the first held step failed only there, on the gate ids).
 4. Commit ("register-redact-3: held step: research/tries.md clean-up and register regenerated"),
    push, run the three-state replay of that run (the CoS's `replay3.sh <paper-trail run commit>`
    with `PR507_HEAD=<this branch's head>` so S3 = main + this branch (#502 and #507 are already in
@@ -186,6 +188,55 @@ Exact post-run steps (whoever merges; nothing else may be in that commit):
    Sharpes digest equal the previous run's (plus this PR's note row, +1, if no run recorded it
    yet). Then delete from the private registry's `[guard.existing]` note (names-ids-4) the
    register lines and keys it covers for stage 3 (lead's message, 08:5x UTC).
+
+## Fix: the clean-up keeps the gate id (2026-12-15)
+
+**Defect** (found by runner-slot-1, lead 4, while doing the held step on main 88607ba2; the held
+commit was not pushed): `--clean-log` replaced the whole Variant cell, so the 27 pinned rows whose
+Variant starts with a gate id lost it, and 24 gates had no row of `research/tries.md` carrying
+their id any more (R36, W48, W50, W51, W53-W55, W61, W73, W80-W83, W86, W88, W90, W93, W96-W98,
+W100-W102, W106; W60 and W99 keep another row). `tests/test_ledgerconsistency1.py::test_every_parsed_id_is_a_gate_and_every_gate_has_a_row`
+failed with the held commit, and the tally and gate-null scripts of `research/lib` that find a
+gate's rows by that id (`gate_rows`) would no longer reproduce.
+
+**Fix** (lead's call: gate ids are public, only the private text goes): the cleaned Variant of
+those rows is `<gate id> <opaque id>` (e.g. `W48 src-` + 12 hex); `row_gate_id` parses the same
+id from the old and the new form of every pinned row. The other 114 rows are cleaned as before.
+
+- `redactions.LOG_GATE_IDS`: (gate id, key) for the 27 keys (all of stage 2, one row each; W61
+  has two keys); their 27 `LOG_ROWS` after-hashes re-pinned, the other 114 unchanged.
+  `register.clean_line` writes `<gate id> <opaque id>` for a listed key and refuses a row whose
+  Variant does not start with its listed gate id.
+- No key moves: `ledger.opaque_variant` keys the exact cleaned text (lower case) of these 27 cells
+  as the listed key's id (`ledger._CLEANED_KEYS`, by SHA-256: no pattern), from stage 3 (the
+  clean-up's stage) on; `register.redact` accepts it as the listed key. So the record, the
+  register and the census see the same keys and ids as before; `tree_research_keys` of the real
+  log is the same before and after the clean-up (test).
+- Privacy check (registry matcher, counts only): none of the 26 gates' gate-null entries, cards
+  or records hits the private matcher (allow list excused, the `existing` note not), so keeping
+  the gate id names nothing; the gate prefix itself hits nothing; all 141 old rows hit (the
+  matcher works).
+- Tests (`tests/test_register_redact3.py`): `LOG_GATE_IDS` shape (27, listed keys, `[WR]` + digits);
+  made-up gate row: only the Variant changes, the gate id stays, the key and the register row stay,
+  a wrong gate id is refused; and the clean-up applied to a copy of the real `research/tries.md`,
+  then test_ledgerconsistency1's invariant run on it (every parsed id a gate, every gate a row:
+  the same frozen list), every pinned row with the same gate id before and after (27 with one),
+  and the file's research keys unchanged.
+- Hazard note: the 27 cleaned cells are new text to main's old code (they were not when the cell
+  was the bare id, which main's code already keys as stage 2 does). If main's old code ever ran on
+  the held commit (the order the held-step rules forbid), it would count up to 27 more keys on top
+  of the 77 above, mapped back once this code runs, as the 77 are.
+- `research/tries.md`: one correction note row (2026-12-15 13:15) to this PR's note row, which
+  said every other character stays.
+
+**Held step, redone in scratch** (not pushed; branch 101baaee = main 19368d04 merged in plus this
+fix; offline, `unshare -rn`, the same remote refs for both codes): `--clean-log` prints `141 listed
+rows cleaned`; `git diff --numstat`: `research/tries.md` 141/141 (the pinned rows only: 114 equal
+to the first held commit's, 27 differ from it only by the gate id in front), the register 158/77
+(the same 77 stage-3 rows as the first held commit, same ids in the same order, plus 81 rows new
+from lane branches), `BAR.md` 5/5 and byte for byte main's code's regeneration on the same refs
+(sha256 ff73516e...; register 5,994 tries, N 1,761, N_eff 798, z 4.84). The new lane rows depend
+on the refs at the time; the rest does not.
 
 ## Checks
 
