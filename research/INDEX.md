@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's, 443 after summary-35's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,7 +24,7 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 148 fail, 145 data, 80 tool, 32 killed, 12 pass, 10 open, 6 parked.
+Counts in this index: 149 data, 148 fail, 86 tool, 32 killed, 12 pass, 10 open, 6 parked.
 
 ## Themes
 
@@ -32,9 +32,9 @@ Counts in this index: 148 fail, 145 data, 80 tool, 32 killed, 12 pass, 10 open, 
 - [Cross-section premia](#cross-section-premia) (15)
 - [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (113)
 - [Text and news](#text-and-news) (8)
-- [Old and historical markets](#old-and-historical-markets) (30)
-- [Data surveys](#data-surveys) (40)
-- [Engineering and rules](#engineering-and-rules) (129)
+- [Old and historical markets](#old-and-historical-markets) (32)
+- [Data surveys](#data-surveys) (41)
+- [Engineering and rules](#engineering-and-rules) (136)
 
 ## Trend and timing
 
@@ -334,6 +334,8 @@ Pre-1950 and pre-1900 markets, and the checks on old data.
 | [p1-default-split-1](p1-default-split-1.md) | 2026-12-09 | Can P1's sovereign pool be split by default status from P1 itself? | No (step A): the cleaned bond file has no dated default or arrears notes; stopped. P1's railway section file has a payment-date column (an arrears clock); the government-loans section file is a CoS browser item. | parked | - | #582 |
 | [xtsmom-uk-long-1](xtsmom-uk-long-1.md) | 2026-12-09 | Can `xtsmom` be re-tested on UK shares and consols, monthly 1755-2017? | Stopped at step 1, no outcome read: power 0.93 at pooled IR 0.30 on the full span (earlier best 0.27), but 0.06 on the untouched 1755-1799 leg (a published 1800-2014 sample counts as seen); no gate, W130 released. | data | - | #585 |
 | [short-rate-uk-long-1](short-rate-uk-long-1.md) | 2026-12-09 | Can `fed-hiking` be re-tested on the UK short rate and UK shares, as known at the time? | Stopped at step 1, no outcome read: the guard fails on the full span (40.4% at pooled IR 0.30, slow-noise cell, direct-Sharpe reading) and on the untouched leg alone (14.3%); no gate, W131 released. | data | - | #586 |
+| [drought-uk-long-1](drought-uk-long-1.md) | 2026-12-15 | Can `drought-inflation` be re-tested on English rainfall (wet sign) and UK consols, monthly, on the untouched 1767-1961? | Stopped at step 1, no outcome read: 80% power at pooled IR 0.30 on independent noise, but 38.5% in the slow-noise cell on the direct-Sharpe reading (dose acf1 0.94), against 70% needed; no gate. | data | - | #604 |
+| [cabinet-uk-long-1](cabinet-uk-long-1.md) | 2026-12-15 | Can `cabinet-collapse` be re-tested on UK shares after changes of Prime Minister outside an election, untouched 1721-1920 plus 1960-1975? | Stopped at step 1, no outcome read: 42 events; 78.7-88.3% at pooled IR 0.30 on independent noise, 46.8% in the slow-noise cell on the direct-Sharpe reading (position acf1 0.83); an event dose did not escape the slow-cell collapse; no gate. | data | - | #607 |
 
 ## Data surveys
 
@@ -381,6 +383,7 @@ Literature surveys and data hunts: what exists, what is free and open, what was 
 | [bea-fetch-1](bea-fetch-1.md) | 2026-12-09 | Can BEA's tables for the held BEA rows be fetched within robots and terms? | Yes: 16 table views, current vintage only; they cover W48, W96, W97 and W102 in full, but no as-known dose can be built from them; W48's inventories need a splice of two pieces. | data | - | #583 |
 | [longpanel-data-2](longpanel-data-2.md) | 2026-12-09 | What structure and pooled-IR power do the three long open panels have? | None can carry a stand-alone gate under R1: four-century commodities 0.94 on all years but 0.46 on the untouched 1675-1799 leg; 1850-2025 commodities 0.55-0.59; sovereign bonds 0.50 (0.25 outside P1's years). Both proposals parked (lead 3); the sovereign panel serves cross-check cells only. | data | - | #584 |
 | [bea-histdatacore-1](bea-histdatacore-1.md) | 2026-12-15 | Does BEA's release archive hold as-known vintages for W97, W102 and W48? | Not reachable by script: BEA's data is public domain and its terms do not bar scripts, but the archive's pages and files are robots-closed (Tier 2); no vintage fetched (11 requests). The gates' own vintage is the one held-rows-rebuild-3 ran on, so the archive could cure W97 or W102 only if their P8 copies were stale, W48 not at all. Browser read done (CoS round 8); file fetch deferred until held copies are shown stale (see held-rows-p8look-1). | data | - | #592 |
+| [longdata-hunt-1](longdata-hunt-1.md) | 2026-12-15 | Which open data is long enough for R1's guard on an untouched leg? | Only where the claim is modern and the dose exogenous or political; the classic signals' long spans are already used. Ranked: rainfall and consols (195 years), UK ministry changes (216, with the stale early index), UK prices (about 185); W41n's seen years cut by the lead's ruling; three browser items. Analytic power only. | data | - | #596 |
 
 ## Engineering and rules
 
@@ -514,6 +517,13 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [power-calib-1](power-calib-1.md) | 2026-12-09 | Is the cards' analytic power formula right on synthetic panels shaped like recent gates? | At the per-market IR it is quoted for, it understates power (99-100% simulated at IR 0.30 against the formula's 30-89%); R106's 0.71 against 0.89 is a yardstick difference. It led to CoS ruling R1: guards on the pooled per-year IR, simulated, with the design's own critical value (4.5-4.7 on 22 periods); there a 22-24-year panel has about 1-2% power at IR 0.30. | data | - | #575 |
 | [power-scale-recompute-1](power-scale-recompute-1.md) | 2026-12-09 | On which IR scale were the power tables, and what power did the kept gates have at the bar? | The IR columns were already pooled per period, but at the kill-only line. Over 67 kept rows at IR 0.30: median 15.9% at the bar, 5.0% against each design's own critical value; on the lower of the mean-t and direct-Sharpe readings 12.8% and 2.6%. Guards passed per row fail pooled (W125 0.558, W126 0.058, W128 0.469); results stand. Later note (power-floor-1): W59's design is refused since p8-gap-3; SUMMARY quotes these figures for 66 rows (W59 out). | data | - | #578 |
 | [p8-gap-3](p8-gap-3.md) | 2026-12-09 | Can hook-replay-1's two findings (h8-cell-1's unguarded P8 read, W59's row) be fixed? | Yes: the read now goes through the guard (W100) and reproduces; the CoS classed h8-cell-1's re-run a minor slip with no new value; W59 is untouched (no P8 value reaches its design) but its cached draws are now refused; aggregates unchanged. | tool | - | #580 |
-| [held-rows-rebuild-3](held-rows-rebuild-3.md) | 2026-12-15 | Do the held BEA rows (W96, W97, W102, W48) reproduce on BEA's own tables? | W96 cured (same 577 rows, t equal, power row equal) and back in the aggregates (gate-power-2 66 rows, 46.3% at r 1%; all kept rows 85, 42.2%). W97 and W102 not cured. W48 misses the card's 1e-10 bar (t gap 1.28e-10) and stays not cured (lead's ruling: the bar was fixed before the number). | data | - | #589 |
+| [held-rows-rebuild-3](held-rows-rebuild-3.md) | 2026-12-15 | Do the held BEA rows (W96, W97, W102, W48) reproduce on BEA's own tables? | W96 cured (same 577 rows, t equal, power row equal) and back in the aggregates (gate-power-2 66 rows, 46.3% at r 1%; all kept rows 85, 42.2%). W97 and W102 not cured (why: held-rows-p8look-1, rounding, and a stale capital stock for W102). W48 misses the card's 1e-10 bar (t gap 1.28e-10) and stays not cured (lead's ruling: the bar was fixed before the number). | data | - | #589 |
 | [power-floor-1](power-floor-1.md) | 2026-12-15 | What power did the kept gates have with R1's synthetic floor on every row? | 73 kept rows: median 2.0% at pooled IR 0.30 (0.6% at 0.15), none at 50%, about 4.2 passes expected (0.7 at 0.15); the floor binds in 28 rows and lifts all 7 below-bar critical values above the bar; a finer grid lowers W41, W40, W18 and W126 (26.4% to 4.7%). | data | - | #591 |
 | [forward-record-power-1](forward-record-power-1.md) | 2026-12-15 | How many years of live forward record would it take to confirm an edge? | On R1's scale, 50% power at one-sided 5% needs 10.8 / 30.1 / 120 years at pooled IR 0.50 / 0.30 / 0.15 (41 / 114 / 458 at the research bar); every book has 0.05-0.09 years; pooling the books helps little (they move together). No gate. | data | - | #594 |
+| [held-rows-p8look-1](held-rows-p8look-1.md) | 2026-12-15 | Why do W97's and W102's P8 copies differ from BEA's table? | W97: rounding (the copies carry BEA's current vintage to the million, the table to 0.1 billion). W102: rounding on investment plus a government capital stock stale in 2021-2024. A cure needs BEA figures to the million (robots-closed files, a CoS browser item). | data | - | #603 |
+| [intraday-origin-1](intraday-origin-1.md) | 2026-12-15 | How should the audit hook class the desktop hourly store, and gate-power-4's held P0 draws? | File by file by writer: coin series and the collector's log open, seeded ETF hours and the revisions log P0 (runner kind), every other name P2; held P0 draws, and any `p0-held-<date>/` folder, P0 that no flag opens. Runner untouched. | tool | - | #600 |
+| [killswitch-card-1](killswitch-card-1.md) | 2026-12-15 | Can a stop rule for the live books be carded that keeps healthy books running? | Yes, on synthetic data (not applied): false stops at active IR 0.30 4.1% in ten years; a broken book stopped at month 6 in 65-76% of cases and within 12 months in 98.7-99.8%; a book with IR 0 only 13.6% in ten years: only large failures are caught. | tool | - | #601 |
+| [names-pass-p8codes-1](names-pass-p8codes-1.md) | 2026-12-15 | Can P8's own series codes leave the current tree (first pass)? | Yes for records, cards and nine modules: plain-words labels citing the publisher's code, keyed through the private registry; no number changed; seven append-only rows wait for the combined redaction. | tool | - | #595 |
+| [names-pass-p8codes-2](names-pass-p8codes-2.md) | 2026-12-15 | Can the long-run macro builders drop P8's series codes too? | Yes: 275 occurrences in 20 files relabelled; bond-resource-1 re-run byte-identical, three other results identical in a synthetic-read check; no number changed. | tool | - | #605 |
+| [register-redact-3](register-redact-3.md) | 2026-12-09 | Can the last stage of the research-key redaction run, with the old log rows cleaned once? | Yes: 77 keys and an idea-level id; 141 old `tries.md` rows cleaned to their ids (32 keep a short public head: gate id, verdict or one of 4 `wide-<n> candidate` notes); N, N_eff and the bar unchanged. Merged 2026-12-15 after a finished daily run. | tool | - | #538 |
+| [p8-treasury-prefix-1](p8-treasury-prefix-1.md) | 2026-12-15 | Can the long-run builders' last P8-prefix Treasury reads move to the open source? | Yes: the seven daily Treasury yields are read by their public Board H.15 keys from the open file (input series identical), and smooth-screen-1's daily rows take their kind from a declared table; no committed number changed. | tool | - | #609 |
