@@ -170,6 +170,91 @@ def recorded(gid: str) -> dict[str, Any]:
     return h3.recorded(gid)
 
 
+# ------------------------------------------------------------------ cured rows: power (card, #589)
+
+CURED = ("W97", "W102")  # same rows, t gap 0.0 (results/held-rows-cure-4-open.json)
+SIGN = {"W97": -1, "W102": 1}  # the gates' predicted sides
+SOURCE = {
+    "W97": "open copy, held-rows-cure-4 (BEA release-archive files, NIPA 2026-11-25)",
+    "W102": "open copy, held-rows-cure-4 (BEA release-archive files, NIPA 2026-11-25 / "
+    "Fixed Assets 2025-09-26)",
+}
+
+
+def _as_lane(lane: str) -> Any:  # pragma: no cover - needs the cache
+    """`heldrebuild3`'s capture / draw / load steps, pointed at `lane`'s cache folder."""
+    import heldrebuild3 as h3
+
+    h3.LANE = lane
+    return h3
+
+
+def power_design(gid: str) -> dict[str, Any]:  # pragma: no cover - needs the cache
+    """`heldrebuild3.power_design`'s steps on the archive files: `heldrebuild1.capture` (the
+    dk_fit wrapper), then `gatepower2.build` unchanged."""
+    import pickle
+
+    import gatepower2 as gp2
+    import heldrebuild1 as h1
+    from wide59 import SHIFTS
+
+    h3 = _as_lane(LANE)
+    h1._block_network()
+    mkt, daily = h3.market(_root())
+    ds = cure_design(gid, mkt, daily)
+    sign = SIGN[gid]
+    calls = h1.capture(h1.Spec(gid, ds.rows, ds.dose, ds.spec, SHIFTS, sign, SOURCE[gid]))
+    b = gp2.build(gid, calls[0], calls, sign)
+    (h3.lane_cache("designs") / f"{gid}.pkl").write_bytes(pickle.dumps(b))
+    return {
+        "gid": gid, "source": SOURCE[gid], "sign": sign, "t": b.t_capture,
+        "t_adapter": b.t_adapter, "n": b.n, "T": b.periods, "M": b.markets, "lags": b.lags,
+        "K": len(b.shifts), "shifts": list(b.shifts), "n_eff": b.n_eff,
+        "note": "; ".join([b.shift_note, *b.notes]).strip("; ") or "ok",
+        "placebo_gap": b.placebo_check, "pmin": int(b.panel.d.min()),
+        "pmax": int(b.panel.d.max()),
+    }  # fmt: skip
+
+
+def power_report() -> dict[str, Any]:  # pragma: no cover - needs the cache
+    """Each cured row's figures against the recorded ones, and gate-power-2's aggregates: before
+    = #589's after (#550's kept rows plus W96's open row), after = the same plus these rows."""
+    import gpcustody_recompute as gc
+    import heldrebuild1 as h1
+
+    def figures(lane: str, gid: str, designs: Mapping[str, Any]) -> dict[str, Any]:
+        h3 = _as_lane(lane)
+        zb, zd = h3.load_draws(gid, "b"), h3.load_draws(gid, "d")
+        if zb is None or zd is None:
+            raise SystemExit(f"{lane} {gid}: draws incomplete")
+        return dict(h1.row_figures(designs[gid], zb, zd))
+
+    d96 = json.loads((RESULTS / "held-rows-rebuild-3-power.json").read_text())["designs"]
+    w96 = figures("held-rows-rebuild-3", "W96", d96)
+    designs = json.loads((RESULTS / f"{LANE}-power.json").read_text())["designs"]
+    gp2_rows = gc.rows_of(RESULTS / "gate-power.json")
+    gp3_rows = gc.rows_of(RESULTS / "gate-power-3.json")
+    out_ = set(gc.P8_SLIP3) | set(gc.HELD) | set(gc.WITHDRAWN)
+    kept2 = [g for g in gp2_rows if g["gid"] not in out_] + [w96]
+    kept3 = [g for g in gp3_rows if g["gid"] not in out_]
+    rec = {g["gid"]: g for g in gp2_rows}
+    keys = ("t", "n", "K", "n_eff", "placebo_gap", "pmin", "pmax", "main_rule", "main", "d",
+            "class", "r50", "r80", "ir")  # fmt: skip
+    cured, rows = [], {}
+    for gid in CURED:
+        f = figures(LANE, gid, designs)
+        rows[gid] = {
+            "open": {k: f.get(k) for k in keys},
+            "recorded": {k: rec[gid].get(k) for k in keys},
+        }
+        cured.append(f)
+    return {
+        "rows": rows,
+        "gate_power_2": {"before": gc.summary(kept2), "after": gc.summary(kept2 + cured)},
+        "all": {"before": gc.summary(kept2 + kept3), "after": gc.summary(kept2 + kept3 + cured)},
+    }
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     import heldrebuild3 as h3
     from wide27 import ym
@@ -222,7 +307,22 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         allres[gid] = res
         p.write_text(json.dumps(allres, indent=1, sort_keys=True) + "\n")
         return
-    raise SystemExit("usage: heldcure4.py open | p8 <gid>")
+    if mode == "design":
+        p = RESULTS / f"{LANE}-power.json"
+        res = {"designs": {gid: power_design(gid) for gid in CURED}}
+        p.write_text(json.dumps(res, indent=1) + "\n")
+        print(json.dumps(res["designs"], indent=1))
+        return
+    if mode == "draw":
+        _as_lane(LANE).draw(argv[1], argv[2])
+        return
+    if mode == "report":
+        p = RESULTS / f"{LANE}-power.json"
+        res = {"designs": json.loads(p.read_text())["designs"], **power_report()}
+        p.write_text(json.dumps(res, indent=1, default=float) + "\n")
+        print(json.dumps({k: v for k, v in res.items() if k != "designs"}, indent=1, default=float))
+        return
+    raise SystemExit("usage: heldcure4.py open | p8 <gid> | design | draw <gid> b|d | report")
 
 
 if __name__ == "__main__":  # pragma: no cover

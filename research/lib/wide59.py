@@ -6,7 +6,10 @@ c12, c1, rv; NW 2; predicted b < 0.
 
 W97: D(m) = ln s(Y(m)), s = PCE housing / total PCE (P8 annual BEA DHSGRC annual / BEA DPCERC
 annual), Y(m) the
-largest year Y with June of Y+1 <= m. Rows 1947-01 .. 2025-08.
+largest year Y with June of Y+1 <= m. Rows 1947-01 .. 2025-08. The gate read P8 copies; since
+held-rows-cure-4 W97's housing and total PCE come from BEA's release-archive file (NIPA section
+2, 2026-11-25, millions; same rows, same t), their P8 copies are read only by flagged
+reproductions, and `main` still reads P8 copies for W97's shown cells 4 and 6.
 
 W98: in the Philadelphia Fed real-time vintage labelled m+1, L = the last observed month (<= m,
 >= m-2); D(m) = ln mean S(L-2..L) minus the mean of ln S over L-122 .. L-3. Rows 1981-08 ..
@@ -203,8 +206,12 @@ def main() -> None:  # pragma: no cover - needs the cache
         daily = parse_daily(z.read(z.namelist()[0]).decode("latin-1"))
 
     # ---- W97
-    hous, hutl, pce = annual(p8("BEA DHSGRC annual")), annual(p8("BEA DHUTRC annual")), annual(
-        p8("BEA DPCERC annual"))  # fmt: skip
+    # held-rows-cure-4: W97's housing and total PCE from BEA's release-archive file (NIPA
+    # 2026-11-25, to the million; same rows, same t); the other BEA series still read P8 copies
+    from heldcure4 import archive_series
+
+    hous_s, pce_s = archive_series("W97")
+    hous, hutl, pce = annual(hous_s), annual(p8("BEA DHUTRC annual")), annual(pce_s)
     share = {y: hous[y] / pce[y] for y in hous if y in pce}
     share_hu = {y: hutl[y] / pce[y] for y in hutl if y in pce}
     d97 = shelter_dose(share)
