@@ -109,7 +109,7 @@ Per null, share of worlds with that null's p < 0.05 (first batch; diagnostic, no
   count would fail nearly every synthetic world; that is an artefact of the synthetic calendar,
   which is why it is left out. So each size here bounds the full rule's size from above.
 - **The stale cell's realism.** stale is 60% of the variance in an AR(1) with monthly
-  autocorrelation 0.5: a monthly lag-1 autocorrelation of 0.30 and 0.15 at lag 2. For London
+  autocorrelation 0.5: a monthly lag-1 autocorrelation of 0.30 and 0.15 at lag 2. For
   quotes of 1870-1926 (sovereign bonds; railway debentures, many thinly traded, with the record's
   two-month gaps filled) stale quotes of some size are plausible, unlike the modern markets of
   #625's other rows, but whether the real segments reach 0.30 is not measured here (no file
