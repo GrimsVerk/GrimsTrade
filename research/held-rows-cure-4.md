@@ -123,3 +123,10 @@ itself was not re-run (it would open those other P8 copies).
 ## Rows in `tries.md`
 
 One note row (no gate, nothing re-scored), as held-rows-rebuild-3.
+
+## Dated note 2026-12-15 (gate-power-5, #615)
+
+The WIDER follow-up above is done: on R1's scale W97 has 31.6% and W102 24.2% at pooled IR 0.30
+(mean-t reading alone); power-floor-1's R1 column goes from 73 rows (median 2.0%, 4.2 expected
+passes) to 75 (2.2%, 4.8), and gate-power-4's per-row line from 91 rows (42.3% at r 1%) to 93
+(43.1%). See [`gate-power-5.md`](gate-power-5.md).
