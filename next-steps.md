@@ -3805,6 +3805,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER: C1 needs NOAA NCEI's terms read and one named reconstruction fetched, then a re-run with the real dose and a one-year skip; A1's 4-point margin is about one seed move (re-run with r1-persistence-map-1's probe).
   - WIDER (longdata-hunt-1 follow-up): CoS ruling applied: commodity trend before 1800 counts as already looked at (trend book's market list), so #584's 1675-1799 leg is seen; Allen-Unger deposit host robots `Disallow: /` (Tier 2), spans unknown.
 - IN PROGRESS 2026-12-15 drought-uk-short-1: card and step 1 only for W32's short-hold re-test, design B1 (one month's England-Wales rainfall held one month, untouched leg 1767-1961); no step 2, no outcome; branch drought-uk-short-1
+- DONE 2026-12-15 drought-uk-short-1 (PR #616; card `research/cards/drought-uk-short-1.md` pushed dd1ef194 before any number; record `research/drought-uk-short-1.md`; card and step 1 only: no outcome read, no gate, counts unchanged): W32's re-test, design B1 (one month's England-Wales rainfall, held one month, consol excess return, untouched 1767-1961, 194.7 years). R1 lower reading at pooled IR 0.30 over four cells and both readings: seed 1313 80.7%, 9071 81.7%, 5557 80.3%, 2468 80.7%; every seed >= 0.70 and >= twice the earlier best (1.2%): **GO**. Own critical value for step 2: 3.311. The seed-stable probe of r1-persistence-map-1 was not available (#614 open).
+  - NEXT (lead): W32 B1 step 2 after a fresh review of the card; gate id from the lead; bar on `main` that day; +1 gate in N whatever it finds.
 
 ## Lane queue (each from `main`)
 
