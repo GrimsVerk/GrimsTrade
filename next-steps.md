@@ -144,8 +144,8 @@ inputs); "compliance" = re-sourcing inputs of existing records.
    "Download" CSV. Tables: NIPA 2.4.5 (monthly and annual), 2.6 (monthly), 1.1.5, 1.1.6, 5.3.5,
    5.3.6, 5.7.5 and Fixed Assets 4.1; read BEA's terms page first (public domain, cite BEA). If a
    download goes through a disallowed path or a bot check, stop and note it. Ids and records:
-   `research/p8-resource-1.md` section 2. Status: **DONE 2026-12-09 by lane bea-fetch-1** (CoS ruling
-   23:12 UTC: the lane fetched it itself through the interactive tables' own requests; corrections:
+   `research/p8-resource-1.md` section 2. Status: **DONE 2026-12-09 by lane bea-fetch-1** (CoS ruling of
+   23:03-23:10 UTC, relayed 23:12: the lane fetched it itself through the interactive tables' own requests; corrections:
    Fixed Assets 7.1, Underlying 2.4.5U, 1BU and 1AU2 instead of 5.7.5); files under
    `<cache_root>/bea-fetch-1/2026-12-09/tables/`, record `research/bea-fetch-1.md`.
 4. `waldenstrom-se/` **Swedish stock and bond returns (Waldenström)** [old 16] (data-wide-4;

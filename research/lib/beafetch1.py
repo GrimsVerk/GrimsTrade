@@ -1,10 +1,10 @@
 """Lane bea-fetch-1: BEA interactive-table downloads for the held BEA rows (fetch-list item 3).
 
-CoS ruling 2026-12-09 23:12 UTC: apps.bea.gov's robots.txt allows `/iTable/` (and `/api/`) for
-every agent and no BEA term against automated use was found, so a lane may fetch the listed
-tables itself through the interactive tables' own download requests: small, named, at least
-`GAP_S` seconds apart. Not the BEA API (it needs a registered key). US government statistics;
-cite "U.S. Bureau of Economic Analysis" and imply no endorsement.
+CoS ruling of 2026-12-09 23:03-23:10 UTC (relayed 23:12): apps.bea.gov's robots.txt allows
+`/iTable/` (and `/api/`) for every agent and no BEA term against automated use was found, so a
+lane may fetch the listed tables itself through the interactive tables' own download requests:
+small, named, at least `GAP_S` seconds apart. Not the BEA API (it needs a registered key). US
+government statistics; cite "U.S. Bureau of Economic Analysis" and imply no endorsement.
 
 Stages (each runs only when named; nothing runs by default):
 
@@ -14,9 +14,10 @@ Stages (each runs only when named; nothing runs by default):
 - `lists`, `lists2`: the three table lists (NIPA, NIPA underlying detail, Fixed Assets), to read
   each table's key. `probe3`, `probe3all`: one table view (1.1.5) to read the step format.
 - `report <out.json>`: coverage of the cached tables for the held rows (no request).
-- `tables`: the named tables in `TABLES` only: per table and frequency the table view's own
-  data request (`GetSteps`, step 3, all years) and then its Download button's CSV request
-  (`Downloads`, the page posts the table it shows back as base64 and gets CSV).
+- `tables [stem ...]`: the named tables in `TABLES` only (all, or the stems given): per table
+  and frequency the table view's own data request (`GetSteps`, step 3, all years) and then its
+  Download button's CSV request (`Downloads`, the page posts the table it shows back as base64
+  and gets CSV).
 
 Every request passes `p8exit.refuse(url)` first and `allowed(url)` (robots: `/iTable/` or
 `/itable/` paths on apps.bea.gov, or the robots file itself). Files land under
@@ -401,7 +402,25 @@ class Polite:
         return body if status == "200" else None
 
 
+STAGES = ("robots", "probe", "lists", "probe3", "probe3all", "lists2", "tables")
+
+
+def selected_tables(argv: list[str]) -> tuple[Table, ...]:
+    """The `TABLES` the `tables` stage fetches: all, or only the stems named in `argv`.
+
+    Stage names in `argv` are not table stems (`robots tables` fetches every table); a word that is
+    neither a stage nor a stem raises, so a typo never fetches nothing silently.
+    """
+    stems = {t[0] for t in TABLES}
+    only = [a for a in argv if a not in STAGES]
+    unknown = [a for a in only if a not in stems]
+    if unknown:
+        raise SystemExit(f"not a stage or table stem: {' '.join(unknown)}")
+    return tuple(t for t in TABLES if not only or t[0] in only)
+
+
 def main(argv: list[str]) -> None:  # pragma: no cover - network
+    chosen = selected_tables(argv) if "tables" in argv else ()  # check the words before any request
     p = Polite()
     if "robots" in argv:
         p.fetch(ROBOTS_URL, "robots/apps.bea.gov.txt", keep_status=True)
@@ -431,23 +450,19 @@ def main(argv: list[str]) -> None:  # pragma: no cover - network
         for rel, appid, data in LISTS:
             body = steps_body(appid, 2, data)
             p.fetch(GETSTEPS, f"lists/{rel}-getsteps.json", body, keep_status=True)
-    if "tables" in argv:
-        only = [a for a in argv if a not in ("tables",)]
-        for t in TABLES:
-            if only and t[0] not in only:
-                continue
-            body = steps_body(t[1], 3, table_step_data(t))
-            got = p.fetch(GETSTEPS, f"tables/{t[0]}.json", body, keep_status=True)
-            if not got:
-                continue
-            form = {"format": "csv", "data": download_data(table_of(got))}
-            p.fetch(
-                DOWNLOADS,
-                f"tables/{t[0]}.csv",
-                form=form,
-                keep_status=True,
-                label=f"form format=csv, data = the table of tables/{t[0]}.json",
-            )
+    for t in chosen:
+        body = steps_body(t[1], 3, table_step_data(t))
+        got = p.fetch(GETSTEPS, f"tables/{t[0]}.json", body, keep_status=True)
+        if not got:
+            continue
+        form = {"format": "csv", "data": download_data(table_of(got))}
+        p.fetch(
+            DOWNLOADS,
+            f"tables/{t[0]}.csv",
+            form=form,
+            keep_status=True,
+            label=f"form format=csv, data = the table of tables/{t[0]}.json",
+        )
 
 
 def main_report(out: Path) -> None:  # pragma: no cover - reads the cache

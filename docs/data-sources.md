@@ -752,8 +752,9 @@ parsers of the old CSVs): Board package zips (`fedboard.py`: H.4.1, H.6, H.8, H.
 Z.1; H.15 in `fedh15.py`), BLS flat files (`blsflat.py`; project contact from `contact.toml` in
 the User-Agent), Labor Department claims, Census housing, EIA oil (`usagency.py`). Mapping,
 terms and the check against the old copies: `research/p8-resource-1.md`; primary files and
-sha256: `research/p8-resource-1-manifest.csv`. BEA is not covered (robots.txt of apps.bea.gov
-disallows the data paths; the API needs a registered key).
+sha256: `research/p8-resource-1-manifest.csv`. BEA is not covered here: its API needs a registered
+key; the interactive tables (robots.txt of apps.bea.gov allows `/iTable/`) are fetched by
+`research/lib/beafetch1.py`, record `research/bea-fetch-1.md`.
 
 Real-time vintages (P8's vintage point) have no general replacement: the Philadelphia Fed Real-Time
 Data Set (5.4) covers some US series; elsewhere a gate needs the publisher's own revision

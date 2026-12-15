@@ -24,8 +24,8 @@
 - No outcome was read: no dose was set against any return and no gate statistic was computed.
   No gate, no count change.
 
-Data lane `bea-fetch-1`, 2026-12-09 (UTC, about 23:05-23:50). Brief: CoS ruling 2026-12-09 23:12
-UTC (the lane fetches the listed tables itself through the interactive tables' own download
+Data lane `bea-fetch-1`, 2026-12-09 (UTC, about 23:05-23:30). Brief: CoS ruling of 2026-12-09
+23:03-23:10 UTC, relayed 23:12 (the lane fetches the listed tables itself through the interactive tables' own download
 requests, not the BEA API, which needs a key), browser round 7 item 4 and its CoS addendum,
 fetch-list item 3 (`next-steps.md`), and held-rows-rebuild-1 section 3. Code:
 `research/lib/beafetch1.py` (fetch stages and a coverage report); tests
@@ -34,9 +34,9 @@ no card: it computes no test number, only dates, line labels and counts.
 
 **Source.** U.S. Bureau of Economic Analysis, Interactive Data (NIPA tables, NIPA underlying
 detail, Fixed Assets tables), https://apps.bea.gov/iTable/ (accessed 2026-12-09). US government
-statistics. BEA's citing guidelines (read in browser round 7) ask for citation in the form
-U.S. Bureau of Economic Analysis, "Table name," URL (accessed date), and say that a reference
-must not suggest BEA's endorsement. None is suggested: BEA has not reviewed or endorsed anything
+statistics. BEA's citing guidelines (read in browser round 7) say "Citations are appreciated and
+appropriate." and suggest the form U.S. Bureau of Economic Analysis, "Table name," URL
+(accessed date), and say that a reference must not suggest BEA's endorsement. None is suggested: BEA has not reviewed or endorsed anything
 in this repo. A public-domain sentence was not found on a BEA page (round 7). Raw files stay in
 the local cache and are never committed.
 
@@ -62,8 +62,9 @@ the local cache and are never committed.
   `GetSteps` answered), one table view twice to learn the format (`probe/`), and the 16 table
   views x 2 (view and CSV).
 - **Files.** `<cache>/bea-fetch-1/2026-12-09/`: 46 answers plus 46 `.status` files, 82,254,381
-  bytes in all (the largest is 2.4.5U monthly: 47.7 MB JSON, 1.9 MB CSV). Each file has one line
-  in the cache root's sha256 manifest (92 lines) and in the folder's own `SHA256SUMS`. Nothing
+  bytes in all (the largest is 2.4.5U monthly: 47.7 MB JSON, 1.9 MB CSV). Each file (answers and
+  `.status` files) has one line in the cache root's sha256 manifest (92 lines); the folder's own
+  `SHA256SUMS` has one line per answer (46 lines, not the `.status` files). Nothing
   was deleted.
 
 ## 2. The tables (current vintage)

@@ -143,3 +143,13 @@ def test_every_needed_table_is_fetched() -> None:
     stems = {t[0] for t in bf.TABLES}
     for needs in bf.NEEDS.values():
         assert {s for s, _ in needs} <= stems
+
+
+def test_selected_tables_ignores_stage_names_and_refuses_unknown_words() -> None:
+    every = bf.TABLES
+    assert bf.selected_tables(["tables"]) == every
+    assert bf.selected_tables(["robots", "tables"]) == every  # a stage name is not a stem
+    got = bf.selected_tables(["robots", "tables", "nipa-2.6-m"])
+    assert [t[0] for t in got] == ["nipa-2.6-m"]
+    with pytest.raises(SystemExit):
+        bf.selected_tables(["tables", "nipa-2.6"])  # typo: refused, not an empty fetch
