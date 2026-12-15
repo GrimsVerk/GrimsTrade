@@ -1,4 +1,4 @@
-# gate-size-persist-1 (methods; no count change): no kept gate was judged at the bar or against a synthetic value; every one needed t >= 2 plus its own placebo ranks on the real outcome. Under slow20 noise the t >= 2 condition alone is oversized in 55 of 60 persistent designs (all six simulated kill-only passes among them), and the gate's main rule with its calendar rank in 22 of 41 (W32 and W111 among them); all ten kill-only passes were already dead. No recorded PASS is flagged
+# gate-size-persist-1 (methods; no count change): no kept gate was judged at the bar or against a synthetic value; every one needed t >= 2 plus its own placebo ranks on the real outcome. In slow20, a stress cell (the same cell as #586 and #614; for a return outcome a one-year variance ratio of about 2.7 monthly and 9 weekly, where real returns sit near 1), the t >= 2 condition alone is above 2 x nominal in 54 of 60 persistent designs (34 above 2 x their own Gaussian size), and the gate's main rule with its calendar rank above 2 x its Gaussian size in 22 of 41 (W32 and W111 among them); all ten kill-only passes were already dead. No recorded PASS is flagged, but five PASS rows (breadth-1, reentry-lean-1 and three P1 timing rows) rest partly on a plain value or a short-memory null and were NOT CHECKED
 
 Methods lane `gate-size-persist-1`, 2026-12-15 (UTC), lead 4 (DEEPER, from the review of #614),
 PR #618. Card `research/cards/gate-size-persist-1.md`, pushed (664eafcc) before any number.
@@ -23,8 +23,17 @@ change, no SUMMARY figure changed**, no download. Code `research/lib/gatesizeper
 - **The t condition alone (P, t >= 2) under slow noise.** On each design's own dose grid, DK lags
   and effects: slow20 median size **7.9%** (max 29.3%, W87) against 2.275% nominal; stale 4.9%
   (max 15.2%); Gaussian control 3.1% (max 6.1%: short samples over-reject a little already).
-  **55 of the 60 persistent rows exceed 2 x nominal** in slow20 or stale (the five that do not:
-  W75, W125, W126, W64, W65). At the bar the slow20 sizes are 3-285 times nominal (median 1.49%
+  **54 of the 60 persistent rows exceed 2 x nominal in slow20** (55 in slow20 or stale: W112 by
+  stale only; the five under in both: W75, W125, W126, W64, W65). Part of that excess is there
+  without any slow part: **10 of the 60 already exceed 2 x nominal under Gaussian noise** (R45,
+  R64, W112, W117, W128, W28, W47, W68, W69, W84). **Against each row's own Gaussian size,
+  slow20 is above 2 x in 34 of 60** (35 counting stale). slow20 is a **stress cell**, the same
+  cell as #586 and #614 (a fifth of the variance in an AR(1) with annual autocorrelation 0.5): for
+  a return-like outcome it means noise lag-1 autocorrelation about 0.19 (monthly) / 0.20 (weekly)
+  and a one-year variance ratio about 2.7 (monthly) / 9 (weekly), where real returns sit near 1.
+  Eight of the twelve largest sizes are weekly designs (W87, W93, W26, W88, W85, W22, W84, W25),
+  where the stress is greatest; a slow part is more plausible for level or variance outcomes
+  (W87's is a variance outcome). At the bar the slow20 sizes are 3-285 times nominal (median 1.49%
   against 0.067%): the reviewer's "about 20 times at acf1 0.97" holds as an order of magnitude,
   with a wide spread by design.
 - **The gate's main rule (P plus the calendar rank, rule (b)) on its own shifts** (41 rows with
@@ -36,7 +45,9 @@ change, no SUMMARY figure changed**, no download. Code `research/lib/gatesizeper
   here (section 4).
 - **Kill-only passes: six simulated, all six flagged** on the t condition: W32 8.8% (3.9 x
   nominal), W36 6.2% (2.7x), W45 6.0% (2.6x), W111 9.8% (4.3x), W114 7.0% (3.1x), W117 7.1%
-  (3.1x), slow20. On the gate's own main rule: **W32** 5.5% against 2.5% Gaussian and **W111**
+  (3.1x), slow20. Against their own Gaussian size only **W32 (3.1x), W36 (2.2x) and W111
+  (4.2x)** are above 2 x; W45, W114 and W117 are at 1.4-1.8x (W117's Gaussian size is already
+  4.89%). On the gate's own main rule: **W32** 5.5% against 2.5% Gaussian and **W111**
   6.2% against 2.0% (both above the rank level 4.9%; both gates' full rule was exactly t >= 2 plus
   the calendar rank); W36 4.2% vs 2.3% and W45 3.6% vs 2.7% stay under it (W45 also needed an
   IAAFT rank); W114 and W117 have no recovered shifts here, and their full rule also needed the
@@ -44,12 +55,13 @@ change, no SUMMARY figure changed**, no download. Code `research/lib/gatesizeper
   replications** (R32, R36, R45, R53, R73, R99, R111, R114, R117, R123), so no standing verdict
   rests on them. W53, W73, W99 (P8 custody, not loaded; recorded dose acf1 0.98, 0.96, 0.998) and
   W123 (recorded acf1 0.297, below 0.5) are not simulated.
-- **Recorded PASS rows: none flagged.** None of the 12 INDEX pass rows is a DK or HAC t on a
-  dose judged against a plain or synthetic value alone; none is a gate design this lane can
-  simulate. Two lean partly on a plain value (breadth-1's IC t >= 3.0 beside a block-bootstrap
-  Sharpe test; reentry-lean-1's z >= 1.645 on a 12-month block-bootstrap SE), and the three P1
-  timing passes use nulls that keep only short memory (3-month blocks, AR(1)). Listed for the
-  lead in section 5; not simulated, so not flagged under the card's rule.
+- **Recorded PASS rows: none flagged, five NOT CHECKED.** None of the 12 INDEX pass rows is a
+  DK or HAC t on a dose judged against a plain or synthetic value alone, and none is a gate
+  design this lane can simulate. **Five rest partly on a plain value or a short-memory null and
+  were NOT CHECKED**: breadth-1 (IC t >= 3.0 plain, beside a 20-day block-bootstrap Sharpe
+  test), reentry-lean-1 (z >= 1.645 on a 12-month block-bootstrap SE), and the three P1 timing
+  passes p1-joint-null-1, p1-bonds-1 and p1-railway-issuer-1 (3-month blocks and AR(1) nulls).
+  "Not flagged" means not simulated, not "not affected" (section 5).
 - **No verdict, count or SUMMARY figure changes.**
 
 ## 1. Question and set-up
@@ -182,8 +194,14 @@ W57 0.49.
   full rule's size under slow20 needs a nested simulation (1,000 surrogates per null draw), left
   as a follow-up. For 47 of the 75 rows (surrogates or #284 gating, or permutations) the full rule
   is therefore an open question, not shown oversized.
-- **slow20 and stale are assumptions** about the outcome noise, not measurements (as in #614).
-  Whether real outcomes carry a slow part of this size is what decides whether any of this bites.
+- **slow20 is a stress cell, not a measurement** (the same cell as #586 and #614; stale is #604's
+  and #614's post hoc cell). For a return-like outcome it means noise lag-1 autocorrelation about
+  0.19-0.20 and a one-year variance ratio about 2.7 (monthly) and 9 (weekly), against about 1 for
+  real returns; 8 of the 12 largest sizes are weekly designs, where it bites hardest. A slow part
+  of this size is more plausible for level or variance outcomes (W87). Whether the gates' real
+  outcomes carry one is what decides whether any of this bites.
+- **Attribution.** 10 of the 60 rows exceed 2 x nominal at t >= 2 under Gaussian noise alone
+  (short samples, few periods); against their own Gaussian size, slow20 is above 2 x in 34 of 60.
 
 ## 5. Passes
 
@@ -200,11 +218,12 @@ W57 0.49.
 | W53 | 0.98 (record) | calendars + IAAFT | P8-origin, not loaded | - | not simulated |
 | W73 | 0.96 (record) | calendars + IAAFT + #284 | P8-origin, not loaded | - | not simulated |
 | W99 | 0.998 (record) | calendars + surrogates | refused design, not loaded | - | not simulated |
-| W123 | 0.297 (record) | calendars | below 0.5 | - | not affected |
+| W123 | 0.297 (record) | calendars | below 0.5 | - | below 0.5, not simulated |
 
 **Recorded PASS rows (INDEX, 12).** Read from their records and cards, not simulated: none is a
 DK / HAC t on a dose judged against a plain or synthetic value alone, so none is flagged under
-the card's rule. The lead may still want these noted:
+the card's rule. **Five were NOT CHECKED** and rest partly on a plain value or a short-memory
+null: breadth-1, reentry-lean-1, p1-joint-null-1, p1-bonds-1, p1-railway-issuer-1:
 
 | row | deciding test | null | exposure to a slow outcome part |
 |---|---|---|---|

@@ -420,7 +420,7 @@ def collect() -> dict[str, Any]:  # pragma: no cover - needs the cache
         rows[gid] = r
     pers = [g for g, r in rows.items() if r["acf1"] >= ACF_MIN]
     sized = [g for g in pers if "size" in rows[g]]
-    agg = {
+    agg: dict[str, Any] = {
         "rows": len(rows),
         "acf_ge_0.5": len(pers),
         "sized": len(sized),
