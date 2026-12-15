@@ -1,4 +1,4 @@
-# pass-size-check-1 (methods; no count change, no verdict change): the five recorded PASS rows #618 left NOT CHECKED, sized on synthetic null worlds shaped by their own designs. P1_HEADLINE
+# pass-size-check-1 (methods; no count change, no verdict change): the five recorded PASS rows #618 left NOT CHECKED, sized on synthetic null worlds shaped by their own designs.: all three simulated rows are flagged by the card's rule (breadth-1 and p1-bonds-1 on the stale cell, reentry-lean-1 already under Gaussian noise and hugely on stale); p1-joint-null-1 and p1-railway-issuer-1 not simulated (time). Every condition simulated is one part of a rule that needed more, and stale is far more persistent at short lags than these markets' returns, so this is a finding for the CoS, not a re-judgement
 
 Methods lane `pass-size-check-1`, 2026-12-15 (UTC), lead 4 (follow-up of gate-size-persist-1,
 #618, section 5), PR #625. Simulation only; **no data file loaded** (no outcome, no dose panel,
@@ -27,7 +27,14 @@ exit 0, no refusal; 3 worker processes, one BLAS thread each.
 
 Size in %, binomial Monte Carlo SE in brackets. Table from `passsizecheck1.py report`.
 
-RESULT_TABLE
+| row | condition | nominal | Gaussian | t(4) | stale | slow20 (stress) | x own Gaussian: t(4) / stale / slow20 | flagged (non-stress > 2 x nominal) |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| breadth t3 | signal acf 0.9 | 0.135 | 0.14 (0.03) | 0.16 (0.03) | 7.77 (0.18) | 6.08 (0.16) | 1.1 / 56.3 / 44.0 | yes |
+| breadth t2 | signal acf 0.9 | 2.275 | 2.17 (0.10) | 2.30 (0.10) | 15.02 (0.25) | 13.37 (0.23) | 1.1 / 6.9 / 6.2 | yes |
+| breadth t3 | signal acf 0.98 | 0.135 | 0.13 (0.03) | 0.12 (0.02) | 10.67 (0.21) | 15.83 (0.25) | 0.9 / 80.0 / 118.7 | yes |
+| breadth t2 | signal acf 0.98 | 2.275 | 2.21 (0.10) | 2.06 (0.10) | 17.04 (0.26) | 20.97 (0.28) | 0.9 / 7.7 / 9.5 | yes |
+| reentry |  | 5.000 | 10.62 (0.67) | 9.90 (0.65) | 89.43 (0.67) | 0.00 (0.02) | 0.9 / 8.4 / 0.0 | yes |
+| p1bonds |  | 5.000 | 7.78 (2.82) | 5.56 (2.41) | 14.44 (3.71) | 100.00 (0.56) | 0.7 / 1.9 / 12.9 | yes |
 
 - **breadth-1** (IC condition: mean rank IC t >= 3.0 and the same sign in both halves; 89 coins,
   345 weekly dates; 21,000 worlds per cell and signal bracket). Gaussian and t(4) hold the
@@ -60,7 +67,15 @@ RESULT_TABLE
 - **p1-bonds-1** (timing condition "beyond autocorrelation": the larger of the per-segment AR(1)
   and 3-month stationary-bootstrap null p < 0.05 and rule S above fixed S; the record's own code
   `insure1709` / `p1bonds1` on 54 synthetic segments, 10,795 scored months 1870-1926, d 20%).
-  P1_BULLET
+  90 worlds per cell, 100 null worlds per null, about 42 falls a world. Gaussian 7.8% (SE 2.8;
+  consistent with 5%), t(4) 5.6%. **Flagged by the card's rule, on stale: 14.4% (SE 3.7; 1.9 x
+  its own Gaussian size, 2.9 x nominal)**; with 90 worlds the stale point estimate is within 1.2
+  SE of the 10% line, so the flag is a point-estimate flag, as the card fixed. **slow20 (stress):
+  100% of 90 worlds** (12.9 x its Gaussian size): a slow part of this size makes a 12-month trend
+  rule time 20% falls by construction, and the AR(1) and 3-month-block nulls do not carry a
+  year-long memory, so they cannot tell it from skill (the record itself says long blocks would
+  absorb the 12-month trend). Whether the 1870-1926 sovereign bond returns carry such a slow part
+  is the open question this does not answer.
 - **p1-joint-null-1**: **not simulated (time).** Its joint nulls (JAR1, JBB) keep the same short
   memory as p1-bonds-1's (AR(1), mean block 3 months), so p1-bonds-1's row is the nearest proxy;
   a run needs `p1jointnull1`'s panel structures on synthetic segments.

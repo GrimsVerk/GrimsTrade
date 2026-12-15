@@ -445,8 +445,8 @@ def main(argv: Sequence[str]) -> None:
                     res[f"{cell.name}|{ac}"] = merge(pool.map(breadth_job, args))
             elif row == "reentry":
                 w = [worlds // workers] * workers
-                args2 = [(cell.name, w[i], 2000 + 10 * ci + i) for i in range(workers)]
-                res[cell.name] = merge(pool.map(reentry_job, args2))
+                rargs = [(cell.name, w[i], 2000 + 10 * ci + i) for i in range(workers)]
+                res[cell.name] = merge(pool.map(reentry_job, rargs))
             elif row == "p1bonds":
                 nw = int(os.environ.get("P1_NULL_WORLDS", "200"))
                 w = [worlds // workers] * workers
