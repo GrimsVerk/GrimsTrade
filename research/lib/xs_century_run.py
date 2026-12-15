@@ -27,7 +27,7 @@ import long_x as lx  # noqa: E402
 import long_x_build as lb  # noqa: E402
 import xs_century as xc  # noqa: E402
 from macro import cache_root  # noqa: E402
-from snaps import FRENCH_PIN  # noqa: E402
+from snaps import FRENCH_PIN, PUBA_LONG, p8_label  # noqa: E402
 
 from grimstrade import returnstore as rs  # noqa: E402
 
@@ -105,7 +105,7 @@ def bonds() -> tuple[dict[str, M], dict[str, M], dict[str, M]]:
     panel = {e.name: e for e in lb.panel()}
     for cc in lb.FOREIGN_10Y:
         ret[cc] = as_m(panel[f"GOV10-{cc}"].returns)
-        y10[cc] = as_m(lx.consecutive(lb.p8v(f"IRLTLT01{cc}M156N")))
+        y10[cc] = as_m(lx.consecutive(lb.p8v(p8_label(PUBA_LONG, cc))))
         y3[cc] = as_m(lb.short_rate(cc)[0])
     return ret, y10, y3
 

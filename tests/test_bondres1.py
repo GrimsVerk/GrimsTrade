@@ -17,6 +17,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib")
 import bondres1 as br  # type: ignore[import-not-found]  # noqa: E402
 import bondres1_check as chk  # type: ignore[import-not-found]  # noqa: E402
 import long_x_build as lxb  # type: ignore[import-not-found]  # noqa: E402
+from snaps import (  # type: ignore[import-not-found]  # noqa: E402
+    PUBA_3M,
+    PUBA_CALL,
+    PUBA_LONG,
+    PUBB_DISCOUNT,
+    PUBB_TBILL,
+    p8_label,
+)
+
+DE_LONG = p8_label(PUBA_LONG, "DE")
+JP_3M = p8_label(PUBA_3M, "JP")
 
 PLAIN = (
     "STRUCTURE,STRUCTURE_ID,ACTION,REF_AREA,FREQ,MEASURE,UNIT_MEASURE,ACTIVITY,ADJUSTMENT,"
@@ -40,12 +51,12 @@ LABELS = (
 
 def test_parse_plain_keeps_monthly_family_ids_only() -> None:
     out = br.parse_sdmx_csv(PLAIN)
-    assert set(out) == {"IRLTLT01DEM156N", "IR3TIB01JPM156N"}
-    assert out["IRLTLT01DEM156N"] == [(date(1990, 1, 1), 7.5), (date(1990, 2, 1), 7.25)]
+    assert set(out) == {DE_LONG, JP_3M}
+    assert out[DE_LONG] == [(date(1990, 1, 1), 7.5), (date(1990, 2, 1), 7.25)]
 
 
 def test_parse_with_labels_finds_code_columns_by_name() -> None:
-    assert br.parse_sdmx_csv(LABELS) == {"IRSTCI01SEM156N": [(date(1981, 12, 1), 11.5)]}
+    assert br.parse_sdmx_csv(LABELS) == {p8_label(PUBA_CALL, "SE"): [(date(1981, 12, 1), 11.5)]}
 
 
 def test_parse_rejects_two_series_keys_for_one_id() -> None:
@@ -62,7 +73,7 @@ def test_parse_rejects_two_values_for_one_month() -> None:
 
 def test_parse_rejects_a_non_sdmx_file() -> None:
     with pytest.raises(ValueError, match="missing columns"):
-        br.parse_sdmx_csv("observation_date,IRLTLT01DEM156N\n1990-01-01,7.5\n")
+        br.parse_sdmx_csv("observation_date,x\n1990-01-01,7.5\n")
 
 
 def test_period_formats() -> None:
@@ -86,11 +97,9 @@ def _write(root: Path, text: str, name: str = "rates.csv") -> None:
 def test_open_series_cut_and_unknown_id(tmp_path: Path) -> None:
     br.load_open.cache_clear()
     _write(tmp_path, PLAIN)
-    assert br.open_series("IRLTLT01DEM156N", tmp_path, date(1990, 1, 1)) == [
-        (date(1990, 1, 1), 7.5)
-    ]
+    assert br.open_series(DE_LONG, tmp_path, date(1990, 1, 1)) == [(date(1990, 1, 1), 7.5)]
     with pytest.raises(KeyError):
-        br.open_series("IRLTLT01NOM156N", tmp_path)
+        br.open_series(p8_label(PUBA_LONG, "NO"), tmp_path)
     br.load_open.cache_clear()
 
 
@@ -113,9 +122,9 @@ def test_p8v_reads_open_copy_only_for_switched_ids(
     br.load_open.cache_clear()
     _write(tmp_path, PLAIN)
     monkeypatch.setattr(lxb, "root", lambda: tmp_path)
-    monkeypatch.setattr(br, "SWITCHED", {"IRLTLT01DEM156N": date(1990, 1, 1)})
-    assert lxb.p8v("IRLTLT01DEM156N") == [(date(1990, 1, 1), 7.5)]
-    assert lxb.has("IRLTLT01DEM156N")
+    monkeypatch.setattr(br, "SWITCHED", {DE_LONG: date(1990, 1, 1)})
+    assert lxb.p8v(DE_LONG) == [(date(1990, 1, 1), 7.5)]
+    assert lxb.has(DE_LONG)
     br.load_open.cache_clear()
 
 
@@ -133,6 +142,6 @@ def test_compare_and_verdict() -> None:
 
 def test_drop_b_empties_publisher_b_only(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(chk, "ORIG_P8V", lambda sid: [(date(1990, 1, 1), 1.0)])
-    assert chk.drop_b("INTGSTJPM193N") == []
-    assert chk.drop_b("INTDSRGBM193N") == []
-    assert chk.drop_b("IR3TIB01JPM156N") == [(date(1990, 1, 1), 1.0)]
+    assert chk.drop_b(p8_label(PUBB_TBILL, "JP")) == []
+    assert chk.drop_b(p8_label(PUBB_DISCOUNT, "GB")) == []
+    assert chk.drop_b(JP_3M) == [(date(1990, 1, 1), 1.0)]
