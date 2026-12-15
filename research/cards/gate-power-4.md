@@ -115,3 +115,38 @@ its own CPU time is stopped and shown `-` with that reason.
 ## Cost
 
 One worker process (tonight's cap), one BLAS thread, CPU only, no GPU; pytest without -n.
+
+## Amendment 2026-12-15 (lead 4 resume; pushed before any number of it)
+
+Why: CoS ruling R1 (`docs/DECISIONS.md`, 2026-12-09, with the dated note on the direct Sharpe)
+states power guards on the pooled per-year IR, simulated, the lower of the mean-t and the direct
+Sharpe reading, against the design's own null critical value with the synthetic value as a floor.
+power-scale-recompute-1 (#578) put gate-power-2 / -3's kept rows on that scale; this lane's six
+rows (W121, W125-W128, W115) were not in it. Also: the CoS ruling that a power simulation on held
+old-host (P0) rows is a new computation, not a reproduction; and held-rows-rebuild-3 (#589), which
+put W96 back in the aggregates.
+
+1. **R1 scale for the six rows** (`powerscale1`'s method, its functions unchanged): 20,000
+   shared-phase draws of each design (the same rng sequence: the first 1,000 are this lane's
+   draws), r grid 0 / 0.25 / 0.5 / 1 / 2 / 4 / 8 / 16%, the true-position t only. Reproduction
+   check before any reading: the share of the first 1,000 draws with t >= 3.19 at r 1% and 4%
+   equals this lane's recorded `t >= 3.19` column. Pooled per-year IR per r on both readings:
+   mean t shift / sqrt(years), and the direct Sharpe of the implied portfolio (equal weight per
+   period, annualised). Per row and critical value, the **lower** of the two powers counts.
+2. **Critical values:** (a) the bar 3.209 (0.10 / 150); (b) c_own, the (1 - 0.10/150) quantile of
+   the 20,000 real-null draws; (c) **R1's value: the larger of c_own and c_syn**, c_syn =
+   `powercalib1.design_power`'s `null_crit` on the design's own dose grid (each true row's dose at
+   its DK period and market; two-way effects, market effects only for W115; the gate's lags;
+   synthetic noise, never an outcome), **100,000 null draws**. Controls are not carried by the
+   synthetic design (stated). If one design's c_syn projects past 40 minutes on one worker, it
+   uses fewer draws (at least 20,000) and the count is stated.
+3. **Headline**: power at pooled IR 0.15 and 0.30, lower reading, against (c). (a) and (b) shown.
+4. **Aggregates:** the per-row line "with gate-power-4 rows" is recomputed from code with W96's
+   open-copy row back in (custody's kept set, 85 rows, plus these six). Pooled aggregates: these
+   six rows, and with power-scale-recompute-1's 67 rows as recorded (73; W96 has no pooled draws).
+5. **P0 rows removed:** the own-statistic adapters for W19, W31, W37 and weather-2 and their
+   record lines leave the code and the results; seasonal-20y had none. Their cache outputs are
+   moved to a held folder with a note, not deleted.
+6. Rule (d) for W123 / R123: checked against DECISIONS as merged; no new draw.
+
+Cost: 3 worker processes, one BLAS thread each, under the open-audit hook. No download.
