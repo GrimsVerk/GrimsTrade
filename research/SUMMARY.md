@@ -34,7 +34,10 @@ listed under "Still open".
   clusters), but not at the unfiltered index's own threshold (p_cl 0.11, #415). The filter
   splits the same fall windows into more, shorter clusters rather than raising the gap in the
   same falls. One data set scored about 16 ways: fragile, threshold- and
-  construction-dependent; own-vol not run (index too smooth) (#415, #571).
+  construction-dependent; own-vol not run (index too smooth) (#415, #571). Drawing groups
+  jointly (#456's nulls) does not remove the filtered index's timing (p_J 0.001), but the card's
+  validity check failed (the joint worlds cluster no more than the per-segment ones), so by its
+  own rule the wording stays as it was (#599).
   The raw US railroad share index 1857-1870 (P15 series 1) has one fall, too few to score
   (#407).
   **Bond insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926 sovereign
@@ -238,8 +241,8 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 6,000 distinct tries
-  logged (register re-run by summary-34, 2026-12-15; the register reads every pushed branch, open ones included; since #434 rows identical
+- **The bar for a new rule is measured, and rebuilds on any computer.** 6,009 distinct tries
+  logged (register re-run by summary-35, 2026-12-15; the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
   a new pick is 1,761 (1,195 selectable tries, 554 from nine `search` rows, 12 live books), worth
   between 17 and 798 independent shots depending on how they are counted; the bar uses the
@@ -316,17 +319,42 @@ listed under "Still open".
   the bars are built on whatever it finds, so a gate with a few percent power costs bar and buys
   little information; R1's guard (0.70 at IR 0.30 on the card) now stops such designs, and no
   gate has run since W128: every candidate since stopped at step 1 on power or on a missing
-  as-known route (verdicts of 2026-12-09/15 below). (2) **Long data.** On this scale the mean t
-  is about IR x sqrt(years), so 0.70 at IR 0.30 needs about 155 years, and a gate on long data
-  must meet the guard on the years no earlier study saw (CoS ruling); the long open sets found so
-  far fall short there (UK shares and consols 1755-1799 0.06, #585; the UK short rate's untouched
-  leg 14.3%, #586; the four-century commodity panel 1675-1799 0.46, #584). (3) **The forward
-  record** is out of sample by construction, but it grows one year per year, so it cannot settle
-  an effect of paper size soon either (an edge of +0.10 Sharpe over `tsmom12` by a book
-  correlated 0.95 with it needs 72 years at 80% power, #150): it guards against fitting, not
-  against low power. **Plainly, for the project: the tests so far could not have found a modest
-  edge, and the forward record cannot find one either within any useful time** (about 72 years
-  for +0.10 Sharpe, #150).
+  as-known route (verdicts of 2026-12-09/15 and of 2026-12-15 below). (2) **Long data: under
+  R1's current reading, closed for monthly designs that hold a position for months** (2026-12-15;
+  #586, #604, #607). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
+  about 155 years, and a gate on long data must meet the guard on the years no earlier study saw
+  (CoS ruling). The first long open sets fell short on years (UK shares and consols 1755-1799
+  0.06, #585; the four-century commodity panel 1675-1799 0.46, #584). Three monthly UK designs
+  with about 200 years then stopped at step 1 on the same R1 reading: the short rate under
+  `fed-hiking` (202 years on the full span, #586; its untouched leg alone 14.3%), English rainfall
+  under `drought-inflation` (195 untouched years, #604) and ministry changes under
+  `cabinet-collapse` (216 untouched years, #607). Each has 79-88% power at IR 0.30 when the
+  outcome's noise is independent from month to month, but only **40.4%, 38.5% and 46.8%** when a
+  fifth of the noise variance is slow (persistent) and the IR is read as the direct annualised
+  Sharpe of the implied position, against 70% needed. All three hold a position for several
+  months (lag-1 autocorrelation of the dose or position 0.83-0.94): with slow noise the position's
+  monthly returns are then autocorrelated, and the annualised Sharpe overstates what the t can
+  see. The event design (#607) was expected to escape this (#596) and did not. So, as R1 is read
+  today, more years do not rescue a monthly design whose position is that persistent, even at
+  about 200 years. **Whether that reading is the right one is an open question for the CoS or the
+  owner** (#586's DEEPER item); any change would apply to future tests only, and these three stay
+  stopped. (3) **The forward record** is out of sample by construction, but it grows one year per
+  year (forward-record-power-1, #594, R1's scale): for an even chance of confirming an edge at
+  one-sided 5%, a book needs about 30 years at a pooled IR of 0.30 (11 at 0.50, 120 at 0.15),
+  and 114 years at the research bar; the books move together (mean correlation of daily returns
+  0.80, about 1.2 independent books), so pooling them still needs about 24.5 years; every book
+  has 0.05-0.09 years so far. (#150's earlier figure: +0.10 Sharpe over `tsmom12` by a book
+  correlated 0.95 with it needs 72 years at 80% power.) It guards against fitting, not against
+  low power. What the record can do in years is show that the books run as written and catch
+  large failures: a carded stop rule (killswitch-card-1, #601; not applied to any book yet) would
+  stop a healthy book (active IR 0.30) by mistake 4.1% of the time in ten years, and a broken book
+  (losing two monthly SDs a month) at the first look, month 6, in about two cases of three and
+  within 12 months in 99.6%; but a book with no edge at all (active IR 0) only 13.6% of the time
+  in ten years. **Plainly, for the project (2026-12-15): it has no near-term route to confirm or
+  refute a modest edge.** The tests so far could not have found one (median power 2%, #591), the
+  forward record needs decades (#594), and long data, as R1 is read today, is closed for monthly
+  designs with a persistent position (#586, #604, #607). A stop rule on results can catch only
+  large failures (#601).
 - **Borrowed ideas: 150 mechanisms counted, 30 tested by a strategy, none passed; 132 gates,
   ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
@@ -386,7 +414,10 @@ listed under "Still open".
   results and counts stand (#578). A gate on long data must also meet the guard on the years no
   earlier study saw (CoS ruling): the first two re-tests carded on long UK data stopped at step 1
   on it (`xtsmom` on shares and consols, untouched 1755-1799 0.06, #585; the short rate under
-  `fed-hiking`, untouched leg 14.3%, #586). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  `fed-hiking`, untouched leg 14.3%, #586), and so did the next two, whose untouched legs are
+  about 200 years long (English rainfall under `drought-inflation`, 38.5%, #604; UK ministry
+  changes under `cabinet-collapse`, 46.8%, #607; both in the slow-noise cell on the
+  direct-Sharpe reading; the power bullet above). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -613,7 +644,7 @@ listed under "Still open".
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 150 = 0.00067 (`gate-null.md`: "Count after summary-33", recounted with
   `research/lib/ledgerconsistency1.py`, #466, #506; still current on 2026-12-15, summary-34's
-  recount gives the same 150 / 30 / 132 / ten; it supersedes "Count after W128", "Count
+  and summary-35's recounts give the same 150 / 30 / 132 / ten; it supersedes "Count after W128", "Count
   after W127", "Count after summary-32", "Count after W126", "Count after W125", "Count after summary-31", "Count after summary-30",
   "Current counts (recount-1)", #429, and "Count after R111", #428).
   The bsv-bar-1 strategy test added one mechanism (betting against beta, BAB, #416), the 30th
