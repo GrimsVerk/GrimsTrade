@@ -4371,3 +4371,73 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Run #456's joint-draw null on the stale-filtered P1 index (DEEPER).
   - Add parse_once to ledger (a runner change, so it needs a slot).
   - P1 government-loan section file: a CoS browser item, after Christmas.
+
+## Hand-over lead 4 (usage run 2026-12-15; weekly stop at 0.80)
+- Daily runs: the 14 Dec slot ran on 15 Dec, 16:08-16:11 UTC (run 49585194022, success, reconcile 0 problems).
+  The next one is the scheduled run of 16 Dec. None was dispatched by hand.
+- Runner slots used in this run: (1) #522 log-guard-1, merged 13:38 UTC before that run; (2) #538
+  register-redact-3, merged 16:31 UTC after it (replay of run a92e72ff: R0-R4 and RM pass, 77 keys and 8 ideas
+  exact). The NEXT daily run must log "77 keys replaced by opaque ids, 8 idea names". After it, the two logs'
+  `[guard.existing]` entries in the private registry are deleted (lead's or CoS's private-repo step).
+- RUNNER QUEUE for the next lead. One change per slot; each only after a FINISHED daily run with none queued or
+  in progress; each with a passing dry run and a fresh review at its slot:
+  1. #552 visible-speed-1: re-run its two-state replay on the latest run first.
+  2. #608 append-redact-4 (head ba677ac3; inverting review NO-BREAK twice, on the first design and on the
+     redesign that keys on the cleaned text, so no hash or id derives from the removed values).
+     - Held step: `--clean-log`, run only AFTER the stage-3 run (the first run after #538) has finished. The
+       other order is not supported.
+     - Expected: "research/tries.md: 1 listed rows cleaned"; tries.md changes 1 line; the register changes 1 row
+       (its id is replaced in place); BAR.md is byte-identical to main's regeneration.
+     - Replay parameters: EXPECT_KEYS=1 EXPECT_ROWS=1 EXPECT_IDEAS=0 EXPECT_ID_CHANGES=1. RM is 77/8 when the
+       replayed run is the stage-3 run, else 0/0.
+     - The next run after the merge logs "1 keys replaced by opaque ids".
+     - If a daily run starts before the merge, revert the held commit and redo it later.
+  3. #597 openhost-errors-1: fresh review and dry run at its slot.
+  4. #606 desktop-seed-coin-only-1 (head db6d59a5): the seed copies coin files only and opens them with
+     O_NOFOLLOW. It needs an inverting delta check of the O_NOFOLLOW round at its slot. The coins-mode dry run
+     stands if `intraday.py` and the runner files are unchanged.
+  5. Kill-switch apply (card #601). The yardstick follows DECISIONS 2026-12-15 (the one registered at opening,
+     also while the book is in cash). First establish whether crypto_mean_reversion's yardstick was registered
+     at opening; if not, follow the forward-only rule. Needs a dry run plus a fresh and an inverting review.
+- W32 short-hold re-test, design B1 (#616, `drought-uk-short-1`):
+  - Step 1 passed: lowest 80.3-81.7% over 4 seeds; 80.0% on the seed-stable 50,000-draw probe (review-616).
+  - The card review found seven open choices (a-g). The lane is closing them with a card amendment (dose only,
+    before step 2).
+  - NEXT LEAD: a fresh review of the amendment, then step 2. Booking: +1 gate in N when step 2 runs, whatever it
+    finds.
+  - W41 A1: border (73.5% lowest over 3 seeds). Card it only if step 1 clears on the seed-stable probe.
+  - B2 and B3 are never carded.
+- Q3 (R1 reading under persistent doses), for the CoS ruling.
+  - Table: #614, `research/r1-persistence-map-1.md`. Slow20 cell, 200 years, mean-t / direct Sharpe:
+    83/85 at dose acf1 0; 82/68 at 0.5; 76/48 at 0.7; 70/35 at 0.8; 36/8 at 0.97.
+  - Lead 4's recommendation. Size comes first, as the CoS asked. Every option in #614 section 7 leaves the gate's
+    own test and its size unchanged, because R1 is a power guard and not a test. So the choice between readings
+    should rest on which one predicts the gate's real power. Reading (ii)'s sqrt(12) annualisation assumes a
+    serially uncorrelated portfolio; its own implied t has 23.8% size at nominal 5% at acf1 0.97. The
+    annual-sum and HAC readings see the long-run variance, as the gate's Driscoll-Kraay t does. Recommendation:
+    keep "the lower of two readings", but replace (ii) with the HAC Sharpe reading, for future tests only. Never
+    re-run #586/#604/#607 under it.
+  - The larger issue is the gate's own size (next item). It should be settled first, because a guard that
+    predicts power for an over-rejecting test protects nothing.
+- Gate validity under slow noise with a persistent dose (#614, F1). The gate's own DK t over-rejects: 13% at
+  nominal 5% at acf1 0.97, and about 20 times nominal at the bar (normal approximation; about 2.5 times at 0.8).
+  R1's design value fixes this only if it comes from a null that contains the slow part.
+  `gate-size-persist-1` checks which past gates and passes are affected (see its record and PR). Until the CoS
+  rules, nothing changes. Lead's proposal for future gates with dose acf1 >= 0.5: the critical value must come
+  from a null that contains a slow cell, or from a real null that keeps the outcome's persistence.
+- Open PRs other than the runner queue: #616 (above); #617 (this hand-over); summary-36 and gate-size-persist-1
+  if they are not merged by the stop; #477 (owner's).
+- CoS items handled or pending:
+  - Browser round 9: the Allen-Unger deposit is Tier 2 (robots closed); the CoS can preview up to 15 files.
+  - The Ellison-Scott gilt panel is on the owner's hand list.
+  - The BEA archive files are on disk and used by #613.
+  - Stale branch tips with the old BoE values: owner information only, no agent action.
+- Follow-ups:
+  - `p8-treasury-prefix-3`: the 52 series still on P8 (P12, P13, G.5 DEM, spliced WTI). The bond-resource-1 hand
+    download would switch publisher A's US ten-year rate. The `smoothscreen1_run.py` EIA RWTC row keeps the
+    "P8 vintage" label (add a comment). The `p8-resource-1.md` line on EIA RWTC readers is outdated (add a dated
+    note).
+  - C1 enso-commodity: read NOAA NCEI's terms, fetch one named ENSO reconstruction, re-run step 1 on the real dose.
+  - The guard_power seed-stable probe (#614) should become the default for new cards (a lead decision; old
+    records unchanged).
+  - Kill-switch second leg (realised tracking error against design), from #601 Limits.
