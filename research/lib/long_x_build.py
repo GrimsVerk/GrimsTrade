@@ -308,9 +308,16 @@ def etf_returns(path: Path) -> Series:
 # ---------------------------------------------------------------- validation blocks
 
 
+# The daily Treasury constant-maturity yields the ETF checks reprice, by maturity: the Board's
+# H.15 series under their public keys (labels-3), served from the open H.15 file cut at the P8
+# copy's last day (`p8sub.COPY_LAST`). Until p8-treasury-prefix-1 these were built from P8's own
+# id prefix and so read the retired P8 copies.
+UST_DAILY = {m: f"H.15 RIFLGFCY{m:02d}_N.B" for m in (1, 2, 5, 7, 10, 20, 30)}
+
+
 def validate_bonds() -> dict[str, Any]:
     r = root()
-    syn = {m: daily_bond(f"DGS{m}", float(m)) for m in (1, 2, 5, 7, 10, 20, 30)}
+    syn = {m: daily_bond(sid, float(m)) for m, sid in UST_DAILY.items()}
     etfs = {t: etf_returns(r / YH / f"{t}.json") for t in ("IEF", "TLT", "SHY")}
     cases = {
         "IEF vs 10y": ("IEF", syn[10]),
