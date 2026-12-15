@@ -93,8 +93,8 @@ control runs named.
 | Record lines with the three values | 1 | 1 | 0 | 0 | 1 | 0 |
 | `privacy-ids` line (count, ideas) | - | (77, 8) | (78, 8) | (1) | none | none |
 
-- **Day 1, main code vs this code on the same input** (the case if this PR merges before the next
-  run applies stage 3): every file of the two trails is the same except two:
+- **Day 1, main code vs this code on the same input** (the order where this PR merges before the next
+  run applies stage 3; works, but not the supported order, see the held step): every file of the two trails is the same except two:
   `ledger/research_tries.jsonl` differs in exactly one line (4416: the key's text in main's, the
   id `src-ec78ea4987b8` in this code's) and `ledger/corrections.jsonl` in its new line's `count`
   (77 vs 78; `ideas` 8 both); stdout differs only in that migration line (`77 keys` vs `78 keys
@@ -137,8 +137,13 @@ values after it (0 lines each).
 
 Exact post-run steps (whoever merges; nothing else may be in that commit):
 
-1. Wait for a finished daily run with none queued: `gh run list --workflow daily.yml --limit 2`
-   (RUNNER MERGE RULE).
+1. Wait until the next scheduled daily run after #538's merge (the one that applies stage 3 with
+   main's code: `77 keys replaced by opaque ids, 8 idea names`) has FINISHED, with none queued:
+   `gh run list --workflow daily.yml --limit 2` (RUNNER MERGE RULE). Only then do the counts below
+   and the replay parameters (1/1/0, RM 77/8) apply. The other order (held step and merge before
+   that run, so this code applies stages 3 and 4 at once: `78 keys ..., 8 idea names`) works in
+   the dry runs but is NOT supported here: no replay parameters are written for it (review-608
+   N1).
 2. In the worktree of this branch: `git fetch origin && git merge origin/main` (append-only files:
    main's rows first; no rebase, no force-push), then `uv run python -m grimstrade.register
    --clean-log` (offline is fine after the fetch). Expected: `research/tries.md: 1 listed rows
@@ -157,8 +162,7 @@ Exact post-run steps (whoever merges; nothing else may be in that commit):
    the three-state replay (below), merge before the next daily run. If a run is about to start
    first: `git revert` the held commit on the branch (no force-push) and redo it after.
 5. After the merge: the next run's line must say `1 keys replaced by opaque ids (privacy
-   migration)` (count 1, no idea suffix), or `78 keys replaced by opaque ids, 8 idea names` if
-   stage 3 has not been applied by a run before it; its record has 0 lines with the values;
+   migration)` (count 1, no idea suffix); its record has 0 lines with the values;
    strategies tried, research N and the Sharpes digest equal the previous run's plus new lane rows
    (this PR adds no row). The scratch copy of these steps: lead 4 scratch
    `append-redact-4-held-step.md`.
@@ -177,6 +181,9 @@ commit>` (S3 = main + this branch; #502 is in main, so S2 = S1) and:
 - RM (the real run vs its parent): `EXPECT_RUN_KEYS=77 EXPECT_RUN_IDEAS=8` if the replayed run is the
   one that applied stage 3 (the first run after #538's merge); `EXPECT_RUN_KEYS=0
   EXPECT_RUN_IDEAS=0` for any later run.
+- These parameters hold only in the supported order (held step step 1: the stage-3 run has
+  finished first). Replaying a run from before stage 3 would need other parameters (78 keys, 8
+  ideas, more register rows); that order is not supported.
 - **The replay script needs one change**: its R2 and RM tables read `STAGE_2 | STAGE_3` (and
   `IDEAS_STAGE_3`); add `STAGE_4` to both (`keys3`, `keys1`), or R2 counts the stage-4 line as
   "a line with any other change". Its migration-line pattern already accepts both line forms.
@@ -186,9 +193,16 @@ commit>` (S3 = main + this branch; #502 is in main, so S2 = S1) and:
 - **Fix forward only.** After a run has applied stage 4, only code with stage 4 accepts the record
   (old code: `earlier lines were changed or removed`). Never revert `STAGE_4`, `LOG_TEXTS`,
   `LOG_ROWS_4` or `_CLEANED_KEYS`.
-- **Unsalted id, public text**: the cleaned note and the 48-bit id together pin the three values
-  to whoever searches the space of plausible levels; the old text is in git history anyway (the
-  ruling leaves history untouched), so the redaction removes the values from the current files and
-  the record, not from history.
+- **Full hashes of the old text are public** (corrected after review-608 N2): the STAGE_4 key is
+  the full SHA-256 of the old Variant and the LOG_ROWS_4 "before" hash that of the whole old line,
+  next to the cleaned text in the same file. With three short decimal slots, a brute force of about
+  1e11 candidates with an exact check recovers the three values. This is moot only because the
+  ruling leaves git history untouched (the old text is in it): the redaction removes the values
+  from the current files and the record, not from history.
 - **Other branches** still carry old copies of `research/tries.md` and the register; they map to
   the same id (no new key) and age out as branches are merged or left.
+- **Branch tips from before #587 still show the values in other files** (review-608, counted on
+  356 to 361 remote tips): the fx-peg-1 and data-wide-2 records and results, their research
+  library scripts and a test of data-wide-2. #587 cleaned them on main only; branches are not
+  deleted (lead rules), so they stay visible until those branches are merged or removed. Like git
+  history, this is for the CoS, not for this change.

@@ -251,18 +251,27 @@ def test_the_real_row_is_old_or_cleaned_and_agrees_with_the_register() -> None:
         reg[d["id"]] = d["variant"]
     (r,) = S4
     assert (digest == after) == (reg.get(r.row) == r.id), "tries.md and register must go together"
+    # Every check on the real row is a bool computed first: on failure pytest would otherwise
+    # print the old row (and the removed values) into a public CI log (review-608 F1).
     t = register.parse(line, 1)
-    assert t is not None and t.id == r.row
+    parsed = t is not None and t.id == r.row
+    assert parsed, "stage-4 row: not parsed to its register id"
+    assert t is not None
     variant = ledger.register_key_variant(line, t.variant)
-    assert ledger.opaque_variant(variant) == r.id
+    keyed = ledger.opaque_variant(variant) == r.id
+    assert keyed, "stage-4 row: not keyed as the listed id"
     if digest == before:
-        assert sha(variant) == r.key
-        assert register.clean_line(line) != line and sha(register.clean_line(line)) == after
+        listed = sha(variant) == r.key
+        assert listed, "stage-4 row: key mismatch"
+        cleaned = register.clean_line(line)
+        pinned = cleaned != line and sha(cleaned) == after
+        assert pinned, "stage-4 row: clean_line does not give the pinned row"
         found = removed(t.variant, ledger.LOG_TEXTS[r.key])
         three = found is not None and len(found) == 3  # never shown on failure
-        assert three
+        assert three, "stage-4 row: not three values removed"
     else:
-        assert t.variant == ledger.LOG_TEXTS[r.key]
+        text = t.variant == ledger.LOG_TEXTS[r.key]
+        assert text, "stage-4 row: cleaned cell is not the listed text"
 
 
 def test_held_step_on_a_copy_removes_the_values_and_names_nothing(tmp_path: Path) -> None:
@@ -295,7 +304,8 @@ def test_held_step_on_a_copy_removes_the_values_and_names_nothing(tmp_path: Path
     assert len(new_tries) == len(old_tries)
     differ = [i + 1 for i, (a, b) in enumerate(zip(old_tries, new_tries, strict=True)) if a != b]
     assert differ == ([n] if values else [])
-    assert sha(new_tries[n - 1].strip()) == after
+    pinned = sha(new_tries[n - 1].strip()) == after  # bools only: no row text in a CI log
+    assert pinned, "stage-4 row: not in its pinned cleaned form"
     rpath = tmp_path / register.REGISTER
     old_reg = register.read_register(rpath.read_text(), "register")
     new_reg = [register.redact(t) for t in old_reg]
@@ -303,7 +313,8 @@ def test_held_step_on_a_copy_removes_the_values_and_names_nothing(tmp_path: Path
     assert [t.id for t in new_reg] == [t.id for t in old_reg]
     moved = [t.id for t, u in zip(old_reg, new_reg, strict=True) if t != u]
     assert moved == ([r.row] if values else [])
-    assert ledger.tree_research_keys(tmp_path) == keys
+    same_keys = ledger.tree_research_keys(tmp_path) == keys
+    assert same_keys, "the held step changed a research key"
     for rel in (register.TRIES_MD, register.REGISTER.as_posix()):
         text = (tmp_path / rel).read_text()
         still = quoted is not None and quoted in text
