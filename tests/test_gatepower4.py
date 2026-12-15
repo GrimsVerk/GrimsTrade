@@ -135,3 +135,37 @@ def test_rescaled_planted_dose_matches_entered_dose() -> None:
                        period_fe=False, rescale=True)  # fmt: skip
     dz = grid[:, :, None]
     assert np.allclose(g4.planted_rows_dt(p, dz, 0), g5.row_values(p, dz, 0))
+
+
+def _grid(seed: int, t: int, m: int) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    x = rng.standard_normal((t, m)).cumsum(axis=0)
+    x[rng.random((t, m)) < 0.2] = np.nan  # unbalanced
+    return x
+
+
+def test_syn_crit_equals_design_power() -> None:
+    """The exact-projection null critical value is design_power's, draw for draw."""
+    pc = importlib.import_module("powercalib1")
+    for effects, lags in (("two-way", 2), ("market", 1)):
+        x = _grid(7, 24, 5)
+        ref = pc.design_power(x, 1, lags, effects, irs=(0.0,), draws=50, null_draws=2000)
+        got, n = g4.syn_crit(x, 1, lags, effects, 2000)
+        assert n == 2000
+        assert abs(got - ref["null_crit"]) < 1e-6
+
+
+def test_r1_figures_lower_and_floor() -> None:
+    rng = np.random.default_rng(3)
+    r = len(importlib.import_module("powerscale1").R_GRID)
+    tp = rng.standard_normal((r, 4000)) + np.arange(r)[:, None] * 0.8
+    sh = rng.standard_normal((r, 4000)) * 0.1 + np.arange(r)[:, None] * 0.05
+    f = g4.r1_figures(tp, sh, 25.0, 9.0)
+    assert f["c_r1"] == 9.0  # the synthetic value is the floor when it is larger
+    assert all(v == 0.0 for v in f["rates_c"][:3])
+    for rule in ("a", "b", "c"):
+        for k, v in f[rule + "_low"].items():
+            got = [x for x in (f[rule][k], f[rule + "_dir"][k]) if np.isfinite(x)]
+            assert v == min(got)
+    g = g4.r1_figures(tp, None, 25.0, float("nan"))
+    assert g["c_r1"] == g["c_own"] and g["a_low"] == g["a"]

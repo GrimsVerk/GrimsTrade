@@ -30,7 +30,7 @@ import statistics
 import sys
 import time
 import zlib
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -499,162 +499,10 @@ def build_w115(d: Mapping[str, Any], sign: int) -> gp2.Built:
                      worst)  # fmt: skip
 
 
-# ------------------------------------------------------------------ early own-statistic gates
-
-# gate -> (module run, entry, (module, function) wrapped, kind); kinds: "xy" = f(x, y) -> (b, t,
-# ...) with an HC1 t on [1, x]; "w9" = f(x, y, lags) -> (b, t); "cols" = f(cols, y, lags) ->
-# (beta, t) on [1, *cols], dose = cols[0]
-OWN: dict[str, tuple[str, str, tuple[str, str], str]] = {
-    "W19": ("wide9_enso", "main", ("wide9_enso", "fit"), "w9"),
-    "W31": ("wide20", "main", ("wide20_events", "ols_hc1"), "xy"),
-    "W37": ("wide23", "run", ("wide23_events", "ols_nw"), "cols"),
-    "weather-2": ("weather2_rev", "main", ("weather2_rev", "ols_hc1"), "xy"),
-}
-STAT = {
-    "W115": "DK, own design (market slopes, rescaled dose)",
-    "W19": "own NW",
-    "W31": "own HC1",
-    "W37": "own NW",
-    "weather-2": "own HC1",
-}
-_OWN_ORIG: dict[tuple[str, str], Callable[..., Any]] = {}
-
-
-def own_refit(kind: str, mod: str, fn: str) -> Callable[..., tuple[float, float]]:
-    """(b, t) of column 1 from (x, y, period, lags, j) with the gate's own (unwrapped) function."""
-    f = _OWN_ORIG.get((mod, fn)) or getattr(__import__(mod), fn)
-
-    def g(x: np.ndarray, y: np.ndarray, p: np.ndarray, lags: int, j: int) -> tuple[float, float]:
-        if j != 1:
-            raise ValueError("own fits report column 1 (after the constant)")
-        if kind == "xy":
-            r = f(x[:, 1], y)
-            return float(r[0]), float(r[1])
-        if kind == "w9":
-            r = f(x[:, 1], y, lags)
-            return float(r[0]), float(r[1])
-        beta, tt = f([x[:, c] for c in range(1, x.shape[1])], y, lags)
-        return float(beta[1]), float(tt[1])
-
-    return g
-
-
-def capture_own(gid: str) -> None:  # pragma: no cover - needs the cache
-    import gatepower2_capture as cap
-
-    module, entry, (wm, wf), kind = OWN[gid]
-    out = cache_dir("capture")
-    sink = out.parent / "sink" / module
-    sink.mkdir(parents=True, exist_ok=True)
-    cap._block_network()
-    cap._redirect_writes(sink)
-    sys.path.insert(0, str(HERE.parents[1] / "src"))
-    wmod = __import__(wm)
-    orig = getattr(wmod, wf)
-    lags_default = getattr(wmod, "LAGS", 0)
-    calls: list[dict[str, Any]] = []
-
-    def note(x: np.ndarray, y: np.ndarray, lags: int, b: float, t: float) -> None:
-        ok = ~(np.isnan(x).any(axis=1) | np.isnan(y))
-        calls.append({"f": "own", "own": kind, "name": f"{wm}.{wf}", "x": x[ok], "y": y[ok],
-                      "p": np.arange(int(ok.sum())), "lags": int(lags), "j": 1, "b": b,
-                      "t": t})  # fmt: skip
-        if len(calls) >= cap.MAX_CALLS:
-            raise cap.Enough
-
-    def wrapped(*a: Any, **k: Any) -> Any:
-        res = orig(*a, **k)
-        if kind == "xy":
-            x = np.column_stack([np.ones(len(a[0])), np.asarray(a[0], float)])
-            note(x, np.asarray(a[1], float), 0, float(res[0]), float(res[1]))
-        elif kind == "w9":
-            lags = a[2] if len(a) > 2 else k.get("lags", lags_default)
-            x = np.column_stack([np.ones(len(a[0])), np.asarray(a[0], float)])
-            note(x, np.asarray(a[1], float), lags, float(res[0]), float(res[1]))
-        else:
-            cols = [np.asarray(c, float) for c in a[0]]
-            lags = a[2] if len(a) > 2 else k["lags"]
-            x = np.column_stack([np.ones(len(a[1])), *cols])
-            note(x, np.asarray(a[1], float), lags, float(res[0][1]), float(res[1][1]))
-        return res
-
-    setattr(wmod, wf, wrapped)
-    m = __import__(module)
-    t0 = time.time()
-    err = ""
-    sys.argv = [module]
-    try:
-        getattr(m, entry)()
-    except cap.Enough:
-        err = ""
-    except (Exception, SystemExit) as e:  # noqa: BLE001 - a gate's failure is data here
-        err = f"{type(e).__name__}: {str(e)[:300]}"
-    with (out / f"{gid}.pkl").open("wb") as f:
-        pickle.dump({"gid": gid, "calls": calls, "err": err, "secs": time.time() - t0}, f)
-    print(f"{gid}: {len(calls)} own calls, {time.time() - t0:.0f}s, {err or 'ok'}",
-          file=sys.__stdout__)  # fmt: skip
-
-
-def _patch_gp3() -> Any:
-    import gatepower3 as gp3
-
-    orig = gp3.refit_fn
-
-    def refit(kind: str) -> Callable[..., tuple]:
-        for gid, (_m, _e, (wm, wf), k) in OWN.items():
-            if kind == f"{gid}:{k}":
-                return own_refit(k, wm, wf)
-        return orig(kind)
-
-    gp3.refit_fn = refit
-    return gp3
-
-
-def load_own(gid: str) -> tuple[Any, str, str | None, Any]:  # pragma: no cover - needs cache
-    """gatepower3.load on this lane's own-fit capture: (Built or None, reason, kind, true)."""
-    gp3 = _patch_gp3()
-    rec = records()[gid]
-    f = cache_dir("capture") / f"{gid}.pkl"
-    if not f.exists():
-        return None, "no capture file", None, None
-    d = pickle.loads(f.read_bytes())
-    kind = f"{gid}:{OWN[gid][3]}"
-    calls = [gp2.Call(c["x"], c["y"], np.asarray(c["p"]), c["lags"], c["j"], c["t"], gid, i)
-             for i, c in enumerate(d["calls"])]  # fmt: skip
-    if not calls:
-        return None, f"no own fit captured ({d['err'] or '-'})", None, None
-    cands = gp2.find_true(calls, rec["t"])
-    if not cands:
-        near = sorted({round(c.t, 2) for c in calls[:40]}, key=lambda v: abs(v - rec["t"]))[:3]
-        return (
-            None,
-            f"record t {rec['t']:+.2f} not among the captured fits (nearest {near})",
-            None,
-            None,
-        )
-    best, best_true, errs = None, None, []
-    for true in cands:
-        same = [c for c in calls if c.x.shape[1] == true.x.shape[1]]
-        try:
-            with gp3.own_stat(kind, true.x, true.j):
-                b = gp2.build(gid, true, same, rec["sign"])
-        except (RuntimeError, np.linalg.LinAlgError, ValueError) as e:
-            errs.append(str(e))
-            continue
-        if best is None or len(b.shifts) > len(best.shifts):
-            best, best_true = b, true
-    if best is None:
-        return None, f"adapter: {errs[0]}", None, None
-    return best, "", kind, best_true
-
-
-def run_own(gid: str) -> None:  # pragma: no cover - needs the cache
-    """gatepower3.run (own statistic, rule (b) / (a)) on this lane's capture and cache."""
-    gp3 = _patch_gp3()
-    orig_cd = gp3.cache_dir
-    gp3.load = load_own
-    gp3.cache_dir = lambda sub="": cache_dir(sub) if sub.startswith("draws-") else orig_cd(sub)
-    gp3.run(gid, "b")
+STAT = {"W115": "DK, own design (market slopes, rescaled dose)"}
+# The own-statistic adapters for W19, W31, W37 and weather-2 were removed on 2026-12-15 (CoS
+# ruling: a power simulation on held old-host (P0) rows is a new computation, not a
+# reproduction; those rows stay out of the power tables unless an open route exists).
 
 
 def records() -> dict[str, dict[str, Any]]:
@@ -698,10 +546,7 @@ def check() -> str:  # pragma: no cover - needs the cache
             "demeaned | N_eff | calendar t gap | status |", "|" + "---|" * 15]  # fmt: skip
     info: dict[str, Any] = {}
     for gid, rec in records().items():
-        if gid in OWN:
-            b, why, _k, _t = load_own(gid)
-        else:
-            b, why = load(gid)
+        b, why = load(gid)
         if b is None:
             rows.append(f"| {gid} | {rec['lane']} | {rec['t']} | {rec['sign']} | | | | | | | | "
                         f"| | | not re-run: {why} |")  # fmt: skip
@@ -801,7 +646,6 @@ HELD = ("W48", "W51", "W73", "R73", "W82", "W83", "W90", "W96", "W97", "W102", "
 WITHDRAWN = ("R36", "W50", "W53", "W54", "W55")
 IR_TARGETS = (0.15, 0.30, 0.50)
 ANALYTIC_IR30 = {"W125": 0.83, "W126": 0.759, "W127": 0.536}  # the gates' cards, before any number
-P0_OUT = ("weather-2",)  # held price bars (P0): no figure reported (see NOT_RUN)
 RULE_D3 = ("W123", "R123")  # rule (d) for gate-power-3's rows (its rule (b) rows stand)
 
 
@@ -831,8 +675,6 @@ def report() -> tuple[list[dict[str, Any]], dict[str, Any]]:  # pragma: no cover
     info = json.loads((cache_dir() / "check.json").read_text())
     out = []
     for gid, rec in records().items():
-        if gid in P0_OUT:
-            continue
         g = info.get(gid)
         z = load_draws(gid, "b") if g and g["ok"] else None
         if z is None:
@@ -991,16 +833,15 @@ def gp2_size_flagged(rows: Sequence[dict[str, Any]]) -> str:
 
 
 _P0 = (
-    "its outcome rows are the held price bars (P0, reproduction only); a power simulation "
-    "uses them as the noise of new draws, which this lane does not count as a reproduction "
-    "(left out, as the card did for W3 / W16)"
+    "its outcome rows are the held price bars (P0, reproduction only); CoS ruling: a power "
+    "simulation on held P0 rows is a new computation, not a reproduction, so the row stays out "
+    "unless an open route exists"
 )
 NOT_RUN: list[tuple[str, str, str]] = [
-    ("weather-2", "weather-2", "its outcome is a cached price file of the old price host, "
-     "i.e. held price bars (P0, reproduction only); a power simulation uses them as the noise of "
-     "new draws, which this lane does not count as a reproduction; the adapter was built "
-     "(own HC1, t reproduced) and draws run before this was applied, and no figure is "
-     "reported"),
+    ("weather-2", "weather-2", "its outcome is a cached price file of the old price host (held "
+     "price bars, P0); CoS ruling as for W19 (an adapter and draws made before the ruling was "
+     "applied were removed from the code on 2026-12-15 and are held in the cache, unused; no "
+     "figure is reported)"),
     ("W19", "wide-9", _P0),
     ("W31", "wide-20", _P0),
     ("W37", "wide-23", _P0),
@@ -1038,20 +879,224 @@ def write_results(day: str) -> str:  # pragma: no cover - needs the cache
     return text
 
 
+# ------------------------------------------------------------------ R1 pooled scale (2026-12-15)
+# Card amendment 2026-12-15: powerscale1's method on this lane's six rows (20,000 shared-phase
+# draws, true-position t, mean-t and direct-Sharpe pooled per-year IR, the lower counts), the
+# critical values (a) 3.209, (b) the real-null c_own, (c) R1's max(c_own, c_syn) with c_syn =
+# powercalib1.design_power's null critical value on the design's own dose grid.
+
+POOLED_DRAWS = 20_000  # powerscale1.N_NULL
+SYN_NULL = 100_000  # R1 (b): at least 100,000 null draws for a guard
+SYN_IR_DRAWS = 50  # design_power's IR-0 draws, made before its null draws (same rng order)
+WORKERS = 3
+
+
+def syn_crit(
+    dose: np.ndarray, ppy: int, lags: int, effects: str, null_draws: int,
+    seed: int | None = None, draws: int = SYN_IR_DRAWS, batch: int = 50,
+) -> tuple[float, int]:  # fmt: skip
+    """`powercalib1.design_power(dose, ppy, lags, effects, irs=(0.0,), draws=draws,
+    null_draws=null_draws)["null_crit"]`, computed with an exact dummy projection instead of
+    alternating projections (same rng order, same noise, same DK t without a small-sample
+    factor); fast enough for 100,000 draws on 17,000-row two-way grids. (crit, draws)."""
+    import powercalib1 as pc
+
+    x = np.asarray(dose, dtype=float)
+    mask = np.isfinite(x)
+    tt, mm = x.shape
+    rng = np.random.default_rng([pc.SEED if seed is None else seed, tt, mm])
+    cell = pc.Cell("helper", 0.40, 0.0, None, 0.0, 0.5)
+    pc.synth_noise(rng, tt, mm, 100, cell, ppy)  # design_power's noise SD (no effect on t)
+    for start in range(0, draws, batch):  # design_power's IR draws (rng order only)
+        pc.synth_noise(rng, tt, mm, min(batch, draws - start), cell, ppy)
+    ti, mi = np.nonzero(mask)
+    fe = [dummies(mi, False)] + ([dummies(ti, True)] if effects == "two-way" else [])
+    if effects not in ("two-way", "market"):
+        raise ValueError(f"effects: {effects!r}")
+    q = basis(np.column_stack(fe))
+    z = x[ti, mi] - q @ (q.T @ x[ti, mi])
+    sxx = float(z @ z)
+    out = []
+    for start in range(0, null_draws, batch):
+        s = min(batch, null_draws - start)
+        e = pc.synth_noise(rng, tt, mm, s, cell, ppy)[ti, mi, :]
+        e = e - q @ (q.T @ e)
+        b = (z @ e) / sxx
+        g = np.zeros((tt, s))
+        np.add.at(g, ti, z[:, None] * (e - z[:, None] * b[None, :]))
+        v = (g * g).sum(axis=0)
+        for lag in range(1, lags + 1):
+            v = v + 2 * (1 - lag / (lags + 1)) * (g[lag:] * g[:-lag]).sum(axis=0)
+        out.append(np.where(v > 0, b * sxx / np.sqrt(np.where(v > 0, v, 1.0)), np.nan))
+    tn = np.concatenate(out)
+    return float(np.quantile(tn, 1 - 0.10 / pc.MECHANISMS)), int(tn.size)
+
+
+def dose_grid(p: g5.Panel, x0: np.ndarray) -> np.ndarray:
+    """(DK periods, markets) grid of the true rows' entering dose at k = 0; NaN elsewhere."""
+    s0 = g5.sub(p, 0)
+    out = np.full((s0.np_, len(p.markets)), np.nan)
+    out[s0.p0, p.mk[s0.keep]] = x0
+    return out
+
+
+def r1_figures(tp: np.ndarray, sharpe: np.ndarray | None, years: float, c_syn: float,
+               targets: Sequence[float] = (0.15, 0.30)) -> dict[str, Any]:  # fmt: skip
+    """powerscale1.row_figures plus rule (c) at R1's critical value max(c_own, c_syn), the
+    direct-Sharpe readings and, per rule, the lower of the two powers."""
+    import powerscale1 as ps
+
+    f = ps.row_figures(tp, years)
+    c_r1 = max(f["c_own"], c_syn) if math.isfinite(c_syn) else f["c_own"]
+    rc = ps.pass_rates(tp, c_r1)
+    f.update({"c_syn": c_syn, "c_r1": c_r1, "rates_c": rc,
+              "c": {str(v): ps.at_ir(rc, f["ir"], v) for v in targets}})  # fmt: skip
+    if sharpe is not None:
+        f["dir_ir"] = ps.direct_ir(sharpe)
+    for rule in ("a", "b", "c"):
+        rates = f["rates_" + rule]
+        if "dir_ir" in f:
+            f[rule + "_dir"] = {str(v): ps.at_ir(rates, f["dir_ir"], v) for v in targets}
+        f[rule + "_low"] = {
+            str(v): ps.lower(f[rule][str(v)], f.get(rule + "_dir", {}).get(str(v), math.nan))
+            for v in targets
+        }  # fmt: skip
+    return f
+
+
+def _info(gid: str) -> dict[str, Any]:  # pragma: no cover - needs the cache
+    out: dict[str, Any] = json.loads((cache_dir() / "check.json").read_text())[gid]
+    return out
+
+
+def pooled_row(gid: str) -> str:  # pragma: no cover - needs the cache
+    """20,000 shared-phase draws: true-position t and the implied portfolio's annual Sharpe."""
+    import panelpower1 as pp
+    import powerscale1 as ps
+
+    _patch_pp()
+    f = cache_dir("pooled") / f"{gid}.npz"
+    if f.exists():
+        return f"{gid}: pooled cached"
+    b, why = load(gid)
+    if b is None:
+        return f"{gid}: not built ({why})"
+    d = gp2.design_of(b)
+    sy = pp.sd_y(d)
+    s0 = g5.sub(d.p, 0)
+    y = d.p.y[s0.keep]
+    years = gp2.years_of(_info(gid))
+    ppy = len(np.unique(s0.p0)) / years
+    multi = b.markets > 1
+    t0 = time.time()
+    ts, shs = [], []
+    done = 0
+    for dz in ps.batches(d, POOLED_DRAWS):
+        w0 = pp.row0(d, dz)
+        sw = pp.resid_sd(d.p, w0)
+        betas = np.vstack([pp.beta_for(r, sy, sw) for r in ps.R_GRID])
+        ts.append(pp.dk_lin(d.p, 0, w0, w0).t(betas))
+        xt = w0 - s0.q @ (s0.q.T @ w0)  # predicted side is b < 0: the portfolio is -x~
+        shs.append(ps.direct_sharpe(xt, -y, w0, s0.p0, s0.np_, -betas, multi, ppy))
+        done += dz.shape[2]
+        if done >= POOLED_DRAWS:
+            break
+    np.savez(f, t=np.concatenate(ts, axis=1), sharpe=np.concatenate(shs, axis=1),
+             n=POOLED_DRAWS, years=years, ppy=ppy)  # fmt: skip
+    return f"{gid}: pooled {done} draws {time.time() - t0:.0f}s"
+
+
+def syn_row(gid: str, null_draws: int = SYN_NULL) -> str:  # pragma: no cover - needs the cache
+    """c_syn on the design's own dose grid (dose only: synthetic noise, no outcome)."""
+    f = cache_dir("pooled") / f"{gid}-syn.json"
+    if f.exists():
+        return f"{gid}: syn cached"
+    b, why = load(gid)
+    if b is None:
+        return f"{gid}: not built ({why})"
+    p = b.panel
+    x0 = g5.row_values(p, b.grid[:, :, None], 0)[:, 0]
+    grid = dose_grid(p, x0)
+    years = gp2.years_of(_info(gid))
+    ppy = max(1, round(g5.sub(p, 0).np_ / years))
+    effects = "two-way" if getattr(p, "period_fe", True) else "market"
+    t0 = time.time()
+    c, n = syn_crit(grid, ppy, int(b.lags), effects, null_draws)
+    f.write_text(json.dumps({"c_syn": c, "draws": n, "effects": effects, "ppy": ppy,
+                             "lags": int(b.lags), "cells": int(np.isfinite(grid).sum()),
+                             "secs": time.time() - t0}, indent=1))  # fmt: skip
+    return f"{gid}: c_syn {c:.3f} ({n} draws, {effects}) {time.time() - t0:.0f}s"
+
+
+def _pjob(a: tuple[str, str]) -> str:  # pragma: no cover - needs the cache
+    try:
+        return pooled_row(a[0]) if a[1] == "pooled" else syn_row(a[0])
+    except Exception as e:  # noqa: BLE001 - one row's failure is reported, the rest run
+        return f"{a[0]} {a[1]}: ERROR {type(e).__name__}: {e}"
+
+
+def pooled_draws(ids: Sequence[str]) -> None:  # pragma: no cover - needs the cache
+    import multiprocessing as mp
+
+    gids = list(ids) or list(records())
+    todo = [(g, k) for g in gids for k in ("pooled", "syn")]
+    with mp.get_context("fork").Pool(WORKERS, maxtasksperchild=1) as pool:
+        for msg in pool.imap_unordered(_pjob, todo):
+            print(msg, flush=True)
+
+
+def pooled_report() -> dict[str, Any]:  # pragma: no cover - needs the cache
+    import powerscale1 as ps
+
+    rec = {g["gid"]: g for g in json.loads((RESULTS / "gate-power-4.json").read_text())["gates"]}
+    rows: dict[str, Any] = {}
+    for gid in records():
+        f = cache_dir("pooled") / f"{gid}.npz"
+        fs = cache_dir("pooled") / f"{gid}-syn.json"
+        if gid not in rec or not f.exists():
+            continue
+        z = np.load(p8_guard(f))
+        syn = json.loads(fs.read_text()) if fs.exists() else {"c_syn": math.nan, "draws": 0}
+        tp = -z["t"]
+        fig = r1_figures(tp, z["sharpe"], float(z["years"]), float(syn["c_syn"]))
+        first = tp[:, :1000]
+        rep = [float((np.nan_to_num(first[i], nan=-np.inf) >= ps.OLD_BAR).mean()) for i in (3, 5)]
+        recd = [rec[gid]["bar_family"][2], rec[gid]["bar_family"][4]]
+        fig.update({"years": float(z["years"]), "n_draws": int(z["n"]), "syn": syn,
+                    "repro": rep, "recorded": recd,
+                    "repro_ok": all(abs(a - b) <= 0.001 for a, b in zip(rep, recd, strict=True)),
+                    "M": rec[gid]["M"], "rows": rec[gid]["n"]})  # fmt: skip
+        rows[gid] = fig
+    ok = [v for v in rows.values() if v["repro_ok"]]
+    psr = json.loads((RESULTS / "power-scale-recompute-1.json").read_text())["rows"]
+    agg: dict[str, Any] = {"this_lane": {"n": len(ok)}, "with_psr1": {}}
+    for v in ps.IR_TARGETS:
+        k = str(v)
+        agg["this_lane"][k] = {f"{r}_low": ps.aggregate([x[f"{r}_low"][k] for x in ok])
+                               for r in ("a", "b", "c")}  # fmt: skip
+        both = [x for x in psr.values() if x.get("repro_ok") and "a_low" in x]
+        agg["with_psr1"]["n"] = len(both) + len(ok)
+        agg["with_psr1"][k] = {
+            f"{r}_low": ps.aggregate([x[f"{r}_low"][k] for x in [*both, *ok]]) for r in ("a", "b")
+        }  # fmt: skip
+    return {"rows": rows, "aggregates": agg,
+            "failed_repro": sorted(g for g, v in rows.items() if not v["repro_ok"])}  # fmt: skip
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if argv[0] == "capture":
         if argv[1] == "W115":
             capture_w115()
-        elif argv[1] in OWN:
-            capture_own(argv[1])
         else:
             capture(argv[1])
     elif argv[0] == "check":
         print(check())
     elif argv[0] == "run":
-        run_own(argv[1]) if argv[1] in OWN else run(argv[1], argv[2])
+        run(argv[1], argv[2])
     elif argv[0] == "run3":
         run3(argv[1], argv[2])
+    elif argv[0] == "pooled":
+        pooled_draws(argv[1:])
     elif argv[0] == "report":
         print(write_results(argv[1]))
     else:
