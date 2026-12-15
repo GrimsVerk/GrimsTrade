@@ -754,7 +754,11 @@ the User-Agent), Labor Department claims, Census housing, EIA oil (`usagency.py`
 terms and the check against the old copies: `research/p8-resource-1.md`; primary files and
 sha256: `research/p8-resource-1-manifest.csv`. BEA is not covered here: its API needs a registered
 key; the interactive tables (robots.txt of apps.bea.gov allows `/iTable/`) are fetched by
-`research/lib/beafetch1.py`, record `research/bea-fetch-1.md`.
+`research/lib/beafetch1.py`, record `research/bea-fetch-1.md`. BEA's release-archive files
+(`/HistData/Files/...`, robots-closed: Tier 2) are fetched only by the CoS in a browser, a few
+named files at a time, into `manual-<date>/bea-histdata/` under the local config's `[cache] root`
+with a `SHA256SUMS`; read by `research/lib/heldcure4.py` (records `research/held-rows-p8look-1.md`,
+`research/held-rows-cure-4.md`).
 
 Real-time vintages (P8's vintage point) have no general replacement: the Philadelphia Fed Real-Time
 Data Set (5.4) covers some US series; elsewhere a gate needs the publisher's own revision

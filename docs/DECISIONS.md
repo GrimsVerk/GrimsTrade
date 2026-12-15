@@ -2,6 +2,81 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-15 (CoS ruling on lead 4's Q3 recommendation; records #614 `r1-persistence-map-1`
+  sections 3-4, #618): **R1's guard keeps "the lower of two readings", and reading (ii), the direct
+  Sharpe annualised by the square root of 12, is replaced by the HAC Sharpe reading.** Why: the map
+  shows reading (ii) rests on the test that is most oversized under slow noise (up to 23.8% at nominal
+  5%), so its low power figures measure a wrong annualisation, not a weak design. Conditions:
+  (1) it holds only together with the size-corrected bar below: power is computed against that bar,
+  never against an independent-noise bar; (2) future cards only: #586, #604 and #607 are not re-run,
+  and their routes stay recorded as closed under the reading in force when they ran; a new attempt on
+  such data needs a new design on a leg nobody has looked at, with its own card; (3) this change was
+  made after three designs had stopped under the old reading, so it is post hoc in motive: the first
+  PASS obtained under the new reading does not count until it has replicated on separate data;
+  (4) the 0.70 power floor and the IR 0.30 target do not move. This settles the open question in the
+  Q3 entry below.
+- 2026-12-15 (CoS ruling on lead 4's proposal; records #614 F1, #618 `gate-size-persist-1`):
+  **for a dose with lag-1 autocorrelation of 0.5 or more, the critical value comes from a null that
+  keeps the slow part of the noise, or from a real null that keeps the outcome's own persistence,
+  and the bar is the LARGEST of z, the design's own simulated value and the real-null value.** Future
+  cards only. The 0.5 threshold is fixed now and is not tuned later. gate-size-persist-1 and its
+  follow-ups (which past gates were judged against an independent-noise value) stay methods only:
+  they flag, they change no verdict; a flagged PASS needs a replication before anyone leans on it.
+  W132 and W133 already used this form of bar.
+- 2026-12-15 (lead 4 ruling from review-621, confirmed by the CoS; W132 #620, W133 #623): **a
+  re-test keeps every condition of the original gate, placebo ranks included; a later rule only adds
+  conditions.** R1's bar adds to the original gate's conditions and replaces none. A fail reached
+  without one of the original conditions stands, because an added condition can only turn a pass
+  into a fail (W132 ran without calendar placebos; its fail stands). A PASS reached that way would
+  not have stood.
+- 2026-12-15 (lead 4, lane `longdata-shorthold-1`, PR #612; booking confirmed on `drought-uk-short-1`,
+  PR #616): **one design per mechanism may go to step 2, and a re-test that runs step 2 counts +1
+  gate in N, whatever it finds.** A step-1 stop reads no outcome and books no gate (as #604, #607).
+  #612's record says "each re-test card counts +1"; this entry is the precise rule. A mechanism whose earlier
+  design stopped at step 1 (no outcome read) may be re-designed on dose-only power, but the lead
+  fixes the one design before any outcome and the others are never carded. Applied the same day:
+  W32 (drought-inflation) gets design B1 (one month's rainfall held one month, untouched leg
+  1767-1961); B2/B3 are never carded. W41 (cabinet-collapse) gets A1 only, and only if its step 1
+  clears on the seed-stable probe (`r1-persistence-map-1`). Why: re-designing until one passes would
+  be a search over designs on one leg.
+- 2026-12-15 (CoS ruling on lead 4's Q5): **the kill switch reads each book against the yardstick
+  registered when the book was opened, also while the book sits in cash.** Staying out is the rule's
+  decision and is scored like any other. Changing a yardstick after seeing the record is a changed
+  rule, and a changed rule is a new book name. If no yardstick was ever registered for a book, the
+  kill-switch record says so and the yardstick (for crypto_mean_reversion: buy_hold_btc) applies from
+  the apply date forward only, with no kill decision drawn from the period before.
+- 2026-12-15 (CoS ruling on lead 4's Q3; records #586, #604, #607, #614): **under R1's current
+  reading, long data is closed for monthly designs that hold a position for months.** Three such
+  designs stopped at step 1 on about 200 untouched years (#586 on its full span, #604, #607): R1's
+  direct-Sharpe reading falls well under 0.70 when slow noise meets a persistent position. Whether
+  that reading is the right one is open (settled 2026-12-15, CoS ruling on the HAC Sharpe reading above). It is decided from the persistence map (#614) on SIZE first
+  (false-positive rate under the null at each persistence level), then power; a reading that gains
+  power by losing size is not a better reading. Any change is written down before the next long-data
+  test, applies to future tests only, and none of #586/#604/#607 is re-run under it: a new reading
+  needs a new design on a leg nobody has looked at.
+- 2026-12-15 (lead 4 ruling, confirmed by the CoS; W48 in #589): **a pre-set bar missed by any
+  margin is missed.** W48's rebuild missed its pre-set 1e-10 t gap by 2.8e-11 and stays not cured.
+  Why: a bar that bends for near misses is not a bar.
+- 2026-12-15 (lead 4 ruling; W41n in `longdata-hunt-1`, PR #596; precedent #584, #586): **years our
+  own gates have seen count as seen, whatever sign was tested.** A leg is untouched only if no gate
+  of ours read its outcomes, in either direction. Why: testing the opposite sign on seen years is a
+  second look at the same data.
+- 2026-12-15 (CoS ruling 2026-12-10 for the store's three classes; the rest decided by the agents,
+  lane `intraday-origin-1`, PR #600, the held-folder kind on the lead's call; record
+  `research/intraday-origin-1.md`): **the desktop hourly store is classed file by file, by its
+  writer, not as one P2 folder.** CoS ruling 2026-12-10: in `<cache root>/intraday-desktop/` the
+  collector's coin rows are open, the first-run seed of ETF hours is P0, files written with the
+  private feed's key are P2. Decided by the agents (PR #600): every name outside the table is P2
+  with no flag (writer not established); `revisions.jsonl` (the seed's runner log plus coin
+  lines) is P0; the seeded P0 files are of the runner kind (a replay or reconciliation of the
+  runner's record only); `collect-log.jsonl` is open; inside the store a stricter general origin
+  wins over the table; a symlink under the root takes the stricter class of its target. Table
+  `p8audit.DESKTOP_STORE_TABLE` (whole-name matches). Applying the CoS ruling of 2026-12-15 (a
+  power simulation on P0 rows is a new computation): gate-power-4's held folder
+  `gate-power-4/p0-held-2026-12-15/` (#570), and any lane's `p0-held-<date>/` folder of P0-built
+  outputs, is P0 of a kind NO flag opens (not W1-W111, not `P0_LANES`); a later need takes a
+  ruling. Why: the 2026-12-09 classing assumed the store's writer holds the key; the `intraday`
+  job opens none (tested under the hook), and the coin rows come from keyless exchanges.
 - 2026-12-09 (CoS ruling on the lead's call after power-calib-1 and its adversarial review, CoS R1, PR #575): **power guards are stated on the pooled portfolio IR, by simulation of the card's own design, against the design's own null critical value.** (a) Power guards, the re-test guard included, are stated on the POOLED per-period portfolio IR (the Sharpe of the gate's whole pooled position, tally-4's yardstick: the scale the 0.15 "realistic live" and 0.30 "paper size" anchors mean), computed by simulating the card's own design (`research/lib/powercalib1.design_power`: the card's dose only, synthetic noise, never an outcome), with the analytic figure and the per-market equivalent shown beside it; both sides of a guard (the new design and the best earlier gate) on the same scale and the same method. (b) Every card reports its design's own simulated null critical value at the bar (at least 100,000 null draws for a guard); it is required whenever the panel has fewer than about 50 periods. A gate is judged against the LARGER of that synthetic value (a floor: synthetic noise is tamer than real outcomes) and the real-null critical value at gate time. (c) Past guards passed on the per-row scale (W125, W126 and the step-1 guards since) get dated re-read notes; their results and the counts stand. (d) A short-panel DK t over-rejects (about 1% of null draws past 3.2 on about 22 periods, against 0.067% nominal), so past kill-only passes on short annual panels were likelier noise than stated; no count change. Why: power-calib-1 found the analytic per-row formula conservative at its own IR but quoted on a scale where IR 0.30 is a pooled Sharpe of several units, so it said nothing about effects of paper size; on the pooled scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs about 155 years before the small-sample correction. Record `research/power-calib-1.md`.
   - Dated note under R1, 2026-12-09 (lead's clarification from the review of #562, tax-wedge-xc-1; lead's call, CoS confirmed 2026-12-09 (message labelled 23:20 UTC); recorded by `power-scale-recompute-1`, PR #578): **Pooled IR in R1 means the PER-YEAR (annualised) Sharpe of the tradable portfolio the card's statistic implies (equal weight per period), as power-calib-1 computes it**, whatever the sampling frequency: a literal per-month or per-event IR of 0.30 would be a far larger effect, so power is about Phi(IR_annual x sqrt(years) - c). Where the design's period sizes are very uneven, mean t / sqrt(T) and that direct Sharpe differ (tax-wedge-xc-1: direct IR saturates near 1.4): a card simulates both, plants the effect on the direct-Sharpe scale, and the guard uses the LOWER of the two powers. power-scale-recompute-1 applies it to gate-power-2 / -3's 67 rebuilt rows (card amendment; `research/power-scale-recompute-1.md`).
 - 2026-12-09 (decided by the agents, lane `p8-gap-3`, PR #580; custody fix after hook-replay-1
@@ -133,6 +208,24 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   shiftwave2; `tests/test_p8guard.py`. (6) **Brief rule:** any "cached designs only" claim in a
   brief or record names the cache file and its origin.
 
+- 2026-12-09 (lane `register-redact-3`, CoS rulings 08:00, 08:33 and 08:36 UTC, extends the two
+  entries below): **stage 3 is the last stage of the hash-listed research keys; it adds idea-level
+  ids and cleans the old rows of the append-only logs once.** Stage 3 of `ledger.REDACTED_KEYS`
+  (hashes only): 77 keys on 77 register rows, found with names-pass-4's substring matcher and the
+  private registry's `allow_runs`. `ledger.REDACTED_IDEAS`: an idea whose own name holds a private
+  name is kept as `idea-` + 12 hex of its SHA-256 (a prefix of its own, so the `idea` field never
+  holds a variant id) on every record line of it, in the register and in the keys read from any
+  branch; same migration, same corrections line (with an idea count), stages only in full and in
+  order. One-off exception to the append-only `research/tries.md`: the 141 rows whose key the
+  record keeps as an id show that id (Variant, and Idea for a listed idea), every other character
+  unchanged, pinned by line and hash before and after (`redactions.LOG_ROWS`); a cleaned row keeps
+  its old register id, so N does not move. 32 rows keep a short public head in front of the id
+  (their gate id, verdict as PASS or FAIL, or a leading `wide-<n> candidate`: `W48 FAIL src-...`;
+  the research tables find a gate's rows and read its outcome by them; lead's calls 2026-12-15
+  after runner-slot-1 and the fix's review), keyed as the same id. Ruled the last stage: a new row naming a private source
+  fails the guard's key check (substring matcher) before it is pushed and is reworded; a source
+  ruled private later is a CoS call. Counts and the held-commit steps in
+  `research/register-redact-3.md`.
 - 2026-12-09 (lead's rule after ideas-triage-3, #510, confirmed by the CoS; recorded by
   summary-31, #513): **re-test rule for a dead mechanism.** A mechanism already dead may be
   re-tested only if its card shows, computed and pushed before any outcome number (commit order

@@ -16,10 +16,10 @@ Open copy on disk: no (`<cache root>/manual-2026-12-09/oecd-finmark`).
 
 ## Short-rate sources on the P8 side (spans, `long_x_build.short_rate`)
 
-- CA: INTGSTCAM193N 1950-01 .. 1955-12; IR3TIB01CAM156N 1956-01 .. 2025-09
-- CH: IRSTCI01CHM156N 1972-01 .. 1999-06; IR3TIB01CHM156N 1999-07 .. 2025-09
-- DE: INTDSRDEM193N 1950-01 .. 1959-12; IR3TIB01DEM156N 1960-01 .. 2025-09
-- GB: INTDSRGBM193N 1959-01 .. 1963-12; INTGSTGBM193N 1964-01 .. 1977-12; IRSTCI01GBM156N 1978-01 .. 1985-12; IR3TIB01GBM156N 1986-01 .. 2025-09
-- JP: INTDSRJPM193N 1953-01 .. 1955-03; INTGSTJPM193N 1955-04 .. 1985-05; INTDSRJPM193N 1985-06 .. 1985-06; IRSTCI01JPM156N 1985-07 .. 2002-03; IR3TIB01JPM156N 2002-04 .. 2025-09
-- NO: IR3TIB01NOM156N 1979-01 .. 2025-09
-- SE: IRSTCI01SEM156N 1955-01 .. 1981-12; IR3TIB01SEM156N 1982-01 .. 2025-09
+- CA: publisher B IFS FITB_PA CA Treasury bill rate (P8 copy) 1950-01 .. 1955-12; publisher A MEI IR3TIB01 CA 3-month interbank rate (P8 copy) 1956-01 .. 2025-09
+- CH: publisher A MEI IRSTCI01 CH call money rate (P8 copy) 1972-01 .. 1999-06; publisher A MEI IR3TIB01 CH 3-month interbank rate (P8 copy) 1999-07 .. 2025-09
+- DE: publisher B IFS FID_PA DE discount rate (P8 copy) 1950-01 .. 1959-12; publisher A MEI IR3TIB01 DE 3-month interbank rate (P8 copy) 1960-01 .. 2025-09
+- GB: publisher B IFS FID_PA GB discount rate (P8 copy) 1959-01 .. 1963-12; publisher B IFS FITB_PA GB Treasury bill rate (P8 copy) 1964-01 .. 1977-12; publisher A MEI IRSTCI01 GB call money rate (P8 copy) 1978-01 .. 1985-12; publisher A MEI IR3TIB01 GB 3-month interbank rate (P8 copy) 1986-01 .. 2025-09
+- JP: publisher B IFS FID_PA JP discount rate (P8 copy) 1953-01 .. 1955-03; publisher B IFS FITB_PA JP Treasury bill rate (P8 copy) 1955-04 .. 1985-05; publisher B IFS FID_PA JP discount rate (P8 copy) 1985-06 .. 1985-06; publisher A MEI IRSTCI01 JP call money rate (P8 copy) 1985-07 .. 2002-03; publisher A MEI IR3TIB01 JP 3-month interbank rate (P8 copy) 2002-04 .. 2025-09
+- NO: publisher A MEI IR3TIB01 NO 3-month interbank rate (P8 copy) 1979-01 .. 2025-09
+- SE: publisher A MEI IRSTCI01 SE call money rate (P8 copy) 1955-01 .. 1981-12; publisher A MEI IR3TIB01 SE 3-month interbank rate (P8 copy) 1982-01 .. 2025-09

@@ -26,7 +26,7 @@ Card [`cards/hh-credit-1.md`](cards/hh-credit-1.md), pushed before any credit va
 [`results/hh-credit-r53.md`](results/hh-credit-r53.md).
 
 - **Dose.** x(i, d) = HH(i, L) - HH(i, L - 12 quarters), HH = BIS total credit to households and
-  NPISHs, adjusted for breaks, % of GDP (P8 `Q<ISO2>HAM770A`), both from the vintage known at
+  NPISHs, adjusted for breaks, % of GDP (P8 BIS household credit to GDP, BIS key Q.<cc>.H.A.M.770.A), both from the vintage known at
   the end of decision quarter d. From 2016Q2 the P8 vintage of that day (L = its last
   quarter); before, the first vintage (2016-06-06) with L = d - 3. D = x minus the mean over the
   markets at d.
@@ -137,7 +137,7 @@ right about the idea's fate.
 - **P8 vintages of the BIS household-credit series start 2016-06-06 for every country**; no
   earlier vintages. BIS publishes about two quarters after the quarter (777 of 798
   market-quarters), sometimes three.
-- `HDTGPDUSQ163N` (publisher B Financial Soundness Indicators) is a different, shorter series; not used.
+- publisher B US household debt to GDP (P8 copy) (publisher B Financial Soundness Indicators) is a different, shorter series; not used.
 - BIS statistics via P8 (attribution: Bank for International Settlements); JST R6 (CC BY-NC-SA,
   cached by data-long-4, nothing re-downloaded); Ken French Data Library. Raw files in the local
   cache under `hh-credit-1/` (2.9 MB); only statistics are committed.
@@ -164,5 +164,5 @@ replication; family bar p < 0.10 / 118 = 0.00085.** W52 is unused. Rows in `trie
    series only).
 3. **WIDER**: the same panel design (BIS doses, French markets, both null families, a JST
    replication fixed on the card) fits other BIS credit series that are not household credit:
-   e.g. non-financial corporate credit to GDP (BIS `Q<ISO2>NAM770A`, if on P8), a different
+   e.g. non-financial corporate credit to GDP (BIS, if on P8), a different
    mechanism (corporate leverage, investment booms), checked for prior work first.

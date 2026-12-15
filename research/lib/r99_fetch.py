@@ -4,7 +4,7 @@
 - Bank of Canada Valet (keyless public API; robots.txt allows all but /wp-admin/; terms: cite the
   Bank of Canada, no circumventing request limits): group C3_MONTHLY (historical chartered bank
   assets, month-end) and series V122531 (3-month Treasury bill, monthly) -> `r99-1/boc/`.
-- P8 graph CSV `INTGSTCAM193N` (publisher B, Canada Treasury bill rate) -> `r99-1/<P8>/`
+- P8 graph CSV of publisher B's Canada Treasury bill rate (`TB_PUBB`, IFS FITB_PA) -> `r99-1/<P8>/`
   (robots allow, crawl delay 1 s). Retired by p8-exit-1 (DECISIONS 2026-12-08): the URL stays
   for the record, `_curl` refuses it, and the cached copy is kept, not used (quarantined on
   disk; R99's verdict holds without it: t +0.29 without the bill).
@@ -26,13 +26,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
-from snaps import p8path  # noqa: E402
+from snaps import PUBB_TBILL, p8_id, p8_label, p8path  # noqa: E402
 
 BOC = "https://www.bankofcanada.ca/valet/observations"
+# publisher B's Canada Treasury bill rate, P8 copy (R99's bill fallback)
+TB_PUBB = p8path(f"r99-1/<P8>/{p8_label(PUBB_TBILL, 'CA')}.csv")
 FILES = {
     "r99-1/boc/C3_MONTHLY.csv": f"{BOC}/group/C3_MONTHLY/csv",
     "r99-1/boc/V122531.csv": f"{BOC}/V122531/csv",
-    p8path("r99-1/<P8>/INTGSTCAM193N.csv"): "https://p8.invalid/graph.csv?id=INTGSTCAM193N",
+    TB_PUBB: f"https://p8.invalid/graph.csv?id={p8_id(p8_label(PUBB_TBILL, 'CA'))}",
     "r99-1/french/F-F_International_Countries.zip": (
         "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
         "F-F_International_Countries.zip"

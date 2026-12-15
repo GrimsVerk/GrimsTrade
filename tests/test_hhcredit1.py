@@ -22,15 +22,12 @@ def test_quarter_helpers() -> None:
 
 
 def test_parse_p8_quarters_and_missing() -> None:
-    text = "observation_date,QUSHAM770A\n2000-01-01,70.5\n2000-04-01,.\n2000-10-01,71\n"
+    text = "observation_date,SERIES\n2000-01-01,70.5\n2000-04-01,.\n2000-10-01,71\n"
     assert h.parse_p8(text) == {h.qi(2000, 1): 70.5, h.qi(2000, 4): 71.0}
 
 
 def test_parse_vintages_one_column_per_date() -> None:
-    text = (
-        "observation_date,QXXHAM770A_20160606,QXXHAM770A_20160930\n"
-        "2015-10-01,50,50.5\n2016-01-01,.,51\n"
-    )
+    text = "observation_date,SERIES_20160606,SERIES_20160930\n2015-10-01,50,50.5\n2016-01-01,.,51\n"
     v = h.parse_vintages(text)
     assert v["2016-06-06"] == {h.qi(2015, 4): 50.0}
     assert v["2016-09-30"] == {h.qi(2015, 4): 50.5, h.qi(2016, 1): 51.0}

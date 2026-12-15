@@ -25,7 +25,7 @@ Sources to try, in order (spans as documented, to be read from the files):
      `H.10 RXI_N.B.CA`, `H.10 daily German mark rate (P8 copy)` (to 2001) + `H.10 RXI$US_N.B.EU` (from 1999), `H.10 RXI$US_N.B.AL`, `H.10 RXI$US_N.B.NZ`, `H.10 RXI_N.B.SD`,
      `H.10 RXI_N.B.NO`.
    - Foreign short and long rates (publisher A's indicator set via P8, monthly):
-     `IR3TIB01<cc>M156N` (3-month interbank), `IRLTLT01<cc>M156N` (10y government) for the
+     publisher A 3-month interbank rate and 10-year government bond yield (MEI IR3TIB01, IRLTLT01; P8 copies) for the
      same currencies.
    - Commodities: `BLS WPU00000000` and PPI commodity groups (BLS), `spliced monthly WTI spot price (P8 copy)` (WTI monthly),
      `EIA RWTC` (WTI daily from 1986).
@@ -95,11 +95,11 @@ use a value before that day.
 | P8 vintage, Fed H.15 | `H.15 RIFLGFCY01_N.M/2/5/7/10/20/30`, `H.15 RIFSGFSM03_N.M` | 1953-04 (bills 1934) | monthly average | first business day of next month | no | US public domain |
 | P8 vintage, Fed H.10 | `H.10 RXI_N.B.JA`, `H.10 RXI$US_N.B.UK`, `H.10 RXI_N.B.SZ`, `H.10 RXI_N.B.CA`, `H.10 RXI$US_N.B.AL`, `H.10 RXI$US_N.B.NZ`, `H.10 RXI_N.B.SD`, `H.10 RXI_N.B.NO` (1971-01), `H.10 RXI$US_N.B.EU` (1999-01) | 1971-01-04 | daily (noon New York buying rates) | the Monday after the week (H.10 is weekly) | no | US public domain |
 | P8 vintage, Fed H.10 | `G.5 monthly German mark rate (P8 copy)` (mark per USD) | 1971-01..2001-12 | monthly average | as above | no | US public domain |
-| P8 vintage, publisher A | `IR3TIB01<cc>M156N` (3m interbank), `IRSTCI01<cc>M156N` (call money), `IRLTLT01<cc>M156N` (long-term government) | per country, 1955-2002 (table in results) | monthly average | about 2 months later (coded: start of m+3) | occasionally | publisher A data, attribution (publisher A terms; P8 marks them "copyright publisher A"): do not commit |
-| P8 vintage, publisher B | `INTGST<cc>M193N` (T-bill), `INTDSR<cc>M193N` (discount) | 1950-1964 on, most end 2013-2021 | monthly | not coded (gap fillers before 1986 only) | occasionally | publisher B terms, attribution: do not commit |
+| P8 vintage, publisher A | publisher A 3-month interbank rate, call-money rate and 10-year government bond yield (MEI IR3TIB01, IRSTCI01, IRLTLT01; P8 copies) | per country, 1955-2002 (table in results) | monthly average | about 2 months later (coded: start of m+3) | occasionally | publisher A data, attribution (publisher A terms; P8 marks them "copyright publisher A"): do not commit |
+| P8 vintage, publisher B | publisher B Treasury bill rate and discount rate (P8 copies) | 1950-1964 on, most end 2013-2021 | monthly | not coded (gap fillers before 1986 only) | occasionally | publisher B terms, attribution: do not commit |
 | P8 vintage, BLS PPI | `BLS WPU00000000`, `WPU01`, `WPU012`, `WPU0121`, `WPU013`, `WPU051`, `WPU0531`, `WPU0561`, `WPU10`, `WPU101`, `WPU102`, `WPU1022` | 1913-01 / 1926-01 / 1947-01 (natgas 1967) to 2025-08 | monthly; the price of the Tuesday of the week with the 13th, not an average | about the 16th of the next month | yes, 4 months after first release | US public domain |
 | P8 vintage | `spliced monthly WTI spot price (P8 copy)` (WTI, monthly average, 1946), `EIA RWTC` (WTI daily, EIA, 1986) | | | | no | spliced monthly WTI spot price (P8 copy): third-party source on P8 (do not commit); EIA public domain |
-| P8 vintage, publisher B PCPS | `POILWTIUSDM`, `PCOPPUSDM`, `PWHEAMTUSDM`, `PMAIZMTUSDM`, `PNGASUSUSDM` | 1990-01 | monthly average | | | publisher B terms; cross-checks only |
+| P8 vintage, publisher B PCPS | publisher B WTI crude oil price (PCPS POILWTI; P8 copy), publisher B copper price (PCPS PCOPP; P8 copy), publisher B wheat price (PCPS PWHEAMT; P8 copy), publisher B maize price (PCPS PMAIZMT; P8 copy), publisher B US natural gas price (PCPS PNGASUS; P8 copy) | 1990-01 | monthly average | | | publisher B terms; cross-checks only |
 | Yahoo chart API | `FXE`, `FXY`, `FXB`, `FXF`, `FXC`, `FXA` (new); `IEF`, `TLT`, `SHY`, `USO`, `^GSPC` (cache of 2026-11-12) | 2005-2007 on | daily | | | Yahoo terms, no redistribution; validation only |
 
 Vintage: every P8 vintage file is the vintage of 2025-11-10, the series as known that day. So no
@@ -118,7 +118,7 @@ Not reachable or not available (2026-11-24, from this machine):
   on a generated workbook) read it if someone downloads it by hand in a browser into
   `<cache_root>/data-long-3/worldbank/<date>/`. It would add metals (copper, gold, silver) and
   softs from 1960 as monthly averages.
-- Daily German mark (`H.10 daily German mark rate (P8 copy)`, `DEXFRUS`): 404 on P8 vintage, not in the Fed's H.10 data package;
+- Daily German mark (`H.10 daily German mark rate (P8 copy)`, H.10 daily French franc rate (P8 copy)): 404 on P8 vintage, not in the Fed's H.10 data package;
   Bundesbank's API answers a JavaScript bot check; LBMA gold JSON: HTTP 403. Gold stays the
   datahub monthly series (data-long-2).
 
@@ -269,3 +269,24 @@ next lane's card must settle before any number:
 
 One `note` row in `research/tries.md` (idea `data-long-3`). No strategy, no variant, no
 selectable try.
+
+## Correction note (2026-12-15, p8-treasury-prefix-1)
+
+Until 2026-12-15 `long_x_build.validate_bonds` read the seven daily Treasury yields behind the
+ETF checks (the IEF, TLT and SHY rows of the validation table) by P8's own ids, so from the
+retired P8 vintage copies, not from the Board's H.15 file that p8-resource-1 put behind the
+public keys. It now reads `H.15 RIFLGFCY<mm>_N.B` (`long_x_build.UST_DAILY`). The P8 copies it
+opened are the very files p8-resource-1 compared with H.15 (section 3 of that record: every date
+in both, none on one side only, no value differing), so the input series are identical and **no
+number in this record or in `results/data-long-3.{md,json}` changes**. Details:
+`research/p8-treasury-prefix-1.md`.
+
+## Note (2026-12-15, p8-treasury-prefix-2)
+
+The coverage table (`long_x_build.coverage()`) no longer lists the P8 vintage folder: it takes
+a fixed list of its 91 series and reads the 39 with an open re-source (H.15, H.10, BLS PPI, EIA
+oil) from their publishers, cut at the copy's last day; the other 52 still read the retired
+copy. 38 of the 39 rows are unchanged; on a re-run the EIA RWTC row would show 9,286
+observations instead of 10,029 (the 743 days P8's vintage held that EIA does not list,
+p8-resource-1 section 3). `results/data-long-3.{md,json}` are not regenerated (P0 and P8 reads
+remain). No verdict or SUMMARY figure reads this table. Details: `research/p8-treasury-prefix-2.md`.

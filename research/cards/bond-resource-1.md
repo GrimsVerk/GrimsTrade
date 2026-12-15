@@ -7,7 +7,7 @@ no re-score of any reading: **counts unchanged**.
 ## Why
 
 The bond family W63, W66, W70, W74, W76, W78 and R76 reads its bond inputs through
-`inflmemxc1.load()`, which takes publisher A's monthly ten-year yields (`IRLTLT01<cc>M156N`) and
+`inflmemxc1.load()`, which takes publisher A's monthly ten-year yields (P8 copy) and
 the local short rates (publisher A's three-month interbank and call-money rates, publisher B's
 bill and discount rates) from P8's 2025-11-10 vintage via `long_x_build.p8v`. Under the 08:55
 ruling those copies may be read only to re-run a gate and check its recorded number. Publisher

@@ -229,16 +229,94 @@ def test_long_x_build_reads_primary_for_public_ids(
     assert lb.p8v("H.15 RIFLGFCY10_N.B") == [(date(2025, 1, 2), 4.57)]
     assert lb.has("H.15 RIFLGFCY10_N.B")
     # a third-party id with no retired file left fails clearly
-    assert not lb.has("IRLTLT01USM156N")
+    us_long = lb.p8_label(lb.PUBA_LONG, "US")
+    assert not lb.has(us_long)
     # p8-slip-2: the retired copy is refused outright unless a reproduction names a gate ...
     monkeypatch.delenv("GRIMSTRADE_P8_REPRODUCE", raising=False)
     with pytest.raises(RuntimeError, match="quarantined"):
-        lb.p8v("IRLTLT01USM156N")
+        lb.p8v(us_long)
     # ... p8-slip-3: a gate this reader does not serve is refused too ...
     monkeypatch.setenv("GRIMSTRADE_P8_REPRODUCE", "W36")
     with pytest.raises(RuntimeError, match="quarantined"):
-        lb.p8v("IRLTLT01USM156N")
+        lb.p8v(us_long)
     # ... and with the flag naming a bond gate, a missing copy still fails clearly
     monkeypatch.setenv("GRIMSTRADE_P8_REPRODUCE", "W63")
     with pytest.raises(FileNotFoundError, match="not re-sourced"):
-        lb.p8v("IRLTLT01USM156N")
+        lb.p8v(us_long)
+
+
+def test_validate_bonds_treasury_yields_come_from_h15(
+    root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """p8-treasury-prefix-1: the ETF checks' daily Treasury yields are the open H.15 series,
+    never a P8 copy (no reproduction flag is needed to read them)."""
+    import long_x_build as lb
+
+    assert sorted(lb.UST_DAILY) == [1, 2, 5, 7, 10, 20, 30]
+    for m, sid in lb.UST_DAILY.items():
+        assert sid in lb.p8sub.COPY_LAST["data-long-3"], sid
+        src = lb.p8sub.SOURCES[sid]
+        assert (src.kind, src.name) == ("h15", f"RIFLGFCY{m:02d}_N.B")
+    monkeypatch.setattr(lb, "root", lambda: root)
+    monkeypatch.delenv("GRIMSTRADE_P8_REPRODUCE", raising=False)
+    monkeypatch.setitem(lb.p8sub.COPY_LAST["data-long-3"], lb.UST_DAILY[10], date(2025, 1, 3))
+    ret = lb.daily_bond(lb.UST_DAILY[10], 10.0)
+    assert [d for d, _ in ret] == [date(2025, 1, 3)]
+    assert (
+        ret[0][1]
+        == lx.bond_returns([(date(2025, 1, 2), 4.57), (date(2025, 1, 3), 4.60)], 10.0)[0][1]
+    )
+
+
+def test_smoothscreen_daily_raw_kinds_are_declared() -> None:
+    """p8-treasury-prefix-1: the daily raw rows' kind is declared, not read off an id prefix;
+    the ten-year yield is screened in first differences, the two exchange rates in logs."""
+    import smoothscreen1_run as sr  # type: ignore[import-not-found]
+
+    assert sr.DAILY_RAW == {
+        "H.15 RIFLGFCY10_N.B": "yield",
+        "H.10 RXI_N.B.JA": "price",
+        "H.10 RXI$US_N.B.UK": "price",
+    }
+    for sid in sr.DAILY_RAW:
+        assert sid in p8sub.COPY_LAST["data-long-3"], sid  # served from the open file
+    it = sr.Item("g", "n", "D", sr.DAILY_RAW["H.15 RIFLGFCY10_N.B"], {0: 4.0, 1: 4.5})
+    assert sr.xdict(it) == {1: 0.5}
+
+
+def test_coverage_series_are_the_committed_table() -> None:
+    """p8-treasury-prefix-2: `coverage()` takes a fixed list instead of listing the P8 vintage
+    folder; it holds exactly the committed table's series, every re-sourced one among them."""
+    import json
+
+    import long_x_build as lb
+
+    res = Path(__file__).resolve().parents[1] / "research" / "results" / "data-long-3.json"
+    ids = [r["id"] for r in json.loads(res.read_text())["coverage"]]
+    assert len(set(lb.COVERAGE_SERIES)) == len(lb.COVERAGE_SERIES) == len(ids)
+    assert set(lb.COVERAGE_SERIES) == set(ids)
+    assert set(lb.p8sub.COPY_LAST["data-long-3"]) <= set(lb.COVERAGE_SERIES)
+
+
+def test_coverage_reads_resourced_series_from_the_publisher(
+    root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """p8-treasury-prefix-2: a re-sourced series' coverage row comes from the open file with no
+    reproduction flag; a series with no open source still needs one."""
+    import long_x_build as lb
+
+    monkeypatch.setattr(lb, "root", lambda: root)
+    monkeypatch.delenv("GRIMSTRADE_P8_REPRODUCE", raising=False)
+    sid = "H.15 RIFLGFCY10_N.B"
+    monkeypatch.setitem(lb.p8sub.COPY_LAST["data-long-3"], sid, date(2025, 1, 3))
+    monkeypatch.setattr(lb, "COVERAGE_SERIES", (sid,))
+    assert lb.coverage() == [{"id": sid, "first": "2025-01-02", "last": "2025-01-03", "obs": 2}]
+    monkeypatch.setattr(lb, "COVERAGE_SERIES", (sid, lb.p8_label(lb.PUBA_LONG, "US")))
+    with pytest.raises(RuntimeError, match="quarantined"):
+        lb.coverage()
+
+
+def test_smoothscreen_daily_raw_group_names_the_board() -> None:
+    import smoothscreen1_run as sr
+
+    assert sr.DAILY_RAW_GROUP == "Board H.15/H.10"

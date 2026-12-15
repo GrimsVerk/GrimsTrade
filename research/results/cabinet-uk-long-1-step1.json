@@ -1,0 +1,697 @@
+{
+ "sources": {
+  "pages": 15,
+  "appointments": 62,
+  "elections": 54
+ },
+ "z": 3.208706910435002,
+ "mechanisms": 150,
+ "events": [
+  {
+   "date": "1717-04-12",
+   "head": "Stanhope",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1718-03-21",
+   "head": "Sunderland",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1721-04-03",
+   "head": "Walpole",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1742-02-16",
+   "head": "Wilmington",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1743-08-27",
+   "head": "Pelham",
+   "died_outgoing": true,
+   "class": "event"
+  },
+  {
+   "date": "1754-03-16",
+   "head": "Newcastle",
+   "died_outgoing": true,
+   "class": "event"
+  },
+  {
+   "date": "1756-11-16",
+   "head": "Devonshire",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1757-06-29",
+   "head": "Newcastle",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1762-05-26",
+   "head": "Bute",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1763-04-16",
+   "head": "Grenville",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1765-07-13",
+   "head": "Rockingham",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1766-07-30",
+   "head": "Chatham",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1768-10-14",
+   "head": "Grafton",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1770-01-28",
+   "head": "North",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1782-03-27",
+   "head": "Rockingham",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1782-07-04",
+   "head": "Shelburne",
+   "died_outgoing": true,
+   "class": "event"
+  },
+  {
+   "date": "1783-04-02",
+   "head": "Portland",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1783-12-19",
+   "head": "Pitt the Younger",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1801-03-17",
+   "head": "Addington",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1804-05-10",
+   "head": "Pitt the Younger",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1806-02-11",
+   "head": "Grenville",
+   "died_outgoing": true,
+   "class": "event"
+  },
+  {
+   "date": "1807-03-31",
+   "head": "Portland",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1809-10-04",
+   "head": "Perceval",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1812-06-08",
+   "head": "Liverpool",
+   "died_outgoing": true,
+   "class": "event"
+  },
+  {
+   "date": "1827-04-12",
+   "head": "Canning",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1827-08-31",
+   "head": "Goderich",
+   "died_outgoing": true,
+   "class": "event"
+  },
+  {
+   "date": "1828-01-22",
+   "head": "Wellington",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1830-11-22",
+   "head": "Grey",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1834-07-16",
+   "head": "Melbourne",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1834-11-17",
+   "head": "Wellington",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1834-12-10",
+   "head": "Peel",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1835-04-18",
+   "head": "Melbourne",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1841-08-30",
+   "head": "Peel",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1846-06-30",
+   "head": "Russell",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1852-02-23",
+   "head": "Derby",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1852-12-19",
+   "head": "Aberdeen",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1855-02-06",
+   "head": "Palmerston",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1858-02-20",
+   "head": "Derby",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1859-06-12",
+   "head": "Palmerston",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1865-10-29",
+   "head": "Russell",
+   "died_outgoing": true,
+   "class": "event"
+  },
+  {
+   "date": "1866-06-28",
+   "head": "Derby",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1868-02-27",
+   "head": "Disraeli",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1868-12-03",
+   "head": "Gladstone",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1874-02-20",
+   "head": "Disraeli",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1880-04-23",
+   "head": "Gladstone",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1885-06-23",
+   "head": "Salisbury",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1886-02-01",
+   "head": "Gladstone",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1886-07-25",
+   "head": "Salisbury",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1892-08-15",
+   "head": "Gladstone",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1894-03-05",
+   "head": "Rosebery",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1895-06-25",
+   "head": "Salisbury",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1902-07-12",
+   "head": "Balfour",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1905-12-05",
+   "head": "Campbell-Bannerman",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1908-04-08",
+   "head": "Asquith",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1916-12-06",
+   "head": "Lloyd George",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1951-10-26",
+   "head": "Churchill",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1955-04-06",
+   "head": "Eden",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1957-01-10",
+   "head": "Macmillan",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1963-10-19",
+   "head": "Douglas-Home",
+   "died_outgoing": false,
+   "class": "event"
+  },
+  {
+   "date": "1964-10-16",
+   "head": "Wilson",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1970-06-19",
+   "head": "Heath",
+   "died_outgoing": false,
+   "class": "election"
+  },
+  {
+   "date": "1974-03-04",
+   "head": "Wilson",
+   "died_outgoing": false,
+   "class": "election"
+  }
+ ],
+ "props": {
+  "rows": 2592,
+  "years": 216.0,
+  "events": 42,
+  "event_months": 42,
+  "at_election": 15,
+  "rows_pos": 240,
+  "share_pos": 0.09259259259259259,
+  "mean_p": 0.09722222222222222,
+  "sd_p": 0.3127313958110473,
+  "max_p": 3.0,
+  "acf1": 0.8343133487304952,
+  "acf3": 0.5305194760718631,
+  "acf6": 0.07327100629614842,
+  "acf12": 0.05965098223149097,
+  "stale_rows": 1251,
+  "eras": {
+   "1721-1811 (three shares)": {
+    "rows": 1082,
+    "event_months": 20,
+    "rows_pos": 118,
+    "mean_p": 0.11090573012939002
+   },
+   "1811-1825 (GRS, smoothed)": {
+    "rows": 169,
+    "event_months": 1,
+    "rows_pos": 6,
+    "mean_p": 0.03550295857988166
+   },
+   "1825-1920": {
+    "rows": 1149,
+    "event_months": 20,
+    "rows_pos": 110,
+    "mean_p": 0.10443864229765012
+   },
+   "1960-1975": {
+    "rows": 192,
+    "event_months": 1,
+    "rows_pos": 6,
+    "mean_p": 0.03125
+   }
+  }
+ },
+ "power": {
+  "guard": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.0407381405399005,
+    "ratio_s": 0.9437452025177794,
+    "null_crit": 3.465113289237994,
+    "years": 216.0,
+    "rows_n": 2592,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14412847397154577,
+      "t_mean_t": 2.2037965424499695,
+      "t_power_z": 0.1735,
+      "t_power_crit": 0.126,
+      "s_per_market_ir": 0.15894120531666928,
+      "s_mean_t": 2.4285881974979655,
+      "s_power_z": 0.2305,
+      "s_power_crit": 0.1665
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.28825694794309153,
+      "t_mean_t": 4.391028420807903,
+      "t_power_z": 0.8495,
+      "t_power_crit": 0.787,
+      "s_per_market_ir": 0.31788241063333855,
+      "s_mean_t": 4.8406117309038965,
+      "s_power_z": 0.925,
+      "s_power_crit": 0.883
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.48042824657181926,
+      "t_mean_t": 7.307337591951816,
+      "t_power_z": 1.0,
+      "t_power_crit": 0.9995,
+      "s_per_market_ir": 0.529804017722231,
+      "s_mean_t": 8.056643108778474,
+      "s_power_z": 1.0,
+      "s_power_crit": 1.0
+     }
+    ]
+   },
+   {
+    "cell": "t(4)",
+    "ratio_t": 1.0397726075317126,
+    "ratio_s": 0.9544072198629244,
+    "null_crit": 3.445856986197239,
+    "years": 216.0,
+    "rows_n": 2592,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14426231169532427,
+      "t_mean_t": 2.2521914454383922,
+      "t_power_z": 0.182,
+      "t_power_crit": 0.1335,
+      "s_per_market_ir": 0.15716561744109978,
+      "s_mean_t": 2.4517890202766583,
+      "s_power_z": 0.2325,
+      "s_power_crit": 0.1745
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.28852462339064855,
+      "t_mean_t": 4.483744205813462,
+      "t_power_z": 0.8475,
+      "t_power_crit": 0.797,
+      "s_per_market_ir": 0.31433123488219955,
+      "s_mean_t": 4.882939355489996,
+      "s_power_z": 0.9135,
+      "s_power_crit": 0.875
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.48087437231774754,
+      "t_mean_t": 7.459147886313555,
+      "t_power_z": 0.999,
+      "t_power_crit": 0.9985,
+      "s_per_market_ir": 0.5238853914703326,
+      "s_mean_t": 8.124473135774446,
+      "s_power_z": 0.9995,
+      "s_power_crit": 0.9995
+     }
+    ]
+   },
+   {
+    "cell": "slow20",
+    "ratio_t": 0.7941238954621473,
+    "ratio_s": 0.9249815872048056,
+    "null_crit": 3.7442103081438733,
+    "years": 216.0,
+    "rows_n": 2592,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.18888740265485424,
+      "t_mean_t": 2.1672888313979017,
+      "t_power_z": 0.179,
+      "t_power_crit": 0.088,
+      "s_per_market_ir": 0.16216539018174814,
+      "s_mean_t": 1.8625184575594453,
+      "s_power_z": 0.121,
+      "s_power_crit": 0.059
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.3777748053097085,
+      "t_mean_t": 4.321590809156224,
+      "t_power_z": 0.814,
+      "t_power_crit": 0.665,
+      "s_per_market_ir": 0.3243307803634963,
+      "s_mean_t": 3.7120500614793106,
+      "s_power_z": 0.65,
+      "s_power_crit": 0.468
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.6296246755161808,
+      "t_mean_t": 7.193993446167322,
+      "t_power_z": 0.999,
+      "t_power_crit": 0.9955,
+      "s_per_market_ir": 0.5405513006058271,
+      "s_mean_t": 6.178092200039131,
+      "s_power_z": 0.9935,
+      "s_power_crit": 0.9745
+     }
+    ]
+   },
+   {
+    "cell": "stale",
+    "ratio_t": 0.8306674473424493,
+    "ratio_s": 0.9593009550847075,
+    "null_crit": 3.4908361137740536,
+    "years": 216.0,
+    "rows_n": 2592,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.18057767940695682,
+      "t_mean_t": 2.2047854503308972,
+      "t_power_z": 0.174,
+      "t_power_crit": 0.1165,
+      "s_per_market_ir": 0.15636385975114014,
+      "s_mean_t": 1.9090339671145984,
+      "s_power_z": 0.115,
+      "s_power_crit": 0.068
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.36115535881391364,
+      "t_mean_t": 4.410390236337286,
+      "t_power_z": 0.8445,
+      "t_power_crit": 0.7715,
+      "s_per_market_ir": 0.3127277195022803,
+      "s_mean_t": 3.818887269904688,
+      "s_power_z": 0.693,
+      "s_power_crit": 0.6085
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.6019255980231893,
+      "t_mean_t": 7.351196617679138,
+      "t_power_z": 1.0,
+      "t_power_crit": 1.0,
+      "s_per_market_ir": 0.5212128658371339,
+      "s_mean_t": 6.365358340291476,
+      "s_power_z": 0.996,
+      "s_power_crit": 0.992
+     }
+    ]
+   }
+  ],
+  "from 1825-04 (shown)": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.0883772536344214,
+    "ratio_s": 0.9317289222322406,
+    "null_crit": 3.753663206081692,
+    "years": 111.75,
+    "rows_n": 1341,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.13781985933563437,
+      "t_mean_t": 1.5728755032754553,
+      "t_power_z": 0.0775,
+      "t_power_crit": 0.036,
+      "s_per_market_ir": 0.16099103121177058,
+      "s_mean_t": 1.8372738253471488,
+      "s_power_z": 0.1155,
+      "s_power_crit": 0.0565
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.27563971867126874,
+      "t_mean_t": 3.1454908095400076,
+      "t_power_z": 0.452,
+      "t_power_crit": 0.285,
+      "s_per_market_ir": 0.32198206242354116,
+      "s_mean_t": 3.674287453683395,
+      "s_power_z": 0.626,
+      "s_power_crit": 0.444
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.45939953111878123,
+      "t_mean_t": 5.242311217892744,
+      "t_power_z": 0.944,
+      "t_power_crit": 0.8735,
+      "s_per_market_ir": 0.5366367707059019,
+      "s_mean_t": 6.123638958131722,
+      "s_power_z": 0.9875,
+      "s_power_crit": 0.961
+     }
+    ]
+   }
+  ],
+  "strict leg (shown)": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.0404992890491276,
+    "ratio_s": 0.9446152859153527,
+    "null_crit": 3.5003227719987087,
+    "years": 212.08333333333334,
+    "rows_n": 2545,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14416155933857414,
+      "t_mean_t": 2.1847632516816864,
+      "t_power_z": 0.1705,
+      "t_power_crit": 0.1135,
+      "s_per_market_ir": 0.15879480486560912,
+      "s_mean_t": 2.404813952813726,
+      "s_power_z": 0.22,
+      "s_power_crit": 0.157
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.28832311867714827,
+      "t_mean_t": 4.352624930086052,
+      "t_power_z": 0.844,
+      "t_power_crit": 0.7645,
+      "s_per_market_ir": 0.31758960973121825,
+      "s_mean_t": 4.792726332350131,
+      "s_power_z": 0.9215,
+      "s_power_crit": 0.866
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.4805385311285804,
+      "t_mean_t": 7.243107167958539,
+      "t_power_z": 1.0,
+      "t_power_crit": 0.9995,
+      "s_per_market_ir": 0.5293160162186971,
+      "s_mean_t": 7.976609505065335,
+      "s_power_z": 1.0,
+      "s_power_crit": 1.0
+     }
+    ]
+   }
+  ]
+ },
+ "guard": {
+  "new": 0.468,
+  "best_earlier": 0.105,
+  "go": false
+ }
+}

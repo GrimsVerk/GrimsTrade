@@ -121,16 +121,16 @@ Damodaran's T-bond return, 1963-2024): corr 0.988, mean gap
 
 | Country | Source: span |
 |---|---|
-| JP | INTDSRJPM193N: 1953-01..1955-03; INTGSTJPM193N: 1955-04..1985-05; INTDSRJPM193N: 1985-06..1985-06; IRSTCI01JPM156N: 1985-07..2002-03; IR3TIB01JPM156N: 2002-04..2025-09 |
-| GB | INTDSRGBM193N: 1959-01..1963-12; INTGSTGBM193N: 1964-01..1977-12; IRSTCI01GBM156N: 1978-01..1985-12; IR3TIB01GBM156N: 1986-01..2025-09 |
-| CH | IRSTCI01CHM156N: 1972-01..1999-06; IR3TIB01CHM156N: 1999-07..2025-09 |
-| CA | INTGSTCAM193N: 1950-01..1955-12; IR3TIB01CAM156N: 1956-01..2025-09 |
-| AU | IR3TIB01AUM156N: 1968-01..2025-09 |
-| NZ | IR3TIB01NZM156N: 1973-12..2025-09 |
-| SE | IRSTCI01SEM156N: 1955-01..1981-12; IR3TIB01SEM156N: 1982-01..2025-09 |
-| NO | IR3TIB01NOM156N: 1979-01..2025-09 |
-| DE | INTDSRDEM193N: 1950-01..1959-12; IR3TIB01DEM156N: 1960-01..2025-09 |
-| EZ | IR3TIB01EZM156N: 1994-01..2025-09 |
+| JP | publisher B IFS FID_PA JP discount rate (P8 copy): 1953-01..1955-03; publisher B IFS FITB_PA JP Treasury bill rate (P8 copy): 1955-04..1985-05; publisher B IFS FID_PA JP discount rate (P8 copy): 1985-06..1985-06; publisher A MEI IRSTCI01 JP call money rate (P8 copy): 1985-07..2002-03; publisher A MEI IR3TIB01 JP 3-month interbank rate (P8 copy): 2002-04..2025-09 |
+| GB | publisher B IFS FID_PA GB discount rate (P8 copy): 1959-01..1963-12; publisher B IFS FITB_PA GB Treasury bill rate (P8 copy): 1964-01..1977-12; publisher A MEI IRSTCI01 GB call money rate (P8 copy): 1978-01..1985-12; publisher A MEI IR3TIB01 GB 3-month interbank rate (P8 copy): 1986-01..2025-09 |
+| CH | publisher A MEI IRSTCI01 CH call money rate (P8 copy): 1972-01..1999-06; publisher A MEI IR3TIB01 CH 3-month interbank rate (P8 copy): 1999-07..2025-09 |
+| CA | publisher B IFS FITB_PA CA Treasury bill rate (P8 copy): 1950-01..1955-12; publisher A MEI IR3TIB01 CA 3-month interbank rate (P8 copy): 1956-01..2025-09 |
+| AU | publisher A MEI IR3TIB01 AU 3-month interbank rate (P8 copy): 1968-01..2025-09 |
+| NZ | publisher A MEI IR3TIB01 NZ 3-month interbank rate (P8 copy): 1973-12..2025-09 |
+| SE | publisher A MEI IRSTCI01 SE call money rate (P8 copy): 1955-01..1981-12; publisher A MEI IR3TIB01 SE 3-month interbank rate (P8 copy): 1982-01..2025-09 |
+| NO | publisher A MEI IR3TIB01 NO 3-month interbank rate (P8 copy): 1979-01..2025-09 |
+| DE | publisher B IFS FID_PA DE discount rate (P8 copy): 1950-01..1959-12; publisher A MEI IR3TIB01 DE 3-month interbank rate (P8 copy): 1960-01..2025-09 |
+| EZ | publisher A MEI IR3TIB01 EZ 3-month interbank rate (P8 copy): 1994-01..2025-09 |
 
 ## Coverage of the cached P8 vintage files (vintage 2025-11-10, cut at 2025-10-31)
 
@@ -162,57 +162,57 @@ Damodaran's T-bond return, 1963-2024): corr 0.988, mean gap
 | H.15 RIFLGFCY30_N.M | 1977-02-01 | 2025-10-01 | 585 |
 | H.15 RIFLGFCY05_N.M | 1953-04-01 | 2025-10-01 | 871 |
 | H.15 RIFLGFCY07_N.M | 1969-07-01 | 2025-10-01 | 676 |
-| INTDSRAUM193N | 1969-07-01 | 2013-04-01 | 526 |
-| INTDSRCAM193N | 1992-12-01 | 2013-01-01 | 242 |
-| INTDSRDEM193N | 1950-01-01 | 1998-12-01 | 588 |
-| INTDSRGBM193N | 1959-01-01 | 2013-03-01 | 651 |
-| INTDSRJPM193N | 1953-01-01 | 2017-04-01 | 772 |
-| INTDSRUSM193N | 1950-01-01 | 2021-08-01 | 860 |
-| INTGSTAUM193N | 1995-01-01 | 2013-05-01 | 141 |
-| INTGSTCAM193N | 1950-01-01 | 2017-04-01 | 808 |
-| INTGSTDEM193N | 1975-07-01 | 2007-08-01 | 386 |
-| INTGSTGBM193N | 1964-01-01 | 2016-08-01 | 632 |
-| INTGSTJPM193N | 1955-04-01 | 2017-06-01 | 745 |
-| INTGSTUSM193N | 1950-01-01 | 2021-08-01 | 860 |
-| IR3TIB01AUM156N | 1968-01-01 | 2025-09-01 | 693 |
-| IR3TIB01CAM156N | 1956-01-01 | 2025-09-01 | 837 |
-| IR3TIB01CHM156N | 1999-07-01 | 2025-09-01 | 315 |
-| IR3TIB01DEM156N | 1960-01-01 | 2025-09-01 | 789 |
-| IR3TIB01EZM156N | 1994-01-01 | 2025-09-01 | 381 |
-| IR3TIB01GBM156N | 1986-01-01 | 2025-09-01 | 477 |
-| IR3TIB01JPM156N | 2002-04-01 | 2025-09-01 | 282 |
-| IR3TIB01NOM156N | 1979-01-01 | 2025-09-01 | 561 |
-| IR3TIB01NZM156N | 1973-12-01 | 2025-09-01 | 622 |
-| IR3TIB01SEM156N | 1982-01-01 | 2025-09-01 | 525 |
-| IR3TIB01USM156N | 1964-06-01 | 2025-09-01 | 735 |
-| IRLTLT01AUM156N | 1969-07-01 | 2025-09-01 | 675 |
-| IRLTLT01CAM156N | 1955-01-01 | 2025-09-01 | 849 |
-| IRLTLT01CHM156N | 1955-01-01 | 2025-08-01 | 848 |
-| IRLTLT01DEM156N | 1956-05-01 | 2025-09-01 | 833 |
-| IRLTLT01EZM156N | 1970-01-01 | 2025-09-01 | 669 |
-| IRLTLT01GBM156N | 1960-01-01 | 2025-09-01 | 789 |
-| IRLTLT01JPM156N | 1989-01-01 | 2025-09-01 | 441 |
-| IRLTLT01NOM156N | 1985-01-01 | 2025-09-01 | 489 |
-| IRLTLT01NZM156N | 1970-01-01 | 2025-09-01 | 668 |
-| IRLTLT01SEM156N | 1986-12-01 | 2025-09-01 | 466 |
-| IRLTLT01USM156N | 1953-04-01 | 2025-09-01 | 870 |
-| IRSTCI01AUM156N | 1990-08-01 | 2025-09-01 | 422 |
-| IRSTCI01CAM156N | 1975-01-01 | 2025-09-01 | 609 |
-| IRSTCI01CHM156N | 1972-01-01 | 2024-03-01 | 627 |
-| IRSTCI01DEM156N | 1960-01-01 | 2025-09-01 | 789 |
-| IRSTCI01EZM156N | 1994-01-01 | 2025-09-01 | 381 |
-| IRSTCI01GBM156N | 1978-01-01 | 2025-09-01 | 573 |
-| IRSTCI01JPM156N | 1985-07-01 | 2025-09-01 | 483 |
-| IRSTCI01NOM156N | 1982-01-01 | 2025-09-01 | 525 |
-| IRSTCI01NZM156N | 1985-01-01 | 2024-12-01 | 480 |
-| IRSTCI01SEM156N | 1955-01-01 | 2020-10-01 | 790 |
-| IRSTCI01USM156N | 1954-07-01 | 2025-09-01 | 855 |
-| PCOPPUSDM | 1990-01-01 | 2025-06-01 | 426 |
-| PMAIZMTUSDM | 1990-01-01 | 2025-06-01 | 426 |
-| PNGASUSUSDM | 1991-01-01 | 2025-06-01 | 414 |
-| POILWTIUSDM | 1990-01-01 | 2025-06-01 | 426 |
+| publisher B IFS FID_PA AU discount rate (P8 copy) | 1969-07-01 | 2013-04-01 | 526 |
+| publisher B IFS FID_PA CA discount rate (P8 copy) | 1992-12-01 | 2013-01-01 | 242 |
+| publisher B IFS FID_PA DE discount rate (P8 copy) | 1950-01-01 | 1998-12-01 | 588 |
+| publisher B IFS FID_PA GB discount rate (P8 copy) | 1959-01-01 | 2013-03-01 | 651 |
+| publisher B IFS FID_PA JP discount rate (P8 copy) | 1953-01-01 | 2017-04-01 | 772 |
+| publisher B IFS FID_PA US discount rate (P8 copy) | 1950-01-01 | 2021-08-01 | 860 |
+| publisher B IFS FITB_PA AU Treasury bill rate (P8 copy) | 1995-01-01 | 2013-05-01 | 141 |
+| publisher B IFS FITB_PA CA Treasury bill rate (P8 copy) | 1950-01-01 | 2017-04-01 | 808 |
+| publisher B IFS FITB_PA DE Treasury bill rate (P8 copy) | 1975-07-01 | 2007-08-01 | 386 |
+| publisher B IFS FITB_PA GB Treasury bill rate (P8 copy) | 1964-01-01 | 2016-08-01 | 632 |
+| publisher B IFS FITB_PA JP Treasury bill rate (P8 copy) | 1955-04-01 | 2017-06-01 | 745 |
+| publisher B IFS FITB_PA US Treasury bill rate (P8 copy) | 1950-01-01 | 2021-08-01 | 860 |
+| publisher A MEI IR3TIB01 AU 3-month interbank rate (P8 copy) | 1968-01-01 | 2025-09-01 | 693 |
+| publisher A MEI IR3TIB01 CA 3-month interbank rate (P8 copy) | 1956-01-01 | 2025-09-01 | 837 |
+| publisher A MEI IR3TIB01 CH 3-month interbank rate (P8 copy) | 1999-07-01 | 2025-09-01 | 315 |
+| publisher A MEI IR3TIB01 DE 3-month interbank rate (P8 copy) | 1960-01-01 | 2025-09-01 | 789 |
+| publisher A MEI IR3TIB01 EZ 3-month interbank rate (P8 copy) | 1994-01-01 | 2025-09-01 | 381 |
+| publisher A MEI IR3TIB01 GB 3-month interbank rate (P8 copy) | 1986-01-01 | 2025-09-01 | 477 |
+| publisher A MEI IR3TIB01 JP 3-month interbank rate (P8 copy) | 2002-04-01 | 2025-09-01 | 282 |
+| publisher A MEI IR3TIB01 NO 3-month interbank rate (P8 copy) | 1979-01-01 | 2025-09-01 | 561 |
+| publisher A MEI IR3TIB01 NZ 3-month interbank rate (P8 copy) | 1973-12-01 | 2025-09-01 | 622 |
+| publisher A MEI IR3TIB01 SE 3-month interbank rate (P8 copy) | 1982-01-01 | 2025-09-01 | 525 |
+| publisher A MEI IR3TIB01 US 3-month interbank rate (P8 copy) | 1964-06-01 | 2025-09-01 | 735 |
+| publisher A MEI IRLTLT01 AU 10-year government bond yield (P8 copy) | 1969-07-01 | 2025-09-01 | 675 |
+| publisher A MEI IRLTLT01 CA 10-year government bond yield (P8 copy) | 1955-01-01 | 2025-09-01 | 849 |
+| publisher A MEI IRLTLT01 CH 10-year government bond yield (P8 copy) | 1955-01-01 | 2025-08-01 | 848 |
+| publisher A MEI IRLTLT01 DE 10-year government bond yield (P8 copy) | 1956-05-01 | 2025-09-01 | 833 |
+| publisher A MEI IRLTLT01 EZ 10-year government bond yield (P8 copy) | 1970-01-01 | 2025-09-01 | 669 |
+| publisher A MEI IRLTLT01 GB 10-year government bond yield (P8 copy) | 1960-01-01 | 2025-09-01 | 789 |
+| publisher A MEI IRLTLT01 JP 10-year government bond yield (P8 copy) | 1989-01-01 | 2025-09-01 | 441 |
+| publisher A MEI IRLTLT01 NO 10-year government bond yield (P8 copy) | 1985-01-01 | 2025-09-01 | 489 |
+| publisher A MEI IRLTLT01 NZ 10-year government bond yield (P8 copy) | 1970-01-01 | 2025-09-01 | 668 |
+| publisher A MEI IRLTLT01 SE 10-year government bond yield (P8 copy) | 1986-12-01 | 2025-09-01 | 466 |
+| publisher A MEI IRLTLT01 US 10-year government bond yield (P8 copy) | 1953-04-01 | 2025-09-01 | 870 |
+| publisher A MEI IRSTCI01 AU call money rate (P8 copy) | 1990-08-01 | 2025-09-01 | 422 |
+| publisher A MEI IRSTCI01 CA call money rate (P8 copy) | 1975-01-01 | 2025-09-01 | 609 |
+| publisher A MEI IRSTCI01 CH call money rate (P8 copy) | 1972-01-01 | 2024-03-01 | 627 |
+| publisher A MEI IRSTCI01 DE call money rate (P8 copy) | 1960-01-01 | 2025-09-01 | 789 |
+| publisher A MEI IRSTCI01 EZ call money rate (P8 copy) | 1994-01-01 | 2025-09-01 | 381 |
+| publisher A MEI IRSTCI01 GB call money rate (P8 copy) | 1978-01-01 | 2025-09-01 | 573 |
+| publisher A MEI IRSTCI01 JP call money rate (P8 copy) | 1985-07-01 | 2025-09-01 | 483 |
+| publisher A MEI IRSTCI01 NO call money rate (P8 copy) | 1982-01-01 | 2025-09-01 | 525 |
+| publisher A MEI IRSTCI01 NZ call money rate (P8 copy) | 1985-01-01 | 2024-12-01 | 480 |
+| publisher A MEI IRSTCI01 SE call money rate (P8 copy) | 1955-01-01 | 2020-10-01 | 790 |
+| publisher A MEI IRSTCI01 US call money rate (P8 copy) | 1954-07-01 | 2025-09-01 | 855 |
+| publisher B PCPS PCOPP copper price, US dollars (P8 copy) | 1990-01-01 | 2025-06-01 | 426 |
+| publisher B PCPS PMAIZMT maize price, US dollars (P8 copy) | 1990-01-01 | 2025-06-01 | 426 |
+| publisher B PCPS PNGASUS US natural gas price, US dollars (P8 copy) | 1991-01-01 | 2025-06-01 | 414 |
+| publisher B PCPS POILWTI WTI crude oil price, US dollars (P8 copy) | 1990-01-01 | 2025-06-01 | 426 |
 | BLS WPU00000000 | 1913-01-01 | 2025-08-01 | 1352 |
-| PWHEAMTUSDM | 1990-01-01 | 2025-06-01 | 426 |
+| publisher B PCPS PWHEAMT wheat price, US dollars (P8 copy) | 1990-01-01 | 2025-06-01 | 426 |
 | H.15 RIFSGFSM03_N.M | 1934-01-01 | 2025-10-01 | 1102 |
 | WPU01 | 1913-01-01 | 2025-08-01 | 1352 |
 | WPU012 | 1926-01-01 | 2025-08-01 | 1196 |

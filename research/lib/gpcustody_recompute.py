@@ -37,6 +37,9 @@ P8_SLIP3 = ("W50", "W53", "W54", "W55")  # withdrawn by p8-slip-3 (#547)
 # inputs; each rebuilt alone with every P8 open blocked reproduces its true-fit t)
 # W96 was cured later (held-rows-rebuild-3): its open-copy row and the aggregates with it are in
 # results/held-rows-rebuild-3-power.json; re-running this script alone would drop W96 again.
+# W97 and W102 were cured by held-rows-cure-4 (BEA release-archive files, same rows, t gap 0.0):
+# their open-copy rows and the aggregates with W96, W97 and W102 in are in
+# results/held-rows-cure-4-power.json.
 HELD = ("W48", "W51", "W73", "R73", "W82", "W83", "W90", "W96", "W97", "W102", "R99", "W63",
         "W66", "W78")  # fmt: skip
 WITHDRAWN = ("R36",)  # confirmed, no open route (publisher D via P8)

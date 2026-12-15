@@ -133,3 +133,40 @@ def test_per_100_screen(m: ModuleType) -> None:
     ]
     assert [x.sid for x in m.parse_rows(rows)] == ["1"]
     assert m.SCREEN["kept"] == 1 and m.SCREEN["dropped_by_ratio"] == 1
+
+
+TOP = "Holds, timing beyond autocorrelation (not exposure only)"  # p1-bonds-1's full text
+
+
+def test_final_verdict_matches_joint_order(m: ModuleType) -> None:
+    # p1-credit-verdict-fix-1: the full card text never matched ORDER, so the weaker-of rule
+    # never ran. Made-up inputs, no data.
+    assert m.base_verdict(TOP) == m.jn.ORDER[2]
+    assert m.final_verdict(TOP, m.jn.ORDER[0]) == m.jn.ORDER[0]
+    assert m.final_verdict(TOP, m.jn.ORDER[1]) == m.jn.ORDER[1]
+    assert m.final_verdict(TOP, m.jn.ORDER[2]) == m.jn.ORDER[2]
+    assert m.final_verdict("In between", m.jn.ORDER[2]) == "In between"
+    for v in ("Too few falls", "Does not hold", "Holds (timing not run)"):
+        assert m.final_verdict(v, m.jn.ORDER[0]) == v
+
+
+def test_qualifier_line_fires(m: ModuleType) -> None:
+    class Prim:
+        qualifiers = "at the claimed strength; kept; cheaper than holding less"
+
+    assert m.card_qualifiers(TOP, Prim()) == Prim.qualifiers
+    assert m.card_qualifiers("In between", Prim()) == Prim.qualifiers
+    assert m.card_qualifiers("Holds only as lower exposure", Prim()) == Prim.qualifiers
+    assert m.card_qualifiers("Too few falls", Prim()) == "-"
+    assert m.card_qualifiers("Does not hold", Prim()) == "-"
+
+
+def test_fragility_flags_fire(m: ModuleType) -> None:
+    keys = [k for k, _ in m.FLAG_CHECKS]
+    all_top = dict.fromkeys(keys, TOP)
+    assert m.fragility_flags(TOP, all_top) == []
+    lost = {**all_top, keys[0]: "In between", keys[2]: "Too few falls"}
+    assert m.fragility_flags(TOP, lost) == ["check 2", "check 7"]
+    # a card verdict below the top rung raises no flag
+    assert m.fragility_flags("In between", lost) == []
+    assert m.fragility_flags("Too few falls", lost) == []
