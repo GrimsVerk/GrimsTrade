@@ -35,8 +35,8 @@ reached step 2.
   weather that did the harm, as #604's card fixed it and the lead accepted (one design for W32).
 - **N: this card counts +1 gate in N, whatever it finds** (the lead's rule for each re-test card,
   2026-12-15): a pass, a fail and a wrong-sign result all count the same. The gate is booked when
-  step 2 runs; if step 1 stops, no outcome is read and the stop is recorded as #604's was (the
-  lead's call if he books it otherwise).
+  step 2 runs; a step-1 stop books no gate (DECISIONS 2026-12-15). (Wording changed by
+  amendment A; see there.)
 - A pass is only a **kill-only pass** and needs its own replication on untouched data before
   anything else.
 - Counts on `main` at the branch point (81114e7f): 150 mechanisms, 30 tested, 132 gates, ten
@@ -105,7 +105,7 @@ not disallowed, no AI agent named); the BoE file is a held copy, no fetch needed
   English rainfall or UK consols with a weather dose (re-checked by #604 and #612).
 - Skip: one month (month m's rain, held in m+2).
 - A month with a missing outcome or position is dropped (expected: none, from #585's splice
-  table); the 1914-08 .. 1914-12 consol closure is handled as #585 / #604 handle it.
+  table); the 1914-08 .. 1914-12 consol closure: see amendment A (a).
 
 ## Step 2: statistic, critical value and verdict words (fixed now)
 
@@ -167,3 +167,76 @@ not disallowed, no AI agent named); the BoE file is a held copy, no fetch needed
 - The slow20 and stale cells are stress cells; how slow the real noise is was not measured.
 - Guess before any number: step 1 lands near #612's 80-82% on every seed (GO), and step 2, if it
   runs, most likely fails.
+
+## Amendment A (2026-12-15, after the review of #616; dose only, no outcome read, pushed before any further number)
+
+Written after step 1's numbers (power only; synthetic outcomes) and the card review's findings,
+**before any outcome is read and before the probe re-run below**. It closes every fork step 2
+could otherwise settle after seeing the outcome. Nothing above changes except two pointers (the
+step-1-stop wording in "Counting", and the closure line in "Leg, rows, skip", which now point
+here). Where this amendment and the text above differ, this amendment holds.
+
+**(a) The 1914-08 .. 1914-12 consol closure: KEPT.** The five months stay as rows, with the
+spliced M10 yield as the workbook gives it (flat over the closure, "unmatched and flat" in
+#585's splice table), so r_B in those months is carry only (the coupon yield minus the bill rate)
+and the 1915-01 return carries the whole move at reopening. Why: #585 kept them; dropping them
+would be a choice made on the outcome's shape. Effect on the volatility scaling: the five
+near-zero price changes enter s_B(t-2) for outcome months 1914-10 .. 1918-01 (windows t-37 ..
+t-2 that touch 1914-08 .. 1914-12), lowering s_B a little there, so those outcome months carry
+slightly more weight; nothing else is adjusted.
+
+**(b) The real-null critical value (step 2).** Helper: `aqrcentury1.stationary_indices`
+(Politis-Romano stationary bootstrap, circular wrap, geometric blocks of mean 12 months). Unit:
+the outcome series y_out on the leg's kept rows only (outcome months 1767-05 .. 1961-12, in
+calendar order, n = the kept row count); no month outside the leg enters. The position P(t)
+stays fixed on its months; each resample sets y* = y_out[idx] and computes **the same t as the
+gate** (item d). 100,000 resamples in ten chunks of 10,000: chunk k (k = 0 .. 9) uses
+`stationary_indices(n, 10_000, 12, 20261215 + k)`. Critical value = the 1 - 0.10 / mechanisms
+quantile (mechanisms on `main` on the day) of -t* (the predicted side, b < 0), numpy's default
+linear quantile.
+
+**(c) Seed-stable probe: BINDING.** `r1-persistence-map-1` (#614) is on `main` (merged 20:58 UTC,
+after step 1 ran). Step 1 is re-run, after this amendment is pushed, with
+`shortrateuklong1.guard_power(..., probe_draws=50_000, probe_seed=<run seed>)` on all four seeds
+(1313, 9071, 5557, 2468) and all four cells, everything else as step 1. **Binding guard figure =
+the lowest at pooled IR 0.30 over the four cells, both readings and four seeds of the 50,000-draw
+probe run; step 2 runs only if every seed's lower reading is at least 0.70 in that run AND in
+the recorded 500-draw run** (the lower counts). The probe does not change the null critical
+values (same seed, same null draws), so 3.311 stays the own critical value. The review's own
+50,000-draw figures (seeds 1313 and 5557: lowest 80.0%) are shown beside it.
+
+**(d) The t function.** `powercalib1.dk_bt` on the within-transformed (demeaned: the intercept)
+y_out and P(t), one series (M = 1), so Driscoll-Kraay by month = Newey-West, Bartlett, **12
+lags, no small-sample factor**: the same statistic as step 1's simulated floor (3.311), the
+real-null resamples (b) and the gate's own t. (W32's 3-lag t shown at step 2 uses the same
+function with 3 lags.) Not statsmodels' HAC.
+
+**(e) Row rules inherited from `xtsmom-uk-long-1`.** Interpolated-source drop: **no** (it targets
+the share index's interpolated annual column; no consol-yield or cash-rate source is interpolated,
+and #585 found no consol month to drop). Stale-suspect flag: **no** (a report-only flag of #585
+for source segments with many zero changes; not computed or reported here). The only rows dropped
+are months where the outcome or the position is missing.
+
+**(f) Files read at step 2 (and nothing else).**
+- `<cache_root>/drought-uk-long-1/hadukp/HadEWP_monthly_totals.txt`, sha256
+  `b2dbd4449d5907cb9ae376c0e78e879734e3df0e3f0cee41029153763bb2f158`.
+- `<cache_root>/insure-1709-1/boe/millennium.xlsx`, sha256
+  `4c23dd392a498691eac92659aec283fb43f28118bd80511dc87fc595974195eb`, read by
+  `insure1709.xlsx_sheet` + `xtsmomuklong1.sheet_columns`: sheet M10 column 10 (the spliced
+  consol yield corrected for Goschen) and sheet M9 columns 2 (Bank Rate) and 14 (spliced prime
+  paper); cash = `xtsmomuklong1.cash_rate`; r_B = `xtsmomuklong1.consol_returns`; s_B =
+  `xtsmomuklong1.vol_and_z12`'s s at t-2.
+- **The CSV mirror (`jst-autocorr-2/boe/monthly.csv`) is NOT read: step 2 does not call
+  `xtsmomuklong1.load_all`.** No cross-check against it.
+
+**(g) Aborts.** A hash mismatch, a missing file, a loader error, or any stop before the outcome
+enters a statistic: step 2 stops, **no gate is booked**, and the record and a tries note row say
+"abort" with the reason. Once the gate's t has been computed, the gate counts +1 whatever it
+finds.
+
+**(h) Row count, in plain words.** Step 1 assumed 2,336 rows (every month 1767-05 .. 1961-12
+present, from #585's splice table). Step 2 first counts the kept rows (presence of the outcome
+and the position only, before any t or slope). **If fewer than 2,300 rows are kept (more than 36
+months lost), step 2 aborts under (g)**: the coverage assumption behind step 1 was wrong, and
+power must be re-checked dose-only on the real row mask in a new card note before any t. With
+2,300 or more rows, step 2 goes on, and the record states the count and which months were lost.
