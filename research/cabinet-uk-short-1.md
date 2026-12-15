@@ -8,7 +8,7 @@ statistic involving the outcome was read or computed; the Bank of England workbo
 opened (its file bytes were hashed for the card, nothing parsed); no cached file was read by the
 step-1 code** (the dose is #607's transcribed event list in `cabinetuklong1`). No gate ran; no gate
 id was reserved. Counts unchanged (150 mechanisms, 30 tested, 132 gates, ten kill-only passes;
-bar 0.10 / 150 = 0.000667, z 3.209). Code `research/lib/cabinetukshort1.py` (run under
+bar 0.10 / 150 = 0.000667, z 3.209; after merging `main` with #620, W132, 133 gates, the bar unchanged). Code `research/lib/cabinetukshort1.py` (run under
 `p8audit.py`, exit 0; reuses `longdatashorthold1`, `cabinetuklong1` and
 `shortrateuklong1.guard_power` unchanged); tests `tests/test_cabinetukshort1.py` (4, offline,
 synthetic); numbers [`results/cabinet-uk-short-1-step1.md`](results/cabinet-uk-short-1-step1.md) /
