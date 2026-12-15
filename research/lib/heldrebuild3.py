@@ -126,6 +126,13 @@ def bea_series(gid: str) -> list[dict[str, float]]:  # pragma: no cover - needs 
     return out
 
 
+def w96_open() -> tuple[dict[date, float], dict[date, float]]:  # pragma: no cover - cache
+    """W96's wages and PCE (BEA NIPA 2.6 lines 3 and 29) dated as the P8 CSVs were: wide58's
+    loader after the cure."""
+    a, b = bea_series("W96")
+    return dated(a), dated(b)
+
+
 def market(
     root: Path,
 ) -> tuple[Tab, Tab]:  # pragma: no cover - needs the cache
@@ -297,6 +304,123 @@ def _short(r: Mapping[str, Any]) -> dict[str, Any]:
     return {k: (bool(r[k]) if k in ("gating", "pass") else r[k]) for k in keep if k in r}
 
 
+# ------------------------------------------------------------------ cured rows: power (card)
+
+CURED = ("W96",)  # same rows, t gap 0 (results/held-rows-rebuild-3-open.json, -p8.json)
+SOURCE = {"W96": "open copy, held-rows-rebuild-3 (BEA NIPA 2.6 lines 3 and 29)"}
+
+
+def lane_cache(sub: str) -> Path:  # pragma: no cover - needs the cache
+    c = _root() / LANE / sub
+    c.mkdir(parents=True, exist_ok=True)
+    return c
+
+
+def power_design(gid: str) -> dict[str, Any]:  # pragma: no cover - needs the cache
+    """gate-power-2's capture of the cured gate's fit at k = 0 and its shifts on the open copy
+    (`heldrebuild1.capture`, the dk_fit wrapper), then `gatepower2.build` unchanged."""
+    import pickle
+
+    import gatepower2 as gp2
+    import heldrebuild1 as h1
+    from wide58 import SHIFTS
+
+    h1._block_network()
+    root = _root()
+    mkt, daily = market(root)
+    ds = open_design(gid, mkt, daily)
+    sign = {"W96": 1}[gid]
+    calls = h1.capture(h1.Spec(gid, ds.rows, ds.dose, ds.spec, SHIFTS, sign, SOURCE[gid]))
+    b = gp2.build(gid, calls[0], calls, sign)
+    (lane_cache("designs") / f"{gid}.pkl").write_bytes(pickle.dumps(b))
+    return {
+        "gid": gid, "source": SOURCE[gid], "sign": sign, "t": b.t_capture,
+        "t_adapter": b.t_adapter, "n": b.n, "T": b.periods, "M": b.markets, "lags": b.lags,
+        "K": len(b.shifts), "shifts": list(b.shifts), "n_eff": b.n_eff,
+        "note": "; ".join([b.shift_note, *b.notes]).strip("; ") or "ok",
+        "placebo_gap": b.placebo_check, "pmin": int(b.panel.d.min()),
+        "pmax": int(b.panel.d.max()),
+    }  # fmt: skip
+
+
+def draw(gid: str, rule: str) -> None:  # pragma: no cover - needs the cache
+    """`heldrebuild1.draw`'s loop (gatepower2's, unchanged) on this lane's cache folder."""
+    import pickle
+    import time
+    import zlib
+
+    import gatepower2 as gp2
+    import heldrebuild1 as h1
+    import panelpower1 as pp
+
+    h1._block_network()
+    b = pickle.loads((lane_cache("designs") / f"{gid}.pkl").read_bytes())
+    d = gp2.design_of(b)
+    gi = zlib.crc32(gid.encode())
+    sy = pp.sd_y(d)
+    out = lane_cache(f"draws-{rule}")
+    t0 = time.time()
+    for bi, dz in enumerate(pp.outer_batches(d, "PS", gp2.N_DRAWS)):
+        f = out / f"{gid}-{bi:03d}.npz"
+        if f.exists():
+            continue
+        w0 = pp.row0(d, dz)
+        sw = pp.resid_sd(d.p, w0)
+        betas = np.vstack([pp.beta_for(r, sy, sw) for r in gp2.R_GRID])
+        if rule == "b":
+            z = gp2.stats_b(d, dz, betas)
+        else:
+            z = pp.batch_stats(d, dz, betas, np.random.default_rng([gp2.SEED, gi, bi, 1]),
+                               np.random.default_rng([gp2.SEED, gi, bi, 2]), pp.N_IN)  # fmt: skip
+        np.savez(f, betas=betas, sd_w=sw, **z)
+    print(f"{gid} rule {rule}: {gp2.N_DRAWS} draws {time.time() - t0:.0f}s", flush=True)
+
+
+def load_draws(gid: str, rule: str) -> dict[str, np.ndarray] | None:  # pragma: no cover
+    import gatepower2 as gp2
+
+    fs = sorted(lane_cache(f"draws-{rule}").glob(f"{gid}-[0-9][0-9][0-9].npz"))
+    if len(fs) * gp2.BATCH < gp2.N_DRAWS:
+        return None
+    zs = [np.load(f) for f in fs]
+    return {k: np.concatenate([z[k] for z in zs], axis=1) for k in zs[0].files if k != "sd_w"}
+
+
+FIG_KEYS = ("t", "n", "K", "n_eff", "placebo_gap", "pmin", "pmax", "main_rule", "main", "d",
+            "class", "r50", "r80", "ir")  # fmt: skip
+
+
+def power_report() -> dict[str, Any]:  # pragma: no cover - needs the cache
+    """Each cured row's figures on the open copy against the recorded ones, and gate-power-2's
+    aggregates over #550's kept rows (before) and with the cured rows back in (after)."""
+    import gpcustody_recompute as gc
+    import heldrebuild1 as h1
+
+    designs = json.loads((RESULTS / f"{LANE}-power.json").read_text())["designs"]
+    gp2_rows = gc.rows_of(RESULTS / "gate-power.json")
+    gp3_rows = gc.rows_of(RESULTS / "gate-power-3.json")
+    out_ = set(gc.P8_SLIP3) | set(gc.HELD) | set(gc.WITHDRAWN)
+    kept2 = [g for g in gp2_rows if g["gid"] not in out_]
+    kept3 = [g for g in gp3_rows if g["gid"] not in out_]
+    rec = {g["gid"]: g for g in gp2_rows}
+    cured, rows = [], {}
+    for gid in CURED:
+        zb, zd = load_draws(gid, "b"), load_draws(gid, "d")
+        if zb is None:
+            raise SystemExit(f"{gid}: rule (b) draws incomplete")
+        f = h1.row_figures(designs[gid], zb, zd)
+        rows[gid] = {
+            "open": {k: f.get(k) for k in FIG_KEYS},
+            "recorded": {k: rec[gid].get(k) for k in FIG_KEYS},
+        }
+        cured.append(f)
+    return {
+        "rows": rows,
+        "gate_power_2": {"before": gc.summary(kept2), "after": gc.summary(kept2 + cured)},
+        "all": {"before": gc.summary(kept2 + kept3), "after": gc.summary(kept2 + kept3 + cured)},
+    }
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     from wide27 import ym
 
@@ -347,7 +471,22 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         allres[gid] = res
         p.write_text(json.dumps(allres, indent=1, sort_keys=True) + "\n")
         return
-    raise SystemExit("usage: heldrebuild3.py open | p8 <gid>")
+    if mode == "design":
+        p = RESULTS / f"{LANE}-power.json"
+        res = {"designs": {gid: power_design(gid) for gid in CURED}}
+        p.write_text(json.dumps(res, indent=1) + "\n")
+        print(json.dumps(res["designs"], indent=1))
+        return
+    if mode == "draw":
+        draw(argv[1], argv[2])
+        return
+    if mode == "report":
+        p = RESULTS / f"{LANE}-power.json"
+        res = {"designs": json.loads(p.read_text())["designs"], **power_report()}
+        p.write_text(json.dumps(res, indent=1, default=float) + "\n")
+        print(json.dumps({k: v for k, v in res.items() if k != "designs"}, indent=1, default=float))
+        return
+    raise SystemExit("usage: heldrebuild3.py open | p8 <gid> | design | draw <gid> b|d | report")
 
 
 if __name__ == "__main__":  # pragma: no cover
