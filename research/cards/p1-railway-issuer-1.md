@@ -18,7 +18,7 @@ agents see statistics only (LICENSED DATA RULE): no row, company name or securit
 printed or committed. Only code, this card, the record and derived statistics (counts, shares,
 p-values, per-fall dates and depths of issuer indices, labelled by region group and an opaque
 issuer number) are committed. Check 1's short rate: Bank of England, "A millennium of
-macroeconomic data" v3.1 (Open Government Licence v3.0), as in p1-bonds-1.
+macroeconomic data" v3.1 (not OGL; free to download; the Bank's website terms allow personal or internal non-commercial use; no series republished), as in p1-bonds-1.
 
 ## Question
 

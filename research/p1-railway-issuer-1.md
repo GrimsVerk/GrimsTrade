@@ -7,7 +7,8 @@ DEEPER follow-up of p1-credit-bonds-1 (#565). Card:
 price-based number). Before-scoring counts on holding levels only: commit 747ac13e. Scored run:
 commit 26b06fa2; one reporting fix after it, 348d3e6b (see "How sure"). Tables:
 [`results/p1-railway-issuer-1.md`](results/p1-railway-issuer-1.md). Code:
-`lib/p1railissuer1.py` (reuses `p1bonds1`, `p1jointnull1`, `p1stocks1`, `insure1709`, `insure1`
+`lib/p1railissuer1.py` (needs the environment variable GRIMSTRADE_DATA set to the cache root, which
+`macro.cache_root` reads, even with a `[cache]` root in the local config; reuses `p1bonds1`, `p1jointnull1`, `p1stocks1`, `insure1709`, `insure1`
 and `insurebonds1` unchanged; copies #565's index and worker driver), tests
 `tests/test_p1railissuer1.py`. Null-world statistics (our own numbers, not data) cached under the
 cache root, `p1-railway-issuer-1/worlds.json` (1.0 MB, sha256 in `MANIFEST.sha256` beside it).
@@ -15,7 +16,7 @@ Every run went through the open-audit hook (`research/lib/p8audit.py`), 0 refusa
 processes.
 
 **Data: private dataset P1** ("London-listed railway securities 1869-1929, equity-section file
-(P1)"; the Railways file of p1-stocks-1's three equity-section files, located through the private
+(P1)"; the railway-section file of p1-stocks-1's three equity-section files, located through the private
 registry). Non-commercial research use; raw rows, company names and security descriptions never
 printed, committed or redistributed; issuers appear only as an opaque number and a region group.
 Check 1's short rate: Bank of England, "A millennium of macroeconomic data" v3.1 (not OGL; free
@@ -26,7 +27,8 @@ republished).
 
 **By the card: "Holds": trend's timing on credit falls shows issuer by issuer** (final verdict
 "Holds, timing beyond autocorrelation", the weaker of the card verdict and the joint verdict;
-#456's wording outcome **(B)**; fragility flag: **check 2**, price only).
+#456's wording outcome **(B)**: per fall beyond joint worlds, per cluster in between once issuers
+are drawn jointly (p_J 0.002 / p_J_cl 0.085); fragility flag: **check 2**, price only).
 
 - **The pool.** 104,556 bond rows by the carded classifier (debenture, mortgage, bond, loan or
   lien in the security description, no preference word, a source coupon in (0, 10]); 692 priced
@@ -96,6 +98,10 @@ averaged within linked clusters first. Full tables, every fall and the before-sc
   at d 25% (check 6), fewer than the card's 8 linked clusters have I != 0 (6 have I > 0), with G +0.126 and +0.138 still outside
   the per-segment worlds. Both eras alone are "Too few falls" (6 and 5 clusters); 1899-1926 alone
   is weaker (G +0.081, p 0.050 / 0.070).
+- **Older signal (check 7).** One month older, the card verdict holds and the per-fall gap is
+  unchanged (G +0.130, joint p_J 0.001), but the cluster-level gap shrinks to +0.056 (joint p_J_cl
+  0.249, cluster bootstrap 0.126): on that reading alone it would be outcome (C), not shown per
+  cluster once issuers are drawn jointly. So the cluster-level gap is sensitive to a one-month delay in the signal.
 - **Same crises, other paper.** 7 of the 10 clusters overlap a cluster window of the sovereign
   calendar (p1-bonds-1, d 20%): mostly the same crisis years, seen through company debentures.
   So this is a partly independent second pool, not an independent calendar.
@@ -131,7 +137,8 @@ averaged within linked clusters first. Full tables, every fall and the before-sc
 
 The bond line may add, after the sovereign clause: "and issuer by issuer on P1's railway
 debentures (120 falls in 10 clusters 1875-1926; per fall beyond joint worlds, per cluster at the
-10% level; price-only calendar too chained to test) (#577)". No other change.
+10% level; fragile: price only (coupon credited in default not ruled out) loses it) (#577)". No
+other change.
 
 ## Rows and counts
 
@@ -154,7 +161,7 @@ after merging main 02bdeb98: same counts), bar 0.10/150 = 0.000667.
   before any return. A price-only run at the primary's rung (20%) would be post hoc here and is
   not run.
 - DEEPER (lower): a cluster rule that does not chain (e.g. clusters cut at gaps of calm months
-  across issuers), carded before any count, to get past 10 clusters; and the Misc file's tramway
+  across issuers), carded before any count, to get past 10 clusters; and the miscellaneous-section file's tramway
   and utility debentures as a second issuer pool.
 - WIDER: none.
 
@@ -168,7 +175,8 @@ median over its securities.
 ## Resumed 2026-12-15 (no number changed)
 
 The lane was cut off on 2026-12-09 after the record. Resumed: merged main (02bdeb98), took the
-"OGL v3" label off the Bank of England workbook (CoS ruling, as #587 did elsewhere), pointed the
+"OGL v3" label off the Bank of England workbook in this record and the card (CoS ruling, the same
+edit #587 made in #565's card), pointed the
 dated-default follow-up at the route #582 found, and re-ran the checks. The power-guard ruling
 (DECISIONS R1: pooled per-year IR, simulated; a gate on long data meets the guard on the untouched
 leg) governs gates and their power guards. This lane has no gate id, no power guard and no pass
