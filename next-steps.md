@@ -3718,6 +3718,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: a carded kill-switch rule (how bad must a book look to be stopped); DEEPER (optional): a sequential look schedule (alpha spending) for the books.
 - IN PROGRESS 2026-12-15 p1-credit-verdict-fix-1: one-line fix of `p1creditbonds1.final_verdict` (verdict text vs joint-null order, as in #577), unit test, #565 report re-run to confirm its output; branch p1-credit-verdict-fix-1
 - DONE 2026-12-15 p1-credit-verdict-fix-1 (PR #598; code fix, not a new test; counts unchanged): `p1creditbonds1` compares the card verdict without its "(not exposure only)" tail (new `base_verdict`, as #577), in `final_verdict`, the qualifier text and the fragility flags; three unit tests with made-up inputs. #565's report step re-run offline under the audit hook (cached worlds, no new draws): `results/p1-credit-bonds-1.md` byte-identical, verdict "Too few falls" unchanged; dated note in the record's Corrections. Closes the LEAD item under p1-railway-issuer-1.
+- IN PROGRESS 2026-12-15 killswitch-card-1: carded stop rule for the live paper books (how bad a forward record must look before a book is stopped), false-stop rate and time-to-stop by simulation; design only, not applied; branch killswitch-card-1
 
 ## Lane queue (each from `main`)
 
