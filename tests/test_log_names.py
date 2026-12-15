@@ -12,13 +12,14 @@ from its config would show).
 
 The names are private too, so they are not in this file: they come from the private registry's
 `[guard]` table and its URL hosts, read through the tree guard's own loader
-(`test_no_downloaded_data`). Without the registry (CI) every case skips and says why. A failure
-shows each offending line with the names masked.
+(`test_no_downloaded_data`), and a line counts as naming one exactly when the tree guard's own
+`hits` says so (substring matching, its allowed runs). Without the registry every case skips on
+CI and fails anywhere else, as the tree guard does. A failure shows each offending line with the
+names masked.
 """
 
 import contextlib
 import json
-import re
 import ssl
 import sys
 import urllib.error
@@ -29,7 +30,8 @@ from typing import Any
 from urllib.parse import urlsplit
 
 import pytest
-from test_no_downloaded_data import _strings, name_patterns, private_registry
+from test_no_downloaded_data import _strings, excuses, name_patterns, private_registry
+from test_no_downloaded_data import hits as guard_hits
 from test_private_record import CONFIG as P2_CONFIG
 from test_private_record import HOST as P2_PLACEHOLDER
 from test_private_record import SECRET
@@ -51,6 +53,7 @@ class Names:
 
     def __init__(self, registry: dict[str, Any]) -> None:
         self.patterns = name_patterns(registry)
+        self.excuses = excuses(registry)
         guard = registry["guard"]
         self.hosts = sorted(
             {h for s in _strings(registry) if s.startswith(("http:", "https:"))
@@ -68,14 +71,14 @@ class Names:
         return page.encode()
 
     def mask(self, line: str) -> str:
-        for p in self.patterns:
+        for _, p in self.patterns:
             line = p.sub("<private>", line)
         return line
 
     def hits(self, text: str) -> list[str]:
         """Each line naming a private source, masked and cut to 200 characters."""
         lines = text.splitlines()
-        return [self.mask(x)[:200] for x in lines if any(p.search(x) for p in self.patterns)]
+        return [self.mask(x)[:200] for x in lines if guard_hits(x, self.patterns, self.excuses)]
 
 
 @pytest.fixture(scope="module")
@@ -294,7 +297,7 @@ def test_the_mask_hides_names_and_keeps_the_rest() -> None:
     reg = {
         "P0": {"url": "https://feed.example-vendor.test/v2/bars"},
         "P2": {"bars_url": "https://bars.example-feed.test/v1/{symbol}"},
-        "guard": {"words": ["Acme Data"], "case_words": ["ZQX"]},
+        "guard": {"words": ["Acme Data"], "case_words": ["ZQX", "LEND"], "allow_runs": ["lending"]},
     }
     n = Names(reg)
     assert n.p2_host == "bars.example-feed.test"
@@ -302,5 +305,8 @@ def test_the_mask_hides_names_and_keeps_the_rest() -> None:
         "SPY: FAILED cannot reach https://<private>/x (<private>)"
     ]
     assert n.hits("SPY: +1 bars (yahoo)\nreconcile: 12 books") == []
+    # The tree guard's own rules: a substring counts, an allowed run does not.
+    assert n.hits("rates: lending 4.1") == []
+    assert n.hits("rates: LENDX 4.1") == ["rates: <private>X 4.1"]
     page = n.page().decode()
-    assert all(re.search(p, page) for p in n.patterns)
+    assert all(p.search(page) for _, p in n.patterns)
