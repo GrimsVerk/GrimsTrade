@@ -117,3 +117,19 @@ Full table: [`results/drought-uk-short-1-step1.md`](results/drought-uk-short-1-s
 - Done (amendment A (c), binding): step 1 re-run with `r1-persistence-map-1`'s 50,000-draw probe on
   all four seeds, lowest 80.0%.
 - A step-1 stop books no gate (DECISIONS 2026-12-15); moot here (GO).
+
+## Step 2 (gate W132; lane `drought-uk-short-1-step2`, PR #620)
+
+- **Gate id W132, assigned by the lead 2026-12-15 21:2x UTC, before any outcome read.** A fresh
+  W number (W130 and W131 were reserved for #585 / #586 and released unused; not reused).
+  Mechanism: `drought-inflation` (W32's), re-test; counted under W32's mechanism, +1 gate in N
+  whatever it finds.
+- Bar on `main` on the day (2252de69, recounted with `ledgerconsistency1`): 150 mechanisms,
+  0.10 / 150 = 0.000667, z 3.209.
+- Code `research/lib/droughtukshort1step2.py` (tests `tests/test_droughtukshort1step2.py`, offline,
+  synthetic) pushed before the outcome run. It follows the card and amendment A step by step: the
+  step-1 guard and own critical value re-read from the step-1 JSONs, both sha256 values, only the
+  pinned sheets and columns, the 2,300-row abort before any t, `powercalib1.dk_bt` 12 lags, the
+  real-null bootstrap with `aqrcentury1.stationary_indices` (ten chunks of 10,000, seeds
+  20261215 + k), c = the largest of the three terms, the card's three verdict phrases. One run,
+  under `p8audit.py`; the script refuses a second run once its results file exists.
