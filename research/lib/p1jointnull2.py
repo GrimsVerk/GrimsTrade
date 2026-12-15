@@ -60,11 +60,12 @@ def wording(p_j: float, p_jcl: float, p_boot_cl: float) -> str:
     return jn.bond_wording(p_j, p_jcl, p_boot_cl)
 
 
-def wording_note(res: dict[str, object]) -> str:
-    """Card: if JBB does not cluster more than BB, the construction failed its purpose on this
-    index and no wording changes."""
+def wording_note(res: dict[str, object], p_j: float, p_jcl: float, p_boot_cl: float) -> str:
+    """Card: if JBB's median falls a cluster is not above BB's, the construction failed its
+    purpose on this index and no wording changes, whatever the p values; otherwise the wording
+    outcome is the p rule's (A, B or C)."""
     if jn.valid(res):
-        return "validity check passed: the wording outcome applies."
+        return f"validity check passed: wording outcome ({wording(p_j, p_jcl, p_boot_cl)}) applies."
     return "**validity check failed: no wording change** (card)."
 
 
@@ -141,7 +142,7 @@ def verdict_lines(data: dict[str, dict[str, object]]) -> list[str]:
         f"- Robust index, d 20%: p_J G {a:.3f}, p_J G_cl {c:.3f}, p_boot_cl {o.p_boot_cl:.3f}. "
         f"Joint verdict: {joint}; record: {RECORD}; final (weaker): "
         f"**{final_verdict(RECORD, joint)}**. Wording outcome by the p rule "
-        f"({wording(a, c, o.p_boot_cl)}); {wording_note(res)}",
+        f"({wording(a, c, o.p_boot_cl)}); {wording_note(res, a, c, o.p_boot_cl)}",
     ]
     for k in ORDER_KEYS[1:]:
         r = data[k]
@@ -170,6 +171,11 @@ def report(data: dict[str, dict[str, object]]) -> list[str]:
 
 
 def note_row(data: dict[str, dict[str, object]], now: str) -> str:
+    """The joint-null `note` row as the code writes it now. It no longer regenerates the row
+    logged at 2026-12-15 15:17: that row was written by the first version, which named the p
+    rule's wording outcome without the card's validity consequence. `tries.md` is append-only,
+    so that row stays as logged and an appended note row records the consequence; a re-run with
+    `--log` would add this form as a new row (the de-duplication matches the third cell only)."""
     res = data[PRIMARY]
     o = jn.Obs(**res["obs"])  # type: ignore[arg-type]
     a, c = jn.pj(res, o, "g"), jn.pj(res, o, "gcl")

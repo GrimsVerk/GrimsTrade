@@ -53,3 +53,30 @@ def test_plumbing_check_needs_every_recorded_value(m: ModuleType) -> None:
     assert not m.plumbing_ok(obs | {"gcl": 0.2660}, 0.0, 0.0, pc)
     assert not m.plumbing_ok(obs, 0.0, 0.002, pc)
     assert not m.plumbing_ok(obs, 0.0, 0.0, {"ar1": 0.001, "bb": 0.004})
+
+
+def _res(bb: tuple[int, int], jbb: tuple[int, int]) -> dict[str, object]:
+    """Made-up worlds: every world of a kind has the given (falls, clusters)."""
+
+    def ws(fc: tuple[int, int]) -> list[dict[str, float]]:
+        f, c = fc
+        return [{"g": 0.1, "gcl": 0.1, "falls": f, "clusters": c, "top": 0.3, "joint": 0.8}] * 5
+
+    return {"bb": ws(bb), "jbb": ws(jbb)}
+
+
+def test_wording_note_failed_validity_overrides_every_p(m: ModuleType) -> None:
+    ps = [(0.001, 0.001, 0.0), (0.06, 0.08, 0.0), (0.5, 0.5, 0.5)]
+    for res in (_res((40, 11), (40, 12)), _res((36, 10), (36, 10))):  # JBB below / equal BB
+        for p in ps:
+            note = m.wording_note(res, *p)
+            assert "no wording change" in note
+            assert "(A)" not in note and "(B)" not in note and "(C)" not in note
+
+
+def test_wording_note_passed_validity_follows_the_p_rule(m: ModuleType) -> None:
+    res = _res((40, 12), (40, 11))  # JBB 3.64 a cluster above BB 3.33
+    assert "(A)" in m.wording_note(res, 0.001, 0.001, 0.0)
+    assert "(B)" in m.wording_note(res, 0.01, 0.08, 0.0)
+    assert "(C)" in m.wording_note(res, 0.2, 0.01, 0.0)
+    assert "no wording change" not in m.wording_note(res, 0.001, 0.001, 0.0)
