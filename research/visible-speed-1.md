@@ -153,6 +153,37 @@ folder identical (empty). Daily step wall time: main 96.0 s, branch 80.2 s.
 The 12 live backtests over the stored bars (3,474 bars, 733 days), twice each: main 9.49 s and
 8.86 s, this branch 1.53 s and 1.46 s, same result digest.
 
+## 6. Prep 2026-12-15 lead 4 (runner-prep-1): replay of the 15 Dec run
+
+The branch merged `origin/main` 5eb2e15d (merge fed2e38e; conflicts only in the append-only
+`next-steps.md` and `research/tries.md`, main's lines first). Since section 5's main a62ed8a4,
+main changed `ledger.py`, `redactions.py`, `register.py` and `run_daily.py` under `src/` (#538
+register-redact-3) and nothing under `.github/`; none of it touches `gym.backtest`, `data.visible*`
+or their callers.
+
+Two-state replay (section 5's script, unchanged) of paper-trail a92e72ff (daily run
+2026-12-15T16:11Z, run 49585194022; parent 8b86da90; the run used code ae08b6db), clock
+2026-12-15T16:08:37Z. S1 = main 5eb2e15d, S2 = this branch fed2e38e, S1b = S1 again. This run
+finished before #538 merged, so it is not the stage-3 run; main's code applies the stage-3
+migration in the replay, in every state alike ("77 keys replaced by opaque ids, 8 idea names" in
+S1, S1b and S2). 5 problems in every state.
+
+| Rule | Result |
+|---|---|
+| R0 control: S1 == S1b | PASS |
+| R1 S2 == S1 byte for byte: the 20 files of the trail, stdout, stderr, problems | PASS |
+| R4 `check_record` passes on both records | PASS |
+| R5 counts equal (research N 6098, scoreboard N 6110, 678 sharpes, same digest) | PASS |
+| `reports/backtest.md` (4,083 bytes) | identical |
+
+Wall time of one replayed run (a test suite ran beside it): S1 91.0 s, S1b 92.9 s, S2 82.2 s.
+
+Checks on fed2e38e (offline, one process, guard ran, not skipped): 3451 passed, 7 xfailed
+(235.8 s); ruff, ruff format --check, mypy green.
+
+Still needed at the slot: a fresh review, and the replay again on whatever daily run is latest
+then (the 16 Dec run, the first after #538, if nothing else has run).
+
 ## Follow-ups
 
 - WIDER: `reconcile.check_lines`, `research/lib/reconcile1.py` and `latecron1.py` call
