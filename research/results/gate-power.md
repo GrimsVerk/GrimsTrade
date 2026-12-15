@@ -312,7 +312,7 @@ Record notes:
 | W70, W76, R76 | zc-curve-1, wide-47, par-carry-1 | skipped by the card (quarantined input); tally-6's rule (d) at r 1%: 23.3 / 16.1 / 19.3% |
 | W80, W81 | wide-49, wide-50 | skipped by the card: pinned factor snapshot not on this machine |
 
-## gate-power-4 (2026-12-09): two-way designs W121, W125-W128; rule (d) for W123 / R123
+## gate-power-4 (2026-12-09; R1 subsection and aggregates 2026-12-15): two-way designs W121, W125-W128; rule (d) for W123 / R123
 
 Lane `gate-power-4` (card `research/cards/gate-power-4.md`, pushed before any number;
 record `research/gate-power-4.md`). Appended; every part above is unchanged. Same
@@ -357,9 +357,9 @@ Rule (d) is not run for W126 (cost: 17,445 rows with month effects, an estimated
 - Large only (1): W115.
 - Median main-rule power at r 1%: 70.8%.
 - Expected passes (sum of the main-rule power), this lane's rows: r 0%: 0.3, r 0.5%: 3.1, r 1%: 4.0, r 2%: 4.8, r 4%: 5.5. Observed: none of these gates passed its own gate.
-- **With gate-power-4 rows** (all kept rows of gate-power-2, -3 and -4: 90 gates; held and withdrawn rows out, as gate-power-custody): median main-rule power at r 1% 42.2%; classes realistic / moderate / large only 37 / 17 / 36; expected passes 4.9 / 30.9 / 42.7 / 56.6 / 69.5 at r 0 / 0.5 / 1 / 2 / 4%; size above 6% at r 0 on 27 rows.
+- **With gate-power-4 rows** (all kept rows of gate-power-2, -3 and -4: 91 gates; held and withdrawn rows out, as gate-power-custody; W96 back in on its open copy, held-rows-rebuild-3 #589): median main-rule power at r 1% 42.3%; classes realistic / moderate / large only 38 / 17 / 36; expected passes 5.0 / 31.3 / 43.3 / 57.5 / 70.4 at r 0 / 0.5 / 1 / 2 / 4%; size above 6% at r 0 on 27 rows.
 
-### Post hoc: power at a pooled annual IR (tally-4's yardstick, not on the card's classes)
+### Post hoc: the kill-only main rule at a pooled annual IR (tally-4's mean-t yardstick; an upper bound, not the guard's reading: see the R1 subsection below)
 
 | Gate | power at pooled IR 0.15 | 0.30 | 0.50 | card's analytic power at per-market IR 0.30 |
 |---|---:|---:|---:|---:|
@@ -374,14 +374,39 @@ Rule (d) is not run for W126 (cost: 17,445 rows with month effects, an estimated
 
 | Gate | lane | reason |
 |---|---|---|
-| weather-2 | weather-2 | its outcome is a cached price file of the old price host, i.e. held price bars (P0, reproduction only); a power simulation uses them as the noise of new draws, which this lane does not count as a reproduction (left out, as the card did for W3 / W16); the adapter was built (own HC1, t reproduced) and draws run before this was applied, and no figure is reported |
-| W19 | wide-9 | its outcome rows are the held price bars (P0, reproduction only); a power simulation uses them as the noise of new draws, which this lane does not count as a reproduction (left out, as the card did for W3 / W16) |
-| W31 | wide-20 | its outcome rows are the held price bars (P0, reproduction only); a power simulation uses them as the noise of new draws, which this lane does not count as a reproduction (left out, as the card did for W3 / W16) |
-| W37 | wide-23 | its outcome rows are the held price bars (P0, reproduction only); a power simulation uses them as the noise of new draws, which this lane does not count as a reproduction (left out, as the card did for W3 / W16) |
-| seasonal-20y | survey-7 | its outcome rows are the held price bars (P0, reproduction only); a power simulation uses them as the noise of new draws, which this lane does not count as a reproduction (left out, as the card did for W3 / W16) |
+| weather-2 | weather-2 | its outcome is a cached price file of the old price host (held price bars, P0); CoS ruling as for W19 (an adapter and draws made before the ruling was applied were removed from the code on 2026-12-15 and are held in the cache, unused; no figure is reported) |
+| W19 | wide-9 | its outcome rows are the held price bars (P0, reproduction only); CoS ruling: a power simulation on held P0 rows is a new computation, not a reproduction, so the row stays out unless an open route exists |
+| W31 | wide-20 | its outcome rows are the held price bars (P0, reproduction only); CoS ruling: a power simulation on held P0 rows is a new computation, not a reproduction, so the row stays out unless an open route exists |
+| W37 | wide-23 | its outcome rows are the held price bars (P0, reproduction only); CoS ruling: a power simulation on held P0 rows is a new computation, not a reproduction, so the row stays out unless an open route exists |
+| seasonal-20y | survey-7 | its outcome rows are the held price bars (P0, reproduction only); CoS ruling: a power simulation on held P0 rows is a new computation, not a reproduction, so the row stays out unless an open route exists |
 | W3, W16 | wide-6, wide-8 | card: held price bars (P0), wide-6 rules OLS |
 | ann-1 | ann-1 | a two-sample Welch test of event windows: no dose column to plant on |
 | critical-slowing, W12 | wide-6, wide-7 | the record gives no regression t |
 | W13, W14, W15, W17, weather-1 | wide-7, wide-8, wide-9, weather-1 | the record gives no predicted side (no side to plant an effect on; not guessed) |
-| held rows | - | W48, W51, W63, W66, W73, R73, W78, W82, W83, W90, W96, W97, W102, R99: held-rows-rebuild-1 (#561) owns them |
+| held rows | - | W48, W51, W63, W66, W73, R73, W78, W82, W83, W90, W97, W102, R99: the held-rows lanes own them (#561, #589); W96 was cured by held-rows-rebuild-3 (#589) and is back in the aggregate line on its open copy |
 | R36, W50, W53-W55 | - | withdrawn (P8-origin) |
+### R1 reading (card amendment 2026-12-15): pooled per-year IR, simulated, lower of mean-t and direct Sharpe
+
+CoS ruling R1 (`docs/DECISIONS.md`, with its dated note): power at a pooled per-year IR (the annual Sharpe of the gate's whole pooled position), by simulation of the design, read on both the mean-t yardstick (mean t shift / sqrt(years)) and the direct Sharpe of the implied portfolio (equal weight per period); per row the **lower** power counts. Method `powerscale1`'s, unchanged: 20,000 shared-phase draws of each design (the first 1,000 are this lane's draws; reproduction column), the real outcome as noise, the true-position t only (no rank, no #284 condition). Critical values: (a) the bar 3.209; (b) c_own, the design's real-null (1 - 0.10/150) quantile of the 20,000 null draws (about 13 draws beyond it: noisy); (c) **R1's value, the larger of c_own and c_syn**, c_syn = `powercalib1.design_power`'s null critical value on the design's own dose grid (true rows at k = 0; two-way effects, market effects only for W115; the gate's lags; synthetic noise, never an outcome; controls not carried), by an exact dummy projection that equals design_power draw for draw (offline test). Power in %; '-' = the target IR is not reached on the r grid (up to r 16%).
+
+| Gate | rows | years | c_own | c_syn (null draws) | R1 value | mean-t IR at r 1% | direct IR at r 1% | (a) bar, lower: 0.15 / 0.30 | (b) c_own, lower: 0.15 / 0.30 | **(c) R1, lower: 0.15 / 0.30** | repro (3.19 at r 1% / 4%: new vs recorded) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| W121 | 9,225 | 47.0 | 3.40 | 3.54 (100,000) | 3.54 | 0.55 | 1.25 | 2.7 / 5.3 | 2.0 / 3.8 | **1.5 / 3.0** | 68.8 / 100.0 vs 68.8 / 100.0 |
+| W125 | 1,585 | 141.0 | 4.51 | 3.50 (100,000) | 4.51 | 0.33 | 0.30 | 18.1 / 58.3 | 3.5 / 27.6 | **3.5 / 27.6** | 65.8 / 100.0 vs 65.8 / 100.0 |
+| W126 | 17,445 | 29.8 | 3.67 | 3.68 (100,000) | 3.68 | 2.14 | 1.66 | 13.8 / 27.4 | 13.2 / 26.4 | **13.2 / 26.4** | 100.0 / 100.0 vs 100.0 / 100.0 |
+| W127 | 1,170 | 24.0 | 4.34 | 5.04 (100,000) | 5.04 | 0.69 | 0.50 | 6.8 / 12.9 | 1.9 / 3.7 | **0.7 / 1.4** | 52.1 / 94.1 vs 52.1 / 94.1 |
+| W128 | 801 | 144.0 | 4.74 | 4.15 (100,000) | 4.74 | 0.20 | 0.08 | 21.2 / 56.3 | 4.2 / 26.3 | **4.2 / 26.3** | 33.1 / 83.4 vs 33.1 / 83.4 |
+| W115 | 243 | 35.5 | 4.30 | 3.74 (100,000) | 4.30 | 0.26 | 0.19 | 4.2 / 14.5 | 0.7 / 3.5 | **0.7 / 3.5** | 10.9 / 45.7 vs 10.9 / 45.7 |
+
+Mean-t and direct readings before taking the lower (power in %, IR 0.30): W121 (a) 15.1 / 5.3, (c) 9.5 / 3.0; W125 (a) 58.3 / 66.4, (c) 27.6 / 33.6; W126 (a) 27.4 / 35.1, (c) 26.4 / 33.9; W127 (a) 12.9 / 21.4, (c) 1.4 / 3.4; W128 (a) 56.3 / 99.7, (c) 26.3 / 97.4; W115 (a) 14.5 / 27.2, (c) 3.5 / 8.8.
+
+Aggregates on the lower reading (rows reaching the IR / rows >= 50% / median / expected passes):
+
+| set | rows | IR | (a) bar | (b) c_own | (c) R1 value |
+|---|---:|---:|---|---|---|
+| gate-power-4 | 6 | 0.15 | 6 / 0 / 10.3 / 0.7 | 6 / 0 / 2.7 / 0.3 | 6 / 0 / 2.5 / 0.2 |
+| gate-power-4 | 6 | 0.30 | 6 / 2 / 20.9 / 1.7 | 6 / 0 / 15.1 / 0.9 | 6 / 0 / 14.9 / 0.9 |
+| with power-scale-recompute-1's rows | 73 | 0.15 | 73 / 0 / 4.2 / 4.3 | 73 / 0 / 0.8 / 1.5 | - (no c_syn) |
+| with power-scale-recompute-1's rows | 73 | 0.30 | 73 / 2 / 13.2 / 11.6 | 73 / 1 / 3.0 / 6.1 | - (no c_syn) |
+
+power-scale-recompute-1's rows are read as recorded (`results/power-scale-recompute-1.json`, rows whose reproduction passed); they have no c_syn, so the R1-value column is this lane's rows only. W96 (cured, #589) has no pooled draws and is not in these sets. Reproduction failed: none.
