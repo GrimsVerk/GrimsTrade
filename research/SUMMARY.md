@@ -299,8 +299,9 @@ listed under "Still open".
   R1 (#575): the Sharpe per year of the position a gate's statistic implies, pooled over its
   markets, simulated on the gate's own design, judged against the larger of the design's own
   null critical value and a synthetic floor, on the lower of two readings. On that scale the 73
-  kept gate rows that can be put on it (out: held and refused rows, W59 by the lead's custody
-  call, and seven gates without a period calendar) had a **median power of 2.0% to detect a true
+  kept gate rows that can be put on it (out: held and refused rows, W59, whose design the code
+  refuses since p8-gap-3 and which the lead keeps out, and seven gates without a period
+  calendar) had a **median power of 2.0% to detect a true
   pooled IR of 0.30** (the size published papers report in sample) and **0.6% at 0.15** (a
   realistic live size); **no row reaches 50%**. If every one of the 73 had carried a true IR of
   0.30, about **4.2** would have been expected to clear that line (0.7 at 0.15). The best rows
