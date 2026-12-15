@@ -202,7 +202,7 @@ def full_row(gid: str) -> str:  # pragma: no cover - needs the cache
     keep0 = keeps[0]
     out: dict[str, Any] = {"draws": DRAWS, "shifts": len(shifts), "calendar_modelled": cal,
                            "surr": cond["surr"], "joint": cond["joint"],
-                           "placebos": pls, "acf1": None}  # fmt: skip
+                           "placebos": pls}  # fmt: skip
     t_start = time.time()
     for ci, cell in enumerate(gsp.CELLS):
         rng = np.random.default_rng([pc.SEED, 3, dd, len(p.markets), ci])
@@ -286,7 +286,7 @@ def collect() -> dict[str, Any]:  # pragma: no cover - needs the cache
             if "not_run" in d:
                 r["status"] = "not run (" + d["not_run"] + ")"
             else:
-                r.update(d)
+                r.update({k: v for k, v in d.items() if k != "acf1"})
                 r["status"] = "run"
                 r["flag"] = flag_of({c: d[c]["full"] for c in CELL_NAMES})
         rows[gid] = r
