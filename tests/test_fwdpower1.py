@@ -66,6 +66,9 @@ def test_record_helpers_take_last_snapshot_per_day() -> None:
     r = fp.daily_returns(eq["a"])
     assert r["2026-11-12"] == pytest.approx(0.02)
     assert r["2026-11-13"] == pytest.approx(-0.02)
-    flat = {"x": {"d1": 0.0, "d2": 0.0, "d3": 0.0, "d4": 0.0}, "y": {"d1": 0.1, "d2": -0.1, "d3": 0.2, "d4": 0.0}}
+    flat = {
+        "x": {"d1": 0.0, "d2": 0.0, "d3": 0.0, "d4": 0.0},
+        "y": {"d1": 0.1, "d2": -0.1, "d3": 0.2, "d4": 0.0},
+    }
     c, dropped = fp.corr_of(flat, ["x", "y"])
     assert dropped == ["x"] and c.shape == (1, 1)

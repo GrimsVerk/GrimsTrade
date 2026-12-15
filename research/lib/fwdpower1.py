@@ -139,7 +139,9 @@ def null_cell(args: tuple[str, int, float, str, float, int]) -> dict[str, Any]:
             "c_5%": float(np.quantile(t, 0.95)), "c_bar": float(np.quantile(t, 1 - ALPHA_BAR))}  # fmt: skip
 
 
-def run_crit(workers: int = WORKERS, draws: int = NULL_DRAWS) -> list[dict[str, Any]]:  # pragma: no cover - minutes of CPU
+def run_crit(
+    workers: int = WORKERS, draws: int = NULL_DRAWS
+) -> list[dict[str, Any]]:  # pragma: no cover - minutes of CPU
     from multiprocessing import get_context
 
     jobs = [(nm, ppy, y, inv, rho, draws) for nm, (ppy, ys) in SAMPLINGS.items() for y in ys
@@ -171,6 +173,7 @@ def years_needed(
     ir: float, target: float, ppy: int, c: Callable[[float], float], step: float = 0.01
 ) -> float:
     """Smallest Y (in steps of `step` years, at least one period) with Phi(IR sqrt(Y) - c(ppy Y)) >= target."""
+
     def short(y: float) -> bool:
         return ND.cdf(ir * math.sqrt(y) - c(ppy * y)) < target
 
@@ -192,7 +195,9 @@ def power_check(ppy: int, years: float, ir: float, innov: str, rho: float, c: fl
                 draws: int = POWER_DRAWS) -> float:  # fmt: skip
     """Simulated power of the NW t at critical value c with the IR planted (direct check)."""
     n = int(round(ppy * years))
-    rng = np.random.default_rng([SEED + 1, ppy, n, int(ir * 100), INNOVS.index(innov), int(round(rho * 100))])
+    rng = np.random.default_rng(
+        [SEED + 1, ppy, n, int(ir * 100), INNOVS.index(innov), int(round(rho * 100))]
+    )
     hits = 0
     for start in range(0, draws, CHUNK):
         s = min(CHUNK, draws - start)
@@ -228,7 +233,9 @@ def mean_offdiag(corr: np.ndarray) -> float:
 
 
 def _git(*args: str) -> str:  # pragma: no cover - reads the repo
-    return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True).stdout
+    return subprocess.run(
+        ["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True
+    ).stdout
 
 
 def equity_by_day(snaps: Sequence[Mapping[str, Mapping[str, Any]]]) -> dict[str, dict[str, float]]:
@@ -247,7 +254,9 @@ def daily_returns(eq: Mapping[str, float]) -> dict[str, float]:
     return {d1: eq[d1] / eq[d0] - 1.0 for d0, d1 in zip(days, days[1:], strict=False)}
 
 
-def corr_of(rets: Mapping[str, Mapping[str, float]], names: Sequence[str]) -> tuple[np.ndarray, list[str]]:
+def corr_of(
+    rets: Mapping[str, Mapping[str, float]], names: Sequence[str]
+) -> tuple[np.ndarray, list[str]]:
     """Pairwise correlation over common days; books with zero variance are dropped (returned)."""
     keep = [b for b in names if len(rets[b]) > 2 and float(np.std(list(rets[b].values()))) > 1e-12]
     dropped = [b for b in names if b not in keep]
@@ -264,7 +273,9 @@ def corr_of(rets: Mapping[str, Mapping[str, float]], names: Sequence[str]) -> tu
 
 
 def run_record() -> dict[str, Any]:  # pragma: no cover - reads the public paper-trail branch
-    shas = _git("log", "--reverse", "--format=%H", "origin/paper-trail", "--", "state/portfolio.json").split()
+    shas = _git(
+        "log", "--reverse", "--format=%H", "origin/paper-trail", "--", "state/portfolio.json"
+    ).split()
     snaps = [json.loads(_git("show", f"{s}:state/portfolio.json")) for s in shas]
     eq = equity_by_day(snaps)
     last = max(max(v) for v in eq.values())
@@ -279,7 +290,9 @@ def run_record() -> dict[str, Any]:  # pragma: no cover - reads the public paper
         books[b] = {"first_published": first, "scoreboard_since": since.get(b) or since.get(f"{b} (fixed 70%)"),
                     "years_so_far": (date.fromisoformat(last) - date.fromisoformat(first)).days / 365.25,
                     "days_published": len(eq[b])}  # fmt: skip
-    books["own_vol_70"]["own_vol_record_years"] = 0.0  # not started (scoreboard; DECISIONS 2026-12-07)
+    books["own_vol_70"]["own_vol_record_years"] = (
+        0.0  # not started (scoreboard; DECISIONS 2026-12-07)
+    )
     rets = {b: daily_returns(eq[b]) for b in BOOKS}
     act = {}
     for b, y in BOOKS.items():
@@ -300,12 +313,16 @@ def run_record() -> dict[str, Any]:  # pragma: no cover - reads the public paper
 # ------------------------------------------------------------------ assemble
 
 
-def table(crit: Sequence[Mapping[str, Any]], checks: bool = True) -> list[dict[str, Any]]:  # pragma: no cover - simulation
+def table(
+    crit: Sequence[Mapping[str, Any]], checks: bool = True
+) -> list[dict[str, Any]]:  # pragma: no cover - simulation
     rows = []
     for nm, (ppy, _) in SAMPLINGS.items():
         for inv in INNOVS:
             for rho in RHOS:
-                cells = [c for c in crit if c["sampling"] == nm and c["innov"] == inv and c["rho"] == rho]
+                cells = [
+                    c for c in crit if c["sampling"] == nm and c["innov"] == inv and c["rho"] == rho
+                ]
                 nmax = max(c["n"] for c in cells)
                 for lev, z in (("5%", Z_05), ("bar", Z_BAR)):
                     cf = crit_fn(cells, lev, z)
@@ -326,7 +343,11 @@ def f1(v: float) -> str:
 
 def report_md(res: Mapping[str, Any]) -> str:
     crit, rows, rec = res["crit"], res["years"], res["record"]
-    base = [r for r in rows if r["sampling"] == "daily365" and r["innov"] == "normal" and r["rho"] == 0.0]
+    base = [
+        r
+        for r in rows
+        if r["sampling"] == "daily365" and r["innov"] == "normal" and r["rho"] == 0.0
+    ]
     out = ["# forward-record-power-1: years of forward record needed for power, per live book",
            "", "Generated by `research/lib/fwdpower1.py report` from `results/forward-record-power-1.json`. Card",
            "`research/cards/forward-record-power-1.md`. Synthetic series for power; the public paper-trail record",
@@ -334,9 +355,19 @@ def report_md(res: Mapping[str, Any]) -> str:
            "## 1. Years needed (pooled per-year IR; daily sampling, normal, no autocorrelation)", "",
            "| IR | 50% at 5% | 80% at 5% | 50% at bar 3.209 | 80% at bar 3.209 |", "|---:|---:|---:|---:|---:|"]  # fmt: skip
     for ir in IRS:
+
         def g(lev: str, tg: float, ir: float = ir) -> str:
-            return f1(next(r["years"] for r in base if r["level"] == lev and r["target"] == tg and r["ir"] == ir))
-        out.append(f"| {ir:.2f} | {g('5%', 0.5)} | {g('5%', 0.8)} | {g('bar', 0.5)} | {g('bar', 0.8)} |")
+            return f1(
+                next(
+                    r["years"]
+                    for r in base
+                    if r["level"] == lev and r["target"] == tg and r["ir"] == ir
+                )
+            )
+
+        out.append(
+            f"| {ir:.2f} | {g('5%', 0.5)} | {g('5%', 0.8)} | {g('bar', 0.5)} | {g('bar', 0.8)} |"
+        )
     out += ["", f"Pick bar z {Z_PICK} (analytic): " + "; ".join(
         f"IR {ir:.2f}: {f1(analytic_years(ir, 0.5, Z_PICK))} / {f1(analytic_years(ir, 0.8, Z_PICK))}" for ir in IRS) + " years (50% / 80%).", "",
         "## 2. Every cell (years needed; analytic ((z + z_power) / IR)^2 beside; direct check = simulated power at that Y)", "",
@@ -348,17 +379,23 @@ def report_md(res: Mapping[str, Any]) -> str:
     out += ["", f"## 3. Simulated null critical values of the NW t ({NULL_DRAWS:,} draws per cell)", "",
             "| sampling | years | n | lags | innov | rho | c at 5% | c at bar |", "|---|---:|---:|---:|---|---:|---:|---:|"]  # fmt: skip
     for c in sorted(crit, key=lambda c: (c["sampling"], c["innov"], c["rho"], c["n"])):
-        out.append(f"| {c['sampling']} | {c['years']:g} | {c['n']} | {c['lags']} | {c['innov']} | {c['rho']:.2f} | {c['c_5%']:.3f} | {c['c_bar']:.3f} |")
+        out.append(
+            f"| {c['sampling']} | {c['years']:g} | {c['n']} | {c['lags']} | {c['innov']} | {c['rho']:.2f} | {c['c_5%']:.3f} | {c['c_bar']:.3f} |"
+        )
     out += ["", "## 4. Whole-percent monthly rounding (years multiplier)", "",
             "| annual SD or tracking error | (a) one side rounded | (b) both sides rounded |", "|---:|---:|---:|"]  # fmt: skip
     for sd in (2, 5, 10, 20, 60):
-        out.append(f"| {sd}% | {rounding_multiplier(sd, 1):.3f} | {rounding_multiplier(sd, 2):.3f} |")
+        out.append(
+            f"| {sd}% | {rounding_multiplier(sd, 1):.3f} | {rounding_multiplier(sd, 2):.3f} |"
+        )
     out += ["", "## 5. Public record", "", f"Last published run marked {rec['last_marked_on']}; {rec['commits']} daily-run commits.", "",
             "| book | yardstick (b) | first published | scoreboard since | years so far |", "|---|---|---|---|---:|"]  # fmt: skip
     for b, y in BOOKS.items():
         bk = rec["books"][b]
         ys = f"{bk['years_so_far']:.3f}" + (" (own-vol record 0)" if b == "own_vol_70" else "")
-        out.append(f"| {b} | {y or '-'} | {bk['first_published']} | {bk['scoreboard_since']} | {ys} |")
+        out.append(
+            f"| {b} | {y or '-'} | {bk['first_published']} | {bk['scoreboard_since']} | {ys} |"
+        )
     for side in ("a", "b"):
         s = rec[side]
         out += ["", f"Combined ({side}): {len(s['books'])} books used, dropped {s['dropped'] or 'none'}; mean pairwise correlation "
