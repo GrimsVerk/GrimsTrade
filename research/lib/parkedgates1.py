@@ -31,7 +31,7 @@ import parkedgates1_events as ev  # noqa: E402
 import wide11_events as e11  # noqa: E402
 import wide13_events as e13  # noqa: E402
 import wide17_events as e17  # noqa: E402
-from snaps import p8_guard, p8_id, p8path  # noqa: E402
+from snaps import p8_guard, p8_id, p8_key, p8path  # noqa: E402
 
 from grimstrade import cache  # noqa: E402
 
@@ -90,7 +90,9 @@ def _read(rel: str) -> str:
     H.15 and BLS CPI for R32) come from their publishers since p8-resource-1, cut at the old
     copy's last observation (`p8sub.COPY_LAST`; equal on every date; see
     research/p8-resource-1.md)."""
-    sid = rel.removeprefix(p8path(f"<P8>/{SNAP}/")).removesuffix(".csv")
+    # p8path names the file by the copy's own id (labels-3); COPY_LAST is keyed by public key, so
+    # map back (p8-gap-3: without it the re-sourced copies fell through to the P8 guard)
+    sid = p8_key(rel.removeprefix(p8path(f"<P8>/{SNAP}/")).removesuffix(".csv"))
     if rel.startswith(p8path("<P8>/")) and sid in p8sub.COPY_LAST["parked-gates-1"]:
         return p8sub.copy_text("parked-gates-1", sid, dw.cache_root())
     p8_guard(
