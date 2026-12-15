@@ -721,7 +721,7 @@ guard met. W32's rainfall idea, re-tested on about 195 years of UK data nobody h
 with a design that had an 80% chance of showing an edge of paper size, failed: W32 stays dead. That
 argues against an edge of that size in that design; it does not rule out a smaller one. A methods
 lane checked whether the gates' own test raised false alarms too often in a deliberately harsh
-noise case: it often does there, but no recorded pass rests on it, and the three kill-only passes
+noise case: it often does there, but no recorded pass is flagged, and the three kill-only passes
 most exposed were already dead; five pass rows of other kinds were not checked. Lead 4's
 hand-over wrote its rulings into `docs/DECISIONS.md`.
 
