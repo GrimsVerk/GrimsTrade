@@ -3650,7 +3650,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Lead 4 2026-12-15
 
-- IN PROGRESS 2026-12-15 held-rows-rebuild-3: rebuild the held rows W96, W97, W102 (and W48 with a fixed splice rule) from the cached BEA tables and check whether the recorded numbers reproduce; branch held-rows-rebuild-3
+- DONE 2026-12-15 held-rows-rebuild-3 (PR #589; record `research/held-rows-rebuild-3.md`; card first): cure check of the held BEA rows on BEA's own tables. **W96 cured** (same 577 rows, t equal, gap 0.0; its power row re-drawn on the open copy equals the recorded one); `wide58` reads BEA NIPA 2.6; W96 is back in the gate-power aggregates (gate-power-2 66 rows, median at r 1% 46.3%; all kept rows 85, 42.2%). **W97, W102 not cured** (t gaps 4.3e-4 and 0.013; the P8 copies carried other numbers than BEA's table of the same vintage). **W48 not cured** under the fixed 1e-10 bar: the 1997-01 ratio-link gives the same rows and t gap 1.28e-10 (dose differs by at most 8.6e-10, the P8 copy's rounding). Mechanisms, gates and bar unchanged.
+  - LEAD: rule whether a rounding-level miss (W48: dose within 1e-9, t gap 1.3e-10) counts as a reproduction; if yes, W48's cure steps (switch `wide31`'s loader, capture, draws, aggregates) are a short follow-up.
+  - Summary lanes: gate-power aggregates with W96 back in (record, section 3).
+  - WIDER (optional): rebuilt rows W97-rb, W102-rb on BEA's tables, outside every aggregate.
 
 ## Lane queue (each from `main`)
 
