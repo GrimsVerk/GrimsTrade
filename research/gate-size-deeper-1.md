@@ -1,0 +1,122 @@
+# gate-size-deeper-1 (methods; no count change): with every condition the gates had, the kill-only rule's size stays under 2 x nominal in every non-stress cell in 45 of 46 rows run; the one flag (W84, stale 5.23%) is a failed gate. In slow20 (stress) the full rule is above 2 x nominal in 10 of 46, among them the kill-only passes W32 (5.44%) and W111 (5.94%), and just over it for W114 and W117; the dose surrogates and the #284 joint null cut slow20's median size from 9.6% (t alone) to 3.4%. Nothing standing rests on any of these rows
+
+**Card rule (from `research/cards/gate-size-deeper-1.md`, pushed c88098f4 before any number).**
+Size of the FULL kill-only rule (t >= 2 on the predicted side AND the calendar rank AND the
+dose-surrogate rank AND, where the gate had it, the #284 joint null) under #618's four noise
+cells (Gaussian, t(4), slow20 stress, stale) on the gates' own captured designs; 10,000 null
+draws per row and cell. Nominal 2.275% (the t condition's level). **Flagged**: the full rule's
+size above 2 x nominal (4.55%) in a non-stress cell (Gaussian, t(4) or stale). **Stress note**
+(not a flag): slow20 above 2 x nominal, or above 2 x the row's own Gaussian size, with the
+non-stress cells under 2 x nominal. Methods only (CoS ruling 2026-12-15): a flag changes no
+verdict; a flagged PASS would need a replication before anyone leans on it.
+
+Methods lane `gate-size-deeper-1`, 2026-12-15 (UTC), lead 4 (DEEPER follow-up of #618), PR #628.
+Simulation only; synthetic outcome noise on each design's own dose grid, calendars, DK lags and
+effects; outcome and controls replaced by zeros before any use; no outcome read, no gate, no
+verdict, nothing re-scored, **no count change, no SUMMARY figure changed**, no download. Code
+`research/lib/gatesizedeeper1.py` (offline tests `tests/test_gatesizedeeper1.py`); every table in
+`research/results/gate-size-deeper-1.md` and the JSON beside it.
+
+## In short
+
+- **Rows: 50** (#618's 47 with a surrogate, #284 or permutation condition, plus W32, W36 and
+  W111, whose full rule is t >= 2 and the calendar rank). **Run: 46.** Not run: W64 and R64
+  (rule not modelled: calendar-year permutations plus a tercile book with a block bootstrap),
+  W121 and W126 (two-way #284 panels of 9,225 and 17,445 rows: not run (time), unless the
+  results file shows them). Every design loaded under the P8 open-audit hook, flag unset, no
+  refusal.
+- **Check against #618.** The t condition alone on this lane's draws matches #618's 100,000-draw
+  figures within Monte Carlo error in every row (e.g. W87 slow20 29.07% vs 29.26%; W32 8.80% vs
+  8.77%), and rule (b) (t plus calendar rank) matches #618's rule (b) (W32 slow20 5.44% vs 5.54%;
+  W111 5.94% vs 6.17%).
+- **Full rule, median over 46 rows (max):** Gaussian **2.21%** (3.80%, W117), t(4) **2.23%**
+  (3.81%), slow20 **3.48%** (5.94%, W111), stale **2.99%** (5.23%, W84). Above 2 x nominal:
+  Gaussian 0, t(4) 0, stale 1, slow20 10.
+- **Flagged: one row, W84** (stale 5.23%, MC SE about 0.22 points, so about 3 SE over the 4.55%
+  line; its own Gaussian full-rule size is 3.03%, stale 1.7 x that). W84 is a **failed** gate
+  (shifted rank 4 of 41): an oversized test that failed changes nothing. Its t condition alone
+  is already 5.2% under Gaussian noise (249 weekly rows, a short sample).
+- **Stress notes (slow20 only): 18 rows**: W32, W111, W114, W117 (kill-only passes), W102, W97,
+  W87, W122, W88, W93, W106, W44, W72, W85, W96, W118, W113, W103. Ten of them are above 4.55%
+  in slow20 (W32, W111, W114, W117, W122, W106, W44, W72, W85; W84 is flagged on stale); the
+  rest are above 2 x their own Gaussian size but under 4.55% (several have a Gaussian size near
+  0.8-1.5%, where the surrogate and calendar ranks are conservative).
+- **What the surrogate conditions do.** In the 35 rows with 40 dose surrogates, slow20's median
+  size goes from **9.6%** (t alone) to **5.8%** (plus the calendar rank) to **3.4%** (plus the
+  surrogate rank); their Gaussian median is 2.1%. In the 8 rows with the #284 joint null, slow20
+  goes from 7.0% to **4.3%** (calendar not modelled in five of them: see below). In the three
+  calendar-only kill-only passes the full rule is rule (b): slow20 median 5.4%. So #618's open
+  question has an answer on these synthetic worlds: the surrogate and #284 conditions hold most
+  of the slow20 excess, the calendar rank alone does not.
+- **Kill-only passes** (all already killed by their replications R32, R36, R45, R111, R114,
+  R117; nothing standing rests on them), full rule Gaussian / t(4) / slow20 / stale, %:
+  - **W32** 2.45 / 2.40 / 5.44 / 3.81 (slow20 2.2 x own Gaussian): stress note.
+  - **W36** 2.41 / 2.42 / 4.29 / 3.72: no flag, no note.
+  - **W45** 1.87 / 1.93 / 2.38 / 2.48: no flag, no note (its IAAFT rank holds slow20).
+  - **W111** 2.16 / 1.94 / 5.94 / 3.55 (slow20 2.8 x own Gaussian): stress note.
+  - **W114** 3.37 / 3.18 / 4.59 / 3.88: stress note (slow20 just over 4.55%); an **upper bound**,
+    its calendar rank (on cross-country means) is not modelled.
+  - **W117** 3.80 / 3.81 / 4.74 / 4.48: stress note (slow20 just over); an **upper bound** as
+    W114; its stale cell 4.48% sits 0.07 points under the flag line (MC SE about 0.21), and its
+    Gaussian size is the largest of the 46 (t alone 4.90% under Gaussian noise).
+  - No kill-only pass is flagged in a non-stress cell.
+- **No verdict, count or SUMMARY figure changes.**
+
+## 1. Method (as carded)
+
+- **Designs**: `gatesizepersist1.setup` (power-floor-1's `load_built`, W96's open copy, W97 /
+  W102 held-rows-cure-4 open-copy pickles), the outcome and controls set to zeros.
+- **Noise**: `powercalib1.synth_noise` per DK period and market, #618's four cells (common share
+  0.40): Gaussian, t(4), slow20 (a fifth of the variance in an AR(1) with annual autocorrelation
+  0.5; stress), stale (60% in an AR(1) with monthly autocorrelation 0.5). Seed [4242, 3, D, M,
+  cell]; 10,000 draws per row and cell, in batches of 200.
+- **Conditions** on each draw: (1) DK t of the k = 0 dose <= -2 (predicted side, #618's
+  convention); (2) calendar rank among the recovered shifts <= need of 1 + K (rows with >= 20
+  recovered shifts, as #618); (3) dose-surrogate rank <= 2 of 41 among 40 surrogates of the
+  design's own dose grid in the gate's gating family (IAAFT 50 rounds, phase, or shared-phase for
+  W118); (4) the #284 joint null (shared-phase, not re-demeaned) or W122's 1,000-phase condition,
+  **with 200 surrogates and rank <= 10 of 201** (card departure for time, fixed before any
+  number). Surrogate sets are drawn afresh for each batch of 200 draws, so each figure averages
+  over sets where the gate drew one set once.
+- The gating family was read from each gate's placebo cell in `gate-null.md` (tested parser;
+  list in the results table's "conditions" column).
+
+## 2. Rows whose figure is an upper bound
+
+Fewer than 20 recovered shifts, so the calendar rank is **not modelled** (it can only remove
+passes): W114, W117, R114, R117 (calendars on cross-country means), W122, W69, R53, R45, W57,
+R106b. For W114 and W117 the slow20 stress note may vanish with the calendar in; not tested here.
+
+## 3. Reading
+
+- On these synthetic worlds the kill-only rule as the gates ran it is close to its nominal level
+  under Gaussian, heavy-tailed and stale noise (medians 2.2%, 2.2%, 3.0% against 2.275%), and
+  the dose-surrogate and #284 ranks carry most of that: they draw doses with the real dose's
+  spectrum, so a slow part in the noise inflates the surrogates' t's as much as the true dose's.
+- Under the slow20 stress cell the full rule is still 2.0-2.6 times nominal in 10 rows. The
+  calendar-only rules (W32 5.44%, W111 5.94%) and rows whose calendar is not modelled (W114,
+  W117, W122) are among them; the five over the line with both a calendar and a surrogate rank
+  sit at 4.6-4.9% (W106, W44, W84, W72, W85).
+- slow20 is a stress cell, not a measurement (#618 section 4; a one-year variance ratio about
+  2.7 monthly and 9 weekly for a return outcome, real returns near 1). Whether the gates' real
+  outcomes carry a slow part is the other open follow-up of #618 (needs a card).
+- None of this touches a standing verdict: the stress-noted kill-only passes were already killed
+  by replication, and the flagged row is a failed gate.
+
+## 4. Housekeeping
+
+- Runs: `gatesizedeeper1.py run` then `report`, under `research/lib/p8audit.py`, flag unset,
+  3 worker processes, one BLAS thread each, no GPU; per-row outputs in
+  `<cache>/gate-size-deeper-1/full/` (not committed). The 46 rows took about 15 minutes; the
+  #284 rows 100-200 s each.
+- Departures: #284 / 1,000-surrogate conditions at 200 surrogates and rank <= 10 of 201 (card);
+  W64 and R64 not modelled (card); W121, W126 last by card order.
+- tries.md: one methods-note row (precedent #591, #614, #618).
+
+## Follow-ups
+
+- DEEPER: W121 and W126 if not in the results file (two-way #284 panels; about 30-60 minutes
+  of CPU); W114 / W117 / R114 / R117 with the calendar rank on cross-country means modelled;
+  W64 / R64's permutation-plus-book rule.
+- Still open from #618: whether real outcomes carry a slow part (spectrum check of the outcomes
+  the gates used, outcome statistics only, needs a card).
