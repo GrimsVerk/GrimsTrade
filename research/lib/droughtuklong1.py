@@ -227,7 +227,7 @@ def report_md(o: Mapping[str, Any]) -> str:
     L += ["", "## Power at a pooled (per-year) IR, against each design's own null critical value", "",
           "Reading (i): mean t / sqrt(years); reading (ii): direct annualised Sharpe of the implied position. "
           "Power in %: at z / at the own critical value.", "",
-          "| Design | Cell | Years | Rows | Own crit (null draws) | per-market / pooled (i) | (ii) | IR 0.15 (i) | (ii) | **IR 0.30 (i)** | **(ii)** | IR 0.50 (i) | (ii) | analytic IR 0.30 at crit |",
+          "| Design | Cell | Years | Rows | Own crit (null draws) | pooled / per-market (i) | (ii) | IR 0.15 (i) | (ii) | **IR 0.30 (i)** | **(ii)** | IR 0.50 (i) | (ii) | analytic IR 0.30 at crit |",
           "|---|---|---:|---:|---|---:|---:|---|---|---|---|---|---|---:|"]  # fmt: skip
     for name, res in o["power"].items():
         nd = NULL_GUARD if "guard" in name else NULL_SHOWN

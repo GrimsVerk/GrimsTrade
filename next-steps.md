@@ -3726,6 +3726,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CoS browser items (3): Allen-Unger commodity prices (open licence by catalogue records, Tier 2 hosts: terms tab and readme only); the trend book's pre-1800 coverage (text, a login or preview page); the UK government bond panel 1694-2017 (Tier 1 repository, owner by hand only).
   - WIDER: if wanted, a step-1 card for rank 1 `drought-inflation` (fix W32's dose and sign; simulate R1's lower reading on the dose before any outcome).
 - IN PROGRESS 2026-12-15 drought-uk-long-1: step 1 only of a `drought-inflation` (W32) re-test on England-Wales monthly rainfall and UK consol excess returns 1767-1961 (card, dose-only power, R1 lower reading on the untouched leg; no outcome); branch drought-uk-long-1
+- DONE 2026-12-15 drought-uk-long-1 (PR #604; card `research/cards/drought-uk-long-1.md` pushed before any number, record `research/drought-uk-long-1.md`; step 1 only: no outcome read, no gate, no gate id, counts unchanged): re-test of `drought-inflation` (W32) on England-Wales monthly rainfall (Met Office HadUKP, OGL, one named file, robots and terms re-read) and UK consol excess returns, untouched leg 1767-1961. Sign fixed WET (English agrarian history: excess summer rain, not drought, hurt the wheat harvest). R1 lower reading at pooled IR 0.30 on the untouched leg (194.7 years, 2,336 rows): 80% on independent noise, **38.5%** in the slow20 cell (direct-Sharpe reading): **STOP** (needs 70%).
+  - LEAD: counting call if ever re-opened (wet sign = W32's channel or a new claim); the slow-cell annualisation question shared with #586 decides whether any long monthly design with a persistent dose can pass.
 
 ## Lane queue (each from `main`)
 
