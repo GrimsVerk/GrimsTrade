@@ -18,7 +18,7 @@ Ireland's share go when the ratio's denominator has no jump?
 
 ## The outside fact, from data
 
-Ireland's nominal GDP (Eurostat namq_10_gdp Q.CP_MEUR.NSA.B1GQ.IE, P8 copy) grows +35.7% in 2015 (Q4
+Ireland's nominal GDP (Eurostat namq_10_gdp Q.CP_MNAC.NSA.B1GQ.IE, P8 copy) grows +35.7% in 2015 (Q4
 four-quarter sums, latest vintage; +9.7% in 2014, +1.3% in 2016); modified GNI (GNI*, CSO
 PxStat NA001) grows +11.5%. (The card's +35.8% is the calendar-year sum of the latest P8 CSV
 fetched on 2026-12-02; +35.7% is the Q4 four-quarter sum in the 2025-11-30 P8 vintage the

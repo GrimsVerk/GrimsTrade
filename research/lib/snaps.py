@@ -69,7 +69,7 @@ BIS_CORP_CREDIT = "BIS Q.<cc>.N.A.M.770.A non-financial corporate credit to GDP 
 BIS_REAL_PROPERTY = "BIS Q.<cc>.R.628 real residential property prices (P8 copy)"
 UNEMP_HARMONISED = "publisher A MEI LRHUTTTT harmonised unemployment rate, monthly (P8 copy)"
 UNEMP_REGISTERED = "publisher A MEI LMUNRRTT registered unemployment rate, monthly (P8 copy)"
-IE_GDP = "Eurostat namq_10_gdp Q.CP_MEUR.NSA.B1GQ.IE Ireland GDP (P8 copy)"
+IE_GDP = "Eurostat namq_10_gdp Q.CP_MNAC.NSA.B1GQ.IE Ireland GDP (P8 copy)"
 
 
 def p8_series(key: str, c: str = "") -> str:
@@ -78,17 +78,25 @@ def p8_series(key: str, c: str = "") -> str:
     two-letter country code `c`, from the private registry (`[P8.series]`, a template with a
     `{c}` field): the file names and column headers of the retired P8 copies
     (names-pass-p8codes-1; P8's own series codes count as names, so public text and code use
-    the key). Without a private registry (CI, another machine) the key
-    and country come back as `'<key> <c>'`, so code that never touches the cache still runs; a
-    registry without the key raises, so a reproduction never reads the wrong files."""
-    try:
-        table = privdata.section("P8")
-    except privdata.PrivateDataError:
-        return f"{key} {c}".strip()
-    series = table.get("series", {})
+    the key). Only readers of the P8 copies call it (a reproduction needs the registry), so a
+    missing registry or key raises `PrivateDataError` naming what is missing: a reproduction
+    never globs the wrong files."""
+    series = _p8_series()
     if key not in series:
         raise privdata.PrivateDataError(f"{privdata.REGISTRY} [P8.series] has no key {key!r}")
-    return str(series[key]).format(c=c)
+    return series[key].format(c=c)
+
+
+@functools.cache
+def _p8_series() -> dict[str, str]:
+    try:
+        table = privdata.section("P8")
+    except privdata.PrivateDataError as e:
+        raise privdata.PrivateDataError(
+            f"P8 series ids need the private registry ({e}); a re-run of a P8-origin gate is a "
+            "reproduction on the machine that holds the registry"
+        ) from e
+    return {str(k): str(v) for k, v in table.get("series", {}).items()}
 
 
 # ---------------------------------------------------------------- P8 read gate (p8-slip-2)

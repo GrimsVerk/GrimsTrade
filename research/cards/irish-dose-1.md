@@ -17,7 +17,7 @@ itself. **Does Ireland's band share go when the ratio's denominator has no jump?
 
 ## Outside fact, checked from data (not assumed)
 
-Data read before this card (no fit, no outcome): P8 Eurostat Ireland quarterly nominal GDP, namq_10_gdp Q.CP_MEUR.NSA.B1GQ.IE (Ireland's GDP at
+Data read before this card (no fit, no outcome): P8 Eurostat Ireland quarterly nominal GDP, namq_10_gdp Q.CP_MNAC.NSA.B1GQ.IE (Ireland's GDP at
 current prices, not seasonally adjusted, EUR million, Eurostat) and CSO PxStat table NA001
 (modified GNI, GNI*), both keyless (robots.txt read: <P8V>/<P8> allow with crawl delay 2 s /
 1 s; data.cso.ie allows all; ws.cso.ie has no robots.txt). In the latest vintage, GDP grows

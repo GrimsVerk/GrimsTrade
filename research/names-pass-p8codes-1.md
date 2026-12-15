@@ -25,9 +25,9 @@ register, paper-trail) not edited; no number changed, no try, no gate. **Counts 
 - **Code** (30 occurrences in 9 modules and 3 tests): the per-country P8 copies of W53, W54, W55 and W73 and irish-dose-1's GDP are keyed
   by public labels (`snaps.BIS_HH_CREDIT`, `BIS_CORP_CREDIT`, `BIS_REAL_PROPERTY`,
   `UNEMP_HARMONISED`, `UNEMP_REGISTERED`, `IE_GDP`); the new `snaps.p8_series(key, c)` returns
-  P8's own id from the private registry's `[P8.series]` templates (no registry: the key and
-  country; registry without the key: a clear error, so a reproduction never globs the wrong
-  files). Readers: `hhcredit1`, `corpcredit1`, `houseprice1`, `wide45`, `irishdose1`,
+  P8's own id from the private registry's `[P8.series]` templates, cached (no registry, or a registry
+  without the key: a clear error naming what is missing, so a reproduction never globs the
+  wrong files). Readers: `hhcredit1`, `corpcredit1`, `houseprice1`, `wide45`, `irishdose1`,
   `gatenull5`, `w54lomo1`, `panelepisodes1`, `jstcreditsmooth1`. Tests no longer spell P8's ids
   (`test_hhcredit1` fixture headers neutral; the id tests check which key `sid` asks for;
   `test_snaps` covers `p8_series`). `results/irish-dose-1.md`'s two section headings now name
