@@ -352,9 +352,9 @@ listed under "Still open".
   a 50,000-draw probe leaves all three stopped guards under 70%; no reading is recommended.
   **Short-hold doses** (a position held about a month) on the same untouched legs keep both
   readings above 70% at pooled IR 0.30 (dose-only power at step 1, no outcome read; longdata-shorthold-1,
-  #612): English rainfall, one month's total held one month (B1, `drought-inflation`), 80.7%;
+  #612): English rainfall, one month's total held one month (B1, `drought-inflation`), 80.7% (80.3-81.7% over three seeds);
   the June-August total held in October only (B2), 75.9%; a ministry-change month held one month
-  (A1, `cabinet-collapse`), 74.2%, a border case that clears only with the stale 1721-1825 share
+  (A1, `cabinet-collapse`), 74.2% on two seeds and 73.5% at the lowest of three, a border case that clears only with the stale 1721-1825 share
   index in (20.5% from 1825). Each is a new design, so a new card. The lead chose before any
   outcome: B1 for W32, A1 for W41 (A1 waits for a seed-stable probe); only one design per
   mechanism may go to step 2; a re-test that runs step 2 counts +1 gate in N whatever it finds, a
@@ -715,9 +715,9 @@ re-run by summary-36 on every remote branch: 6,014 distinct tries). No gate id w
 - **longdata-shorthold-1 (#612), planning on dose-only power:** on the same untouched legs, with
   the same engine and noise cells as #604 and #607, the lowest power at pooled IR 0.30 over four
   cells and both readings is B1 (`drought-inflation`, one month's standardised rainfall held one
-  month after a one-month skip, 1767-1961, dose acf1 0.05) **80.7%**, B2 (June-August rainfall
+  month after a one-month skip, 1767-1961, dose acf1 0.05) **80.7%** (80.3-81.7% over three seeds), B2 (June-August rainfall
   held in October only) **75.9%**, A1 (`cabinet-collapse`, #607's 42 event months held one month,
-  216 years) **74.2%** (73.5% over three seeds), but only with the stale 1721-1825 index in (from
+  216 years) **74.2%** on two seeds and **73.5%** at the lowest of three, but only with the stale 1721-1825 index in (from
   1825, 20.5%); C1 (`enso-commodity`, annual) 88.8-90.0% on a synthetic stand-in dose only (the
   real reconstruction is not on disk). Persistence map on the same legs: acf1 about 0.5 67-75%,
   0.66 71%, 0.83 47% (#607), 0.94 39% (#604). A clear is the power half only; whether an
