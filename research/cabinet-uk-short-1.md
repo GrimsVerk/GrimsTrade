@@ -1,0 +1,119 @@
+# cabinet-uk-short-1 (card and step 1; GO): design A1 for W41's re-test holds R1's power guard on the untouched leg 1721-1920 plus 1960-1975, lowest 73.5% at pooled IR 0.30 over four cells, both readings, four seeds and both probes (50,000-draw probe 73.7%); a narrow margin; no outcome read, step 2 not run
+
+Lane `cabinet-uk-short-1` (lead 4), 2026-12-15 (UTC). Branch `cabinet-uk-short-1` from `main`
+450535f3, PR #621. Card [`cards/cabinet-uk-short-1.md`](cards/cabinet-uk-short-1.md), pushed
+4c0d0579 (21:39 UTC) before any number; it closes the step-2 forks from the start, in the form of
+#616's card plus its amendment A. **Card and step 1 only: no share return, no short rate and no
+statistic involving the outcome was read or computed; the Bank of England workbook was not
+opened (its file bytes were hashed for the card, nothing parsed); no cached file was read by the
+step-1 code** (the dose is #607's transcribed event list in `cabinetuklong1`). No gate ran; no gate
+id was reserved. Counts unchanged (150 mechanisms, 30 tested, 132 gates, ten kill-only passes;
+bar 0.10 / 150 = 0.000667, z 3.209). Code `research/lib/cabinetukshort1.py` (run under
+`p8audit.py`, exit 0; reuses `longdatashorthold1`, `cabinetuklong1` and
+`shortrateuklong1.guard_power` unchanged); tests `tests/test_cabinetukshort1.py` (4, offline,
+synthetic); numbers [`results/cabinet-uk-short-1-step1.md`](results/cabinet-uk-short-1-step1.md) /
+`.json`. 3 worker processes, 21:40-21:47 UTC (about 7 minutes). No new host, no download.
+
+## In plain words
+
+- **What this is.** The lead chose, before any outcome, one design for W41's re-test
+  (`cabinet-collapse`, b > 0: higher UK share excess return after a change of Prime Minister
+  outside a general election): **A1**, #607's event month held one month (month m+2 only), on
+  #607's untouched years 1721-1920 and 1960-1975 (216.0 years, 2,592 months). The event rule, the
+  42 event months, the leg, the outcome and the controls are #607's, unchanged; **only the dose
+  changes** (one held month instead of six). A2 and A3 are never carded; only this design may go
+  to step 2.
+- **The card fixes everything step 2 needs**, every fork #616's review listed closed on the card
+  itself: the 1914 closure (months kept as the workbook gives them, dropped only where a needed
+  value is missing), the bootstrap helper, seeds and block, `dk_bt` with 12 lags on Frisch-Waugh
+  residuals, the files with sha256 and the pinned sheets and columns (M13 column 23; M9 columns
+  4-14), no CSV mirror, an abort under 2,556 kept rows, aborts book no gate, and the critical value
+  = the largest of z on the day, the own simulated value and the real-null bootstrap value.
+- **Step 1 passes, narrowly.** R1's guard: power at a pooled per-year IR of 0.30, on this design's
+  own dose, synthetic outcomes, four noise cells (Gaussian, t(4), slow20, stale), both readings
+  (mean t and the direct annualised Sharpe), four seeds, twice: with the engine's 500-draw ratio
+  probe and with #614's 50,000-draw seed-stable probe (binding). The lower of the two per seed:
+  **1313: 74.2%, 9071: 76.2%, 5557: 73.5%, 2468: 75.3%**. Every one of the eight figures is above
+  0.70, and far above twice the earlier best (W41 10.5%: 21.0%). **GO**: step 2 may run, after a
+  fresh review of the card, in a later lane with a gate id from the lead.
+- **The seed-stable probe did not move A1 down.** The 50,000-draw probe gives 75.5 / 76.8 / 73.7 /
+  75.3% (lowest 73.7%, seed 5557, slow20, mean-t); the 500-draw run reproduces #612's figures
+  exactly on its three seeds (74.2 / 76.2 / 73.5%). The binding cell is the mean-t reading in
+  slow20 (in t(4) for 9071; stale in the probe run for 2468). The direct-Sharpe reading is far
+  higher (93-97%): for this sparse dose it is not the binding one.
+- **The margin is 3.5 points.** It holds on every seed and both probes, but it rests on the stale
+  1721-1825 index (#612: 20.5% from 1825-04 alone), on 42 held months, and on controls (c1, c12)
+  that step 1 does not model. The own simulated null critical value is **3.608** (the largest over
+  16 cells and seeds; the probe does not move it), well above z 3.209: the sparse binary dose has a
+  fat-tailed null. A wider real null at step 2 can only lower power.
+- **A GO is a power reading, not a prediction.** The card's prior for an effect this size is
+  under 5%: a pooled IR of 0.30 from 42 held months means a very large return in those months,
+  and W41 failed with the wrong sign on 18 markets 1976-2022. Step 2, if it runs, most likely
+  fails.
+
+## Step 1 (dose-only power; synthetic outcomes)
+
+Position P(t) = D(t-2) on outcome months 1721-01 .. 1920-12 and 1960-01 .. 1975-12: 2,592 rows,
+216.0 years; non-zero in 42 rows (1.62%); acf1 0.008, acf2 -0.016, acf3 -0.016, acf12 0.008.
+100,000 null draws and 2,000 power draws per cell and seed. Power in %.
+
+| Seed | Run (A) 500-draw probe: lowest (cell, reading) | Run (B) 50,000-draw probe: lowest (cell, reading) | Lower | Range over the 8 readings at IR 0.30, (A) / (B) | Own null crit range | At least 0.70 |
+|---:|---|---|---:|---|---|---|
+| 1313 | 74.2 (slow20, mean-t) | 75.5 (slow20, mean-t) | **74.2** | 74.2-96.9 / 75.5-96.5 | 3.378-3.508 | yes |
+| 9071 | 76.2 (t(4), mean-t) | 76.8 (t(4), mean-t) | **76.2** | 76.2-95.7 / 76.8-96.0 | 3.448-3.497 | yes |
+| 5557 | 73.5 (slow20, mean-t) | 73.7 (slow20, mean-t) | **73.5** | 73.5-96.3 / 73.7-96.1 | 3.410-3.591 | yes |
+| 2468 | 75.3 (slow20, mean-t) | 75.3 (stale, mean-t) | **75.3** | 75.3-95.5 / 75.3-95.3 | 3.430-3.608 | yes |
+
+- **Guard figure (lowest over seeds and both runs): 73.5%** (seed 5557, slow20, mean-t, run (A));
+  run (B) alone 73.7%. Every seed at least 0.70 in both runs: yes. Twice the earlier best: 21.0%.
+  Shown, never deciding: twice #607's step-1 figure (no gate ran there) = 93.6%, not reached.
+- Plant ratios: mean-t 1.027-1.076, direct-Sharpe 0.825-0.859 (500 draws); 1.028-1.068 and
+  0.832-0.850 (50,000 draws). The 50,000-draw probe narrows the direct-Sharpe ratio; the mean-t
+  ratio's spread barely changes, so the seed spread of the binding reading (73.5-76.8) comes mostly
+  from the null critical value (3.38-3.61) and the power draws, not from the probe.
+- Analytic figure at the own critical value: 78.8-84.9%. IR 0.15: 9-16% (mean-t); IR 0.50:
+  99-100%.
+- **Own simulated null critical value for step 2: 3.608** (`crit_own_max` in the JSON; seed 2468,
+  slow20). The two runs give identical null critical values (same seed, same null draws).
+- **Verdict: GO.** No outcome read.
+
+Full table: [`results/cabinet-uk-short-1-step1.md`](results/cabinet-uk-short-1-step1.md).
+
+## What step 2 must do (from the card; nothing new here)
+
+1. Check the page manifest's own sha256 and its entries, run `cabinetuklong1.check_sources()`,
+   and check the workbook's sha256; read only the files the card's rule (f) names (the CSV mirror
+   is not read). A mismatch or any stop before the outcome enters a statistic is an abort: no gate
+   booked, recorded as an abort (rule (g)).
+2. Count the kept rows first: under 2,556 (more than 36 of 2,592 months lost) is an abort (rule
+   (h)).
+3. Use the bar on `main` on the day; get a gate id from the lead.
+4. Build #607's outcome (M13 column 23 simple return minus R(t-1)/12, R as-known from M9 column 14
+   with sources 4-13, no usury drop) and controls c1, c12; 1914 months as rule (a); no other drop
+   (rule (e)); P(t) = D(t-2), demeaned; t = `powercalib1.dk_bt`, 12 lags, no small-sample factor,
+   on the Frisch-Waugh residuals on [1, c1, c12]; one-sided b > 0.
+5. Critical value = the largest of z on the day, 3.608 and the real-null value from
+   `aqrcentury1.stationary_indices` ((y, c1, c12) resampled jointly, circular, mean block 12, leg
+   rows only, ten chunks of 10,000, seeds 20261215 + k, the same t in each resample) (rule (b)).
+6. One of the card's three verdict phrases; #607's placebo calendars and surrogates shown, never
+   deciding; +1 gate in N whatever it finds; a pass is kill-only.
+
+## Limits
+
+- The margin (3.5 points) is narrow; a fifth seed could land below 0.70. The card fixed four seeds
+  and both probes before any number; no further seed is run.
+- The guard clears only with the stale 1721-1825 years in; the stale cell models their
+  autocorrelation, not their era-specific volatility or thin coverage. About half of the 42 events
+  sit in those years.
+- Step 1 models no controls (c1, c12 need the outcome) and assumes every outcome month 1721-1975 is
+  present (#607's coverage from earlier records); synthetic outcomes are unit-scale.
+- The slow20 cell is a stress cell; how slow the real noise is was not measured (that would read
+  the outcome).
+- Whether a one-month hold is still W41's mechanism is settled by the lead's decision (one design
+  for W41: A1).
+
+## Follow-ups
+
+- NEXT (lead): W41 A1 step 2 after a fresh review of the card (`cards/cabinet-uk-short-1.md`); a
+  gate id from the lead; the bar on `main` on that day.
+- A step-1 stop books no gate (DECISIONS 2026-12-15); moot here (GO).

@@ -3825,6 +3825,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER: full-rule size under slow20 with the surrogate and #284 conditions (nested simulation, 47 rows); whether real outcomes carry a slow part (outcome spectrum check, needs a card).
   - LEAD / CoS: R1's synthetic floor uses independent noise; under slow20 the designs' bar critical values are 3.6-12.2 (median 5.1) against c_syn's median 3.6; whether future floors add a slow-noise cell is a ruling.
 - IN PROGRESS 2026-12-15 cabinet-uk-short-1: card and step 1 only for W41's short-hold re-test, design A1 (#607's event month held one month, untouched leg 1721-1920 plus 1960-1975); binding 50,000-draw probe; no step 2, no outcome; branch cabinet-uk-short-1
+- DONE 2026-12-15 cabinet-uk-short-1 (PR #621; card `research/cards/cabinet-uk-short-1.md` pushed 4c0d0579 before any number, every step-2 fork closed on the card in #616's form; record `research/cabinet-uk-short-1.md`; card and step 1 only: no outcome read, no gate, counts unchanged): W41's re-test, design A1 (#607's event month held one month, untouched 1721-1920 plus 1960-1975, 216.0 years). R1 lower reading at pooled IR 0.30 over four cells and both readings, 500-draw / binding 50,000-draw probe: seed 1313 74.2 / 75.5, 9071 76.2 / 76.8, 5557 73.5 / 73.7, 2468 75.3 / 75.3; every seed >= 0.70 in both runs and >= twice the earlier best (21.0%): **GO**, margin 3.5 points, only with the stale 1721-1825 years in. Own critical value for step 2: 3.608.
+  - NEXT (lead): W41 A1 step 2 after a fresh review of the card
 
 ## Lane queue (each from `main`)
 
