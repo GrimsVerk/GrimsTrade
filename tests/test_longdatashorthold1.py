@@ -1,4 +1,4 @@
-"""longdata-shorthold-1: short-hold positions, the summer dose and the stand-in (offline, synthetic)."""
+"""longdata-shorthold-1: short-hold positions, the summer dose, the stand-in (offline)."""
 
 import importlib
 import math

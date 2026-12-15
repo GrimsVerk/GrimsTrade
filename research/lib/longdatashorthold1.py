@@ -278,7 +278,9 @@ def report_md(o: Mapping[str, Any]) -> str:
          "| Design | Rows | Years | acf1 | acf2 | acf3 | acf12 | Share of rows non-zero |", "|---|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
     for d in (*GUARD_ROWS, *SHOWN_ROWS, "A6"):
         q = p[d]
-        L.append(f"| {d} | {q['rows']} | {q['years']:.1f} | {q['acf1']:.3f} | {q['acf2']:.3f} | {q['acf3']:.3f} | {q['acf12']:.3f} | {100 * q['share_nonzero']:.1f}% |")
+        L.append(
+            f"| {d} | {q['rows']} | {q['years']:.1f} | {q['acf1']:.3f} | {q['acf2']:.3f} | {q['acf3']:.3f} | {q['acf12']:.3f} | {100 * q['share_nonzero']:.1f}% |"
+        )
     for d in ("C1", "C0"):
         q = p[d]
         L.append(f"| {d} (annual) | {q['rows']} cells, {q['series']} series | {q['years']} | "
@@ -295,15 +297,23 @@ def report_md(o: Mapping[str, Any]) -> str:
                  f"{100 * sr.analytic(0.30, r['years'], r['null_crit']):.1f} |")  # fmt: skip
     L += ["", "## Lowest at pooled IR 0.30 (over cells and both readings)", "",
           "| Design | Extra | Seed 1313 | Seed 9071 | Lower | Clears 0.70 |", "|---|---|---|---|---:|---|"]  # fmt: skip
-    rows = [(d, "") for d in (*GUARD_ROWS, *SHOWN_ROWS)] + [("C1", r) for r in ENSO_RHOS] + [("C0", "0.2")]
+    rows = (
+        [(d, "") for d in (*GUARD_ROWS, *SHOWN_ROWS)]
+        + [("C1", r) for r in ENSO_RHOS]
+        + [("C0", "0.2")]
+    )
     for d, ex in rows:
         s1, s2 = lowest_by(pw, d, ex, SEEDS[0]), lowest_by(pw, d, ex, SEEDS[1])
         lo = lowest_by(pw, d, ex)
 
         def f(x: Mapping[str, Any]) -> str:
-            return "-" if x["power"] > 1 else f"{100 * x['power']:.1f} ({x['cell']}, {x['reading']})"
+            return (
+                "-" if x["power"] > 1 else f"{100 * x['power']:.1f} ({x['cell']}, {x['reading']})"
+            )
 
-        L.append(f"| {d}: {LABELS[d]} | {ex or '-'} | {f(s1)} | {f(s2)} | {100 * lo['power']:.1f} | {'yes' if lo['power'] >= 0.70 else 'no'} |")
+        L.append(
+            f"| {d}: {LABELS[d]} | {ex or '-'} | {f(s1)} | {f(s2)} | {100 * lo['power']:.1f} | {'yes' if lo['power'] >= 0.70 else 'no'} |"
+        )
     return "\n".join(L) + "\n"
 
 
@@ -313,7 +323,9 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
         return
     o = run()
     RESULTS.mkdir(exist_ok=True)
-    (RESULTS / "longdata-shorthold-1.json").write_text(json.dumps(o, indent=1, default=float) + "\n")
+    (RESULTS / "longdata-shorthold-1.json").write_text(
+        json.dumps(o, indent=1, default=float) + "\n"
+    )
     (RESULTS / "longdata-shorthold-1.md").write_text(report_md(o))
     print(report_md(o))
 
