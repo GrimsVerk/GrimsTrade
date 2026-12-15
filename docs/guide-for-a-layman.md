@@ -79,7 +79,7 @@ runs"). So every result is judged against how many ideas were tried, not on its 
 The project keeps two counts, each giving a bar:
 
 - **The family bar, per mechanism.** On `main` there are **150 mechanisms, 30 of them tested by a
-  full strategy, none passed** (`research/gate-null.md`, "Count after W132"). The next
+  full strategy, none passed** (`research/gate-null.md`, "Count after W133"). The next
   strategy test must reach p < 0.10 / 150 = **0.00067** (same section; the rule's origin:
   `research/wide-6.md`, "Family count").
 - **The pick bar, per try.** The register collects every try from every pushed branch: about
@@ -107,11 +107,11 @@ check for a step in the input around 2009 that lines up with the outcome's own p
 ## 4. What the record shows so far
 
 **Nothing has passed.** In plain numbers on `main` (`research/gate-null.md`, "Count after
-W132", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/15" and the three
+W133", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/15" and the four
 "Verdicts of 2026-12-15" sections):
 
 - 150 mechanisms written down, 30 tested by a full strategy, none passed.
-- 133 gates run. Ten passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117, W123),
+- 134 gates run. Ten passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117, W123),
   and **all ten were killed by their replications** (R32, R36, R45, R53, R73, R99, R111, R114,
   R117, R123). W114 and W117 were one survey-confidence signal.
 - The first seven passes, at a rank p near 0.024 each, are "about what chance gives"
@@ -141,8 +141,8 @@ W132", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/1
   re-tests on UK data back to the 1700s, stopped before any result was read, on power or on a
   missing as-known route (`research/xtsmom-uk-long-1.md`, `research/short-rate-uk-long-1.md`,
   `research/drought-uk-long-1.md`, `research/cabinet-uk-long-1.md`,
-  `research/longpanel-data-2.md`). The first gate after that pause, W132 on 2026-12-15, is in
-  the next bullets.
+  `research/longpanel-data-2.md`). The first gates after that pause, W132 and W133 on 2026-12-15, are
+  in the next bullets.
 - **Even the longest unseen data found does not rescue designs that hold a position for months,
   as the power rule is read today** (`research/SUMMARY.md`, "What we know now", the power bullet,
   point 2). The first two UK re-tests (shares and consols; the short rate) stopped because the
@@ -167,8 +167,17 @@ W132", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/1
   the -3.31 it needed to pass. "W32 stays dead." This is the first test on long data that had enough power as the
   rule is read today: an 80% chance to show an edge of the size papers report (a yearly Sharpe of
   0.30). So an edge that large in this design is unlikely. A smaller one is not ruled out, and
-  one failed design is not proof that the idea has no edge at all. W41's design (ministry
-  changes, held one month) is at its first step, with no result read.
+  one failed design is not proof that the idea has no edge at all.
+- **The second ran and failed too** (2026-12-15; `research/cabinet-uk-short-1.md`, section
+  "Step 2"; gate W133). W41's idea, UK shares in the month held after a change of Prime Minister
+  outside an election, on 1721-1920 plus 1960-1975 (years nobody had tested it on): the test
+  statistic was +2.2, on the predicted side, but below the 3.6 it needed. "W41 stays dead." The
+  design had a 73.5% chance to show an edge of paper size, so an effect of that size would likely
+  have been detected; a smaller effect is not ruled out. Under the old rule (a test statistic of
+  at least 2 plus the placebo check) the same numbers would have read as a first, kill-only pass;
+  the bar set before the run turned that into a fail. That is the stricter bar working as
+  designed. It is not evidence of an edge. Both ideas' short-hold routes are now used (one design
+  per idea).
 - **A check on the test itself flagged no recorded pass, but did not check five** (`research/r1-persistence-map-1.md`, section 4; `research/gate-size-persist-1.md`;
   as of 2026-12-15). When part of the noise is slow and the input persistent, the gates' own test
   raises false alarms more often than it should (13% instead of 5% in one simulated case with a very persistent input).
@@ -183,8 +192,8 @@ W132", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/1
   (they are listed in `research/SUMMARY.md`, "Still open"). No past result has been changed.
 - **So, as of 2026-12-15, the project has no near-term way to confirm or refute a modest edge.**
   The past tests were too weak, long data at the lengths found is closed for designs that hold
-  for months under today's reading (open only for short-hold designs, one per idea; the first,
-  with 80% power at a paper-sized effect, failed), and
+  for months under today's reading (open only for short-hold designs, one per idea; the two run
+  so far, each with at least 73.5% power at a paper-sized effect, both failed), and
   the daily forward record would need decades (section 5).
 
 **Why that is still useful:**
@@ -310,7 +319,7 @@ Each term in one or two sentences, with the file that defines it.
     test one mechanism, and the count sets the family bar. `research/wide-1.md`,
     `research/gate-null.md` ("Current counts").
 12. **Family bar.** The p-value the next strategy test must beat: 0.10 divided by the number of
-    mechanisms (0.10 / 150 = 0.00067). `research/gate-null.md` ("Count after W132"),
+    mechanisms (0.10 / 150 = 0.00067). `research/gate-null.md` ("Count after W133"),
     `research/wide-6.md` ("Family count").
 13. **Register and N.** The register collects every try from every pushed branch; N for a new
     pick is the selectable tries plus search rows at their stated size plus live strategies

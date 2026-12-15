@@ -324,11 +324,13 @@ listed under "Still open".
   little information; R1's guard (0.70 at IR 0.30 on the card) now stops such designs. Between
   W128 and W132 no gate ran: every candidate in between stopped at step 1 on power or on a missing
   as-known route (verdicts of 2026-12-09/15 and of 2026-12-15 below); W132 (2026-12-15, #620) is
-  the first gate run with R1's guard met. (2) **Long data: under
+  the first gate run with R1's guard met, W133 (2026-12-15, #623) the second. (2) **Long data: under
   R1's current reading, closed for monthly designs that hold a position for months, at the
   longest untouched legs found (about 200 years)** (2026-12-15; #586, #596, #604, #607); **open
-  for short-hold doses, one design per mechanism; the first one run, W32's design B1 with 80%
-  power at pooled IR 0.30, failed** (gate W132, 2026-12-15, #620; below). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
+  for short-hold doses, one design per mechanism; the two short-hold designs run so far (W32 B1
+  as W132, W41 A1 as W133), each with at least 73.5% power at pooled IR 0.30, both failed**
+  (2026-12-15, #620, #623; below). Both mechanisms' short-hold routes are now used (one design per
+  mechanism). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
   about 155 years, and a gate on long data must meet the guard on the years no earlier study saw
   (CoS ruling). The first long open sets fell short on years (UK shares and consols 1755-1799
   0.06, #585; the four-century commodity panel 1675-1799 0.46, #584; the UK short rate under
@@ -366,7 +368,16 @@ listed under "Still open".
   in N (132 to 133). It is the first long-data gate run under R1 with the guard met. What the fail
   means: with 80% power, an edge of pooled IR 0.30 or more in that design on that leg is unlikely;
   a smaller edge is not ruled out, and one failed design is no proof that there is no edge at all.
-  W41's A1: step 1 in progress (cabinet-uk-short-1, #621, open). A clear is the power half only: for B2 (a position held one month in
+  **W41's A1 ran as gate W133 and failed** (2026-12-15): step 1 cleared at a binding 73.5%
+  (both probes; card amendment A: a pass needs t >= c and a placebo rank <= 2 of 41, the rank
+  modelled at no cost in power, #621); step 2 on the untouched 1721-1920 plus 1960-1975 leg,
+  2,589 of 2,592 rows, gave t +2.197 (the predicted sign) against c 3.608 (the design's own
+  simulated value binds), rank 2 of 41, "Fail: W41 stays dead" (#623), +1 gate in N (133 to 134).
+  What the fail means, as the record words it: did not reject; with 73.5% power at pooled IR
+  0.30, an effect of that size would likely have been detected; a smaller effect is not ruled
+  out. Shown only, never deciding: under the old kill-only rule (t >= 2 plus the rank) these
+  numbers would have read as a kill-only pass; t is weaker after 1825 because the sample halves,
+  the slope is the same. A clear is the power half only: for B2 (a position held one month in
   twelve) and A1 (42 position months in 216 years), power at IR 0.30 means a large effect in
   those few months, and whether that is
   plausible is the long shot (#612). (3) **The forward record** is out of sample by construction, but it grows one year per
@@ -385,8 +396,9 @@ listed under "Still open".
   refute a modest edge.** The tests so far could not have found one (median power 2%, #591), the
   forward record needs decades (#594), and long data, as R1 is read today, is closed for monthly
   designs with a persistent position at the longest untouched legs found (#586, #604, #607) and
-  open only for short-hold doses, one design per mechanism; the first such gate, W132 (W32's B1,
-  80% power at pooled IR 0.30), failed (#620). A stop rule on results can catch only
+  open only for short-hold doses, one design per mechanism; the two short-hold designs run so far
+  (W32 B1 as W132, W41 A1 as W133), each with at least 73.5% power at pooled IR 0.30, both failed
+  (#620, #623). A stop rule on results can catch only
   large failures (#601).
 - **The gate's own test can reject too often under slow noise with a persistent dose; the check
   of the kept gates flags no recorded pass, and five PASS rows were not checked** (2026-12-15;
@@ -410,7 +422,7 @@ listed under "Still open".
   p1-bonds-1, p1-railway-issuer-1; they rest partly on a plain value or a short-memory null), so
   for them "not flagged" means not simulated, not "not affected". slow20 is a stress case, not a
   typical null for returns. No pass or fail is re-read.
-- **Borrowed ideas: 150 mechanisms counted, 30 tested by a strategy, none passed; 133 gates,
+- **Borrowed ideas: 150 mechanisms counted, 30 tested by a strategy, none passed; 134 gates,
   ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -439,7 +451,7 @@ listed under "Still open".
   15 (#491); and W123 `news-pessimism-day` (daily newspaper pessimism before the next session's
   US market, 1927-1936: NW t -2.11, rank 2 of 41; #495); R123 on 1936-1963 t +0.07, rank 24
   (#504). The first seven passes, each at a rank p near 0.024, and W123 at rank 2 (rank p near
-  0.05) are about what chance gives in 133 gates; W114 and W117 were one signal; replication
+  0.05) are about what chance gives in 134 gates; W114 and W117 were one signal; replication
   caught every one.
   **Most gates could see only large effects** (gate-power-2, #489, descriptive, post hoc; figures after gate-power-custody, which held 14
   rows and withdrew one that were built from P8-origin reads after #406): of 65 kept gates re-run
@@ -689,7 +701,8 @@ listed under "Still open".
   (#515, `fed-hiking`'s mechanism), the first two re-tests under the re-test rule, then W127
   `turnover-xc` (#534, new) and W128 `top-share-xc` (#535, new); 2026-12-15 W132, W32's
   re-test with the short-hold design B1 on the untouched UK leg 1767-1961 (#620, W32's mechanism,
-  failed);
+  failed), and W133, W41's re-test with the short-hold design A1 on the untouched UK leg
+  1721-1920 plus 1960-1975 (#623, W41's mechanism, failed);
   each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
@@ -701,9 +714,10 @@ listed under "Still open".
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 150 = 0.00067 (`gate-null.md`: "Count after W132", #620, 150 / 30 / 133 / ten,
-  recounted with `research/lib/ledgerconsistency1.py` (#466, #506) by summary-37 on 2026-12-15 with
-  the same result; it supersedes "Count after summary-33" (150 / 30 / 132 / ten, recounted
+  test: p < 0.10 / 150 = 0.00067 (`gate-null.md`: "Count after W133", #623, 150 / 30 / 134 / ten,
+  recounted with `research/lib/ledgerconsistency1.py` (#466, #506) by summary-38 on 2026-12-15 with
+  the same result; it supersedes "Count after W132" (#620, 150 / 30 / 133 / ten, recounted
+  unchanged by summary-37), "Count after summary-33" (150 / 30 / 132 / ten, recounted
   unchanged by summary-34, summary-35 and summary-36), "Count after W128", "Count
   after W127", "Count after summary-32", "Count after W126", "Count after W125", "Count after summary-31", "Count after summary-30",
   "Current counts (recount-1)", #429, and "Count after R111", #428).
@@ -713,6 +727,70 @@ listed under "Still open".
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-15 (lead 4, night, #621, #623)
+
+In plain words: one more gate ran, the second on long data with R1's power guard met. W41's idea
+(UK shares after a change of Prime Minister outside an election), re-tested with a position held
+one month on about 216 years of UK data nobody had tested it on, with a design that had 73.5%
+power at an edge of paper size, failed: W41 stays dead. Share returns in the held months were
+higher on average, as predicted, but not by enough to clear the bar (t 2.2 against 3.6). Under the
+old kill-only rule (t >= 2 plus the placebo rank) the same numbers would have read as a kill-only
+pass; the bar set before the run turned that into a fail. That is R1's bar working as designed,
+not evidence of an edge. Both short-hold designs run so far (W132, W133) have failed.
+
+Lead 4 merged 2 PRs after summary-37 (#622): #621 and #623 (none closed unmerged; #477, #552,
+#597, #606, #608 and this summary, #624, open). **Counts, recounted with
+`research/lib/ledgerconsistency1.py` on main c71100ee (2026-12-15): 150 mechanisms, 30 tested by
+a strategy, none passed; 134 gates (133 plus W133); ten kill-only passes, all ten killed by their
+replications; family bar p < 0.10 / 150 = 0.00067 (mechanism-bar z 3.21), unchanged
+(`gate-null.md`, "Count after W133").** **Pick bar unchanged: N 1,761, N_eff 798, z 4.84**
+(register re-run by summary-38 on every remote branch: 6,020 distinct tries). Gate id W133 was
+assigned by the lead before any outcome was read.
+
+### Long data: W41's short-hold re-test (gate W133; +1 gate)
+
+- **cabinet-uk-short-1 (#621), card, amendment A and step 1:** design A1 (#607's event month, a
+  change of Prime Minister outside a general election, held one month, month m+2 only; #607's
+  event rule, outcome and controls unchanged; untouched leg 1721-1920 plus 1960-1975, 216.0 years,
+  2,592 months, 42 held months). R1's guard at pooled IR 0.30, four noise cells, both readings,
+  four seeds, both probes: lower reading per seed 74.2 / 76.2 / 73.5 / 75.3% (50,000-draw probe
+  75.5 / 76.8 / 73.7 / 75.3%); **binding 73.5%**, a margin of 3.5 points that needs the stale
+  1721-1825 years (20.5% from 1825, #612). Own simulated critical value 3.608. GO, no outcome
+  read. The review of #621 found that the card had dropped #607's placebo rank from the decision;
+  the lead ruled that precedent stands, and **amendment A** made a pass t >= c AND rank <= 2 of 41
+  among #607's 40 earlier-dose calendars. Step 1 re-run with the rank modelled: the rank costs no
+  power (in every cell, seed and reading equal to the power at c alone), guard 73.5%, GO stands.
+  The card put its own prior for an effect of this size under 5%.
+- **cabinet-uk-short-1-step2 (#623), gate W133, run once as carded:** hashes and source checks
+  matched; 2,589 of 2,592 rows kept (1798-02 .. 04 lost, a needed value missing); b +0.437% a
+  month in a held month, **t +2.197** (Newey-West 12 lags on the Frisch-Waugh residuals) against
+  **c 3.608** (the largest of z 3.209, the own value 3.608 and a real-null bootstrap 3.351; the own
+  simulated value binds); placebo rank **2 of 41** (met). t is below c: **"Fail: W41 stays
+  dead"**. Counted under W41's mechanism: +1 gate in N (134), no new mechanism; nothing re-run
+  under another lag, hold, window, control set or leg.
+- **Shown only, never deciding:** under #607's old kill-only rule (t >= 2 plus the rank, the bar
+  only beside it) these numbers would have read as a kill-only pass; the card's rule, fixed before
+  the outcome, decides, and nothing is re-read under the old rule. t is weaker after 1825 because
+  the sample halves; the slope is the same (from 1825-04 b +0.439, t +1.48; full leg b +0.437).
+  Neal's years alone: b +0.632, t +2.73. Random-month surrogates: rank 2 of 41.
+- **What the fail means, in the record's words:** did not reject; with 73.5% power at pooled IR
+  0.30, an effect of that size would likely have been detected; a smaller effect is not ruled
+  out. With W32's B1 (W132), both mechanisms' short-hold routes are now used, one design per
+  mechanism (A2 and A3 are never carded).
+
+### Ruling (lead 4, 2026-12-15, from the review of #621; not yet in `docs/DECISIONS.md`)
+
+- A re-test keeps the original gate's placebo-rank condition, and R1's bar adds to it (applied in
+  W133 above, card amendment A). W132's fail is unaffected, because an added condition can only
+  turn a pass into a fail. This is a lead ruling; it is not yet written into `docs/DECISIONS.md`.
+
+### Lessons
+
+- **A pre-set bar above t >= 2 turned what the old rule would have called a kill-only pass into a
+  fail** (#623): W133's t +2.197 with rank 2 of 41 would have read as a kill-only pass under the
+  old t >= 2 rule; against the critical value 3.608, fixed before the outcome, it fails. That is
+  the R1 bar working as designed. It is not evidence of an edge.
 
 ## Verdicts of 2026-12-15 (lead 4, late evening, #616-#618, #620)
 
@@ -3549,14 +3627,13 @@ live code versions (#166).
   5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-14 slot
   (started 2026-12-15 16:08 UTC, the first with #522) passed. #538 (register-redact-3) merged on
   2026-12-15 at 16:30 UTC, after that run, so the next scheduled run is the first with it.
-- Open at the time of writing (2026-12-15, after #620): this summary (summary-37, #622); gate
-  W119 `fraud-revelation` (#477, an owner item); W41's short-hold re-test, design A1: step 1 in
-  progress (cabinet-uk-short-1, #621). The
+- Open at the time of writing (2026-12-15, after #623): this summary (summary-38, #624); gate
+  W119 `fraud-revelation` (#477, an owner item). The
   runner-slot queue, each after a finished daily run, in this order: #552 (visible-bars bisect),
   #608 (stage 4 of the append-only log redaction, with a held step), #597 (open hosts' error
   lines described, not quoted), #606 (the desktop store's first-run seed copies only the coin
   series, a precondition for installing the desktop timers), then the stop rule (#601's card).
-  #337-#620 are merged and folded, except #398, #427,
+  #337-#623 are merged and folded, except #398, #427,
   #435, #442, #464, #503, #529, #539, #540 and #567 (closed unmerged; the one-commit copies #430, #444,
   #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
   never merged) and the open PRs above.
@@ -3642,19 +3719,21 @@ live code versions (#166).
   browser item, then a cure lane for W97 / W102 only if they carry that precision (#603, #592);
   the seven append-only rows with P8-form codes in the combined documented redaction (#595); the
   `[P8.series]` registry lines and guard words (#605, the lead's); three long-data browser items
-  (#596); added by summary-37: **the five PASS rows gate-size-persist-1 did NOT CHECK** under
+  (#596); added by summary-38: writing lead 4's ruling of 2026-12-15 (a re-test keeps the
+  original gate's placebo-rank condition, and R1's bar adds to it; from the review of #621) into
+  `docs/DECISIONS.md`; added by summary-37: **the five PASS rows gate-size-persist-1 did NOT CHECK** under
   slow noise (breadth-1, reentry-lean-1, p1-joint-null-1, p1-bonds-1, p1-railway-issuer-1; #618);
   the gate's full rule under slow20 with its surrogate and joint-null conditions (DEEPER, #618);
   whether real outcomes carry a slow part (needs a card, #618); whether future synthetic floors
   add a slow-noise cell (a ruling, #618); added by summary-36:
   **the Q3 ruling** (the CoS, from #614's table: keep the lower of the
   two readings, take the mean-t alone, or replace the direct Sharpe by an annual-sum or HAC
-  Sharpe; the size question first, as the CoS's Q3 entry in lead 4's hand-over records, #617); W41's A1 only if its step 1 clears on the seed-stable
-  probe (#612, #614; step 1 in progress, #621); C1 (`enso-commodity`) only after
+  Sharpe; the size question first, as the CoS's Q3 entry in lead 4's hand-over records, #617); C1 (`enso-commodity`) only after
   NOAA NCEI's terms are read and one named reconstruction is on disk (#612); the 52 series still
   on P8 in the coverage table, publisher A's 33 from bond-resource-1's hand download once it
   lands (#611); varying the guards' main seed and a map axis on the long-run factor (optional,
-  #614). Done or dropped since summary-36: W32's B1 step 2 (gate W132, failed, #620), the size
+  #614). Done or dropped since summary-37: W41's A1 (step 1 GO at 73.5%, #621; gate W133,
+  failed, #623), the INDEX row (this summary). Done or dropped since summary-36: W32's B1 step 2 (gate W132, failed, #620), the size
   check of the kept gates (#618: no recorded pass flagged, five PASS rows not checked), lead 4's
   hand-over rulings (#617), the INDEX rows (this summary). Done or dropped since summary-35: the three BEA archive files and the W97 / W102 cure
   (#613, both cured), the R1-scale columns with W97 and W102 (#615), the table for the R1 reading
