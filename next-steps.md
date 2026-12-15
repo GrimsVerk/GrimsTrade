@@ -845,7 +845,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   before any price, none gated; eight are a tested mechanism in other words or fail a filter.
 - Open follow-ups from wide-50 (not run; full text in the record):
   - WIDER: P1 `public-capital` (score 5, new; Belo and Yu 2013: a high government investment rate, a higher premium), ready to card: P8 `BEA A782RC quarterly` quarterly 1947 on and `BEA government net capital stock annual` annual 1925 on; P8 vintages of the investment series from 2012-13 only (the Philadelphia Fed's real-time government purchases were not opened); about 290 quarterly rows, kill-only; cycle control in the gate cell.
-  - WIDER: P2 `maturity-wall` (score 4, new; short-term share of non-financial corporate debt, P8 `BOGZ1FL104140006Q`, usable from 1952; P8 vintages from 2019 only, so today's vintage with the revision caveat; cycle control in the gate cell).
+  - WIDER: P2 `maturity-wall` (score 4, new; short-term share of non-financial corporate debt, P8 Z.1 FL104140006.Q, usable from 1952; P8 vintages from 2019 only, so today's vintage with the revision caveat; cycle control in the gate cell).
   - DEEPER (method): gates whose dose is a transform of a variable that stays in the regression (a kink, an interaction): the plain shifted family was tight and off-centre on W81 (SD 0.51, all 40 at or above -0.01), the pair-shifted one wider and off-centre too (SD 1.35, median +1.43); a planted-null size study with shift-wave-1's machinery, and the pair shift as the carded family for such gates.
   - Parked with the reason: P4 `coin-resuspension` (score 4; no active-supply metric in Coin Metrics' community tier), P3, P7, P8, P9 (score 3, a tested mechanism in other words), P11 `difficulty-drop` (wide-1's C4, killed), P6 (score 2); filtered P5, P10 (F1); the Livingston expected change read as a required return (b > 0; power 0); the output-gap class across countries (wide-22's item, low prior).
 - Cloud data facts found by wide-50 (2026-12-07): blocked by the proxy: `coinmetrics.io` (the API host `community-api.coinmetrics.io` is reachable and has no robots.txt); the Philadelphia Fed's real-time workbooks and Livingston files are reachable (robots.txt disallows `/api/` and search only).
@@ -3255,7 +3255,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   ivcall1 and e4indep1 re-run byte-identical, smoothscreen1_run identical to main's re-run after
   relabelling; daily dry run main vs branch identical. One `note` row in `tries.md`.
   - FOLLOW-UP: open publishers' series under P8 mnemonics (H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B, H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B, BLS LNS14000000, BLS CES0000000001,
-    spliced monthly WTI spot price (P8 copy), G.5 monthly German mark rate (P8 copy), NY Fed overnight reverse repo total (P8 copy), BEA ids such as BEA A576RC and BEA DPCERC quarterly, BIS ids Q..HAM770A) still
+    spliced monthly WTI spot price (P8 copy), G.5 monthly German mark rate (P8 copy), NY Fed overnight reverse repo total (P8 copy), BEA ids such as BEA A576RC and BEA DPCERC quarterly, BIS ids such as BIS household credit to GDP, BIS key Q.<cc>.H.A.M.770.A (P8 copy)) still
     carry P8's ids; relabel them with their publishers' own names if the CoS wants that too
     (cache file names are P8 ids, so code needs registry lookups like `p8_copy`).
   - FOLLOW-UP: smooth-screen-1's committed results predate p8-resource-1: a re-run (main or this
@@ -3727,6 +3727,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: if wanted, a step-1 card for rank 1 `drought-inflation` (fix W32's dose and sign; simulate R1's lower reading on the dose before any outcome).
 - IN PROGRESS 2026-12-15 index-rows-1: research/INDEX.md rows for the records merged since summary-33 (#563) through #598, plus pointers on rows a later dated correction changed (text only, no statistic); branch index-rows-1
 - DONE 2026-12-15 index-rows-1 (PR #602; text only, no statistic, research counts unchanged): `research/INDEX.md` has 30 new rows (the 29 records merged #522-#594 since summary-33 that it lacked, plus #599 p1-joint-null-2); verdicts from each record's own verdict or answer section. Pointers on 10 older rows that a later dated note changed: trilemma-shock-xc-1, policy-rate-xc-1, turnover-xc-1-step1, top-share-xc-1-step1 (pooled-scale re-read notes, #578); gate-power-2, gate-power-3, gate-power-custody (scale note; W96 back in, #589); tally-9, tally-11-open (W121-W56 correction, R2, #553); bis-vintage-1 (seven files). gate-power-4's row carries power-floor-1's W126 fine-grid note, power-scale-recompute-1's the 66-row note. Header tallies recounted from the rows: 433 rows (they had stayed at 400 since summary-33 while the table had 403).
+- IN PROGRESS 2026-12-15 names-pass-p8codes-1: P8-form series codes in current public text and code -> plain-words labels (mechanical, no number changes); branch names-pass-p8codes-1
+- DONE 2026-12-15 names-pass-p8codes-1 (PR #595; record `research/names-pass-p8codes-1.md`; mechanical, counts unchanged): P8-form series codes replaced by plain-words labels citing the publisher's own code (BIS keys, publisher A MEI subjects, publisher B PCPS codes, Eurostat keys, labels-3 forms) in 42 Markdown files (121 occurrences: W53-W56, W73, irish-dose-1, jst-credit-smooth-1, panel-episodes-1, data-long-1/3/4, bond-resource-1, r99-1, wide-lane cards, p8-exit-1, gate-null, ideas) and in the W53/W54/W55/W73 readers (new `snaps.p8_series`: P8 ids from the private registry's `[P8.series]`; behaviour checked equal with the proposed registry lines).
+  - LEAD: add the proposed private-registry lines (guard words for the cleaned families, `[P8.series]`) in the step this PR lands; reproductions of W53-W55/W73 need `[P8.series]`.
+  - DEEPER (follow-up lane): the long-run macro builders (`long_x_*`, `long_macro_*`, `bondres1*`, `r99*`, `smoothscreen1_run`, `inflmemxc1`, `xs_century_run`) and their generated results still key publisher A/B series by P8's ids (~250 places); needs a key map and byte-equal re-runs (record section 2).
+  - Append-only: seven `tries.md` rows carry codes of this pass (lead's list); for the CoS's combined redaction slot.
 
 ## Lane queue (each from `main`)
 
@@ -4041,8 +4046,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    carriers of W54 (IE), W55 (NZ), W66 (DE) and W41 (JPN + NZL).
    (j4) WIDER, the same matched null for W41 (its random event-month surrogates) and W41n
    (shifts only), skipped by lomo-null-1's card.
-   Data notes: P8 vintage has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
-   2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
+   Data notes: P8 vintage has BIS credit vintages (BIS household credit to GDP, BIS key Q.<cc>.H.A.M.770.A (P8 copy), BIS non-financial corporate credit to GDP, BIS key Q.<cc>.N.A.M.770.A (P8 copy)) from
+   2016-06-06 and real property-price vintages (BIS real residential property prices, BIS key Q.<cc>.R.628 (P8 copy)) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
    777 of 798 market-quarters. The IHPD archive (releases hp1102-hp2504, dated by file) is keyless
    and vintaged; no publisher A price-to-rent series was found on P8. Re-gating W55's

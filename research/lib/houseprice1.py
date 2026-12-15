@@ -3,11 +3,11 @@ before this script's first run) and its replication R55 on JST R6.
 
 Does a country's market lag its peers over the twelve months after its real house prices rose
 faster than theirs? Dose: three-year real log growth of BIS residential property prices
-(P8 `Q<ISO2>R628BIS`, CPI-deflated, 2010 = 100), as known at the end of decision quarter
-d (P8 vintages from 2014Q2; before, the first vintage 2014-06-08 with L = d - 3), demeaned
-across markets by quarter. Outcome: the country's French USD market minus the other markets'
-mean, twelve months after d. hh-credit-1's design (W53), reused by import from `hhcredit1`,
-`hhcredit1_r53` and `corpcredit1` (none edited).
+(P8 copy, `snaps.BIS_REAL_PROPERTY`, CPI-deflated, 2010 = 100), as known at the end of
+decision quarter d (P8 vintages from 2014Q2; before, the first vintage 2014-06-08 with
+L = d - 3), demeaned across markets by quarter. Outcome: the country's French USD market
+minus the other markets' mean, twelve months after d. hh-credit-1's design (W53), reused by
+import from `hhcredit1`, `hhcredit1_r53` and `corpcredit1` (none edited).
 
 Descriptive only: no strategy, no backtest. Nothing after 2025-10 is used. The cached files are
 untrusted downloads: run with `python -I`.
@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corpcredit1 as cc  # noqa: E402
 import hhcredit1 as h  # noqa: E402
 import hhcredit1_r53 as r53  # noqa: E402
-from snaps import HOUSE_PRICE_P8V_PIN  # noqa: E402
+from snaps import BIS_REAL_PROPERTY, HOUSE_PRICE_P8V_PIN, p8_series  # noqa: E402
 from wide25 import excess, null_stats, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -51,7 +51,8 @@ SEED_R55 = 5556
 
 
 def sid(c: str) -> str:
-    return f"Q{c}R628BIS"
+    """P8's own id of market `c`'s series (file names of the P8 copies; private registry)."""
+    return p8_series(BIS_REAL_PROPERTY, c)
 
 
 def vintage_dates() -> list[str]:

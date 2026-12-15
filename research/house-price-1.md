@@ -26,7 +26,7 @@ the first run (14:14 UTC). Tests `tests/test_houseprice1.py` (4, offline). Resul
 [`results/house-price.md`](results/house-price.md).
 
 - **Dose.** x(i, d) = 100 [ln P(i, L) - ln P(i, L - 12 quarters)], P = BIS residential property
-  prices, real (CPI-deflated), Index 2010=100 (P8 `Q<ISO2>R628BIS`), both quarters from
+  prices, real (CPI-deflated), Index 2010=100 (P8 BIS real residential property prices, BIS key Q.<cc>.R.628), both quarters from
   the vintage known at the end of decision quarter d. From 2014Q2 the P8 vintage of that day
   (L = its last quarter); before, the first vintage (2014-06-08) with L = d - 3 (not as-known).
   D = x minus the cross-market mean at d. Log growth, because index levels with a 2010 base are
@@ -126,8 +126,8 @@ it" was moot: it does not move it.
   batches of up to 12 vintage dates, 2.5 s apart). All answered 200.
 - **P8 vintages of the BIS real residential property price series run 2014-06-08 ..
   2026-10-29 (BE, HK, IE: 2026-11-26) for every country**; nothing earlier. P8 ids
-  `Q<ISO2>R628BIS` exist for all 22 markets (first quarter IT 1947Q1 .. SG 1998Q1; last 2026Q2,
-  JP 2025Q4), no gaps. The nominal series is `Q<ISO2>N628BIS` (not used).
+  BIS real residential property prices, BIS key Q.<cc>.R.628 (P8 copy) exist for all 22 markets (first quarter IT 1947Q1 .. SG 1998Q1; last 2026Q2,
+  JP 2025Q4), no gaps. The nominal series is BIS nominal residential property prices, BIS key Q.<cc>.N.628 (P8 copy) (not used).
 - BIS statistics via P8 (attribution: Bank for International Settlements); Ken French Data
   Library; household vintages reused from hh-credit-1's cache (not re-downloaded); JST R6 (CC
   BY-NC-SA, data-long-4's cache; header and availability counts only). Raw files in the local
