@@ -312,7 +312,7 @@ listed under "Still open".
   0.30, about **4.8** would have been expected to clear that line (0.8 at 0.15). The best rows
   are W111 33.8%, W35 32.0%, W97 31.6%, R106 28.0%, W125 27.6% and W128 26.3% (W97 and W102,
   24.2%, on the mean-t reading alone: their direct-Sharpe reading never reaches 0.30; if those
-  two rows count as 0, the cautious reading: median 1.9%, about 4.2 passes); at the
+  two rows count as 0, the low bound: median 1.9%, about 4.2 passes); at the
   plain bar 3.209, without each design's own critical value, the median would be 13.2%. The gates themselves were
   judged at the weaker kill-only line (|t| >= 2 with a placebo rank), where power was higher
   (median about 37% at 0.30, #578), but a pass there was never evidence. What this
@@ -860,7 +860,8 @@ and not used; W119 (`fraud-revelation`, #477) is still open, not counted.
   the bar above it. A finer effect grid lowers the sparse event rows a lot (W41 38.6% -> 10.5%,
   W40 7.5% -> 1.8%, W18 6.7% -> 1.7%) and W126 (26.4% -> 4.7%). Limits: t only (no rank or
   #284 condition), a lag-0 linear plant, power interpolated in IR; the medians are if anything
-  slight upper bounds.
+  slight upper bounds. (2026-12-15: with W97 and W102 cured, 75 rows, 2.2% / 0.7%, 4.8 expected;
+  gate-power-5, #615; see the power bullet of "What we know now".)
 
 ### Stopped at step 1 by the power guard or the data (no outcome read, counts unchanged)
 

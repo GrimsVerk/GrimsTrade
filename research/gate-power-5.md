@@ -103,7 +103,7 @@ either; at its precision only "73" (75) and "about 4" (about 5) move.
 
 Dated note 2026-12-15 (lead's request before review): the places listed above are now updated
 too, each dated: the gate-power paragraph (29 of 75, 8; 93 rows, 43.1%) and the layman guide
-(75 past gates, about 5). The power bullet also carries the cautious bound beside the rule's
+(75 past gates, about 4 to 5). The power bullet also carries the low bound beside the rule's
 figure (R2): if W97 and W102 count as 0, median 1.9% and about 4.2 passes (section "Limits").
 
 ## P8 rule and CPU
