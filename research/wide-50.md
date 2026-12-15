@@ -212,7 +212,7 @@ Eight of the eleven are a tested mechanism in other words or fail a filter, as i
   government purchases from 1965; **not opened today**. A gate would run on today's vintage
   1947-2024 (about 290 quarterly rows after a five-year norm: kill-only) with the as-known cell
   on the short span, or on the wider real-time quantity. robots.txt of both hosts allows it.
-- **P2 `maturity-wall`.** P8 `BOGZ1FL104140006Q` (title checked: non-financial corporate
+- **P2 `maturity-wall`.** P8 Z.1 FL104140006.Q (title checked: non-financial corporate
   business, short-term debt as a percentage of total debt), quarterly 1945-10 .. 2026-04, 323
   rows of which 18 are missing (consistent with year-end values only before 1952; not looked
   at row by row); an annual twin from 1945. **P8 vintages from 2019 only** (none at

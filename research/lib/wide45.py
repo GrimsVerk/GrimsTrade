@@ -4,8 +4,8 @@ pushed before this script's first run).
 Is world equity's excess return over the US bill higher over the twelve months after a larger
 share of developed economies had higher unemployment than a year earlier, as known in real
 time? Dose B(m): share of 17 economies whose publisher A harmonised unemployment rate (P8
-`LRHUTTTT<cc>M156S`) is strictly higher than twelve months earlier; from 2013-06 the P8 vintage
-vintage of the last day of month m (L = its last month), before that the first vintage
+copy, `snaps.UNEMP_HARMONISED`) is strictly higher than twelve months earlier; from 2013-06 the
+P8 vintage of the last day of month m (L = its last month), before that the first vintage
 (2013-06-03) with L = m - 4. Outcome: each of the 21 French markets' USD log excess over the US
 bill in months m+1..m+12, pooled with market dummies, Driscoll-Kraay t by month (18 lags).
 
@@ -43,7 +43,10 @@ import hhcredit1 as hh  # noqa: E402
 import paneldksize1 as pds  # noqa: E402
 import panelnull  # noqa: E402
 from snaps import (
+    UNEMP_HARMONISED,  # noqa: E402
+    UNEMP_REGISTERED,  # noqa: E402
     p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8_series,  # noqa: E402
     p8path,  # noqa: E402
 )
 from wide25 import excess, mi, null_stats, wsum, ym  # noqa: E402
@@ -96,11 +99,13 @@ def month_end(m: int) -> str:
 
 
 def hur_id(c: str) -> str:
-    return f"LRHUTTTT{c}M156S"
+    """P8's own id of economy `c`'s harmonised rate (file names of the P8 copies)."""
+    return p8_series(UNEMP_HARMONISED, c)
 
 
 def reg_id(c: str) -> str:
-    return f"LMUNRRTT{c}M156S"
+    """P8's own id of economy `c`'s registered rate (file names of the P8 copies)."""
+    return p8_series(UNEMP_REGISTERED, c)
 
 
 # --- parsing ---

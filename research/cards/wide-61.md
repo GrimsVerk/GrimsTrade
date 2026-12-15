@@ -33,7 +33,7 @@ files 487 KB; seven P8 CSVs 30 KB. **Total 0.5 MB.**
 A state variable from the real economy's physical side (output, capacity, inventories, vehicles,
 freight, resources, business formation, disasters) with a risk-premium reading. Grepped
 `gate-null.md`, `ideas.md`, `SUMMARY.md` and the wide-59 record on 2026-12-07 for electricity,
-capacity utilisation, G.17 CAPUTL.B50001.S, inventory, ISRATIO, vehicle, TOTALSA, tonnage, rail, truck, business
+capacity utilisation, G.17 CAPUTL.B50001.S, inventory, Census total business inventories-to-sales ratio (P8 copy), vehicle, BEA total light vehicle sales (P8 copy), tonnage, rail, truck, business
 formation, BFS, disaster, hurricane, billion-dollar, G.17 IP.B50001.S, industrial production, mining,
 investment, q-theory, production-based, Cochrane, Lamont, Goyal, nonresidential, BEA A008RC quarterly, Belo,
 public capital. Spent: electricity (W36 `grid-load-premium`, R36), capacity utilisation (W81),
@@ -51,9 +51,9 @@ was scored 5 by wide-50 (P1 `public-capital`, "new, WIDER follow-up") and never 
 |---|---|---|---|---|
 | S1 | `invest-rate`: real business fixed investment over real output, against its own past ten years (Cochrane 1991, production-based) | RTDSM quarterly vintages 1965Q4 on, every vintage from 1947Q1 or 1959; P8 BEA A008RC quarterly, BEA A191RC quarterly, private net stock today's | **as known** (vintages); advance GDP about a month after the quarter | **gated as W101** |
 | S2 | `public-capital`: gross government investment over the government capital stock (Belo and Yu 2013) | P8 quarterly 1947 on, annual stock 1925 on; P8 vintages of the investment series only from 2012-13 (wide-50) | revised; government investment was first published apart from government consumption in the 1996 comprehensive revision `[memory]`, so before 1996 the series is a later construction | **gated as W102**, today's vintage, with the stock a year behind |
-| S3 | inventory-to-sales ratio (P8 `ISRATIO` 1992 on; real M&T ratio 1967 on) | short or 1967 on | revised | not gated: inventory q-theory, W48's dose class (inventory growth) |
+| S3 | inventory-to-sales ratio (P8 Census total business inventories-to-sales ratio 1992 on; real M&T ratio 1967 on) | short or 1967 on | revised | not gated: inventory q-theory, W48's dose class (inventory growth) |
 | S4 | new orders over shipments of durables (Jones and Tuzel, RFS 2013) | P8 NAICS series from 1992 only | revised | not gated: short; W48's mechanism |
-| S5 | light-vehicle sales (`TOTALSA` 1976 on) | keyless, 50 years | seasonal factors revised | not gated: a durable-spending cycle meter, W36's / W38's premium |
+| S5 | light-vehicle sales (BEA total light vehicle sales (P8 copy) 1976 on) | keyless, 50 years | seasonal factors revised | not gated: a durable-spending cycle meter, W36's / W38's premium |
 | S6 | rail carloads, truck tonnage | P8 from 2000 only | low | not gated: short; freight parked under W36 |
 | S7 | non-energy mining output (IP metal mining; USGS annual minerals) | keyless | revised IP | not gated: an G.17 IP.B50001.S component with no premium reading of its own |
 | S8 | business formation (Census BFS) | 2004 on | back-filled before 2018 (wide-28 P5) | not gated: short, look-ahead |

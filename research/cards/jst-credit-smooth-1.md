@@ -25,8 +25,8 @@ No JST credit value, no BIS value and no statistic was looked at.
   business), `gdp` (nominal). Raw annual values, **no bridging** (gaps stay gaps and are counted
   separately).
 - **BIS credit to GDP** via P8 (cached 2026-12-02 by hh-credit-1 and corp-credit-1, latest
-  vintage): `Q<ISO2>HAM770A` (households and NPISHs, all lenders, % of GDP, break-adjusted) and
-  `Q<ISO2>NAM770A` (non-financial corporations, same). BIS private non-financial = H + N, so the
+  vintage): BIS household credit to GDP, BIS key Q.<cc>.H.A.M.770.A (P8 copy) (households and NPISHs, all lenders, % of GDP, break-adjusted) and
+  BIS non-financial corporate credit to GDP, BIS key Q.<cc>.N.A.M.770.A (P8 copy) (non-financial corporations, same). BIS private non-financial = H + N, so the
   tloans comparator is **H + N**; thh compares with H, tbus with N. Concept gap, stated up front:
   JST counts **bank** loans, BIS counts credit **from all lenders** (bonds and non-bank loans too,
   mostly on the corporate side), so levels differ and some divergence in changes is expected.

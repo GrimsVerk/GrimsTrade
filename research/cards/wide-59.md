@@ -11,8 +11,8 @@ What had been read before this card (coverage only; dates and counts, no values)
   housing and utilities `BEA DHUTRC annual`, total PCE `BEA DPCERC annual` (1929 .. 2025, 97 years each);
   quarterly housing and utilities `BEA DHUTRC quarterly` (1959Q1 .. 2026Q3), quarterly PCE `BEA DPCERC quarterly`
   (1947Q1 .. 2026Q3); housing starts `Census NRC starts total SAAR` (1959-01 .. 2026-10), permits `Census NRC permits total SAAR` (1960-01 ..
-  2026-10). Probes that answered 404 (no monthly housing-only PCE on P8): `DHSGRC1M027SBEA`,
-  `DHUTRC1M027SBEA`, `DHSGRC1Q027SBEA`. Probe files went to the lead's scratch dir (prefixed
+  2026-10). Probes that answered 404 (no monthly housing-only PCE on P8): BEA DHSGRC monthly (P8 copy),
+  BEA DHUTRC monthly (P8 copy), BEA DHSGRC quarterly (P8 copy). Probe files went to the lead's scratch dir (prefixed
   `wide-59`), then the fetcher wrote the cache copies; only their first and last dates were
   printed.
 - **Philadelphia Fed real-time data set**, housing starts `hstartsMvMd.xlsx`
@@ -49,7 +49,7 @@ W56 `house-value`: price booms and price-to-income); housing **consumption share
 |---|---|---|---|---|
 | S1 | `shelter-share`: housing services over total PCE (Piazzesi, Schneider and Tuzel 2007, composition risk) | P8 annual 1929 .. 2024 (housing only); quarterly housing-and-utilities 1959 on; no monthly housing-only series | revised NIPA, today's vintage; annual figures out in the advance Q4 release (late January) and revised each July `[memory]`; pre-1947 years are a later reconstruction | **gated as W97**, year Y used from June of Y+1 |
 | S2 | `starts-gap`: housing starts as known, against their own trailing ten years (the housing cycle as the leading output-gap meter) | Philadelphia Fed RTDSM vintages 1968 on, real-time ten-year windows from vintage 1973-02; P8 Census NRC starts total SAAR, Census NRC permits total SAAR today's | **as known** (vintages); starts out about the 17th of the next month | **gated as W98**, dose from the vintage of m+1 |
-| S3 | durables share of PCE (Yogo 2006, durable consumption risk) | P8 `PCEDG`, monthly 1959 on | revised NIPA | not gated: a consumption-composition state like S1 with a weaker published predictive claim; a follow-up |
+| S3 | durables share of PCE (Yogo 2006, durable consumption risk) | P8 BEA PCE durable goods, monthly 1959 on | revised NIPA | not gated: a consumption-composition state like S1 with a weaker published predictive claim; a follow-up |
 | S4 | world trade volume (CPB World Trade Monitor) | keyless, monthly from 1991 only | heavily revised | not gated: short; the same output-gap channel as S2 (W36's, as wide-22's `freight-gauge` was parked) |
 | S5 | freight (Cass index on P8 from 1990, Baltic Dry not keyless) | short or not keyless | - | not gated: data; parked duplicate of W36 (wide-22 T1) |
 | S6 | loan-officer survey (SLOOS) | quarterly from 1990 | low | not gated: parked by wide-32 / wide-44 (F1 strict, W38/W39's premium) |
