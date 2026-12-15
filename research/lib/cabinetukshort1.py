@@ -21,10 +21,13 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import longdatashorthold1 as lds  # noqa: E402
+import powercalib1 as pc  # noqa: E402
 import shortrateuklong1 as sr  # noqa: E402
 
 RESULTS = HERE.parents[0] / "results"
@@ -155,12 +158,198 @@ def report_md(o: Mapping[str, Any]) -> str:
     return "\n".join(L) + "\n"
 
 
+# ------------------------------------------------------------------ amendment A: the rank decides
+
+SHIFTS = tuple(range(25, 104, 2))  # amendment A (2): k = 25, 27, ..., 103 (40 calendars, W41's)
+RANK_NEED = 2  # pass needs rank <= 2 of 41
+RANK_JSON = "cabinet-uk-short-1-step1-rank.json"
+
+
+def calendar_grid(dm: Mapping[int, int], g: np.ndarray, k: int) -> np.ndarray:
+    """Calendar k on the true grid's rows: D(t - 2 - k) (binary), NaN where the shifted dose month
+    is undefined or the row is not a leg row (amendment A (2))."""
+    lo = lds.cab.GRID[0]
+    out = np.full_like(g, np.nan)
+    for i in np.flatnonzero(np.isfinite(g[:, 0])):
+        m = lo + int(i) - lds.cab.SKIP - k
+        if lds.cab.dose_defined(m):
+            out[i, 0] = 1.0 if dm.get(m, 0) > 0 else 0.0
+    return out
+
+
+def rank_pass(t: np.ndarray, shift_t: np.ndarray, crit: float) -> np.ndarray:
+    """Amendment A (1), (3): t >= crit AND 1 + #calendars strictly above t <= 2 (ties and NaN
+    calendars count in the true calendar's favour)."""
+    return (t >= crit) & (pc.rank_pred(t, shift_t) <= RANK_NEED)
+
+
+def rank_power(
+    g: np.ndarray, cals: Sequence[np.ndarray], cell: Mapping[str, Any], seed: int,
+    ratios: Mapping[int, tuple[float, float]], null_draws: int, draws: int = sr.DRAWS,
+    lags: int = 12, batch: int = 50,
+) -> dict[str, Any]:  # fmt: skip
+    """`powercalib1.design_power` as `guard_power` calls it (same random order: noise scale, power
+    draws, null draws), with the 40 calendars added to `calendars_bt` and the plants of both probe
+    runs in one pass over the same noise. Returns, per run, both readings' power at the own null
+    critical value alone (reproduces step 1) and with the rank condition (amendment A (4))."""
+    effects, ppy = "market", 12
+    x = np.asarray(g, dtype=float)
+    mask = np.isfinite(x)
+    tt, mm = x.shape
+    rng = np.random.default_rng([seed, tt, mm])
+    kw = sr._cell_kw(ppy, lags, effects, cell)
+    pcell = pc.Cell("helper", kw["eg"], 0.0, kw["df"], kw["w_slow"], kw["phi_slow"])
+    sig = pc.noise_sd(pc.synth_noise(rng, tt, mm, 100, pcell, ppy), mask, effects)
+    runs = sorted(ratios)
+    irs = [0.0]
+    for pd in runs:
+        rt, rs = ratios[pd]
+        irs += [v / rt for v in sr.IRS_POOLED] + [v / rs for v in sr.IRS_POOLED]
+    betas = [ir / np.sqrt(ppy) * sig for ir in irs]
+    doses, masks = [np.where(mask, x, 0.0)[:, :, None]], [mask]
+    for c in cals:
+        mk = mask & np.isfinite(c)
+        doses.append(np.where(mk, c, 0.0)[:, :, None])
+        masks.append(mk)
+    ts = []
+    for start in range(0, draws, batch):
+        s = min(batch, draws - start)
+        e = pc.synth_noise(rng, tt, mm, s, pcell, ppy)
+        ts.append(pc.calendars_bt(doses, masks, e, betas, effects, lags)[1])
+    t_all = np.concatenate(ts, axis=1)
+    tn = []
+    for start in range(0, null_draws, batch):
+        s = min(batch, null_draws - start)
+        e = pc.synth_noise(rng, tt, mm, s, pcell, ppy)
+        tn.append(pc.calendars_bt(doses[:1], masks[:1], e, [0.0], effects, lags)[1][0, :, 0])
+    crit = float(np.quantile(np.concatenate(tn), 1 - 0.10 / pc.MECHANISMS))
+    t0, sh0 = t_all[0, :, 0], t_all[0, :, 1:]
+    out: dict[str, Any] = {"cell": cell["name"], "null_crit": crit, "years": float(mask.sum() / ppy),
+                           "size_rank_at_crit": float(rank_pass(t0, sh0, crit).mean()),
+                           "rank_le2_at_ir0": float((pc.rank_pred(t0, sh0) <= RANK_NEED).mean()), "runs": {}}  # fmt: skip
+    n = len(sr.IRS_POOLED)
+    for j, pd in enumerate(runs):
+        base = 1 + j * 2 * n
+        rd = []
+        for q, ir in enumerate(sr.IRS_POOLED):
+            a, b = base + q, base + n + q
+            ta, tb = t_all[a, :, 0], t_all[b, :, 0]
+            rd.append({"pooled_ir": ir,
+                       "t_power_crit": float((ta >= crit).mean()), "s_power_crit": float((tb >= crit).mean()),
+                       "t_power_rank": float(rank_pass(ta, t_all[a, :, 1:], crit).mean()),
+                       "s_power_rank": float(rank_pass(tb, t_all[b, :, 1:], crit).mean())})  # fmt: skip
+        out["runs"][str(pd)] = {"ratio_t": ratios[pd][0], "ratio_s": ratios[pd][1], "readings": rd}
+    return out
+
+
+RJob = tuple[int, int]  # (cell index, seed)
+
+
+def rank_jobs() -> list[RJob]:
+    return [(ci, seed) for seed in SEEDS for ci in range(len(lds.MONTHLY_CELLS))]
+
+
+def _rank_job(args: RJob) -> tuple[RJob, dict[str, Any]]:  # pragma: no cover - minutes of CPU
+    ci, seed = args
+    g, _ppy, lags, stale = lds.design_grid(DESIGN, "")
+    dm, _ = lds.cab.event_months()
+    cals = [calendar_grid(dm, g, k) for k in SHIFTS]
+    cell = lds.MONTHLY_CELLS[ci]
+    lds.cab.set_stale(stale if cell.get("stale") else None)
+    try:
+        ratios = {
+            pd: sr.probe_ratios(g, 12, lags, "market", cell, pd, seed) for pd in (500, PROBE_DRAWS)
+        }
+        r = rank_power(g, cals, cell, seed, ratios, NULL_DRAWS, lags=lags)
+    finally:
+        lds.cab.set_stale(None)
+    return args, r
+
+
+def rank_lowest(
+    rows: Sequence[Mapping[str, Any]], seed: int, pd: int, key: str = "rank"
+) -> dict[str, Any]:
+    best: dict[str, Any] = {"power": 2.0}
+    for r in rows:
+        if r["seed"] != seed:
+            continue
+        for x in r["runs"][str(pd)]["readings"]:
+            if abs(x["pooled_ir"] - 0.30) > 1e-12:
+                continue
+            for k, lab in ((f"t_power_{key}", "mean-t"), (f"s_power_{key}", "direct-Sharpe")):
+                if x[k] < best["power"]:
+                    best = {"power": x[k], "cell": r["cell"], "reading": lab}
+    return best
+
+
+def rank_verdict(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Amendment A (4): GO only if every seed's lower reading (rank modelled) is >= 0.70 in both
+    probe runs and the lowest is >= twice the earlier best."""
+    per = {f"{s}/{pd}": rank_lowest(rows, s, pd) for s in SEEDS for pd in (500, PROBE_DRAWS)}
+    guard = min(v["power"] for v in per.values())
+    every = all(v["power"] >= MARK for v in per.values())
+    best = max(EARLIER_BEST.values())
+    return {"per_seed_run": per, "guard": guard, "every_seed_ok": every, "twice_best": 2 * best,
+            "go": bool(every and guard >= 2 * best),
+            "crit_own_max": max(r["null_crit"] for r in rows)}  # fmt: skip
+
+
+def run_rank(workers: int = WORKERS) -> dict[str, Any]:  # pragma: no cover - minutes of CPU
+    from multiprocessing import get_context
+
+    with get_context("spawn").Pool(workers) as pool:
+        res = pool.map(_rank_job, rank_jobs(), chunksize=1)
+    rows = [{"cell_index": a[0], "seed": a[1], **r} for a, r in res]
+    return {
+        "shifts": list(SHIFTS),
+        "rank_need": RANK_NEED,
+        "rows": rows,
+        "verdict": rank_verdict(rows),
+    }
+
+
+def rank_md(o: Mapping[str, Any], step1: Mapping[str, Any]) -> str:
+    v = o["verdict"]
+    L = ["", "## Amendment A: step 1 re-run with the placebo rank modelled (binding)", "",
+         "Pass rule simulated: t >= the own null critical value AND rank <= 2 of 41 among the 40 earlier-dose calendars "
+         "D(t-2-k), k = 25, 27, ..., 103 (`powercalib1.calendars_bt`, the same noise draw in every calendar; ties and undefined "
+         "calendars in the true calendar's favour). Same plants, probes, cells, seeds, 2,000 power and 100,000 null draws as "
+         "step 1, in the same random order: the 'crit only' columns reproduce step 1's figures.", "",
+         "| Seed | Cell | Own crit | Size of the joint rule at IR 0 | Run | IR 0.30 crit only (i) / (ii) | **IR 0.30 with rank (i)** | **IR 0.30 with rank (ii)** | IR 0.15 / 0.50 with rank (i) |",
+         "|---:|---|---:|---:|---:|---|---:|---:|---|"]  # fmt: skip
+    for r in o["rows"]:
+        for pd, run in r["runs"].items():
+            rd = {round(x["pooled_ir"], 2): x for x in run["readings"]}
+            a, b, c = rd[0.15], rd[0.3], rd[0.5]
+            L.append(f"| {r['seed']} | {r['cell']} | {r['null_crit']:.3f} | {100 * r['size_rank_at_crit']:.3f}% | {int(pd):,} | "
+                     f"{100 * b['t_power_crit']:.1f} / {100 * b['s_power_crit']:.1f} | {100 * b['t_power_rank']:.1f} | {100 * b['s_power_rank']:.1f} | "
+                     f"{100 * a['t_power_rank']:.1f} / {100 * c['t_power_rank']:.1f} |")  # fmt: skip
+    L += ["", "Lower reading per seed (rank modelled; lowest at pooled IR 0.30 over the four cells and both readings):", "",
+          "| Seed | Run (A) 500 draws | Run (B) 50,000 draws | Lower | Step 1 without the rank (lower; shown) |", "|---:|---|---|---:|---:|"]  # fmt: skip
+    b1 = step1["run_500"]["verdict"]["per_seed"]
+    b2 = step1["run_probe"]["verdict"]["per_seed"]
+    for s in SEEDS:
+        x, y = v["per_seed_run"][f"{s}/500"], v["per_seed_run"][f"{s}/{PROBE_DRAWS}"]
+        old = min(b1[str(s)]["power"], b2[str(s)]["power"])
+        L.append(f"| {s} | {100 * x['power']:.1f} ({x['cell']}, {x['reading']}) | {100 * y['power']:.1f} ({y['cell']}, {y['reading']}) | "
+                 f"**{100 * min(x['power'], y['power']):.1f}** | {100 * old:.1f} |")  # fmt: skip
+    L += ["",
+          f"- Guard figure with the rank (lowest over seeds and both runs): **{100 * v['guard']:.1f}%**; every seed at least 70% in both runs: **{'yes' if v['every_seed_ok'] else 'no'}**; twice the earlier best {100 * v['twice_best']:.1f}%.",
+          f"- Own simulated null critical value (unchanged): **{v['crit_own_max']:.3f}**.",
+          f"- **{'GO (amendment A): step 2 may run after a fresh review of the card' if v['go'] else 'STOP at step 1 (amendment A): W41 A1 stopped at step 1; W41' + chr(39) + 's short-hold route closed; no gate booked'}**. No outcome read."]  # fmt: skip
+    return "\n".join(L) + "\n"
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
-    js = RESULTS / JSON_NAME
-    if argv[1:2] != ["report"]:
+    js, jr = RESULTS / JSON_NAME, RESULTS / RANK_JSON
+    if argv[1:2] == ["rank"]:
+        jr.write_text(json.dumps(run_rank(), indent=1, default=float) + "\n")
+    elif argv[1:2] != ["report"]:
         js.write_text(json.dumps(run(), indent=1, default=float) + "\n")
     o = json.loads(js.read_text())
     md = report_md(o)
+    if jr.exists():
+        md += rank_md(json.loads(jr.read_text()), o)
     (RESULTS / "cabinet-uk-short-1-step1.md").write_text(md)
     print(md)
 
