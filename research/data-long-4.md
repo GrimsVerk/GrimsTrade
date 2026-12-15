@@ -31,8 +31,8 @@ Sources (probed 2026-11-24; spans as the probes showed, to be confirmed from the
    local currency with and without dividends, and annual value-weight averages of B/M, E/P,
    CE/P and dividend yield per country.
 5. **P8 vintage 2025-11-10**: US CPI `BLS CUUR0000SA0` (BLS, 1913), publisher A CPI
-   (`<ISO3>CPIALLMINMEI`, 1914-1955 on; ends 2021-2025) as a cross-check of BIS, publisher A share
-   price indices `SPASTT01<cc>M661N` (monthly averages, 1950s on).
+   (publisher A CPI (P8 copy), 1914-1955 on; ends 2021-2025) as a cross-check of BIS, publisher A share
+   price indices (P8 copy; monthly averages, 1950s on).
 6. US dividend and earnings yields: Shiller's monthly file (already cached, 1871 on; no new
    fetch).
 
@@ -104,7 +104,7 @@ Tables: `results/data-long-4.md` (+ `.json`; statistics only, no levels).
 | B/M, E/P, CE/P, D/P (value-weight averages) | same 9 | 1975 (CA 1977, NZ 1988) | 2025 (row t = December t-1) | annual | French | as above | |
 | US D/P, E/P | US | 1871-01 | 2023-06 | monthly | Shiller `ie_data.xls` (cache of 2026-11-12) | not committed (earlier lanes) | the cached file stops at 2023-06 for D and E; a fresh download would extend it |
 | JST R6: CPI, short and long rate, eq_dp, equity and bond returns | US, JP, GB, CH, CA, DE, AU, SE, NO (no NZ) | 1870 (eq_dp CH 1900, JP 1886, NO 1880; CA none) | 2020 | annual | Jorda-Schularick-Taylor Macrohistory Database R6 | CC BY-NC-SA 4.0; not committed | not fetched by the script (403 to urllib's default agent); the cached copy is this lane's own plain curl download (curl's default agent) from the source probes, made before the 403 was seen; reproduce by downloading in a browser and `long_macro_fetch.py --jst <path>`; cite Jorda, Schularick and Taylor (2017) |
-| Share price index | 11 (EZ, NO from 1986) | 1950-1967 | 2025-09 | monthly average | publisher A `SPASTT01<cc>M661N` via P8 vintage | publisher A terms; not committed | price only, averaged |
+| Share price index | 11 (EZ, NO from 1986) | 1950-1967 | 2025-09 | monthly average | publisher A share price index (P8 copy) via P8 vintage | publisher A terms; not committed | price only, averaged |
 | Real exchange rate input | 9 currencies | 1971-01 | 2025-10 | monthly | data-long-3 month-end spot x BIS CPI as known at month end (AUD, NZD: quarterly CPI from its availability) | derived, not committed | EUR before 1999 = mark (monthly average) with German CPI |
 
 Not used, but open-licence fallbacks if BIS ever goes away: national statistics offices (UK ONS

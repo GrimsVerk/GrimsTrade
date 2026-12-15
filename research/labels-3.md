@@ -105,7 +105,7 @@ passing meanwhile).
   Ireland's GDP id) in hh-credit-1, corp-credit-1, house-price-1, irish-dose-1, gate-null-5,
   jst-credit-smooth-1, panel-episodes-1, w54-lomo-1: their code builds P8 file names and parses
   P8 vintage headers from the id, so it needs a template map (`Q.<cc>.H.A.M.770.A` etc.).
-- Publisher A and B series in P8's form (`IRLTLT01..M156N`, `SPASTT01..`, `INTGST..`, ...).
+- Publisher A and B series in P8's form (10-year yields, interbank and call-money rates, share price indices, bill and discount rates).
 - P8 ids named only as candidates or search terms in cards (never fetched), e.g. in the
   wide-49/50/59/61 cards.
 - Lower-case names derived from P8 mnemonics that are feature or variant names in frozen tries
