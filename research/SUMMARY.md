@@ -3547,15 +3547,14 @@ live code versions (#166).
   5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-14 slot
   (started 2026-12-15 16:08 UTC, the first with #522) passed. #538 (register-redact-3) merged on
   2026-12-15 at 16:30 UTC, after that run, so the next scheduled run is the first with it.
-- Open at the time of writing (2026-12-15, after #615): this summary (summary-36, #619); gate
-  W119 `fraud-revelation` (#477, an owner item); W32's short-hold re-test, design B1, card and
-  step 1 (drought-uk-short-1, #616, in review; step 2 not run); the size check of kept gates
-  under slow noise (gate-size-persist-1, #618, draft); lead 4's hand-over (#617, draft). The
+- Open at the time of writing (2026-12-15, after #620): this summary (summary-37, #622); gate
+  W119 `fraud-revelation` (#477, an owner item); W41's short-hold re-test, design A1: step 1 in
+  progress (cabinet-uk-short-1, #621). The
   runner-slot queue, each after a finished daily run, in this order: #552 (visible-bars bisect),
   #608 (stage 4 of the append-only log redaction, with a held step), #597 (open hosts' error
   lines described, not quoted), #606 (the desktop store's first-run seed copies only the coin
   series, a precondition for installing the desktop timers), then the stop rule (#601's card).
-  #337-#615 are merged and folded, except #398, #427,
+  #337-#620 are merged and folded, except #398, #427,
   #435, #442, #464, #503, #529, #539, #540 and #567 (closed unmerged; the one-commit copies #430, #444,
   #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
   never merged) and the open PRs above.
@@ -3641,16 +3640,21 @@ live code versions (#166).
   browser item, then a cure lane for W97 / W102 only if they carry that precision (#603, #592);
   the seven append-only rows with P8-form codes in the combined documented redaction (#595); the
   `[P8.series]` registry lines and guard words (#605, the lead's); three long-data browser items
-  (#596); added by summary-36: **the Q3 ruling** (the CoS, from #614's table: keep the lower of the
+  (#596); added by summary-37: **the five PASS rows gate-size-persist-1 did NOT CHECK** under
+  slow noise (breadth-1, reentry-lean-1, p1-joint-null-1, p1-bonds-1, p1-railway-issuer-1; #618);
+  the gate's full rule under slow20 with its surrogate and joint-null conditions (DEEPER, #618);
+  whether real outcomes carry a slow part (needs a card, #618); whether future synthetic floors
+  add a slow-noise cell (a ruling, #618); added by summary-36:
+  **the Q3 ruling** (the CoS, from #614's table: keep the lower of the
   two readings, take the mean-t alone, or replace the direct Sharpe by an annual-sum or HAC
-  Sharpe; the size question first, as the CoS's Q3 entry in lead 4's hand-over records, #617); **gate-size-persist-1** (#618: which kept gates had a
-  persistent dose judged against a null without a slow part; size check only, no count change
-  unless a verdict is re-ruled); **W32's B1 step 2** after review of #616 (+1 gate in N whatever it
-  finds); W41's A1 only after the seed-stable probe (#612, #614); C1 (`enso-commodity`) only after
+  Sharpe; the size question first, as the CoS's Q3 entry in lead 4's hand-over records, #617); W41's A1 only if its step 1 clears on the seed-stable
+  probe (#612, #614; step 1 in progress, #621); C1 (`enso-commodity`) only after
   NOAA NCEI's terms are read and one named reconstruction is on disk (#612); the 52 series still
   on P8 in the coverage table, publisher A's 33 from bond-resource-1's hand download once it
   lands (#611); varying the guards' main seed and a map axis on the long-run factor (optional,
-  #614). Done or dropped since summary-35: the three BEA archive files and the W97 / W102 cure
+  #614). Done or dropped since summary-36: W32's B1 step 2 (gate W132, failed, #620), the size
+  check of the kept gates (#618: no recorded pass flagged, five PASS rows not checked), lead 4's
+  hand-over rulings (#617), the INDEX rows (this summary). Done or dropped since summary-35: the three BEA archive files and the W97 / W102 cure
   (#613, both cured), the R1-scale columns with W97 and W102 (#615), the table for the R1 reading
   question (#614; the ruling stays open), the coverage table's open re-sources (#611), the INDEX
   rows (this summary). Done or dropped since summary-34: the BEA archive by script (robots-closed, #592), the
