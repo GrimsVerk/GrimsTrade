@@ -154,11 +154,13 @@ summary-33", recounted unchanged three times on 2026-12-15; `research/SUMMARY.md
   question, put to the Chief of Staff (2026-12-15); a change would apply to future tests only.
 - **On the same years, designs that hold a position for about a month do have enough power, as
   the rule is read today** (2026-12-15; `research/longdata-shorthold-1.md`; planning only, no result read).
-  For example, one month's rainfall held for one month reaches about 81% where the six-month
+  For example, one month's rainfall held for one month reaches about 80% where the six-month
   version reached 38.5%. The lead picked one such design per idea before any result was read; the
   first (W32's rainfall design) is written up and in review, and none has been run. Each one that
   is run counts as a new test, whatever it finds. Enough power says nothing about whether the
-  effect is there: such a design needs a large effect in a few months, which is the long shot.
+  effect is there; for the designs that hold a position in only a few months (one month a year,
+  or 42 months in 216 years) the effect would have to be large in those months, which is the
+  long shot.
 - **A check on the test itself is open** (`research/r1-persistence-map-1.md`, section 4, as of
   2026-12-15). When part of the noise is slow and the input persistent, the gates' own test
   raises false alarms more often than it should (13% instead of 5% in one simulated case with a very persistent input).

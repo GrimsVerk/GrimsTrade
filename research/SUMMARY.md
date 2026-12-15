@@ -359,8 +359,9 @@ listed under "Still open".
   outcome: B1 for W32, A1 for W41 (A1 waits for a seed-stable probe); only one design per
   mechanism may go to step 2; a re-test that runs step 2 counts +1 gate in N whatever it finds, a
   stop at step 1 counts none. W32's B1 is carded, with its step 1, and in review (#616); step 2
-  has not run. A clear is the power half only: power at IR 0.30 from a position held one month in
-  twelve, or 42 months in 216 years, means a large effect in those months, and whether that is
+  has not run. A clear is the power half only: for B2 (a position held one month in
+  twelve) and A1 (42 position months in 216 years), power at IR 0.30 means a large effect in
+  those few months, and whether that is
   plausible is the long shot (#612). (3) **The forward record** is out of sample by construction, but it grows one year per
   year (forward-record-power-1, #594, R1's scale): for an even chance of confirming an edge at
   one-sided 5%, a book needs about 30 years at a pooled IR of 0.30 (11 at 0.50, 120 at 0.15),
@@ -383,9 +384,9 @@ listed under "Still open".
   gates are affected is open** (2026-12-15; r1-persistence-map-1, #614, methods, synthetic; no
   verdict re-ruled, no count change). With a fifth of the noise variance slow and a persistent
   dose, the gate's DK t (12 lags) rejected 13.0% of the time at nominal 5% (dose lag-1
-  autocorrelation 0.97, 200 years; 7.0% at 0.8). At the research bar the gap is larger: a
-  normal-approximation estimate in the review puts it at about 20 times nominal at 0.97 and 2.5
-  times at 0.8. R1's critical value corrects this only where the null a gate is judged against
+  autocorrelation 0.97, 200 years; 7.0% at 0.8). At the research bar the gap is larger for a
+  gate judged against the independent-noise bar value: a normal-approximation estimate in the
+  review puts it at about 20 times nominal at 0.97 and 2.5 times at 0.8. R1's critical value corrects this only where the null a gate is judged against
   keeps the slow part; a gate judged before R1, or against an independent-noise value, is not
   covered. This is a validity question for past and future gates with persistent doses, not only
   for R1's guard. Which kept gates had such a dose under such noise is being checked
@@ -699,8 +700,8 @@ has been run. A methods lane laid out the table the Chief of Staff asked for on 
 guard, and found on the way that the gate's own test rejects too often when part of the noise is
 slow and the dose persistent; which past gates that touches is being checked, and nothing has
 been re-ruled. Two held BEA rows (W97, W102) were cured from archive files the Chief of Staff
-fetched by hand and are back in the power figures, which barely move. 39 of the long-run
-builders' P8 series now come from open publishers.
+fetched by hand and are back in the power figures, which barely move. 39 of the coverage
+table's 91 P8 series now come from open publishers.
 
 Lead 4 merged 5 PRs after summary-35 (#610): #611-#615 (none closed unmerged; #477, #552, #597,
 #606, #608, #616, #617, #618 and this summary, #619, open). **Counts, recounted with
@@ -720,8 +721,9 @@ re-run by summary-36 on every remote branch: 6,014 distinct tries). No gate id w
   216 years) **74.2%** on two seeds and **73.5%** at the lowest of three, but only with the stale 1721-1825 index in (from
   1825, 20.5%); C1 (`enso-commodity`, annual) 88.8-90.0% on a synthetic stand-in dose only (the
   real reconstruction is not on disk). Persistence map on the same legs: acf1 about 0.5 67-75%,
-  0.66 71%, 0.83 47% (#607), 0.94 39% (#604). A clear is the power half only; whether an
-  effect of that size in so few position months is plausible is the long shot.
+  0.66 71%, 0.83 47% (#607), 0.94 39% (#604). A clear is the power half only; for B2 (one
+  position month a year) and A1 (42 position months in 216 years), whether an effect that large
+  in so few position months is plausible is the long shot.
 - **Lead's decision (2026-12-15, on dose-only power, before any outcome):** W32 gets B1; B2 and B3 (a
   two-month rainfall hold) are not to be carded for W32. W41 gets A1 only, a border case that waits for the seed-stable
   probe before any card. Only one design per mechanism may go to step 2; a re-test that runs step
@@ -3533,7 +3535,7 @@ live code versions (#166).
   `[P8.series]` registry lines and guard words (#605, the lead's); three long-data browser items
   (#596); added by summary-36: **the Q3 ruling** (the CoS, from #614's table: keep the lower of the
   two readings, take the mean-t alone, or replace the direct Sharpe by an annual-sum or HAC
-  Sharpe; the size question first); **gate-size-persist-1** (#618: which kept gates had a
+  Sharpe; the size question first, as the CoS's Q3 entry in lead 4's hand-over records, #617); **gate-size-persist-1** (#618: which kept gates had a
   persistent dose judged against a null without a slow part; size check only, no count change
   unless a verdict is re-ruled); **W32's B1 step 2** after review of #616 (+1 gate in N whatever it
   finds); W41's A1 only after the seed-stable probe (#612, #614); C1 (`enso-commodity`) only after
