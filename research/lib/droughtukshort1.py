@@ -34,9 +34,10 @@ NULL_DRAWS = 100_000
 MARK = 0.70
 EARLIER_BEST = {"W32": 0.006, "R32": 0.005}  # power-floor-1, R1 lower readings at pooled IR 0.30
 SHOWN_604 = 0.385  # drought-uk-long-1's step-1 figure (no gate ran): shown only
-PROBE_AVAILABLE = (
-    False  # r1-persistence-map-1's seed-stable probe: not on main at run time (#614 open)
-)
+PROBE_AVAILABLE = False  # the 500-draw run (20:48-20:50 UTC) ran before #614 merged (20:58 UTC)
+PROBE_DRAWS = 50_000  # amendment A (c): the seed-stable probe of r1-persistence-map-1, binding
+PROBE_JSON = "drought-uk-short-1-step1-probe.json"
+REVIEW_PROBE = 0.800  # review of #616: 50,000-draw probe, seeds 1313 and 5557 (shown only)
 
 Job = lds.Job
 
@@ -61,30 +62,74 @@ def verdict(power: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
             "go": go, "crit_own_max": crit, "shown_twice_604": 2 * SHOWN_604}  # fmt: skip
 
 
-def run(workers: int = WORKERS) -> dict[str, Any]:  # pragma: no cover - minutes of CPU
+def _probe_job(args: Job) -> tuple[Job, dict[str, Any]]:  # pragma: no cover - needs the cache
+    """As `longdatashorthold1._job`, with the 50,000-draw ratio probe seeded by the run seed."""
+    design, extra, ci, nd, seed = args
+    g, _ppy, lags, stale = lds.design_grid(design, extra)
+    cell = lds.MONTHLY_CELLS[ci]
+    lds.cab.set_stale(stale if cell.get("stale") else None)
+    try:
+        r = sr.guard_power(g, 12, "market", lags, nd, cell, seed=seed,
+                           probe_draws=PROBE_DRAWS, probe_seed=seed)  # fmt: skip
+    finally:
+        lds.cab.set_stale(None)
+    return args, r
+
+
+def binding(v500: Mapping[str, Any], vprobe: Mapping[str, Any]) -> dict[str, Any]:
+    """Amendment A (c): GO only if both runs pass the card's rule (every seed >= 0.70 and twice
+    the earlier best); the binding guard figure is the probe run's lowest."""
+    return {"guard_probe": vprobe["guard"], "guard_500": v500["guard"],
+            "go": bool(v500["go"] and vprobe["go"]), "crit_own_max": max(v500["crit_own_max"], vprobe["crit_own_max"])}  # fmt: skip
+
+
+def run(
+    workers: int = WORKERS, probe: bool = False
+) -> dict[str, Any]:  # pragma: no cover - minutes of CPU
     from multiprocessing import get_context
 
     g, *_ = lds.design_grid(DESIGN, "")
     out: dict[str, Any] = {"z": sr.Z, "mechanisms": sr.MECHANISMS, "props": lds.acf_rows(g),
-                           "probe_available": PROBE_AVAILABLE}  # fmt: skip
+                           "probe_available": probe, "probe_draws": PROBE_DRAWS if probe else 500}  # fmt: skip
     with get_context("spawn").Pool(workers) as pool:
-        res = pool.map(lds._job, jobs(), chunksize=1)
+        res = pool.map(_probe_job if probe else lds._job, jobs(), chunksize=1)
     out["power"] = [{"design": a[0], "extra": a[1], "cell_index": a[2], "null_draws": a[3],
                      "seed": a[4], **r} for a, r in res]  # fmt: skip
     out["verdict"] = verdict(out["power"])
     return out
 
 
-def report_md(o: Mapping[str, Any]) -> str:
+def report_md(o: Mapping[str, Any], op: Mapping[str, Any] | None = None) -> str:
+    """The 500-draw run, then (amendment A) the binding 50,000-draw probe run if given."""
+    L = _run_md(o, "# drought-uk-short-1 step 1: dose-only R1 power of design B1 (no outcome read)")
+    if op is None:
+        return "\n".join(L) + "\n"
+    b = binding(o["verdict"], op["verdict"])
+    L += [
+        "",
+        *_run_md(
+            op,
+            "# Amendment A (c): the same step 1 with the 50,000-draw seed-stable probe (binding)",
+        )[1:],
+    ]
+    L += ["", "## Binding result (amendment A)", "",
+          f"- Binding guard figure (50,000-draw probe run, lowest over cells, readings and seeds): **{100 * b['guard_probe']:.1f}%**; "
+          f"500-draw run: {100 * b['guard_500']:.1f}%. Shown: the review's own probe figure (seeds 1313 and 5557) {100 * REVIEW_PROBE:.1f}%.",
+          f"- Own simulated null critical value for step 2: **{b['crit_own_max']:.3f}** (the probe does not move it).",
+          f"- **{'GO (both runs pass on every seed): step 2 may run after a fresh review of the card' if b['go'] else 'STOP at step 1'}**. No outcome read."]  # fmt: skip
+    return "\n".join(L) + "\n"
+
+
+def _run_md(o: Mapping[str, Any], title: str) -> list[str]:
     p, v = o["props"], o["verdict"]
-    L = ["# drought-uk-short-1 step 1: dose-only R1 power of design B1 (no outcome read)", "",
+    L = [title, "",
          f"Bar 0.10 / {o['mechanisms']} mechanisms, z {o['z']:.3f}. Code `research/lib/droughtukshort1.py`; engine "
          "`shortrateuklong1.guard_power` (unchanged) through `longdatashorthold1`. Synthetic outcomes only. Power in %, "
          "at the design's own null critical value (100,000 null draws, 2,000 power draws); reading (i) mean t, "
          "(ii) direct annualised Sharpe.", "",
          f"Position P(t) = D1(t-2): rows {p['rows']}, {p['years']:.1f} years; acf1 {p['acf1']:.3f}, acf2 {p['acf2']:.3f}, "
          f"acf3 {p['acf3']:.3f}, acf12 {p['acf12']:.3f}.", "",
-         "Seed-stable probe of r1-persistence-map-1: " + ("used" if o["probe_available"] else "not available (not on main at run time; PR #614 open)") + ".", "",
+         "Ratio probe: " + (f"{o['probe_draws']:,} draws seeded by the run seed (r1-persistence-map-1's seed-stable probe, amendment A (c))" if o["probe_available"] else "500 draws (the engine default; this run preceded the merge of r1-persistence-map-1's seed-stable probe)") + ".", "",
          "## Power by seed and cell", "",
          "| Seed | Cell | Years | Own crit | Ratio t / s | IR 0.15 (i) / (ii) | **IR 0.30 (i)** | **IR 0.30 (ii)** | IR 0.50 (i) / (ii) | analytic 0.30 |",
          "|---:|---|---:|---:|---|---|---:|---:|---|---:|"]  # fmt: skip
@@ -105,18 +150,21 @@ def report_md(o: Mapping[str, Any]) -> str:
           f"- Twice the earlier best (power-floor-1: W32 0.6%, R32 0.5%): {100 * v['twice_best']:.1f}%. Shown, never deciding: twice #604's step-1 figure = {100 * v['shown_twice_604']:.1f}%.",
           f"- Own simulated null critical value for step 2 (largest over cells and seeds): **{v['crit_own_max']:.3f}**.",
           f"- **{'GO: step 2 may run after a fresh review of the card (later lane; gate id from the lead)' if v['go'] else 'STOP at step 1'}**. No outcome read."]  # fmt: skip
-    return "\n".join(L) + "\n"
+    return L
 
 
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
-    js = RESULTS / "drought-uk-short-1-step1.json"
-    if argv[1:2] == ["report"]:
-        o = json.loads(js.read_text())
-    else:
-        o = run()
-        js.write_text(json.dumps(o, indent=1, default=float) + "\n")
-    (RESULTS / "drought-uk-short-1-step1.md").write_text(report_md(o))
-    print(report_md(o))
+    js, jp = RESULTS / "drought-uk-short-1-step1.json", RESULTS / PROBE_JSON
+    if argv[1:2] == ["probe"]:
+        op = run(probe=True)
+        jp.write_text(json.dumps(op, indent=1, default=float) + "\n")
+    elif argv[1:2] != ["report"]:
+        js.write_text(json.dumps(run(), indent=1, default=float) + "\n")
+    o = json.loads(js.read_text())
+    op2 = json.loads(jp.read_text()) if jp.exists() else None
+    md = report_md(o, op2)
+    (RESULTS / "drought-uk-short-1-step1.md").write_text(md)
+    print(md)
 
 
 if __name__ == "__main__":  # pragma: no cover

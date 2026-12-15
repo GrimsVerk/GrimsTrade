@@ -4,7 +4,7 @@ Bar 0.10 / 150 mechanisms, z 3.209. Code `research/lib/droughtukshort1.py`; engi
 
 Position P(t) = D1(t-2): rows 2336, 194.7 years; acf1 0.046, acf2 -0.012, acf3 0.009, acf12 -0.014.
 
-Seed-stable probe of r1-persistence-map-1: not available (not on main at run time; PR #614 open).
+Ratio probe: 500 draws (the engine default; this run preceded the merge of r1-persistence-map-1's seed-stable probe).
 
 ## Power by seed and cell
 

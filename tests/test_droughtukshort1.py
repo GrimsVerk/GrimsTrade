@@ -35,3 +35,14 @@ def test_go_needs_every_seed_at_or_above_the_mark() -> None:
 def test_twice_earlier_best_is_from_power_floor_1() -> None:
     v = s.verdict([_row(sd, "Gaussian", 0.9, 0.9) for sd in s.SEEDS])
     assert abs(v["twice_best"] - 0.012) < 1e-12
+
+
+def test_binding_needs_both_runs_to_pass() -> None:
+    ok = s.verdict([_row(sd, "Gaussian", 0.82, 0.81) for sd in s.SEEDS])
+    low = s.verdict(
+        [_row(sd, "Gaussian", 0.82, 0.69 if sd == s.SEEDS[0] else 0.8) for sd in s.SEEDS]
+    )
+    assert s.binding(ok, ok)["go"]
+    b = s.binding(ok, low)
+    assert not b["go"] and abs(b["guard_probe"] - 0.69) < 1e-12
+    assert not s.binding(low, ok)["go"]
