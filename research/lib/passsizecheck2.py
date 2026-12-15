@@ -227,32 +227,36 @@ LABELS = {
 }
 
 
-def size_rows(outdir: Path) -> list[tuple[str, dict[str, tuple[float, float]]]]:
+def size_rows(
+    outdir: Path, tags: Sequence[str] = ("",)
+) -> list[tuple[str, dict[str, tuple[float, float]]]]:
+    """Sizes per row and cell, counts pooled over the batches named by `tags`."""
     out = []
     for row in ("jointnull", "railway"):
-        f = outdir / f"pass-size-check-2-{row}.json"
-        if not f.exists():
+        files = [outdir / f"pass-size-check-2-{row}{t}.json" for t in tags]
+        if not all(f.exists() for f in files):
             continue
-        d = json.loads(f.read_text())
+        ds = [json.loads(f.read_text()) for f in files]
         for key in ("pass", "pass_joint"):
-            if all(key in d[c.name] for c in ps1.CELLS):
+            if all(key in d.get(c.name, {}) for d in ds for c in ps1.CELLS):
                 v = {}
                 for c in ps1.CELLS:
-                    n, h = d[c.name]["worlds"], d[c.name][key]
+                    n = sum(d[c.name]["worlds"] for d in ds)
+                    h = sum(d[c.name][key] for d in ds)
                     p = h / n
                     v[c.name] = (p, math.sqrt(max(p * (1 - p), 0.25 / n) / n))
                 out.append((LABELS[(row, key)], v))
     return out
 
 
-def report(outdir: Path) -> list[str]:
+def report(outdir: Path, tags: Sequence[str] = ("",)) -> list[str]:
     nom = 0.05
     lines = [
         "| row | nominal | Gaussian | t(4) | stale | slow20 (stress) "
         "| x own Gaussian: t(4) / stale / slow20 | flagged (non-stress > 2 x nominal) |",
         "|---|---:|---:|---:|---:|---:|---|---|",
     ]
-    for lab, v in size_rows(outdir):
+    for lab, v in size_rows(outdir, tags):
         g = v["Gaussian"][0]
         pc = {c: f"{100 * v[c][0]:.2f} ({100 * v[c][1]:.2f})" for c in v}
         rt = {c: (f"{v[c][0] / g:.1f}" if g > 0 else "-") for c in v}
@@ -267,7 +271,8 @@ def report(outdir: Path) -> list[str]:
 
 def main(argv: Sequence[str]) -> None:
     if argv[0] == "report":
-        print("\n".join(report(Path(argv[1]))))
+        tags = argv[2].split(",") if len(argv) > 2 else [""]
+        print("\n".join(report(Path(argv[1]), [t if t != "-" else "" for t in tags])))
         return
     if argv[0] == "falls":
         fc = fall_counts(argv[1], float(argv[2]), int(argv[3]) if len(argv) > 3 else 5)
@@ -279,14 +284,16 @@ def main(argv: Sequence[str]) -> None:
     outdir = Path(os.environ.get("PASS_SIZE_OUT", "."))
     res: dict[str, object] = {}
     t0 = time.time()
-    seed0 = {"jointnull": 4000, "railway": 5000}[row]
+    # PASS_SEED_OFFSET / PASS_SIZE_TAG: a later batch on fresh seeds in its own file
+    seed0 = {"jointnull": 4000, "railway": 5000}[row] + int(os.environ.get("PASS_SEED_OFFSET", "0"))
+    tag = os.environ.get("PASS_SIZE_TAG", "")
     with Pool(workers) as pool:
         for ci, cell in enumerate(ps1.CELLS):
             w = [worlds // workers] * workers
             args = [(row, cell.name, w[i], nw, seed0 + 10 * ci + i) for i in range(workers)]
             res[cell.name] = merge(pool.map(job, args))
             print(f"{row} {cell.name} done {time.time() - t0:.0f}s", flush=True)
-            (outdir / f"pass-size-check-2-{row}.json").write_text(json.dumps(res, indent=1))
+            (outdir / f"pass-size-check-2-{row}{tag}.json").write_text(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":
