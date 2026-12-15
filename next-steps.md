@@ -3778,6 +3778,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (`redactions.LOG_HEADS`: gate id, PASS or FAIL, or `wide-<n> candidate`), 0 private-matcher hits; the real-log test
   asserts `ledgerconsistency1.audit` is identical before and after. Hazard if main's old code saw the held commit: up
   to 109 keys (77 + 32). Held step still NOT pushed.
+- IN PROGRESS 2026-12-15 p8-treasury-prefix-1: switch long_x_build.validate_bonds from P8 Treasury ids to the open H.15 re-source, and smoothscreen1_run's yield-or-price test to a declared series kind; branch p8-treasury-prefix-1
 
 ## Lane queue (each from `main`)
 
