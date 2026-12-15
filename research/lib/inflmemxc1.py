@@ -253,6 +253,7 @@ def load() -> tuple[Panel, Panel, Panel, Panel]:  # pragma: no cover - needs the
     """(CPI by country, local monthly bond excess % by country, long yield, short rate)."""
     import long_x as lx
     import long_x_build as lxb
+    from snaps import PUBA_LONG, p8_label
 
     cpi: Panel = {}
     ex: Panel = {}
@@ -260,7 +261,7 @@ def load() -> tuple[Panel, Panel, Panel, Panel]:  # pragma: no cover - needs the
     sr: Panel = {}
     cpi.update(load_cpi(WITH_US))
     for c in WITH_US:
-        ys = lx.consecutive(lxb.p8v(f"IRLTLT01{c}M156N"))
+        ys = lx.consecutive(lxb.p8v(p8_label(PUBA_LONG, c)))
         short = lxb.us_short() if c == "US" else lxb.short_rate(c)[0]
         s = {mi(d.year, d.month): v for d, v in short}
         bond = lx.bond_returns(ys, 10.0, monthly=True)

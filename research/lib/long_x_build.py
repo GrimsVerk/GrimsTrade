@@ -28,9 +28,17 @@ import long_x as lx  # noqa: E402
 import long_x_fetch as fx  # noqa: E402
 import p8sub  # noqa: E402
 from snaps import (  # noqa: E402
+    PUBA_3M,
+    PUBA_CALL,
+    PUBA_LONG,
+    PUBB_COPPER,
+    PUBB_DISCOUNT,
+    PUBB_TBILL,
+    PUBB_WHEAT,
     YAHOO_1D_PIN,
     p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
     p8_key,
+    p8_label,
     p8path,
 )
 
@@ -145,7 +153,7 @@ def short_rate(cc: str) -> tuple[Series, list[tuple[str, date, date]]]:
     """Monthly 3-month rate by priority: publisher A 3m interbank, publisher A call money,
     publisher B T-bill, publisher B discount rate. Returns the merged series and which source
     covers which span."""
-    ids = [f"IR3TIB01{cc}M156N", f"IRSTCI01{cc}M156N", f"INTGST{cc}M193N", f"INTDSR{cc}M193N"]
+    ids = [p8_label(k, cc) for k in (PUBA_3M, PUBA_CALL, PUBB_TBILL, PUBB_DISCOUNT)]
     parts = [p8v(i) if has(i) else [] for i in ids]
     merged = lx.first_available(*parts)
     used: list[tuple[str, date, date]] = []
@@ -159,7 +167,7 @@ def short_rate(cc: str) -> tuple[Series, list[tuple[str, date, date]]]:
 
 
 def us_short() -> Series:
-    return lx.first_available(p8v("IR3TIB01USM156N"), p8v("H.15 RIFSGFSM03_N.M"))
+    return lx.first_available(p8v(p8_label(PUBA_3M, "US")), p8v("H.15 RIFSGFSM03_N.M"))
 
 
 def fx_spot_month_end(cur: str) -> tuple[Series, bool]:
@@ -192,7 +200,7 @@ def panel() -> list[Entry]:
         )
     )
     for cc in FOREIGN_10Y:
-        ys = lx.consecutive(p8v(f"IRLTLT01{cc}M156N"))
+        ys = lx.consecutive(p8v(p8_label(PUBA_LONG, cc)))
         loc = lx.bond_returns(ys, 10.0, monthly=True)
         sr, _ = short_rate("DE" if cc == "DE" else cc)
         srd = dict(sr)
@@ -203,7 +211,7 @@ def panel() -> list[Entry]:
                 f"GOV10-{cc}",
                 "rates",
                 ex,
-                f"P8 vintage IRLTLT01{cc}M156N (publisher A, average)",
+                f"P8 vintage {p8_label(PUBA_LONG, cc)} (publisher A, average)",
                 True,
                 "puba-monthly",
                 "local-currency excess over the local 3m rate (a hedged return)",
@@ -350,7 +358,7 @@ def validate_bonds() -> dict[str, Any]:
     out["H.15 RIFLGFCY10_N.M average vs H.15 RIFLGFCY10_N.B month-end"] = pair(gs, ex, 12)
     # publisher A US long rate (the input type of the foreign bonds) against H.15 RIFLGFCY10_N.B
     # month-end
-    oe = lx.bond_returns(lx.consecutive(p8v("IRLTLT01USM156N")), 10.0, monthly=True)
+    oe = lx.bond_returns(lx.consecutive(p8v(p8_label(PUBA_LONG, "US"))), 10.0, monthly=True)
     out["publisher A US 10y average vs H.15 RIFLGFCY10_N.B month-end"] = pair(oe, ex, 12)
     out["damodaran"] = damodaran_check(ex)
     return out
@@ -424,11 +432,11 @@ def validate_commodities() -> dict[str, Any]:
     )
     uso = compound_by(etf_returns(r / YH / "USO.json"), month_key)[1:]
     out["WTI month-end spot vs USO (front futures fund)"] = pair(me, uso, 12)
-    pubb_cu = lx.simple_returns(lx.consecutive(p8v("PCOPPUSDM")))
+    pubb_cu = lx.simple_returns(lx.consecutive(p8v(PUBB_COPPER)))
     out["PPI primary nonferrous vs publisher B copper (average)"] = pair(
         lx.simple_returns(lx.consecutive(p8v("WPU1022"))), pubb_cu, 12
     )
-    pubb_w = lx.simple_returns(lx.consecutive(p8v("PWHEAMTUSDM")))
+    pubb_w = lx.simple_returns(lx.consecutive(p8v(PUBB_WHEAT)))
     out["PPI wheat vs publisher B wheat (average)"] = pair(
         lx.simple_returns(lx.consecutive(p8v("WPU0121"))), pubb_w, 12
     )

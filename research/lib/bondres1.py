@@ -1,8 +1,8 @@
 """bond-resource-1: publisher A's (OECD, P12) monthly interest rates from a hand-downloaded file.
 
 Record `research/bond-resource-1.md`. The bond family (W63, W66, W70, W74, W76, W78, R76) read
-publisher A's monthly ten-year yields (`IRLTLT01<cc>M156N`), three-month interbank rates
-(`IR3TIB01<cc>M156N`) and call-money rates (`IRSTCI01<cc>M156N`) from P8's 2025-11-10 vintage
+publisher A's monthly ten-year yields (MEI `IRLTLT01`), three-month interbank rates
+(`IR3TIB01`) and call-money rates (`IRSTCI01`) from P8's 2025-11-10 vintage
 (`long_x_build.p8v`), which the CoS ruling of 2026-12-09 08:55 allows only for reproduction.
 Publisher A is open with attribution (cite: OECD, Main Economic Indicators / financial market
 statistics, OECD Data Explorer, accessed <date>), but its downloads are by hand only (CoS
@@ -10,8 +10,9 @@ statistics, OECD Data Explorer, accessed <date>), but its downloads are by hand 
 dataflow `OECD.SDD.STES,DSD_STES@DF_FINMARK` (monthly; measures IRLT, IR3TIB, IRSTCI), saved by
 a person in `<cache root>/<snaps.BOND_RES1_FINMARK_PIN>/`. Never committed.
 
-`load_open()` parses every `*.csv` in that folder into {P8 id: series} (dated the first of the
-month, percent a year, as P8 had them). `SWITCHED` names the ids that `long_x_build.p8v` reads
+`load_open()` parses every `*.csv` in that folder into {series label: series} (the public
+labels `snaps.p8_label` gives, e.g. `snaps.PUBA_LONG` for a country; dated the first of the
+month, percent a year, as P8 had them). `SWITCHED` names the labels that `long_x_build.p8v` reads
 from the open copy instead of the P8 copy: an id enters it only after `bondres1_check.py` showed
 that every gate reading it reproduces its recorded t to 1e-10 on the open copy (card, step 4).
 Empty until the file has landed and the check has passed.
@@ -27,13 +28,13 @@ from functools import cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from snaps import BOND_RES1_FINMARK_PIN  # noqa: E402
+from snaps import BOND_RES1_FINMARK_PIN, PUBA_3M, PUBA_CALL, PUBA_LONG, p8_label  # noqa: E402
 
 Series = list[tuple[date, float]]
 
-# P8 id prefix -> publisher A measure code in DF_FINMARK
-MEASURES = {"IRLTLT01": "IRLT", "IR3TIB01": "IR3TIB", "IRSTCI01": "IRSTCI"}
-# P8 country code -> publisher A reference area
+# series key (MEI subject) -> publisher A measure code in DF_FINMARK
+MEASURES = {PUBA_LONG: "IRLT", PUBA_3M: "IR3TIB", PUBA_CALL: "IRSTCI"}
+# two-letter country code (as the labels carry it) -> publisher A reference area
 AREAS = {
     "AU": "AUS",
     "CA": "CAN",
@@ -50,17 +51,18 @@ AREAS = {
 # the markets the bond family's gates read (inflmemxc1.WITH_US; wide47 PANEL + PAR)
 BOND_FAMILY = ("CA", "CH", "DE", "GB", "JP", "NO", "SE", "US")
 
-# ids read from the open copy by `long_x_build.p8v`, with the last month kept (the P8 copy's
+# labels read from the open copy by `long_x_build.p8v`, with the last month kept (the P8 copy's
 # last observation, so a switched loader gives the gates no later point). Filled only after the
 # check passes (research/bond-resource-1.md, section 5).
 SWITCHED: dict[str, date] = {}
 
 
-def p8_id(prefix: str, cc: str) -> str:
-    return f"{prefix}{cc}M156N"
+def label(key: str, cc: str) -> str:
+    """The public label of series `key` (a `MEASURES` key) for country `cc`."""
+    return p8_label(key, cc)
 
 
-_KEY = {(m, AREAS[cc]): p8_id(p, cc) for p, m in MEASURES.items() for cc in AREAS}
+_KEY = {(m, AREAS[cc]): label(k, cc) for k, m in MEASURES.items() for cc in AREAS}
 _OTHER_DIMS = ("UNIT_MEASURE", "ACTIVITY", "ADJUSTMENT", "TRANSFORMATION")
 
 
@@ -74,10 +76,11 @@ def _period(s: str) -> date:
 
 
 def parse_sdmx_csv(text: str) -> dict[str, Series]:
-    """{P8 id: [(first of month, value)]} from one SDMX-CSV export (plain or 'with labels': the
-    code columns are found by name). Keeps FREQ M and the three measures for the areas in AREAS;
-    blank values are dropped. Raises when one id appears under two different series keys or with
-    two values for one month (an export with several units or adjustments must be filtered)."""
+    """{series label: [(first of month, value)]} from one SDMX-CSV export (plain or 'with
+    labels': the code columns are found by name). Keeps FREQ M and the three measures for the
+    areas in AREAS; blank values are dropped. Raises when one label appears under two different
+    series keys or with two values for one month (an export with several units or adjustments
+    must be filtered)."""
     rows = csv.reader(io.StringIO(text.lstrip("﻿")))
     head = next(rows)
     col = {h: i for i, h in enumerate(head)}
@@ -117,7 +120,7 @@ def open_dir(root: Path) -> Path:
 
 @cache
 def load_open(root: Path) -> dict[str, Series]:
-    """Every id in the hand-downloaded files (later files may add ids, never change one)."""
+    """Every label in the hand-downloaded files (later files may add labels, never change one)."""
     d = open_dir(root)
     files = sorted(d.glob("*.csv")) if d.is_dir() else []
     if not files:

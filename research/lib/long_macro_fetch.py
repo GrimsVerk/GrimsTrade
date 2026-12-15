@@ -38,7 +38,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import long_x_fetch as lxf  # noqa: E402
-from snaps import p8_id, p8path  # noqa: E402
+from snaps import PUBA_CPI_M, PUBA_CPI_Q, PUBA_SHARES, p8_id, p8_label, p8path  # noqa: E402
 
 from grimstrade import cache  # noqa: E402
 
@@ -59,14 +59,18 @@ JST = "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx"
 FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{f}"
 FRENCH_FILES = ["F-F_International_Countries.zip", "F-F_International_Countries_Wout_Div.zip"]
 
-# publisher A CPI (ISO3 ids on P8; AU and NZ are quarterly) and share price indices
-MEI_CPI = [
-    "GBRCPIALLMINMEI", "JPNCPIALLMINMEI", "CHECPIALLMINMEI", "CANCPIALLMINMEI",
-    "DEUCPIALLMINMEI", "AUSCPIALLQINMEI", "NZLCPIALLQINMEI", "SWECPIALLMINMEI",
-    "NORCPIALLMINMEI", "USACPIALLMINMEI",
-]  # fmt: skip
+# publisher A CPI (three-letter country codes; AU and NZ are quarterly) and share price indices
+MEI_ISO3 = {
+    "GB": "GBR", "JP": "JPN", "CH": "CHE", "CA": "CAN", "DE": "DEU", "AU": "AUS", "NZ": "NZL",
+    "SE": "SWE", "NO": "NOR", "US": "USA",
+}  # fmt: skip
+MEI_CPI_ID = {
+    c: p8_label(PUBA_CPI_Q if c in ("AU", "NZ") else PUBA_CPI_M, c3) for c, c3 in MEI_ISO3.items()
+}
+MEI_CPI = list(MEI_CPI_ID.values())
 SHARES = [
-    f"SPASTT01{c}M661N" for c in ("US", "JP", "GB", "CH", "CA", "DE", "EZ", "AU", "NZ", "SE", "NO")
+    p8_label(PUBA_SHARES, c)
+    for c in ("US", "JP", "GB", "CH", "CA", "DE", "EZ", "AU", "NZ", "SE", "NO")
 ]
 P8V_IDS = ["BLS CUUR0000SA0", *MEI_CPI, *SHARES]
 

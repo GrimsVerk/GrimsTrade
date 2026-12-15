@@ -30,20 +30,17 @@ import long_macro_fetch as mf  # noqa: E402
 import long_x as lx  # noqa: E402
 import long_x_build as lxb  # noqa: E402
 from snaps import (  # noqa: E402
+    PUBA_3M,
     SHILLER_PIN,
     p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8_label,
     p8path,
 )
 
 RESULTS = HERE.parents[0] / "results"
 Series = list[tuple[date, float]]
 AREAS = mf.BIS_AREAS
-MEI_ID = {
-    "GB": "GBRCPIALLMINMEI", "JP": "JPNCPIALLMINMEI", "CH": "CHECPIALLMINMEI",
-    "CA": "CANCPIALLMINMEI", "DE": "DEUCPIALLMINMEI", "AU": "AUSCPIALLQINMEI",
-    "NZ": "NZLCPIALLQINMEI", "SE": "SWECPIALLMINMEI", "NO": "NORCPIALLMINMEI",
-    "US": "USACPIALLMINMEI",
-}  # fmt: skip
+MEI_ID = mf.MEI_CPI_ID
 CUR_AREA = {
     "JPY": "JP", "GBP": "GB", "CHF": "CH", "CAD": "CA", "EUR": "XM", "AUD": "AU",
     "NZD": "NZ", "SEK": "SE", "NOK": "NO",
@@ -260,7 +257,7 @@ def policy_checks() -> dict[str, Any]:
             "unbroken_from": span(lx.consecutive(p))["start"],
         }
         cc = "EZ" if a == "XM" else a
-        sid = f"IR3TIB01{cc}M156N"
+        sid = p8_label(PUBA_3M, cc)
         if lxb.has(sid):
             o = lxb.p8v(sid)
             row["puba3m"] = span(o)
