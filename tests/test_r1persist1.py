@@ -4,17 +4,19 @@ options of shortrateuklong1.guard_power. Synthetic arrays only."""
 
 from __future__ import annotations
 
+import importlib
 import math
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import powercalib1 as pc  # noqa: E402
-import r1persist1 as rp  # noqa: E402
-import shortrateuklong1 as sr  # noqa: E402
+pc: Any = importlib.import_module("powercalib1")
+rp: Any = importlib.import_module("r1persist1")
+sr: Any = importlib.import_module("shortrateuklong1")
 
 
 def _arrays(t: int = 240, s: int = 7, seed: int = 3) -> tuple[np.ndarray, np.ndarray]:
@@ -48,7 +50,8 @@ def test_t_is_linear_in_beta_and_equals_dk_bt() -> None:
 def _direct(x: np.ndarray, e: np.ndarray, beta: float) -> np.ndarray:
     d = x - x.mean(axis=0)
     d0 = d / np.sqrt((d * d).mean(axis=0))
-    return d0 * (beta * d0 + e)
+    out: np.ndarray = d0 * (beta * d0 + e)
+    return out
 
 
 def test_sharpe_readings_match_direct_computation() -> None:

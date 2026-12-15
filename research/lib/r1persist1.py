@@ -389,8 +389,14 @@ def design_factors() -> list[dict[str, Any]]:  # pragma: no cover - cache
         row: dict[str, Any] = {"design": d, "acf": {k: acfs[k - 1] for k in (1, 3, 6, 12, 24, 60)}}
         for c in CELLS[2:]:
             full = 1 + 2 * sum(a * c.w_slow * c.phi_month**k for k, a in enumerate(acfs, 1))
-            b12 = 1 + 2 * sum((1 - k / 13) * acfs[k - 1] * c.w_slow * c.phi_month**k for k in range(1, 13))
-            row[c.name] = {"sqrtF_full": math.sqrt(full), "sqrtF_12": math.sqrt(b12), "equiv_rho": equivalent_rho(c, full)}
+            b12 = 1 + 2 * sum(
+                (1 - k / 13) * acfs[k - 1] * c.w_slow * c.phi_month**k for k in range(1, 13)
+            )
+            row[c.name] = {
+                "sqrtF_full": math.sqrt(full),
+                "sqrtF_12": math.sqrt(b12),
+                "equiv_rho": equivalent_rho(c, full),
+            }
         out.append(row)
     return out
 
@@ -657,7 +663,9 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
         res = run_probe(workers)
         (RESULTS / "r1-persistence-map-1-probe.json").write_text(json.dumps(res, indent=1) + "\n")
     elif what == "factors":
-        (RESULTS / "r1-persistence-map-1-factors.json").write_text(json.dumps(design_factors(), indent=1) + "\n")
+        (RESULTS / "r1-persistence-map-1-factors.json").write_text(
+            json.dumps(design_factors(), indent=1) + "\n"
+        )
     elif what == "report":
         (RESULTS / "r1-persistence-map-1.md").write_text(report())
     else:
