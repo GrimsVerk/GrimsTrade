@@ -297,3 +297,8 @@ leg's Gaussian-cell power, 40.2%, was already shown) and before the computation 
 The untouched leg's guard figure is **14.3%** (record, "Amendment B result"): below 0.70, so by
 rule 2 above **the lane stops at step 1**. No outcome was read, no replication run, no gate ran;
 **W131 is released**. Counts unchanged. The full-span figure (40.4%) failed the guard too.
+
+Note (2026-12-15, review of #586; the amendment above is not edited): amendment A was committed
+together with the step-1 power results (b605d17d, 23:26 UTC), not before them, as the record
+already says ("amendment A with the results"). It changes dose-side segment matching only; no
+outcome was read and no verdict depends on it.
