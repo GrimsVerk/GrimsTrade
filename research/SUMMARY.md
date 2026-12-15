@@ -34,7 +34,10 @@ listed under "Still open".
   clusters), but not at the unfiltered index's own threshold (p_cl 0.11, #415). The filter
   splits the same fall windows into more, shorter clusters rather than raising the gap in the
   same falls. One data set scored about 16 ways: fragile, threshold- and
-  construction-dependent; own-vol not run (index too smooth) (#415, #571).
+  construction-dependent; own-vol not run (index too smooth) (#415, #571). Drawing groups
+  jointly (#456's nulls) does not remove the filtered index's timing (p_J 0.001), but the card's
+  validity check failed (the joint worlds cluster no more than the per-segment ones), so by its
+  own rule the wording stays as it was (#599).
   The raw US railroad share index 1857-1870 (P15 series 1) has one fall, too few to score
   (#407).
   **Bond insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926 sovereign
@@ -238,8 +241,8 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 6,000 distinct tries
-  logged (register re-run by summary-34, 2026-12-15; the register reads every pushed branch, open ones included; since #434 rows identical
+- **The bar for a new rule is measured, and rebuilds on any computer.** 6,009 distinct tries
+  logged (register re-run by summary-35, 2026-12-15; the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
   a new pick is 1,761 (1,195 selectable tries, 554 from nine `search` rows, 12 live books), worth
   between 17 and 798 independent shots depending on how they are counted; the bar uses the
@@ -316,17 +319,45 @@ listed under "Still open".
   the bars are built on whatever it finds, so a gate with a few percent power costs bar and buys
   little information; R1's guard (0.70 at IR 0.30 on the card) now stops such designs, and no
   gate has run since W128: every candidate since stopped at step 1 on power or on a missing
-  as-known route (verdicts of 2026-12-09/15 below). (2) **Long data.** On this scale the mean t
-  is about IR x sqrt(years), so 0.70 at IR 0.30 needs about 155 years, and a gate on long data
-  must meet the guard on the years no earlier study saw (CoS ruling); the long open sets found so
-  far fall short there (UK shares and consols 1755-1799 0.06, #585; the UK short rate's untouched
-  leg 14.3%, #586; the four-century commodity panel 1675-1799 0.46, #584). (3) **The forward
-  record** is out of sample by construction, but it grows one year per year, so it cannot settle
-  an effect of paper size soon either (an edge of +0.10 Sharpe over `tsmom12` by a book
-  correlated 0.95 with it needs 72 years at 80% power, #150): it guards against fitting, not
-  against low power. **Plainly, for the project: the tests so far could not have found a modest
-  edge, and the forward record cannot find one either within any useful time** (about 72 years
-  for +0.10 Sharpe, #150).
+  as-known route (verdicts of 2026-12-09/15 and of 2026-12-15 below). (2) **Long data: under
+  R1's current reading, closed for monthly designs that hold a position for months, at the
+  longest untouched legs found (about 200 years)** (2026-12-15; #586, #596, #604, #607). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
+  about 155 years, and a gate on long data must meet the guard on the years no earlier study saw
+  (CoS ruling). The first long open sets fell short on years (UK shares and consols 1755-1799
+  0.06, #585; the four-century commodity panel 1675-1799 0.46, #584; the UK short rate under
+  `fed-hiking`, whose untouched leg of 111.5 years is under 70% in every cell, 14.3% at the
+  lowest and 35.4% on Gaussian noise, #586). Two monthly UK designs with the longest untouched
+  legs found (#596) then stopped at step 1 on R1's lower reading: English rainfall under
+  `drought-inflation` (195 untouched years, #604) and ministry changes under `cabinet-collapse`
+  (216 untouched years, #607). Each has 79-88% power at IR 0.30 when the outcome's noise is
+  independent from month to month, but only **38.5% and 46.8%** when a fifth of the noise
+  variance is slow (persistent) and the IR is read as the direct annualised Sharpe of the
+  implied position, against 70% needed; #586's full span (202 years, including years earlier
+  studies saw) shows the same pattern (80-84% against 40.4%). All three hold a position for several
+  months (lag-1 autocorrelation of the dose or position 0.83-0.94): with slow noise the position's
+  monthly returns are then autocorrelated, and the annualised Sharpe overstates what the t can
+  see. The event design (#607) was expected to escape this (#596) and did not. So, as R1 is read
+  today, about 200 years, the longest untouched legs found (#596), did not suffice for a monthly
+  design whose position is that persistent. **Whether that reading is the right one is an open
+  question, put to the Chief of Staff (2026-12-15)** (filed as a DEEPER item for the lead's call
+  in #586, #604 and #607); any change would apply to future tests only, and these designs stay
+  stopped. (3) **The forward record** is out of sample by construction, but it grows one year per
+  year (forward-record-power-1, #594, R1's scale): for an even chance of confirming an edge at
+  one-sided 5%, a book needs about 30 years at a pooled IR of 0.30 (11 at 0.50, 120 at 0.15),
+  and 114 years at the research bar; the books move together (mean correlation of daily returns
+  0.80, about 1.2 independent books), so pooling them still needs about 24.5 years; every book
+  has 0.05-0.09 years so far. (#150's earlier figure: +0.10 Sharpe over `tsmom12` by a book
+  correlated 0.95 with it needs 72 years at 80% power.) It guards against fitting, not against
+  low power. What the record can do in years is show that the books run as written and catch
+  large failures: a carded stop rule (killswitch-card-1, #601; not applied to any book yet) would
+  stop a healthy book (active IR 0.30) by mistake 4.1% of the time in ten years, and a broken book
+  (losing two monthly SDs a month) at the first look, month 6, in about two cases of three and
+  within 12 months in 99.6%; but a book with no edge at all (active IR 0) only 13.6% of the time
+  in ten years. **Plainly, for the project (2026-12-15): it has no near-term route to confirm or
+  refute a modest edge.** The tests so far could not have found one (median power 2%, #591), the
+  forward record needs decades (#594), and long data, as R1 is read today, is closed for monthly
+  designs with a persistent position at the longest untouched legs found (#586, #604, #607). A stop rule on results can catch only
+  large failures (#601).
 - **Borrowed ideas: 150 mechanisms counted, 30 tested by a strategy, none passed; 132 gates,
   ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
@@ -386,7 +417,10 @@ listed under "Still open".
   results and counts stand (#578). A gate on long data must also meet the guard on the years no
   earlier study saw (CoS ruling): the first two re-tests carded on long UK data stopped at step 1
   on it (`xtsmom` on shares and consols, untouched 1755-1799 0.06, #585; the short rate under
-  `fed-hiking`, untouched leg 14.3%, #586). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  `fed-hiking`, untouched leg 14.3%, #586), and so did the next two, whose untouched legs are
+  about 200 years long (English rainfall under `drought-inflation`, 38.5%, #604; UK ministry
+  changes under `cabinet-collapse`, 46.8%, #607; both in the slow-noise cell on the
+  direct-Sharpe reading; the power bullet above). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -613,7 +647,7 @@ listed under "Still open".
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 150 = 0.00067 (`gate-null.md`: "Count after summary-33", recounted with
   `research/lib/ledgerconsistency1.py`, #466, #506; still current on 2026-12-15, summary-34's
-  recount gives the same 150 / 30 / 132 / ten; it supersedes "Count after W128", "Count
+  and summary-35's recounts give the same 150 / 30 / 132 / ten; it supersedes "Count after W128", "Count
   after W127", "Count after summary-32", "Count after W126", "Count after W125", "Count after summary-31", "Count after summary-30",
   "Current counts (recount-1)", #429, and "Count after R111", #428).
   The bsv-bar-1 strategy test added one mechanism (betting against beta, BAB, #416), the 30th
@@ -622,6 +656,153 @@ listed under "Still open".
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-15 (lead 4, afternoon, #538, #592, #594-#596, #598-#605, #607, #609)
+
+In plain words: no gate ran. Two more re-tests on about 200 years of UK data (English rainfall
+and bond returns; changes of government and share returns) stopped before any result was read,
+on the point #586 showed on its full span: when part of the noise is slow, a design that holds
+its position for months has under half the power the guard asks for, and about 200 years, the
+longest untouched legs found, did not suffice. Under the power rule as it is read today, that
+closes the long-data route for such designs at those lengths; whether that reading is right is an
+open question, put to the Chief of Staff (2026-12-15). The forward record was measured for how
+long it must run: decades, for an edge of paper size. A stop rule for the live books was carded
+(not applied): it would catch a broken book within months but not a book that merely has no edge.
+Together with #591 this leaves the project with no near-term route to confirm or refute a modest
+edge (the power bullet of "What we know now"). On P1's equity index the timing survives joint
+draws, but the card's validity check failed, so the wording stays. The held BEA rows were traced
+to rounding (and one stale input); a cure needs figures BEA's open tables do not show. The rest
+was custody and naming: a file-by-file origin table for the desktop hourly store, P8's own series
+codes out of the current tree, and the last stage of the register's key redaction.
+
+Lead 4 merged 15 PRs after summary-34 (#593): #538, #592, #594-#596, #598-#605, #607 and #609
+(none closed unmerged; #597, #606, #608 and this summary, #610, open). **Counts, recounted with
+`research/lib/ledgerconsistency1.py` on main 08cc1bda and again on ffd98945 (2026-12-15): 150 mechanisms, 30 tested by
+a strategy, none passed; 132 gates; ten kill-only passes, all ten killed by their replications;
+family bar p < 0.10 / 150 = 0.00067 (mechanism-bar z 3.21), unchanged since "Count after
+summary-33" (`gate-null.md`).** **Pick bar unchanged: N 1,761, N_eff 798, z 4.84** (register
+re-run by summary-35 on every remote branch: 6,009 distinct tries). No gate id was reserved.
+
+### Long data under R1 (step 1 only; no outcome read, counts unchanged)
+
+- **longdata-hunt-1 (#596), desk hunt:** as far as the searches reach, open data long enough for
+  R1's guard on an untouched leg exists only where the claim is modern and the dose exogenous or
+  political; for trend, momentum, carry, value, seasonality and dividend-yield claims the
+  published long-history studies have already used the open long spans (it challenges, at search
+  level, #584's untouched commodity-trend leg 1675-1799). More markets do not buy years (R1 states
+  the guard on the pooled IR, so about 155 years for one market or forty). Ranked by analytic
+  power at IR 0.30: `drought-inflation` on English rainfall (195 years, 0.84 / 0.79),
+  `cabinet-collapse` on UK ministry changes (216 years, 0.89 / 0.84, but only with the stale
+  1721-1825 share index in), `inflation-memory` on UK prices (about 185 years, 0.81 / 0.75, a
+  persistent dose). Lead's ruling (review of #596): years our own gates have seen are seen
+  whatever sign they tested, so W41n's 1921-1959 is cut from W41's leg. Three browser items for
+  the CoS (two hosts refuse scripts, one is Tier 1).
+- **drought-uk-long-1 (#604): STOP.** A re-test of `drought-inflation` (W32's channel, lead's
+  counting call) on England and Wales monthly rainfall (Met Office HadEWP, Open Government
+  Licence; cite Alexander and Jones 2001) and the consol excess return, untouched outcome months
+  1767-1961 (194.7 years). The sign is wet, not dry (excess summer rain, not drought, hurt the
+  English wheat harvest), fixed on the card. Power at pooled IR 0.30: 80% on independent noise,
+  **38.5%** in the slow-noise cell on the direct-Sharpe reading (dose acf1 0.94); guard 70%:
+  stop. The outcome workbook was not opened.
+- **cabinet-uk-long-1 (#607): STOP.** A re-test of `cabinet-collapse` (W41, b > 0) on UK share
+  excess returns over the six months after a change of Prime Minister outside a general election
+  (rule from constitutional practice; 42 events from English Wikipedia's list and parliament
+  pages, CC BY-SA 4.0, checked by code), untouched 1721-1920 plus 1960-1975 (216 years), the
+  stale 1721-1825 index in with its own noise cell. Power at pooled IR 0.30: 78.7-88.3% on
+  independent noise, 60.9% in the stale cell, **46.8%** in the slow-noise cell on the
+  direct-Sharpe reading (position acf1 0.83); stop. From 1825 alone 28.5% / 44.4% (Gaussian). An
+  event dose held six months did not avoid the slow-cell collapse that #596 expected it to avoid.
+- **Shared reading (#586, #604, #607):** #604 and #607 fail on the same cell and reading, 38.5%
+  and 46.8%, on untouched legs of about 200 years; #586 fails there on its 202-year full span
+  (40.4%) and on its 111.5-year untouched leg in every cell (too few unseen years). Whether the
+  direct-Sharpe annualisation in a slow-noise cell is the right reading for persistent monthly
+  designs is an open question, put to the Chief of Staff (2026-12-15) (#607's DEEPER item for the
+  lead's call, shared with #586 and #604); a change would apply to future cards only. `inflation-memory` (#596's rank 3) has a persistent dose too, so the same reading would
+  likely stop it (a reading, not a computation).
+
+### The forward record and a stop rule (synthetic; nothing re-scored)
+
+- **forward-record-power-1 (#594):** on R1's scale the years for a 50% chance at one-sided 5% are
+  about 11 / 30 / 120 at pooled IR 0.50 / 0.30 / 0.15 (41 / 114 / 458 at the research bar; for 80%
+  multiply by about 1.6 to 2.3), the same for every book and against zero or a yardstick. Every
+  book has 0.05-0.09 years. The books move together (mean correlation of daily returns 0.80 over
+  11 books, about 1.2 independent books; the book all in cash so far left out), so the
+  equal-weight pool still needs about 24.5 years at IR 0.30 per book. Read as a test, the record
+  cannot confirm or refute an edge of plausible size within the project's horizon; it can show
+  that the books run as written, catch disasters and keep an honest out-of-sample trail. The
+  correlation is a descriptive statistic of our own published results, about a month of data.
+- **killswitch-card-1 (#601), a carded stop rule, not applied to any book:** a covered book
+  (the 8 with a yardstick) stops at the first month end k (6 to 120) at which the one-sided
+  Newey-West t of its monthly active return is at or below a threshold set so that a book with
+  true active IR 0.30 is stopped within ten years at most 5% of the time (T_6 -6.15, T_12 -3.77,
+  T_60 -2.21, T_120 -1.83). Operating figures (synthetic, normal noise): false stops at IR 0.30
+  4.1% in ten years (3.1-5.1% over four noise cells), 7.5% at IR 0.15, **13.6% at IR 0**, 37.5%
+  at IR -0.30; half of books at IR -1.0 stopped by about month 43; a broken book (mean loss 2
+  monthly SD a month) stopped at month 6 in 65-76% of cases by noise cell and within 12 months in
+  98.7-99.8% (99.6% on normal noise). A stop rule on results can catch only large failures;
+  faster catches of a book not running as written belong to the daily reconcile check. Applying
+  it is a runner-slot item (confirm crypto_mean_reversion's yardstick first).
+
+### P1 (descriptive; no gate, counts unchanged)
+
+- **p1-joint-null-2 (#599): "Holds, timing beyond autocorrelation" stands, no wording change.**
+  On the stale-filtered P1 equity index (44 falls in 13 clusters) #456's joint nulls give p_J
+  0.001 per fall and per cluster, but the card's validity check failed (joint worlds cluster no
+  more than the per-segment ones: median falls a cluster 3.40 JBB against 3.63 BB, observed
+  3.38), so by the card's rule the SUMMARY line stays. No null reproduces the largest cluster's
+  share (0.34 against 0.24-0.28).
+- **p1-credit-verdict-fix-1 (#598):** #565's verdict code never matched a top-rung verdict text
+  (the fix #577 made for its own code); re-run offline from cached worlds,
+  `results/p1-credit-bonds-1.md` is byte-identical: "Too few falls" and every number unchanged.
+
+### Data custody and held rows (no verdict changes)
+
+- **bea-histdatacore-1 (#592):** BEA's data is public domain and its terms do not bar scripts,
+  but its release archive's pages and files sit under a robots-closed path (a generic Disallow:
+  Tier 2); no vintage file was fetched (11 requests). The gates' own vintage is the one
+  held-rows-rebuild-3 already ran on, so the archive could cure W97 or W102 only if their P8
+  copies were stale, and W48 not at all.
+- **held-rows-p8look-1 (#603):** W97's P8 copies are BEA's current vintage at a finer precision
+  (to the million; BEA's open table rounds to 0.1 billion): rounding, not stale. W102: rounding on
+  investment, plus a government capital stock that is stale in 2021-2024 (it carries W102's
+  largest dose gaps). Neither is aggregation or scale. A cure needs BEA figures to the million,
+  three archive files behind the robots-closed path (a CoS browser item); whether those files
+  carry that precision is not known.
+- **intraday-origin-1 (#600):** the audit hook classes the desktop hourly store file by file, by
+  its writer (CoS ruling 2026-12-10; `docs/DECISIONS.md` 2026-12-15): coin series and the
+  collector's log open, the seeded ETF hours and revisions log P0 (runner kind), every other name
+  P2. gate-power-4's held P0 draws (#570), and any lane's `p0-held-<date>/` folder, are P0 that no
+  flag opens. The store does not exist yet on disk (desktop timers not installed); the runner is
+  untouched.
+
+### Names and records (mechanical; counts unchanged)
+
+- **names-pass-p8codes-1 (#595), names-pass-p8codes-2 (#605):** P8's own series codes are out of
+  the current tree: plain-words labels citing the publisher's own code where it has one, keyed
+  through the private registry; no number changed (#605's builders re-run byte-identical where a
+  re-run is allowed). Seven append-only `tries.md` rows still carry such codes; they wait for the
+  CoS's combined documented redaction (a slot of its own).
+- **p8-treasury-prefix-1 (#609):** the last P8-prefix reads in the long-run builders: the seven
+  daily Treasury yields of the ETF checks are read by their public Board H.15 keys from the open
+  H.15 file (cut at the P8 copy's last day; the input series are identical, value for value),
+  and smooth-screen-1's daily rows take their kind (yield or price) from a declared table
+  instead of a P8 prefix that no longer matched. No committed number changes; counts unchanged.
+- **register-redact-3 (#538), a runner change merged at 16:30 UTC on 2026-12-15, after that
+  day's finished daily run:** stage 3, the last, of the hash-listed research keys (77 keys, an
+  idea-level id), and the one-off clean-up of 141 old `tries.md` rows to their ids (32 keep a
+  short public head: gate id, verdict or one of 4 `wide-<n> candidate` notes); N, N_eff and the pick bar unchanged.
+- **index-rows-1 (#602):** `INDEX.md` rows for 30 records since summary-33 and the table
+  separators repaired (four tables had rendered broken); this summary adds the rest.
+
+### Lessons
+
+- **For #604 and #607, persistence, not length, decided the long-data re-tests.** Both had about
+  200 untouched years and failed on the same slow-noise cell; an event dose held for months is as
+  persistent as a level dose. (#586's untouched leg failed on length too.) A card on long monthly data should look at its dose's persistence first.
+- **A stop rule on results is a tripwire for disasters, not a judge of edges**: over ten years an
+  IR of 0.30 and an IR of 0 differ by under one unit of t (#601).
+- **A precision gap is not a vintage gap** (W97, W102): finding where a held copy differs comes
+  before fetching another vintage.
 
 ## Verdicts of 2026-12-09/15 (lead 3, evening, and lead 4, #522, #553, #557-#591)
 
@@ -3134,16 +3315,16 @@ live code versions (#166).
 ## Still open or running
 
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs start late, median
-  5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-13 slot
-  (started 2026-12-14 10:05 UTC) passed. #522 (log-guard-1) merged on 2026-12-15 at 13:37 UTC,
-  after that run, so the next scheduled run is the first with it.
-- Open at the time of writing (2026-12-15, after #591): this summary (summary-34, #593); gate
-  W119 `fraud-revelation` (#477, an owner item); a check of BEA's release archive for the held
-  rows (bea-histdatacore-1, #592); the forward record's length needed for power, per live book
-  (forward-record-power-1, #594); a naming pass for retired-source series codes (#595);
-  engineering #538 (register redaction stage 3) and #552 (visible-bars bisect), each waiting for
-  a runner slot after a finished daily run (lead 3's hand-over order: #538, #522 (done), #552).
-  #337-#591 are merged and folded, except #398, #427,
+  5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-14 slot
+  (started 2026-12-15 16:08 UTC, the first with #522) passed. #538 (register-redact-3) merged on
+  2026-12-15 at 16:30 UTC, after that run, so the next scheduled run is the first with it.
+- Open at the time of writing (2026-12-15, after #607): this summary (summary-35, #610); gate
+  W119 `fraud-revelation` (#477, an owner item); runner changes waiting for a runner slot after a
+  finished daily run: #552 (visible-bars bisect), #597 (open hosts' error lines described, not
+  quoted) and #606 (the desktop store's first-run seed copies only the coin series, a
+  precondition for installing the desktop timers); stage 4 of the append-only log redaction
+  (append-redact-4, #608, ready, with a held step).
+  #337-#609 are merged and folded, except #398, #427,
   #435, #442, #464, #503, #529, #539, #540 and #567 (closed unmerged; the one-commit copies #430, #444,
   #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
   never merged) and the open PRs above.
@@ -3218,7 +3399,24 @@ live code versions (#166).
   a slot (#569); a CoS ruling on the three raw workbook values in one append-only tries row
   (#587); the OECD dividend-income rate for the tax wedge only with a design that has pooled-scale
   power (#562); past governance releases from an archive, only if the lead wants
-  `country-risk-xc` alive (#560); index rows in `INDEX.md` for the records since summary-33.
+  `country-risk-xc` alive (#560); index rows in `INDEX.md` for the records since summary-33;
+  added by summary-35: a ruling (an open question, put to the Chief of Staff 2026-12-15) on whether R1's direct-Sharpe reading in a
+  slow-noise cell is right for persistent monthly designs (future cards only; #586, #604, #607);
+  `inflation-memory` on UK prices only after that ruling (#596's rank 3, a persistent dose);
+  the stop rule in the runner, after crypto_mean_reversion's yardstick is confirmed (runner slot;
+  a tracking-error leg and a family-wise rate optional) (#601); a sequential design for the
+  forward record's looks (optional, #594); the forward record's purpose stated as operational
+  (#594's suggestion, the lead's call); three BEA archive files at million precision as a CoS
+  browser item, then a cure lane for W97 / W102 only if they carry that precision (#603, #592);
+  the seven append-only rows with P8-form codes in the combined documented redaction (#595); the
+  `[P8.series]` registry lines and guard words (#605, the lead's); three long-data browser items
+  (#596). Done or dropped since summary-34: the BEA archive by script (robots-closed, #592), the
+  forward record's years (#594), the stop rule's card (#601), #565's verdict-code fix (#598),
+  #456's joint null on the filtered P1 equity index (#599, no wording change), the held P0 draws'
+  class (#600), why W97 / W102 miss (#603), `drought-inflation` and `cabinet-collapse` on long UK
+  data (stopped at step 1, #604, #607), P8's series codes in the current tree (#595, #605),
+  register redaction stage 3 (#538), the long-run builders' Treasury reads and daily-row kinds
+  (#609), the INDEX rows (#602 and this summary).
   Done or dropped since summary-33: CX1 (does not run), `country-risk-xc` and `tax-wedge-xc`
   (stopped at step 1), `cycle-fx-xc`'s monthly route (parked), `xtsmom` and `fed-hiking` on long
   UK data (stopped, W130 / W131 released), both long-panel proposals (parked), W96 (cured), W48
