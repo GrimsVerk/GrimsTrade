@@ -238,6 +238,13 @@ from lane branches), `BAR.md` 5/5 and byte for byte main's code's regeneration o
 (sha256 ff73516e...; register 5,994 tries, N 1,761, N_eff 798, z 4.84). The new lane rows depend
 on the refs at the time; the rest does not.
 
+Checks on the fix (2026-12-15, offline, `unshare -rn`, one process, guard running: 0 skipped):
+full suite on the held state in scratch 3,255 passed, 7 xfailed, 1 failed, and the same on the
+branch without the held step; the one failure both times is
+`tests/test_marketdata.py::test_credentials_are_not_carried_onto_a_redirect`, which needs the
+loopback interface (down inside `unshare -rn`; untouched here). ruff, ruff format --check, mypy
+(438 files) clean.
+
 ## Checks
 
 On 147b60d3+ (main f09d5037 merged in): ruff, ruff format --check, mypy (412 files) clean; full suite in one
