@@ -4473,10 +4473,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     verdict; a flagged PASS needs a replication before anyone leans on it.
   - #618's follow-ups: the full rule's size under slow20 with the surrogate and #284 joint-null conditions
     (47 rows, DEEPER); whether real outcomes carry a slow part (needs a card).
-  - pass-size-check-1 (#625, methods, no verdict change): the five unchecked pass rules' own size under the
-    four noise cells. @@PSC@@
-- Open PRs other than the runner queue: #626 (this hand-over); #625 pass-size-check-1 if not merged by the
-  stop; #477 (owner's).
+  - pass-size-check-1 (#625, methods, no verdict change; head 0338195d, ready, NOT YET REVIEWED, not merged at
+    the stop). NEXT LEAD: fresh review first (card 4d1d4aaf pushed before numbers), then merge or fix. Its
+    preliminary, unreviewed results, on synthetic worlds shaped by each pass's recorded design, simulating ONE
+    condition of each pass rule (so upper bounds on the full rules, not measurements):
+    - breadth-1 (IC condition, nominal 0.135%; real signal persistence not loaded, tried at 0.90 and 0.98):
+      Gaussian 0.13-0.14, stale 7.8-10.7, slow20 6.1-15.8. Flagged on stale; the stale cell's weekly lag-1
+      0.51 is far above what the record found for these coins.
+    - reentry-lean-1 (test A, z >= 1.645, nominal 5%): Gaussian 10.6 (2.1 x nominal, so from the test's
+      construction on this design, not from a slow part), stale 89.4.
+    - p1-bonds-1 (timing condition, own code, 90 worlds): Gaussian 7.8 (SE 2.8), stale 14.4 (SE 3.7), slow20
+      100. Flagged on stale as a point estimate only (within 1.2 SE of the 10% line).
+    - p1-joint-null-1 and p1-railway-issuer-1: not simulated (time).
+    Under the CoS ruling (DECISIONS 2026-12-15) a flag changes no verdict; a flagged PASS needs a replication
+    before anyone leans on it. Whether to recheck these passes on their real data is for the CoS. Do not put
+    these figures into SUMMARY before #625 is reviewed.
+- Open PRs other than the runner queue: #625 pass-size-check-1 (ready, unreviewed; see above); #477 (owner's).
   - Merged in this run's evening and night: #611-#624 (incl. #617 hand-over, #619/#622/#624 summaries,
     #620 W132, #623 W133).
   - SUMMARY: W132 folded by summary-37 (#622); W133 folded by summary-38 (#624).
