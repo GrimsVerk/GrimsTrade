@@ -136,8 +136,13 @@ def parse_treasury(body: bytes) -> dict[date, float]:
     for row in reader:
         if len(row) <= max(at, col) or not row[col].strip():
             continue
-        out[datetime.strptime(row[at].strip(), "%m/%d/%Y").date()] = float(row[col])
+        rate = sources.read(row[col], float, "treasury bill rates: a rate")  # first, as before
+        out[sources.read(row[at].strip(), _us_date, "treasury bill rates: a date")] = rate
     return out
+
+
+def _us_date(cell: str) -> date:
+    return datetime.strptime(cell, "%m/%d/%Y").date()
 
 
 def treasury(since: date, now: datetime, get: sources.Get) -> list[Rate]:
@@ -165,8 +170,9 @@ def parse_h15(body: bytes) -> dict[date, float]:
     except zipfile.BadZipFile as e:
         raise ValueError(f"h15: not a zip file ({answer(body)})") from e
     names = [n for n in z.namelist() if n.lower().endswith("_data.xml")]
-    if not names:
-        raise ValueError(f"h15: no *_data.xml in the zip ({z.namelist()})")
+    if not names:  # the members' names are the answer's text: counted, not quoted
+        others = sources.shown(z.namelist())
+        raise ValueError(f"h15: no *_data.xml in the zip (its member list: {others})")
     out: dict[date, float] = {}
     inside = found = False
     with z.open(names[0]) as f:
@@ -182,12 +188,12 @@ def parse_h15(body: bytes) -> dict[date, float]:
                     el.clear()
             elif tag == "Obs" and event == "end":
                 if inside and el.get("OBS_STATUS") == "A":
-                    out[date.fromisoformat(el.get("TIME_PERIOD", ""))] = float(
-                        el.get("OBS_VALUE", "")
-                    )
+                    rate = sources.read(el.get("OBS_VALUE", ""), float, "h15: a rate")
+                    when = el.get("TIME_PERIOD", "")
+                    out[sources.read(when, date.fromisoformat, "h15: a date")] = rate
                 el.clear()
     if not found:
-        raise ValueError(f"h15: no series {H15_SERIES} in {names[0]}")
+        raise ValueError(f"h15: no series {H15_SERIES} in the zip's data file")
     return out
 
 
