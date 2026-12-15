@@ -46,9 +46,9 @@ ever printed.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
-import shutil
 import stat
 import subprocess
 import sys
@@ -166,14 +166,44 @@ def newest_rescue(root: Path) -> Path | None:
     return max(found)[1] if found else None
 
 
-def _plain_file(path: Path, real: Path) -> bool:
-    """`path` is a regular file reached through no symbolic link (`real`: what it must resolve
-    to) and has no other hard link (a second name could be a file of another class)."""
+_CLOEXEC = getattr(os, "O_CLOEXEC", 0)
+_DIR = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | _CLOEXEC  # a folder, never through a link
+_NEW = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | _CLOEXEC  # a new file, no overwrite
+
+
+def _copy_one(src_root: int, dst_root: Callable[[], int], rel: str) -> bool:
+    """Copy `rel` (`<folder>/<name>`) from the open rescued store `src_root` into the store opened
+    by `dst_root`, each step relative to an open folder with O_NOFOLLOW (a link swapped in at any
+    step makes the open fail; no check-then-use race). The source must be a regular file with one
+    hard link (`fstat` of the open file); the destination is created new (O_EXCL), never written
+    through a link and never overwritten. False if anything does not hold."""
+    folder, name = rel.split("/")
+    fds: list[int] = []
     try:
-        st = os.stat(path, follow_symlinks=False)
+        fds.append(os.open(folder, _DIR, dir_fd=src_root))
+        src = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | _CLOEXEC, dir_fd=fds[-1])
+        fds.append(src)
+        st = os.fstat(src)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+            return False
+        root = dst_root()
+        with contextlib.suppress(FileExistsError):
+            os.mkdir(folder, 0o755, dir_fd=root)
+        fds.append(os.open(folder, _DIR, dir_fd=root))
+        dst = os.open(name, _NEW, 0o600, dir_fd=fds[-1])
+        fds.append(dst)
+        while chunk := os.read(src, 1 << 20):
+            view = memoryview(chunk)
+            while view:
+                view = view[os.write(dst, view) :]
+        os.fchmod(dst, stat.S_IMODE(st.st_mode))
+        os.utime(dst, ns=(st.st_atime_ns, st.st_mtime_ns))
+        return True
     except OSError:
         return False
-    return stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and path.resolve() == real
+    finally:
+        for fd in reversed(fds):
+            os.close(fd)
 
 
 def seed(base: Path, rescued: Path | None) -> str | None:
@@ -182,28 +212,35 @@ def seed(base: Path, rescued: Path | None) -> str | None:
     GitHub collection stopped. Nothing else: not the ETF hours (`etf-1h/`, held P0 rows from the
     old price host, which may never feed the RL work this store is for and, once copied, could
     never be deleted) and not the runner's `revisions.jsonl` (its ETF-hour lines; the collector
-    keeps its own `COIN_REVISIONS`). Only into a `base` with no CSV file under it. A file is
-    copied only if it is a regular file with one hard link reached through no symbolic link
-    (the rescued store, its folders and the file itself), and only to a destination that is not
-    a link either: nothing is seeded when the rescued store, or a target folder or file in `base`,
-    is a symbolic link. Returns the rescued entry's name if anything was copied."""
-    if rescued is None or rescued.is_symlink() or (base.exists() and any(base.rglob("*.csv"))):
+    keeps its own `COIN_REVISIONS`). Only into a `base` with no CSV file under it. Nothing is
+    seeded when `base`, the rescued store, or a target folder or file in `base` is a symbolic
+    link. Each file is copied by `_copy_one`: opened once, through no link, a regular file with
+    one hard link, written to a new file only. Returns the rescued entry's name if anything was
+    copied."""
+    if rescued is None or rescued.is_symlink() or base.is_symlink():
+        return None
+    if base.exists() and any(base.rglob("*.csv")):
         return None
     dirs = {Path(rel).parent for rel in SEEDED}
     if any((base / d).is_symlink() for d in dirs) or any((base / r).is_symlink() for r in SEEDED):
         return None
-    real = rescued.resolve()
-    copied = False
-    for rel in SEEDED:
-        src, dst = rescued / rel, base / rel
-        if not _plain_file(src, real / rel):
-            continue
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        if dst.parent.resolve() != base.resolve() / Path(rel).parent or dst.exists():
-            continue
-        shutil.copyfile(src, dst, follow_symlinks=False)
-        shutil.copystat(src, dst, follow_symlinks=False)
-        copied = True
+    try:
+        src_root = os.open(rescued, _DIR)
+    except OSError:
+        return None
+    opened: list[int] = []
+
+    def dst_root() -> int:  # `base` is made and opened only when there is a file to copy
+        if not opened:
+            base.mkdir(parents=True, exist_ok=True)
+            opened.append(os.open(base, _DIR))
+        return opened[0]
+
+    try:
+        copied = [rel for rel in SEEDED if _copy_one(src_root, dst_root, rel)]
+    finally:
+        for fd in (src_root, *opened):
+            os.close(fd)
     return rescued.parent.name if copied else None
 
 

@@ -11,7 +11,11 @@
   one hard link reached through no symbolic link (`src.resolve()` equals the resolved store plus
   its name; the store itself no link), into a destination folder that resolves inside the store;
   nothing is seeded if a target folder or file in the store is a link; `newest_rescue` never
-  takes a symlinked entry or store.
+  takes a symlinked entry or store. Delta check (race nit): each file is now opened once, step by
+  step from the open store folder with O_NOFOLLOW (`_copy_one`), checked by `fstat` of the open
+  file (regular, one hard link) and copied from that descriptor into a new file created with
+  O_CREAT | O_EXCL | O_NOFOLLOW (never through a link, never overwriting); nothing is seeded when
+  `base` itself is a link.
 - The desktop collector writes revisions of stored coin rows to its own `coin-revisions.jsonl`
   (`desktop.COIN_REVISIONS`), a new open row in `p8audit.DESKTOP_STORE_TABLE`. So every file the
   desktop writer puts in `<cache root>/intraday-desktop/` is open: 6 coin series, `collect-log.jsonl`
@@ -75,6 +79,9 @@ seeded by the old code elsewhere is still classed strictly.
   coin files not copied, the plain folders are), a hard-linked coin file (not copied), a symlinked
   store and entry (`newest_rescue` takes the plain older one; seeding from the link copies
   nothing), a symlinked target folder in the store (nothing seeded, the outside folder unchanged).
+- `test_the_seed_opens_each_file_once_through_no_link` (race): a source file and a series folder
+  swapped for links just before their open, and a link planted at a destination just before its
+  creation, are not followed (the outside file is unchanged); `base` itself a link seeds nothing.
 - `test_every_file_the_desktop_collector_writes_is_open`: seed plus collect, then a second collect
   an hour later: no error, the stored BTC hour kept (`+0`) and its changed close logged once in
   `coin-revisions.jsonl`, ETH appended (`+1`), only keyless hosts asked; the written files are

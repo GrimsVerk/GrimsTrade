@@ -162,6 +162,70 @@ def test_the_seed_follows_no_link(tmp_path: Path) -> None:
     assert sorted(os.listdir(base)) == ["funding"]
 
 
+def test_the_seed_opens_each_file_once_through_no_link(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Review of #606 (race): a source file or a series folder swapped for a link just before its
+    open, and a link planted at the destination just before its creation, are never followed;
+    `base` itself a link seeds nothing."""
+    held = _write(tmp_path / "held" / "BTC-USD.csv", b"P0 row\n")
+    outside = _write(tmp_path / "outside" / "ETH-USD.csv", b"mine\n")
+    real_open = os.open
+    swaps: dict[str, Any] = {}
+
+    def racing_open(path: Any, flags: int, *args: Any, **kwargs: Any) -> int:
+        hook = swaps.pop(str(path), None)
+        if hook is not None:
+            hook(kwargs.get("dir_fd"), flags)
+        return real_open(path, flags, *args, **kwargs)
+
+    def source_to_link(dir_fd: int, flags: int) -> None:
+        assert not flags & os.O_CREAT
+        os.unlink("BTC-USD.csv", dir_fd=dir_fd)
+        os.symlink(held, "BTC-USD.csv", dir_fd=dir_fd)
+
+    def folder_to_link(dir_fd: int, flags: int) -> None:
+        os.rename("funding", "funding-moved", src_dir_fd=dir_fd, dst_dir_fd=dir_fd)
+        os.symlink(tmp_path / "held", "funding", dir_fd=dir_fd)
+
+    def destination_link(dir_fd: int, flags: int) -> None:
+        if flags & os.O_CREAT:
+            os.symlink(outside, "ETH-USD.csv", dir_fd=dir_fd)
+        else:  # the source open comes first: wait for the create
+            swaps["ETH-USD.csv"] = destination_link
+
+    rescued = _rescued_store(tmp_path / "a")
+    base = tmp_path / "a" / "intraday-desktop"
+    monkeypatch.setattr(os, "open", racing_open)
+    swaps.update({"BTC-USD.csv": source_to_link, "funding": folder_to_link})
+    first = desktop.seed(base, rescued)
+    assert not swaps  # both swaps happened, inside the seed
+    rescued_b = _rescued_store(tmp_path / "b")
+    base_b = tmp_path / "b" / "intraday-desktop"
+    swaps["ETH-USD.csv"] = destination_link  # plants the link only at the create (O_CREAT)
+    second = desktop.seed(base_b, rescued_b)
+    monkeypatch.setattr(os, "open", real_open)
+    assert first == "intraday-100-1"
+    assert set(_tree(base)) == SEEDED - {"crypto-1h/BTC-USD.csv"} - {
+        f"funding/{s}.csv" for s in intraday.PERPS
+    }
+    assert all(b"P0" not in v for v in _tree(base).values())
+    assert not any(p.is_symlink() for p in base.rglob("*"))
+    assert second == "intraday-100-1"
+    assert (base_b / "crypto-1h" / "ETH-USD.csv").is_symlink()  # the planted link, not followed
+    assert outside.read_bytes() == b"mine\n"
+    assert not swaps
+    assert _tree(base_b)["crypto-1h/ETH-USD.csv"] == b"mine\n"  # read through the planted link
+    assert set(_tree(base_b)) == SEEDED  # the other five copied
+    # `base` itself a link: nothing seeded, its target untouched
+    target = tmp_path / "elsewhere"
+    target.mkdir()
+    (tmp_path / "c").mkdir()
+    (tmp_path / "c" / "intraday-desktop").symlink_to(target, target_is_directory=True)
+    assert desktop.seed(tmp_path / "c" / "intraday-desktop", rescued) is None
+    assert os.listdir(target) == []
+
+
 def test_every_file_the_desktop_collector_writes_is_open(
     tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
 ) -> None:
