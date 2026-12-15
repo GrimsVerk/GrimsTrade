@@ -93,11 +93,41 @@ own noise (Gaussian 200 years: 3.21-3.37 over acf1 values that should all give a
 value), which moves neighbouring entries by up to about 3 pp. The years 100, 155, 300 and 400
 tables are in the results file.
 
-SUMMARY_YEARS_PLACEHOLDER
+The slow20 cell over sample length (power at pooled IR 0.30, %, (i) / (ii); Gaussian and t(4)
+rise from 32-43% at 100 years to 99.5-99.8% at 400, the two readings within 4.0 pp):
+
+| dose acf1 | 100 y | 155 y | 200 y | 300 y | 400 y |
+|---|---|---|---|---|---|
+| 0 | 38.9 / 41.4 | 69.5 / 71.9 | 83.4 / 84.6 | 97.3 / 97.7 | 99.8 / 99.8 |
+| 0.3 | 37.2 / 33.1 | 66.3 / 60.6 | 81.5 / 75.6 | 96.9 / 94.7 | 99.8 / 99.3 |
+| 0.5 | 35.4 / 26.4 | 63.8 / 49.3 | 82.0 / 68.2 | 96.5 / 89.7 | 99.6 / 97.6 |
+| 0.6 | 34.0 / 22.3 | 62.4 / 44.1 | 78.8 / 58.9 | 96.6 / 85.8 | 99.5 / 95.4 |
+| 0.7 | 32.4 / 17.5 | 59.3 / 34.7 | 76.0 / 48.0 | 95.3 / 77.4 | 99.2 / 90.5 |
+| 0.8 | 28.0 / 11.9 | 50.9 / 22.0 | 69.6 / 35.0 | 92.0 / 60.9 | 98.2 / 78.8 |
+| 0.9 | 16.7 / 5.2 | 40.7 / 13.4 | 56.9 / 20.1 | 83.6 / 36.9 | 94.7 / 53.7 |
+| 0.95 | 12.7 / 3.6 | 27.3 / 6.9 | 39.8 / 10.3 | 70.9 / 22.8 | 86.6 / 33.9 |
+| 0.97 | 9.6 / 2.6 | 22.3 / 5.4 | 35.5 / 8.3 | 61.4 / 15.8 | 82.0 / 27.4 |
 
 ## 3. Where reading (ii) falls through 0.70
 
-CROSSING_PLACEHOLDER
+The dose acf1 (AR(1)) at which power at pooled IR 0.30 falls through 0.70, linear interpolation
+between grid points ("all below": under 0.70 already at acf1 0; "none": above 0.70 at every acf1
+up to 0.97):
+
+| cell, reading | 100 y | 155 y | 200 y | 300 y | 400 y |
+|---|---|---|---|---|---|
+| slow20, (ii) direct Sharpe | all below | 0.05 | **0.451** | 0.745 | 0.835 |
+| slow20, (i) mean-t | all below | all below | 0.794 | 0.952 | none |
+| slow20, (iii) annual-sum | all below | 0.12 | 0.820 | 0.960 | none |
+| slow20, (iv) HAC Sharpe | all below | 0.09 | 0.828 | 0.965 | none |
+| stale, (ii) direct Sharpe | all below | 0.00 | 0.413 | 0.847 | none |
+| stale, (i) mean-t | all below | all below | none | none | none |
+| Gaussian, t(4), both readings | all below | 63-71% at every acf1 (noise around 0.70) | none | none | none |
+
+At 155 years every cell sits near 0.70 at acf1 0 (66-72%), as R1's note expected (about 155
+years for 0.70 before the small-sample correction), so crossings there are mostly Monte Carlo
+noise. At 200 years the slow20 crossing by reading (ii), 0.451, is the one the CoS asked for;
+reading (i)'s own crossing is 0.794.
 
 ## 4. False-positive checks (size at nominal one-sided 5%, %, 200 years)
 
@@ -115,9 +145,9 @@ sample length.) Read with the readings: T2, the test reading (ii)'s sqrt(12) pre
 most oversized wherever the noise has a slow part (23.8% in slow20 at acf1 0.97); T1, T3 and T4
 are oversized too in slow20 at high acf1 (12.5-13.0%) because 12 lags, or one-year sums, do not
 reach the slow part's annual memory. Holding the size at 5% by each cell's own simulated value
-(c_05, the 5% analogue of R1's floor) puts power at pooled IR 0.30 at 88.7-99.6% for every
-reading except (ii) in slow20 at acf1 >= 0.8 (88.8% down to 58.3%) and in stale at >= 0.9
-(91.6-89.9%); table in the results file.
+(c_05, the 5% analogue of R1's floor) puts power at pooled IR 0.30, 200 years, at 88.7-99.6%
+for readings (i), (iii) and (iv) in every cell and at every acf1; reading (ii) falls to 58.3%
+(slow20, acf1 0.97) and 89.9% (stale, acf1 0.97); table in the results file.
 
 ## 5. The three stopped designs on this axis (POST HOC)
 
