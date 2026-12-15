@@ -247,21 +247,21 @@ their verdicts, its name rows, the counts and lists; duplicate rows by line numb
 - `research/tries.md`: two correction note rows (2026-12-15 13:15 and 13:42) to this PR's note
   row, which said every other character stays.
 
-**Held step, redone in scratch** (not pushed; branch 101baaee = main 19368d04 merged in plus this
-fix; offline, `unshare -rn`, the same remote refs for both codes): `--clean-log` prints `141 listed
-rows cleaned`; `git diff --numstat`: `research/tries.md` 141/141 (the pinned rows only: 114 equal
-to the first held commit's, 27 differ from it only by the gate id in front), the register 158/77
-(the same 77 stage-3 rows as the first held commit, same ids in the same order, plus 81 rows new
-from lane branches), `BAR.md` 5/5 and byte for byte main's code's regeneration on the same refs
-(sha256 ff73516e...; register 5,994 tries, N 1,761, N_eff 798, z 4.84). The new lane rows depend
-on the refs at the time; the rest does not.
+**Held step, redone in scratch** (not pushed; branch 1b185108 = main 4973ccf9 merged in plus this
+fix; offline, `unshare -rn`, both codes run back to back on the same remote refs): `--clean-log`
+prints `141 listed rows cleaned`; `git diff --numstat`: `research/tries.md` 141/141 (the pinned
+rows only, each matching its pinned after-hash), the register 161/77 (the 77 stage-3 rows, same
+ids in the same order, plus 84 rows new from lane branches), `BAR.md` 5/5 and byte for byte main's
+code's regeneration on the same refs (sha256 287970bd...; register 5,997 tries, N 1,761, N_eff
+798, z 4.84). The new lane rows and the BAR.md digest depend on the refs at the time; the rest
+does not.
 
 Checks on the fix (2026-12-15, offline, `unshare -rn`, one process, guard running: 0 skipped):
-full suite on the held state in scratch 3,255 passed, 7 xfailed, 1 failed, and the same on the
-branch without the held step; the one failure both times is
+full suite on that held state 3,270 passed, 7 xfailed, 1 failed:
 `tests/test_marketdata.py::test_credentials_are_not_carried_onto_a_redirect`, which needs the
-loopback interface (down inside `unshare -rn`; untouched here). ruff, ruff format --check, mypy
-(438 files) clean.
+loopback interface (down inside `unshare -rn`; untouched here). The named tests plus
+`test_ledgerconsistency1.py` and `test_log_names.py` pass on the branch (89). ruff, ruff format
+--check, mypy (438 files) clean.
 
 ## Checks
 
