@@ -1,16 +1,18 @@
-# drought-uk-short-1 (card and step 1; GO): design B1 for W32's re-test holds R1's power guard on the untouched leg 1767-1961, lowest 80.3% at pooled IR 0.30 over four cells, both readings and four seeds; no outcome read, step 2 not run
+# drought-uk-short-1 (card and step 1; GO): design B1 for W32's re-test holds R1's power guard on the untouched leg 1767-1961, lowest 80.0% at pooled IR 0.30 over four cells, both readings and four seeds (binding 50,000-draw probe; 80.3% with the 500-draw probe); card amendment A closes the step-2 forks; no outcome read, step 2 not run
 
 Lane `drought-uk-short-1` (lead 4), 2026-12-15 (UTC). Branch `drought-uk-short-1` from `main`
 81114e7f, PR #616. Card [`cards/drought-uk-short-1.md`](cards/drought-uk-short-1.md), pushed
-dd1ef194 (20:48:11 UTC) before any number. **Card and step 1 only: no consol return, no short
+dd1ef194 (committed 20:48:11, pushed 20:48:12 UTC) before any number;
+**amendment A** pushed 750c5f6f (21:10 UTC), after the review of #616 and before the probe re-run. **Card and step 1 only: no consol return, no short
 rate and no statistic involving the outcome was read or computed; the Bank of England workbook
 was not opened (its file bytes were hashed for the card, nothing parsed).** No gate ran; no gate
 id was reserved. Counts unchanged (150 mechanisms, 30 tested, 132 gates, ten kill-only passes;
 bar 0.10 / 150 = 0.000667, z 3.209). Code `research/lib/droughtukshort1.py` (run under
 `p8audit.py`; reuses `longdatashorthold1` and `shortrateuklong1.guard_power` unchanged); tests
-`tests/test_droughtukshort1.py` (3, offline, synthetic); numbers
-[`results/drought-uk-short-1-step1.md`](results/drought-uk-short-1-step1.md) / `.json`. 3 worker
-processes, under 2 minutes of wall time. No new host, no download.
+`tests/test_droughtukshort1.py` (4, offline, synthetic); numbers
+[`results/drought-uk-short-1-step1.md`](results/drought-uk-short-1-step1.md) / `.json` (500-draw probe) and
+`-step1-probe.json` (50,000-draw probe, binding). 3 worker processes, about 2 and 4 minutes of
+wall time. No new host, no download.
 
 ## In plain words
 
@@ -33,10 +35,13 @@ processes, under 2 minutes of wall time. No new host, no download.
   is new. The two readings' plant ratios stay within 0.975-1.017 in every cell and seed: the
   one-month hold keeps the implied position's monthly returns close to independent even with
   slow noise, unlike #604's quarterly-held six-month dose (38.5%).
-- **`r1-persistence-map-1`'s seed-stable probe was not available**: its PR (#614) was open, not on
-  `main`, when step 1 ran. B1's margin over 0.70 (10.3 points at the lowest) is about seven times
-  the seed spread seen here (1.4 points), so the probe is unlikely to change the call; the next
-  lead may re-run with it if it has merged by then.
+- **The seed-stable probe is binding (amendment A (c)).** The first run (20:48-20:50 UTC) used the
+  engine's 500-draw ratio probe, because `r1-persistence-map-1` (#614) merged only at 20:58 UTC.
+  After amendment A was pushed, step 1 was re-run on all four seeds with the 50,000-draw probe:
+  lowest per seed **1313: 81.6%, 9071: 81.7%, 5557: 80.0%, 2468: 80.8%**; **binding guard figure
+  80.0%** (seed 5557, t(4), mean-t), the same as the review's own probe run on seeds 1313 and
+  5557. Both runs pass on every seed: **GO stands.** The probe does not move the null critical
+  values, so 3.311 stays.
 - **A GO is a power reading, not a prediction.** The card's own prior for an effect of this size
   is under 10%; one month's rain mixes harmless and harmful months, and English prices were less
   harvest-sensitive after about 1800. Step 2 most likely fails.
@@ -62,22 +67,41 @@ and 2,000 power draws per cell and seed. Power in %.
 - **Own simulated null critical value for step 2: 3.311** (the largest over the 16 cells and seeds,
   `crit_own_max` in the JSON). It sits above z 3.209; the spread 3.198-3.311 is sampling noise of a
   tail quantile at p 0.000667 from 100,000 draws (about 67 draws past it).
-- **Verdict: GO.** No outcome read.
+- 500-draw run verdict: GO. No outcome read.
+
+**Binding run (amendment A (c)): 50,000-draw probe seeded by the run seed, everything else
+equal.**
+
+| Seed | Lowest at IR 0.30 (cell, reading) | Range over the 8 readings at IR 0.30 | Plant ratios t / s | At least 0.70 |
+|---:|---|---|---|---|
+| 1313 | **81.6** (stale, mean-t) | 81.6-85.5 | 1.001-1.013 / 0.990-0.997 | yes |
+| 9071 | **81.7** (stale, mean-t) | 81.7-84.2 | 0.996-1.005 / 0.991-0.996 | yes |
+| 5557 | **80.0** (t(4), mean-t) | 80.0-82.5 | 0.999-1.010 / 0.993-0.996 | yes |
+| 2468 | **80.8** (Gaussian, mean-t) | 80.8-84.5 | 0.996-1.006 / 0.991-0.997 | yes |
+
+- **Binding guard figure: 80.0%**; every seed at least 0.70 in both runs; twice the earlier best
+  1.2%. Own critical value unchanged, **3.311**. **Verdict: GO.** No outcome read.
 
 Full table: [`results/drought-uk-short-1-step1.md`](results/drought-uk-short-1-step1.md).
 
-## What step 2 must do (from the card; nothing new here)
+## What step 2 must do (from the card and amendment A; nothing new here)
 
-1. Check both sha256 values on the card; a mismatch stops step 2.
-2. Use the bar on `main` on the day; get a gate id from the lead.
-3. Build #604's outcome unchanged, the position P(t) = D1(t-2), OLS with Newey-West 12 lags,
-   one-sided b < 0; critical value = the largest of z on the day, 3.311 and the real-null
-   (100,000 stationary block-bootstrap resamples, mean block 12) value.
-4. One of the card's three verdict phrases; +1 gate in N whatever it finds; a pass is kill-only.
+1. Check both sha256 values; read only the two files amendment A (f) names (the CSV mirror is not
+   read). A hash mismatch or any stop before the outcome enters a statistic is an abort: no gate
+   booked, recorded as an abort (A (g)).
+2. Count the kept rows first: under 2,300 (more than 36 of 2,336 months lost) is an abort (A (h)).
+3. Use the bar on `main` on the day; get a gate id from the lead.
+4. Build #604's outcome unchanged, 1914-08 .. 1914-12 kept (A (a)); no interpolation drop, no
+   stale-suspect flag (A (e)); position P(t) = D1(t-2); t = `powercalib1.dk_bt`, 12 lags, no
+   small-sample factor (A (d)); one-sided b < 0.
+5. Critical value = the largest of z on the day, 3.311 and the real-null value from
+   `aqrcentury1.stationary_indices` (circular, mean block 12, leg rows only, ten chunks of 10,000,
+   seeds 20261215 + k, same dk_bt t in each resample) (A (b)).
+6. One of the card's three verdict phrases; +1 gate in N whatever it finds; a pass is kill-only.
 
 ## Limits
 
-- The seed-stable probe was not used (not on `main`); the engine's 500-draw ratio probe was.
+- The 500-draw run preceded #614's merge; the binding run uses its 50,000-draw probe (A (c)).
 - The coverage mask assumes the outcome exists in every month 1767-1961 (#585's splice table, as
   #604 and #612); synthetic outcomes are unit-scale, so the as-known volatility scaling is not
   modelled.
@@ -90,5 +114,6 @@ Full table: [`results/drought-uk-short-1-step1.md`](results/drought-uk-short-1-s
 
 - NEXT (lead): step 2 after a fresh review of the card (`cards/drought-uk-short-1.md`); a gate id
   from the lead; the bar on `main` on that day.
-- Optional before step 2: re-run step 1 with `r1-persistence-map-1`'s seed-stable probe once #614
-  merges (shown beside these figures; the lower counts).
+- Done (amendment A (c), binding): step 1 re-run with `r1-persistence-map-1`'s 50,000-draw probe on
+  all four seeds, lowest 80.0%.
+- A step-1 stop books no gate (DECISIONS 2026-12-15); moot here (GO).
