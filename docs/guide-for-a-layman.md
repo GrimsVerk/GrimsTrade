@@ -163,8 +163,8 @@ W132", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/1
   long shot.
 - **The first of them ran and failed** (2026-12-15; `research/drought-uk-short-1.md`, section
   "Step 2"; gate W132). W32's rainfall idea, one month's rain held one month, on UK government
-  bonds 1767-1961 (2,336 months nobody had tested it on): the test statistic was -0.35 where 3.31
-  was needed. "W32 stays dead." This is the first test on long data that had enough power as the
+  bonds 1767-1961 (2,336 months nobody had tested it on): the test statistic was -0.35, far from
+  the -3.31 it needed to pass. "W32 stays dead." This is the first test on long data that had enough power as the
   rule is read today: an 80% chance to show an edge of the size papers report (a yearly Sharpe of
   0.30). So an edge that large in this design is unlikely. A smaller one is not ruled out, and
   one failed design is not proof that the idea has no edge at all. W41's design (ministry
