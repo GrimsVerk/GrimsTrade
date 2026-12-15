@@ -308,7 +308,7 @@ listed under "Still open".
   are W111 33.8%, W35 32.0%, R106 28.0%, W125 27.6% and W128 26.3%; at the plain bar 3.209,
   without each design's own critical value, the median would be 12.9%. The gates themselves were
   judged at the weaker kill-only line (|t| >= 2 with a placebo rank), where power was higher
-  (median about 37% at 0.30, gate-power-2), but a pass there was never evidence. What this
+  (median about 37% at 0.30, #578), but a pass there was never evidence. What this
   means: the record still rules out large effects, as before; it is nearly silent on effects of
   paper size and silent on realistic ones. It does not show that any idea works either: low
   power is no evidence for an effect. What follows from it (a reading, not a new rule):
@@ -324,7 +324,9 @@ listed under "Still open".
   record** is out of sample by construction, but it grows one year per year, so it cannot settle
   an effect of paper size soon either (an edge of +0.10 Sharpe over `tsmom12` by a book
   correlated 0.95 with it needs 72 years at 80% power, #150): it guards against fitting, not
-  against low power.
+  against low power. **Plainly, for the project: the tests so far could not have found a modest
+  edge, and the forward record cannot find one either within any useful time** (about 72 years
+  for +0.10 Sharpe, #150).
 - **Borrowed ideas: 150 mechanisms counted, 30 tested by a strategy, none passed; 132 gates,
   ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
@@ -708,7 +710,7 @@ and not used; W119 (`fraud-revelation`, #477) is still open, not counted.
 ### Crash insurance on P1 credit (descriptive; no gate, counts unchanged)
 
 - **p1-credit-bonds-1 (#565):** P1's corporate and railway bonds as country medians: "Too few
-  falls" (19 falls in 11 clusters, 11 of the falls Russian 1918-1925; 6 clusters with a gap
+  falls" (19 falls in 11 clusters, 11 of them Russian (9 in 1918-1925); 6 clusters with a gap
   where 8 were needed). Per fall beyond the joint null, per cluster not.
 - **p1-railway-issuer-1 (#577): "Holds, timing beyond autocorrelation", outcome (B).** Issuer
   indices of P1's railway debentures (311 segments of 223 issuers, 1870-1926): 120 falls at 20% in
@@ -758,7 +760,7 @@ and not used; W119 (`fraud-revelation`, #477) is still open, not counted.
 - **log-guard-1 (#522), a runner change merged after a daily run:** the two bill-rate parsers
   quoted an answer's text into the public log; they now describe it instead, and an offline test
   finds no private name or host in any output, public or private mode. The first scheduled run
-  with it is the next one after 2026-12-14's (which passed).
+  with it is the next one after the 2026-12-13 slot (started 2026-12-14 10:05 UTC, passed).
 - **ci-speed-3 (#569):** one research-tally reading 10.8 s -> 5.3 s CPU by parsing identical rows
   once; no check weakened.
 - **names-ids-5 (#574), review-nits-1 (#581), review-nits-2 (#590):** labels and wording only (a
@@ -3132,9 +3134,9 @@ live code versions (#166).
 ## Still open or running
 
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs start late, median
-  5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-14 one
-  (started 10:05 UTC) passed. #522 (log-guard-1) merged on 2026-12-15 at 13:37 UTC, after that
-  run, so the next scheduled run is the first with it.
+  5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-13 slot
+  (started 2026-12-14 10:05 UTC) passed. #522 (log-guard-1) merged on 2026-12-15 at 13:37 UTC,
+  after that run, so the next scheduled run is the first with it.
 - Open at the time of writing (2026-12-15, after #591): this summary (summary-34, #593); gate
   W119 `fraud-revelation` (#477, an owner item); a check of BEA's release archive for the held
   rows (bea-histdatacore-1, #592); the forward record's length needed for power, per live book

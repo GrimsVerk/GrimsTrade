@@ -137,9 +137,10 @@ summary-33", recounted unchanged on 2026-12-15; `research/SUMMARY.md`, "Verdicts
   result (`docs/DECISIONS.md`, 2026-12-09). The first two such re-tests (W125, W126) both failed,
   and so did the two new ideas tested after them (W127 share turnover, W128 top income share).
   Since the power scale was corrected, no gate has run: every new candidate, including two
-  re-tests on UK data back to the 1750s, stopped before any result was read, because the years
-  no earlier study had seen were too few (`research/xtsmom-uk-long-1.md`,
-  `research/short-rate-uk-long-1.md`, `research/longpanel-data-2.md`).
+  re-tests on UK data back to the 1750s, stopped before any result was read, on power or on a
+  missing as-known route (the two UK re-tests because the years no earlier study had seen were
+  too few) (`research/xtsmom-uk-long-1.md`, `research/short-rate-uk-long-1.md`,
+  `research/longpanel-data-2.md`).
 
 **Why that is still useful:**
 
