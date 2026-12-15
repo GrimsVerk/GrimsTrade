@@ -3702,6 +3702,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - IN PROGRESS 2026-12-15 gate-power-4 (resumed): PR #570 rows onto R1's pooled scale, P0 rows out (CoS ruling), aggregates with W96; branch gate-power-4
 - DONE 2026-12-15 gate-power-4 (PR #570; record `research/gate-power-4.md`, card amendment first; post hoc, no count change): six two-way / own-design rows (W121, W125-W128, W115) in the power table; on R1's scale (pooled per-year IR, lower of mean-t and direct Sharpe, larger of real-null and 100,000-draw synthetic critical value) power at IR 0.30 W121 3.0%, W125 27.6%, W126 26.4%, W127 1.4%, W128 26.3%, W115 3.5%. P0 rows (W19, W31, W37, seasonal-20y, weather-2) out per the CoS ruling; adapters removed, cache outputs held. Per-row aggregate with W96 back in: 91 gates, median 42.3% at r 1%. Rule (d) W123 / R123 99.6% / 100% at r 1% (per-row), consistent with DECISIONS.
   - DEEPER: c_syn (R1's synthetic floor) for power-scale-recompute-1's 67 rows, so the R1-value aggregate covers every kept row (`gatepower4.syn_crit`, about a minute per design); rule (d) for W126 if wanted.
+- DONE 2026-12-15 slot-552-prep (PR #552, branch visible-speed-1; NOT merged, runner slot after #538; record
+  `research/visible-speed-1.md` section 5): merged main a62ed8a4 (no change near `gym.backtest`); two-state replay of
+  paper-trail 8b86da90, main vs branch: R0/R1/R4/R5 PASS, all 20 trail files byte-identical; documented offline daily
+  dry run (clock 2026-12-15T10:06Z, requests refused): byte-identical. 12 live backtests 9.2 s to 1.5 s.
 
 ## Lane queue (each from `main`)
 

@@ -113,6 +113,46 @@ Per test (main to branch): `test_leak_lp.py` `record` setup 19.7 to 10.9 s;
 `test_private_publish.py` `trails` setup 30.6 to 26.8 s (mostly its 42 daily runs). The new
 tests take about 7 s of the branch's time.
 
+## 5. Re-check on the 15 Dec main (runner-slot prep, 2026-12-15)
+
+The branch merged `origin/main` a62ed8a4 (#570). Since the reviewed head 3a78384a, main changed
+one file under `src/` (`rates.py`, #522 log-guard-1: an unreadable answer is described, not
+quoted) and nothing under `.github/`; `tests/conftest.py` gained the ci-speed-3 parse memo of
+`ledger` (no `gym` or `data` code). #502 and #507 were already in the reviewed base. No change
+touches `gym.backtest`, `data.visible*` or their callers. Three comments in
+`tests/test_visible_speed.py` were reworded because the private-name guard now matches a word
+in them; no code changed.
+
+Two-state replay (section 3's script; one change: the snapshot's paper-trail ref is set to the
+run's parent, because the main clone first fetched that commit after the run's clock) of
+paper-trail 8b86da90 (daily run 2026-12-14T10:08Z; parent 230540ff; the run used code
+88607ba2), clock 2026-12-14T10:06:01Z. S1 = main a62ed8a4, S2 = this branch b5d2a06f, S1b = S1
+again. That run was in private mode, so its ETF bars are not in the trail; the replay (public
+mode, no secrets) gets the two crypto series and refuses every other request, the same 9
+problems in every state.
+
+| Rule | Result |
+|---|---|
+| R0 control: S1 == S1b | PASS |
+| R1 S2 == S1 byte for byte: the 20 files of the trail, stdout, stderr, problems | PASS |
+| R4 `check_record` passes on both records | PASS |
+| R5 counts equal (research N 6074, scoreboard N 6086, 678 sharpes, same digest) | PASS |
+| `reports/backtest.md` (4,083 bytes) | identical |
+
+Wall time of one replayed run (a full test suite ran beside it): S1 84.3 s, S1b 93.7 s, S2
+81.4 s.
+
+Daily dry run as documented (`run_daily --root <copy of paper-trail>`, then `--intraday`): a
+fresh copy of paper-trail at 8b86da90, clock fixed at 2026-12-15T10:06:00Z, no secrets, inside
+`unshare -rn` (every request refused), the same frozen refs for both. Main and this branch:
+same exit codes (1 for the daily step, every fetch failed; 0 for intraday), stdout, stderr and
+all 20 trail files byte-identical (`ledger/research_tries.jsonl`, `reports/backtest.md`,
+`reports/scoreboard.md`, `reports/weekly.md` and `ledger/problems.jsonl` written), intraday
+folder identical (empty). Daily step wall time: main 96.0 s, branch 80.2 s.
+
+The 12 live backtests over the stored bars (3,474 bars, 733 days), twice each: main 9.49 s and
+8.86 s, this branch 1.53 s and 1.46 s, same result digest.
+
 ## Follow-ups
 
 - WIDER: `reconcile.check_lines`, `research/lib/reconcile1.py` and `latecron1.py` call
