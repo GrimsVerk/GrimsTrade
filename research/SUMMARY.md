@@ -324,7 +324,7 @@ listed under "Still open".
   little information; R1's guard (0.70 at IR 0.30 on the card) now stops such designs. Between
   W128 and W132 no gate ran: every candidate in between stopped at step 1 on power or on a missing
   as-known route (verdicts of 2026-12-09/15 and of 2026-12-15 below); W132 (2026-12-15, #620) is
-  the first gate run with the guard met. (2) **Long data: under
+  the first gate run with R1's guard met. (2) **Long data: under
   R1's current reading, closed for monthly designs that hold a position for months, at the
   longest untouched legs found (about 200 years)** (2026-12-15; #586, #596, #604, #607); **open
   for short-hold doses, one design per mechanism; the first one run, W32's design B1 with 80%
@@ -716,13 +716,13 @@ listed under "Still open".
 
 ## Verdicts of 2026-12-15 (lead 4, late evening, #616-#618, #620)
 
-In plain words: one gate ran, the first since W128 and the first on long data with the power
+In plain words: one gate ran, the first since W128 and the first on long data with R1's power
 guard met. W32's rainfall idea, re-tested on about 195 years of UK data nobody had tested it on,
 with a design that had an 80% chance of showing an edge of paper size, failed: W32 stays dead. That
 argues against an edge of that size in that design; it does not rule out a smaller one. A methods
 lane checked whether the gates' own test raised false alarms too often in a deliberately harsh
-noise case: it often does there, but no recorded pass is flagged, and the three kill-only passes
-most exposed were already dead; five pass rows of other kinds were not checked. Lead 4's
+noise case: it often does there, but no recorded pass is flagged, and of the six kill-only passes
+it could simulate, the three most exposed were already dead (the other four were not simulated); five pass rows of other kinds were not checked. Lead 4's
 hand-over wrote its rulings into `docs/DECISIONS.md`.
 
 Lead 4 merged 4 PRs after summary-36 (#619): #616, #617, #618 and #620 (none closed unmerged;
@@ -781,8 +781,9 @@ assigned by the lead before any outcome was read.
 - One design per mechanism may go to step 2, and a re-test that runs step 2 counts +1 gate in N
   whatever it finds; a step-1 stop books no gate (#612, #616; applied in W132 above).
 - The CoS's Q3 ruling: under R1's current reading long data is closed for monthly designs that
-  hold a position for months; whether that reading is right is decided from #614's map on size
-  first, then power, before the next long-data test, for future tests only.
+  hold a position for months; whether that reading is right is open and is decided from #614's
+  map on size first, then power; any change of the reading is written down before the next
+  long-data test and applies to future tests only.
 - The CoS's Q5 ruling: the stop rule reads each book against the yardstick registered when the
   book was opened, also while the book is in cash; a yardstick changed after seeing the record is
   a new book.
@@ -792,8 +793,9 @@ assigned by the lead before any outcome was read.
 ### Lessons
 
 - **Enough power turns a fail into information** (#620): W132 is the first gate whose fail says
-  something about an edge of paper size in its design, because its power was shown before the
-  outcome was read; the many earlier fails said little either way.
+  something about an edge of paper size in its design, because it had 80% power at that size on
+  R1's pooled scale, shown before the outcome was read; the many earlier fails, at a median of
+  about 2% on that scale, said little either way.
 - **A harsh noise case shows where a test is fragile, not that past results were wrong** (#618):
   the check found the exposure, flagged no recorded pass, and named the rows it could not
   check.

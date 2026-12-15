@@ -176,8 +176,10 @@ W132", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/1
   real returns usually are). There, the simplest part of the gates' test (a test statistic of at
   least 2) raised false alarms more than twice as often as it should in 54 of 60 gates with a
   persistent input. Every gate also had to beat its own placebo checks on the real data, which
-  help only in part. Of the ten past passes, the three most exposed by that measure (W32, W36,
-  W111) had already been killed by their replications. No recorded pass is flagged; five pass rows of other kinds were not checked
+  help only in part. Of the ten past passes the check could simulate six (W32, W36, W45, W111,
+  W114, W117); the three most exposed by that measure among them (W32, W36, W111) had already
+  been killed by their replications. Four (W53, W73, W99, W123) were not simulated, and all ten
+  were killed by their replications anyway. No recorded pass is flagged; five pass rows of other kinds were not checked
   (they are listed in `research/SUMMARY.md`, "Still open"). No past result has been changed.
 - **So, as of 2026-12-15, the project has no near-term way to confirm or refute a modest edge.**
   The past tests were too weak, long data at the lengths found is closed for designs that hold
