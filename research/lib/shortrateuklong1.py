@@ -289,8 +289,8 @@ def guard_power(
     mean-t yardstick (mean t shift / sqrt(years)) is the pooled IR; reading (ii): the per-market
     IR whose implied portfolio's direct annualised Sharpe is the pooled IR. The two ratios come
     from a probe of `probe_draws` draws seeded by `probe_seed` (None: `seed`); the defaults are
-XX
-    leave the slow-noise mean-t ratio seed-sensitive; 50,000 is its seed-stable setting."""
+    the recorded runs' (500, seed). Options added by r1-persistence-map-1 (#614), which tests
+    a 50,000-draw probe against the 500-draw one (review-607: slow-noise mean-t seed-sensitive)."""
     kw = _cell_kw(ppy, lags, effects, cell)
     ratio_t, ratio_s = probe_ratios(dose, ppy, lags, effects, cell, probe_draws,
                                     seed if probe_seed is None else probe_seed)  # fmt: skip
