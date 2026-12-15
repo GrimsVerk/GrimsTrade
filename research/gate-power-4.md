@@ -240,4 +240,6 @@ linearly on the r grid. Where the target IR lies below the r 0.5% point they are
   they were built.
 - R1 aggregates over every kept row need c_syn for power-scale-recompute-1's 67 rows (this lane
   computed it for its six only; about a minute per design with `gatepower4.syn_crit`).
+  Done 2026-12-15 by power-floor-1 (#591): 73 kept rows, median 2.0% at IR 0.30 against R1's value. The same lane made
+  `pooled_report`'s reproduction check an exact count; the six rows pass it, so "equals" above stands.
 - The held rows stay with the held-rows lanes (#561, #589).
