@@ -135,7 +135,7 @@ def props(d: Mapping[int, float], lo: int, hi: int) -> dict[str, Any]:
 
 
 def load() -> Series:  # pragma: no cover - needs the cache
-    from macro import cache_root
+    from grimstrade.cache import cache_root
 
     return parse_hadewp((cache_root() / FILE_REL).read_text())
 
