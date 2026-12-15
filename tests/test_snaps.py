@@ -109,3 +109,31 @@ def test_p10_inputs_map_whole_names(snaps: ModuleType, monkeypatch: pytest.Monke
     assert snaps.old_input("iv_term") == "idxa_term" and snaps.old_input("z7") == "z7"
     del reg["names"]  # no `[P10] names`: the lookup fails like a missing registry
     assert snaps.new_input("idxa") == "idxa" and snaps.old_input("iv") == "iv"
+
+
+def test_p8_series_fills_the_registry_template(
+    snaps: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """names-pass-p8codes-1: per-country P8 ids come from the registry's `[P8.series]` template
+    by public key; a registry without the key, and no registry at all, raise a clear error (a
+    reproduction never globs the wrong files). Made-up ids."""
+    reg: dict[str, object] = {"series": {"credit (P8 copy)": "X{c}CR"}}
+
+    def section(pid: str) -> dict[str, object]:
+        assert pid == "P8"
+        return reg
+
+    monkeypatch.setattr(snaps.privdata, "section", section)
+    snaps._p8_series.cache_clear()
+    assert snaps.p8_series("credit (P8 copy)", "US") == "XUSCR"
+    with pytest.raises(snaps.privdata.PrivateDataError, match="has no key"):
+        snaps.p8_series("other (P8 copy)", "US")
+
+    def gone(pid: str) -> dict[str, object]:
+        raise snaps.privdata.PrivateDataError("none")
+
+    monkeypatch.setattr(snaps.privdata, "section", gone)
+    snaps._p8_series.cache_clear()
+    with pytest.raises(snaps.privdata.PrivateDataError, match="need the private registry"):
+        snaps.p8_series("credit (P8 copy)", "US")
+    snaps._p8_series.cache_clear()

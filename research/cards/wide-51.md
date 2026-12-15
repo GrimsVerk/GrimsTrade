@@ -77,7 +77,7 @@ quantity of risk rather than its price.
 - **M6 `backlog-half-life`** (nuclear physics: decay of a stock at a constant rate; the backlog's
   half-life is unfilled orders over shipments). Claim: a long backlog is a demand cushion, lower
   risk and a lower premium (b < 0). Dose: Census M3 unfilled orders / shipments (P8
-  `AMTMUO`, `AMTMVS`, 1992 on). Outcome: Mkt-RF, 12 months.
+  Census M3 total manufacturing unfilled orders (P8 copy), Census M3 total manufacturing shipments (P8 copy), 1992 on). Outcome: Mkt-RF, 12 months.
 - **M7 `stick-slip-inflation`** (tribology: static friction holds until stress passes a
   threshold, then the surface slips). Claim: when flexible-price inflation runs ahead of
   sticky-price inflation, stress builds on sticky prices that will slip later, an inflation
@@ -86,7 +86,7 @@ quantity of risk rather than its price.
 - **M8 `currency-hoard`** (archaeology: coin hoards are buried in times of insecurity; hoard
   counts date wars and unrest). Claim: when households and firms hold more currency than trend,
   fear is high and the premium is high (b > 0). Dose: growth of currency in circulation
-  (P8 `CURRCIR`) against its five-year mean. Outcome: Mkt-RF, 12 months.
+  (P8 Board currency in circulation) against its five-year mean. Outcome: Mkt-RF, 12 months.
 - **M9 `delinquency-percolation`** (percolation theory: a giant cluster appears when the share
   of occupied sites passes a threshold). Claim: when the share of loan categories (cards,
   mortgages, business, commercial real estate) whose delinquency rate is above its own norm

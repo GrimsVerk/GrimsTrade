@@ -2,8 +2,9 @@
 
 Descriptive (card `research/cards/jst-credit-smooth-1.md`, pushed before any number). Compares
 JST R6 bank credit (`tloans`, `thh`, `tbus`) over `gdp` with BIS credit to GDP from all lenders
-(P8 `Q<ISO2>HAM770A` + `Q<ISO2>NAM770A`, cached by hh-credit-1 / corp-credit-1), and finds
-near-linear (benchmark-interpolated) stretches in the JST series. No gate, no verdict change.
+(households plus non-financial corporations, P8 copies, cached by hh-credit-1 /
+corp-credit-1), and finds near-linear (benchmark-interpolated) stretches in the JST series.
+No gate, no verdict change.
 
     uv run python -I research/lib/jstcreditsmooth1.py   # -> results/jst-credit-smooth.md
 
@@ -25,8 +26,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import smoothscreen1 as ss  # noqa: E402
 from snaps import (  # noqa: E402
+    BIS_CORP_CREDIT,
+    BIS_HH_CREDIT,
     HH_CREDIT_P8_PIN,
     p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8_series,
     p8path,
 )
 
@@ -328,11 +332,15 @@ def load_bis(kind: str) -> dict[str, dict[int, float]]:  # pragma: no cover
     for iso, c2 in ISO2.items():
         if kind == "H":
             f = p8_guard(
-                h.cache() / HH_CREDIT_P8_PIN / f"Q{c2}HAM770A.csv", reader="jstcreditsmooth1"
+                h.cache() / HH_CREDIT_P8_PIN / f"{p8_series(BIS_HH_CREDIT, c2)}.csv",
+                reader="jstcreditsmooth1",
             )
         else:
             f = p8_guard(
-                h.cache() / "corp-credit-1" / p8path("<P8>") / f"Q{c2}NAM770A.csv",
+                h.cache()
+                / "corp-credit-1"
+                / p8path("<P8>")
+                / f"{p8_series(BIS_CORP_CREDIT, c2)}.csv",
                 reader="jstcreditsmooth1",
             )
         if f.exists():

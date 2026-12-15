@@ -8,14 +8,24 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 import hhcredit1 as h  # type: ignore[import-not-found]  # noqa: E402
 import houseprice1 as hp  # type: ignore[import-not-found]  # noqa: E402
+import snaps  # type: ignore[import-not-found]  # noqa: E402
 
 
-def test_series_id_is_real_property_prices() -> None:
-    assert hp.sid("US") == "QUSR628BIS"
+def test_series_id_is_real_property_prices(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[tuple[str, str]] = []
+
+    def record(key: str, c: str) -> str:
+        seen.append((key, c))
+        return key
+
+    monkeypatch.setattr(hp, "p8_series", record)
+    hp.sid("US")
+    assert seen == [(snaps.BIS_REAL_PROPERTY, "US")]
     assert hp.vintage_dates()[0] == "2014-06-08"
     assert hp.vintage_dates()[1] == h.qend_date(h.qi(2014, 2))
     assert hp.vintage_dates()[-1] == h.LATEST
