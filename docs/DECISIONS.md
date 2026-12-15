@@ -2,8 +2,10 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
-- 2026-12-15 (lead 4, lane `longdata-shorthold-1`, PR #612): **one design per mechanism may go to
-  step 2, and every re-test card counts +1 gate in N, whatever it finds.** A mechanism whose earlier
+- 2026-12-15 (lead 4, lane `longdata-shorthold-1`, PR #612; booking confirmed on `drought-uk-short-1`,
+  PR #616): **one design per mechanism may go to step 2, and a re-test that runs step 2 counts +1
+  gate in N, whatever it finds.** A step-1 stop reads no outcome and books no gate (as #604, #607).
+  #612's record says "each re-test card counts +1"; this entry is the precise rule. A mechanism whose earlier
   design stopped at step 1 (no outcome read) may be re-designed on dose-only power, but the lead
   fixes the one design before any outcome and the others are never carded. Applied the same day:
   W32 (drought-inflation) gets design B1 (one month's rainfall held one month, untouched leg
