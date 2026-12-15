@@ -61,6 +61,12 @@ measured active IR of about -0.6 suffices.
 | normal, AR 0.10 | **0.00393** (binds) | 5.0% |
 | t(4), AR 0.10 | 0.00525 | 4.0% |
 
+Method note: the card asks for "the largest q on a fine grid"; the code takes the exact
+empirical value instead (per path the smallest per-look tail share, q = its 5% point;
+`killswitch1.q_for_rate`), which is the limit of that grid. The thresholds T_k are the
+marginal sample's values at that share; the false-stop column above is recomputed with the
+T_k themselves on the same draws.
+
 ## Operating figures (20,000 fresh paths per cell; normal noise without autocorrelation first, range over the four noise cells in brackets)
 
 | true active IR | stopped by 1 y | by 2 y | by 3 y | by 5 y | by 10 y | half stopped by |
