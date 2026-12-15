@@ -298,18 +298,22 @@ listed under "Still open".
 - **Read on the power scale the guard now uses, the past gates had almost no chance to detect
   an effect of realistic size, so "nothing passed" says little about whether the ideas were
   wrong** (2026-12-15; power-floor-1, #591, with gate-power-4, #570, and power-scale-recompute-1,
-  #578; post hoc, descriptive, nothing re-scored, no count change). The scale is the CoS ruling
+  #578; figures updated 2026-12-15 by gate-power-5, #615, with the cured rows W97 and W102 added
+  (#613): were 73 rows, 2.0% / 0.6%, 4.2 / 0.7 expected; post hoc, descriptive, nothing
+  re-scored, no count change). The scale is the CoS ruling
   R1 (#575): the Sharpe per year of the position a gate's statistic implies, pooled over its
   markets, simulated on the gate's own design, judged against the larger of the design's own
-  null critical value and a synthetic floor, on the lower of two readings. On that scale the 73
+  null critical value and a synthetic floor, on the lower of two readings. On that scale the 75
   kept gate rows that can be put on it (out: held and refused rows, W59, whose design the code
   refuses since p8-gap-3 and which the lead keeps out, and seven gates without a period
-  calendar) had a **median power of 2.0% to detect a true
-  pooled IR of 0.30** (the size published papers report in sample) and **0.6% at 0.15** (a
-  realistic live size); **no row reaches 50%**. If every one of the 73 had carried a true IR of
-  0.30, about **4.2** would have been expected to clear that line (0.7 at 0.15). The best rows
-  are W111 33.8%, W35 32.0%, R106 28.0%, W125 27.6% and W128 26.3%; at the plain bar 3.209,
-  without each design's own critical value, the median would be 12.9%. The gates themselves were
+  calendar) had a **median power of 2.2% to detect a true
+  pooled IR of 0.30** (the size published papers report in sample) and **0.7% at 0.15** (a
+  realistic live size); **no row reaches 50%**. If every one of the 75 had carried a true IR of
+  0.30, about **4.8** would have been expected to clear that line (0.8 at 0.15). The best rows
+  are W111 33.8%, W35 32.0%, W97 31.6%, R106 28.0%, W125 27.6% and W128 26.3% (W97 and W102,
+  24.2%, on the mean-t reading alone: their direct-Sharpe reading never reaches 0.30; if those
+  two rows count as 0, the low bound: median 1.9%, about 4.2 passes); at the
+  plain bar 3.209, without each design's own critical value, the median would be 13.2%. The gates themselves were
   judged at the weaker kill-only line (|t| >= 2 with a placebo rank), where power was higher
   (median about 37% at 0.30, #578), but a pass there was never evidence. What this
   means: the record still rules out large effects, as before; it is nearly silent on effects of
@@ -395,7 +399,7 @@ listed under "Still open".
   median gate had about 20% power at a realistic live IR of 0.15 and 37% at the in-sample paper
   size of 0.30. gate-power-3 (#518) added 20 more gates, no stronger (median 36% at r 1%; R36
   withdrawn, 19 kept; all 84 kept rows 41.5%); for those 19, about 8.0 passes were expected if each
-  had a true effect of r 1% and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). Over all 84 kept rows, about 38.6 passes were expected at r 1% and 4.7 with none (gate-power-custody, #550); with W96 cured on BEA's own table and back (#589) 85 rows, 42.2%, 39.2 expected at r 1%, and with gate-power-4's six (#570) 91 rows, 42.3% (per-row r figures overstate power on the pooled scale). So the record is good evidence against large effects and weak evidence against
+  had a true effect of r 1% and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). Over all 84 kept rows, about 38.6 passes were expected at r 1% and 4.7 with none (gate-power-custody, #550); with W96 cured on BEA's own table and back (#589) 85 rows, 42.2%, 39.2 expected at r 1%, with gate-power-4's six (#570) 91 rows, 42.3%, and with W97 and W102 cured (#613) 93 rows, 43.1% (2026-12-15, gate-power-5, #615) (per-row r figures overstate power on the pooled scale). So the record is good evidence against large effects and weak evidence against
   small ones; the reading "rules out large, not small" is post hoc (the card's fixed reading is
   the r classes). Those IR figures are on the pooled per-period scale of the anchors, not per row,
   but they measure the kill-only rule at |t| >= 2; at the bar and on R1's scale see the bullet
@@ -403,8 +407,8 @@ listed under "Still open".
   the lead's custody call); on the lower of the mean-t and direct-Sharpe readings those 66 have a
   median 12.5% at the bar at IR 0.30, 2.5% against each design's own real-null critical value
   alone and 1.8% against R1's value with the synthetic floor (power-floor-1, #591; the floor
-  binds in 28 of the 73 rows and lifts all 7 critical values that were at or below the bar above
-  it). The short-panel DK t over-rejects (about 1% of
+  binds in 29 of the 75 rows and lifts all 8 critical values that were at or below the bar above
+  it; 2026-12-15, gate-power-5, #615, with W97 and W102: was 28 of 73 and 7). The short-panel DK t over-rejects (about 1% of
   null draws pass a 3.2 bar on about 22 annual periods, against 0.067% nominal), so past kill-only
   passes on short annual panels were likelier to be noise than stated; no count change. **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
   confirmed by the CoS): only if the card shows, computed and pushed before any outcome, power
@@ -856,7 +860,8 @@ and not used; W119 (`fraud-revelation`, #477) is still open, not counted.
   the bar above it. A finer effect grid lowers the sparse event rows a lot (W41 38.6% -> 10.5%,
   W40 7.5% -> 1.8%, W18 6.7% -> 1.7%) and W126 (26.4% -> 4.7%). Limits: t only (no rank or
   #284 condition), a lag-0 linear plant, power interpolated in IR; the medians are if anything
-  slight upper bounds.
+  slight upper bounds. (2026-12-15: with W97 and W102 cured, 75 rows, 2.2% / 0.7%, 4.8 expected;
+  gate-power-5, #615; see the power bullet of "What we know now".)
 
 ### Stopped at step 1 by the power guard or the data (no outcome read, counts unchanged)
 
