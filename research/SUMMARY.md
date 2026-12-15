@@ -332,8 +332,8 @@ listed under "Still open".
   (2026-12-15, #620, #623; below). Both mechanisms' short-hold routes are now used (one design per
   mechanism). From 2026-12-15 future cards read R1 with a HAC Sharpe in place of the direct Sharpe,
   only together with a bar from nulls that keep slow noise; the closed routes stay closed, a new
-  attempt needs a new design on an unseen leg, and its first PASS counts only after replication
-  (CoS rulings, `docs/DECISIONS.md`). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
+  attempt on that data needs a new design on an unseen leg, and the first PASS under the new
+  reading counts only after it replicates on separate data (CoS rulings, `docs/DECISIONS.md`). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
   about 155 years, and a gate on long data must meet the guard on the years no earlier study saw
   (CoS ruling). The first long open sets fell short on years (UK shares and consols 1755-1799
   0.06, #585; the four-century commodity panel 1675-1799 0.46, #584; the UK short rate under
@@ -790,11 +790,13 @@ assigned by the lead before any outcome was read.
   condition can only turn a pass into a fail. Lead ruling, confirmed by the CoS.
 - Future cards with a persistent dose (lag-1 autocorrelation 0.5 or more) take the bar as the
   largest of z, the design's own simulated value and a real-null value, from nulls that keep slow
-  noise (CoS ruling). Size checks of past gates flag only; they change no verdict.
-- R1's guard replaces its direct-Sharpe reading by a HAC Sharpe reading, for future cards only and
-  only with the bar above. Because this was decided after three designs had stopped under the old
-  reading, the first PASS under the new reading counts only after it replicates on separate data.
-  The 0.70 power floor and the IR 0.30 target do not move (CoS ruling).
+  noise; the 0.5 threshold is fixed and not tuned (CoS ruling). Size checks of past gates flag
+  only; they change no verdict, and a flagged PASS needs a replication before anyone leans on it.
+- R1's guard keeps the lower of two readings but replaces its direct-Sharpe reading by a HAC Sharpe
+  reading, for future cards only and only with the bar above. Because this was decided after three
+  designs had stopped under the old reading, the first PASS under the new reading counts only after
+  it replicates on separate data. The 0.70 power floor and the IR 0.30 target do not move (CoS
+  ruling).
 
 ### Lessons
 

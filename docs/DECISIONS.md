@@ -49,7 +49,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   reading, long data is closed for monthly designs that hold a position for months.** Three such
   designs stopped at step 1 on about 200 untouched years (#586 on its full span, #604, #607): R1's
   direct-Sharpe reading falls well under 0.70 when slow noise meets a persistent position. Whether
-  that reading is the right one is open. It is decided from the persistence map (#614) on SIZE first
+  that reading is the right one is open (settled 2026-12-15, CoS ruling on the HAC Sharpe reading above). It is decided from the persistence map (#614) on SIZE first
   (false-positive rate under the null at each persistence level), then power; a reading that gains
   power by losing size is not a better reading. Any change is written down before the next long-data
   test, applies to future tests only, and none of #586/#604/#607 is re-run under it: a new reading

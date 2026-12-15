@@ -4471,12 +4471,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     keeps the outcome's persistence, and the bar is the LARGEST of z, the own simulated value and the real-null
     value (W132 and W133 already did this). The size follow-ups stay methods only: they flag, they change no
     verdict; a flagged PASS needs a replication before anyone leans on it.
-  - #618's follow-ups: the full-rule size (t plus ranks) of the five unchecked passes; whether real outcomes
-    carry a slow part.
+  - #618's follow-ups: the full rule's size under slow20 with the surrogate and #284 joint-null conditions
+    (47 rows, DEEPER); whether real outcomes carry a slow part (needs a card).
   - pass-size-check-1 (#625, methods, no verdict change): the five unchecked pass rules' own size under the
     four noise cells. @@PSC@@
-- Open PRs other than the runner queue: #477 (owner's).
-  - Merged in this run's late evening: #616-#622 (W132, gate size, summary-37, W41 A1 card) and #623 (W133).
+- Open PRs other than the runner queue: #626 (this hand-over); #625 pass-size-check-1 if not merged by the
+  stop; #477 (owner's).
+  - Merged in this run's evening and night: #611-#624 (incl. #617 hand-over, #619/#622/#624 summaries,
+    #620 W132, #623 W133).
   - SUMMARY: W132 folded by summary-37 (#622); W133 folded by summary-38 (#624).
 - CoS items handled or pending:
   - Browser round 9: the Allen-Unger deposit is Tier 2 (robots closed); the CoS can preview up to 15 files.
