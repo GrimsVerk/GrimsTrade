@@ -365,7 +365,72 @@ def merge(parts: Sequence[dict[str, object]]) -> dict[str, object]:
     return out
 
 
+NOMINAL = {
+    "breadth t3": 1 - 0.5 * (1 + math.erf(3.0 / math.sqrt(2))),
+    "breadth t2": 1 - 0.5 * (1 + math.erf(2.0 / math.sqrt(2))),
+    "reentry": 0.05,
+    "p1bonds": 0.05,
+}
+
+
+def size_rows(outdir: Path) -> list[tuple[str, str, dict[str, tuple[float, float]]]]:
+    """(row, condition, {cell: (size, binomial SE)}) from the result files."""
+    out: list[tuple[str, str, dict[str, tuple[float, float]]]] = []
+
+    def cellv(hits: float, n: float) -> tuple[float, float]:
+        p = hits / n
+        return p, math.sqrt(max(p * (1 - p), 0.25 / n) / n)
+
+    f = outdir / "pass-size-check-1-breadth.json"
+    if f.exists():
+        d = json.loads(f.read_text())
+        for ac in BR_SIGNAL_AC:
+            for key, lab in (("t3", "breadth t3"), ("t2", "breadth t2")):
+                out.append(
+                    (
+                        lab,
+                        f"signal acf {ac}",
+                        {
+                            c.name: cellv(d[f"{c.name}|{ac}"][key], d[f"{c.name}|{ac}"]["worlds"])
+                            for c in CELLS
+                        },
+                    )
+                )
+    for row in ("reentry", "p1bonds"):
+        f = outdir / f"pass-size-check-1-{row}.json"
+        if f.exists():
+            d = json.loads(f.read_text())
+            out.append(
+                (row, "", {c.name: cellv(d[c.name]["pass"], d[c.name]["worlds"]) for c in CELLS})
+            )
+    return out
+
+
+def report(outdir: Path) -> list[str]:
+    lines = [
+        "| row | condition | nominal | Gaussian | t(4) | stale | slow20 (stress) "
+        "| x own Gaussian: t(4) / stale / slow20 | flagged (non-stress > 2 x nominal) |",
+        "|---|---|---:|---:|---:|---:|---:|---|---|",
+    ]
+    for lab, cond, v in size_rows(outdir):
+        nom = NOMINAL[lab]
+        g = v["Gaussian"][0]
+
+        pc = {c: f"{100 * v[c][0]:.2f} ({100 * v[c][1]:.2f})" for c in v}
+        rt = {c: (f"{v[c][0] / g:.1f}" if g > 0 else "-") for c in v}
+        flag = any(v[c][0] > FLAG_RATIO * nom for c in ("Gaussian", "t(4)", "stale"))
+        fl = "yes" if flag else "no"
+        lines.append(
+            f"| {lab} | {cond} | {100 * nom:.3f} | {pc['Gaussian']} | {pc['t(4)']} | {pc['stale']} "
+            f"| {pc['slow20']} | {rt['t(4)']} / {rt['stale']} / {rt['slow20']} | {fl} |"
+        )
+    return lines
+
+
 def main(argv: Sequence[str]) -> None:
+    if argv[0] == "report":
+        print("\n".join(report(Path(argv[1]))))
+        return
     row, worlds = argv[0], int(argv[1])
     workers = int(argv[2]) if len(argv) > 2 else 3
     outdir = Path(os.environ.get("PASS_SIZE_OUT", "."))
