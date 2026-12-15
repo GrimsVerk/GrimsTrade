@@ -105,17 +105,20 @@ def bartlett_lrv(a: np.ndarray, b: np.ndarray, lags: int = LAGS) -> np.ndarray:
     v = (a * b).sum(axis=0)
     for lag in range(1, lags + 1):
         w = 1 - lag / (lags + 1)
-        v = v + w * ((a[lag:] * b[:-lag]).sum(axis=0) + (b[lag:] * a[:-lag]).sum(axis=0))
+        if a is b:
+            v = v + 2 * w * (a[lag:] * a[:-lag]).sum(axis=0)
+        else:
+            v = v + w * ((a[lag:] * b[:-lag]).sum(axis=0) + (b[lag:] * a[:-lag]).sum(axis=0))
     return v / t
 
 
 def draw_stats(
-    x: np.ndarray, e: np.ndarray, lags: int = LAGS, ppy: int = PPY
+    x: np.ndarray, e: np.ndarray, lags: int = LAGS, ppy: int = PPY, full: bool = True
 ) -> dict[str, np.ndarray]:
     """Per draw (columns of the (T, S) dose x and noise e), everything every reading and test
     needs. With d~ the demeaned dose at unit SD and y = beta d~ + e: the DK t is t0 + beta B
     (powercalib1.calendars_bt / dk_bt, market effects, one market); the implied portfolio is
-    p = d~ y = beta r + q with r = d~^2, q = d~ e."""
+    p = d~ y = beta r + q with r = d~^2, q = d~ e. full=False: only what the null tests need."""
     tt = x.shape[0]
     d = x - x.mean(axis=0)
     d0 = d / np.sqrt((d * d).mean(axis=0))
@@ -127,12 +130,16 @@ def draw_stats(
     for lag in range(1, lags + 1):
         v = v + 2 * (1 - lag / (lags + 1)) * (g[lag:] * g[:-lag]).sum(axis=0)
     sv = np.sqrt(v)
-    r = d0 * d0
     q = d0 * e
-    rc, qc = r - r.mean(axis=0), q - q.mean(axis=0)
+    qc = q - q.mean(axis=0)
     yrs = tt // ppy
-    ra = r[: yrs * ppy].reshape(yrs, ppy, -1).sum(axis=1)
     qa = q[: yrs * ppy].reshape(yrs, ppy, -1).sum(axis=1)
+    if not full:
+        return {"t0": m / sv, "mq": q.mean(axis=0), "vq": q.var(axis=0, ddof=1),
+                "amq": qa.mean(axis=0), "avq": qa.var(axis=0, ddof=1), "lq": bartlett_lrv(qc, qc, lags)}  # fmt: skip
+    r = d0 * d0
+    rc = r - r.mean(axis=0)
+    ra = r[: yrs * ppy].reshape(yrs, ppy, -1).sum(axis=1)
     return {
         "t0": m / sv, "B": tt / sv,
         "mq": q.mean(axis=0), "mr": r.mean(axis=0),
@@ -178,14 +185,15 @@ def concat(parts: Sequence[Mapping[str, np.ndarray]]) -> dict[str, np.ndarray]:
 
 
 def simulate(
-    cell: NoiseCell, rho: float, years: int, n: int, seed: Sequence[int], batch: int = BATCH
-) -> dict[str, np.ndarray]:
+    cell: NoiseCell, rho: float, years: int, n: int, seed: Sequence[int], batch: int = BATCH,
+    full: bool = True,
+) -> dict[str, np.ndarray]:  # fmt: skip
     rng = np.random.default_rng(list(seed))
     tt = years * PPY
     out = []
     for start in range(0, n, batch):
         s = min(batch, n - start)
-        out.append(draw_stats(ar1(rng, tt, s, rho), noise(rng, tt, s, cell)))
+        out.append(draw_stats(ar1(rng, tt, s, rho), noise(rng, tt, s, cell), full=full))
     return concat(out)
 
 
@@ -196,7 +204,7 @@ def point(
     ci: int, ri: int, years: int, null_draws: int = NULL_DRAWS, draws: int = DRAWS
 ) -> dict[str, Any]:
     cell, rho = CELLS[ci], RHOS[ri]
-    nul = simulate(cell, rho, years, null_draws, (SEED, ci, ri, years, 0))
+    nul = simulate(cell, rho, years, null_draws, (SEED, ci, ri, years, 0), full=False)
     pw = simulate(cell, rho, years, draws, (SEED, ci, ri, years, 1))
     t0n = nul["t0"]
     c_bar = float(np.quantile(t0n, BAR_Q))
@@ -227,11 +235,13 @@ def _job(args: tuple[int, int, int]) -> dict[str, Any]:  # pragma: no cover - CP
     return point(*args)
 
 
-def run_map(workers: int = 4) -> list[dict[str, Any]]:  # pragma: no cover - tens of CPU minutes
+def run_map(
+    workers: int = 4, years: Sequence[int] = YEARS
+) -> list[dict[str, Any]]:  # pragma: no cover - tens of CPU minutes
     from multiprocessing import get_context
 
-    jobs = [(ci, ri, y) for y in YEARS for ci in range(len(CELLS)) for ri in range(len(RHOS))]
-    jobs.sort(key=lambda j: -j[2])  # longest first
+    jobs = [(ci, ri, y) for y in years for ci in range(len(CELLS)) for ri in range(len(RHOS))]
+    tag = "-".join(str(y) for y in years)
     out: list[dict[str, Any]] = []
     with get_context("spawn").Pool(workers) as pool:
         for r in pool.imap_unordered(_job, jobs, chunksize=1):
@@ -240,7 +250,7 @@ def run_map(workers: int = 4) -> list[dict[str, Any]]:  # pragma: no cover - ten
                 f"{r['cell']} rho {r['rho']} years {r['years']} done ({len(out)}/{len(jobs)})",
                 flush=True,
             )
-            partial = SCRATCH / "r1-persistence-map-1-map.partial.json"
+            partial = SCRATCH / f"r1-persistence-map-1-map-{tag}.partial.json"
             partial.write_text(json.dumps(out) + "\n")
     out.sort(key=lambda r: ([c.name for c in CELLS].index(r["cell"]), r["years"], r["rho"]))
     return out
@@ -365,6 +375,47 @@ def run_probe(workers: int = 4) -> list[dict[str, Any]]:  # pragma: no cover - c
     return out
 
 
+# ------------------------------------------------------------------ the algebra (no draws)
+
+
+def q_acf(cell: NoiseCell, rho: float, lag: int) -> float:
+    """Lag autocorrelation of q = d~ e for an AR(1) dose (rho) independent of the cell's noise:
+    the product of the two autocorrelations (d~ and e each unit variance)."""
+    return rho**lag * cell.w_slow * cell.phi_month**lag
+
+
+def lrv_factor(cell: NoiseCell, rho: float, lags: int | None = None, horizon: int = 4800) -> float:
+    """Long-run variance of q over its variance: 1 + 2 sum_l w_l acf(l); Bartlett weights with
+    `lags` lags, or every lag up to `horizon` with weight 1 (the population value) if lags is None."""
+    if lags is None:
+        return 1 + 2 * sum(q_acf(cell, rho, k) for k in range(1, horizon))
+    return 1 + 2 * sum((1 - k / (lags + 1)) * q_acf(cell, rho, k) for k in range(1, lags + 1))
+
+
+def report_algebra() -> list[str]:
+    L = [
+        "## The algebra: serial correlation of the implied portfolio p = d~ y (no draws)",
+        "",
+        "At beta near 0, p is q = d~ e, whose lag-l autocorrelation is acf_dose(l) x acf_noise(l) (independent unit-variance parts). "
+        "Reading (ii) scales the monthly Sharpe by sqrt(12), which is right only if q is serially uncorrelated; the t of 200 years of q is about "
+        "IR x sqrt(years) / sqrt(F), F = long-run variance / variance. Table: sqrt(F) in full (every lag) and with the gate's 12 Bartlett lags.",
+        "",
+        "| dose acf1 | " + " | ".join(f"{c.name} sqrt(F) full / 12 lags" for c in CELLS) + " |",
+        "|---|" + "---|" * len(CELLS),
+    ]
+    for rho in RHOS:
+        L.append(
+            f"| {rho:g} | "
+            + " | ".join(
+                f"{math.sqrt(lrv_factor(c, rho)):.3f} / {math.sqrt(lrv_factor(c, rho, LAGS)):.3f}"
+                for c in CELLS
+            )
+            + " |"
+        )
+    L.append("")
+    return L
+
+
 # ------------------------------------------------------------------ report
 
 
@@ -373,7 +424,9 @@ def _pct(v: float) -> str:
 
 
 def _rows(m: Sequence[Mapping[str, Any]], cell: str, years: int) -> list[Mapping[str, Any]]:
-    return sorted((r for r in m if r["cell"] == cell and r["years"] == years), key=lambda r: r["rho"])
+    return sorted(
+        (r for r in m if r["cell"] == cell and r["years"] == years), key=lambda r: r["rho"]
+    )
 
 
 def report_map(m: Sequence[Mapping[str, Any]]) -> list[str]:
@@ -381,16 +434,34 @@ def report_map(m: Sequence[Mapping[str, Any]]) -> list[str]:
     rhos = sorted({r["rho"] for r in m})
     cells = [c.name for c in CELLS if any(r["cell"] == c.name for r in m)]
     by = {(r["cell"], r["rho"], r["years"]): r for r in m}
-    L = ["## Map: power at pooled IR 0.30, R1's basis (DK t >= the cell's own simulated bar critical value, 100,000 null draws)", "",
-         "Each entry: reading (i) mean-t / reading (ii) direct Sharpe x sqrt(12), in %. 20,000 draws per point (power SE <= 0.35 pp).", ""]
+    L = [
+        "## Map: power at pooled IR 0.30, R1's basis (DK t >= the cell's own simulated bar critical value, 100,000 null draws)",
+        "",
+        "Each entry: reading (i) mean-t / reading (ii) direct Sharpe x sqrt(12), in %. 20,000 draws per point (power SE <= 0.35 pp).",
+        "",
+    ]
     for c in cells:
-        L += [f"### {c}", "", "| dose acf1 | " + " | ".join(f"{y} y" for y in years) + " |", "|---|" + "---|" * len(years)]
+        L += [
+            f"### {c}",
+            "",
+            "| dose acf1 | " + " | ".join(f"{y} y" for y in years) + " |",
+            "|---|" + "---|" * len(years),
+        ]
         for rho in rhos:
-            cells_ = [f"{_pct(by[c, rho, y]['power_bar']['i'])} / {_pct(by[c, rho, y]['power_bar']['ii'])}" if (c, rho, y) in by else "-" for y in years]
+            cells_ = [
+                f"{_pct(by[c, rho, y]['power_bar']['i'])} / {_pct(by[c, rho, y]['power_bar']['ii'])}"
+                if (c, rho, y) in by
+                else "-"
+                for y in years
+            ]
             L.append(f"| {rho:g} | " + " | ".join(cells_) + " |")
         L.append("")
-    L += ["## Where reading (ii) falls through 0.70 (linear interpolation in dose acf1; '-' none in the grid)", "",
-          "| cell | " + " | ".join(f"{y} y" for y in years) + " |", "|---|" + "---|" * len(years)]
+    L += [
+        "## Where reading (ii) falls through 0.70 (linear interpolation in dose acf1; '-' none in the grid)",
+        "",
+        "| cell | " + " | ".join(f"{y} y" for y in years) + " |",
+        "|---|" + "---|" * len(years),
+    ]
     for c in cells:
         xs = []
         for y in years:
@@ -400,41 +471,78 @@ def report_map(m: Sequence[Mapping[str, Any]]) -> list[str]:
             xs.append(", ".join(f"{v:.3f}" for v in cr) if cr else ("below at 0" if below else "-"))
         L.append(f"| {c} | " + " | ".join(xs) + " |")
     L.append("")
-    L += ["## All four readings at 200 years (power at the bar value, %; then the plant ratio yardstick / 0.30 per reading)", ""]
+    L += [
+        "## All four readings at 200 years (power at the bar value, %; then the plant ratio yardstick / 0.30 per reading)",
+        "",
+    ]
     for c in cells:
         rs = _rows(m, c, 200)
         if not rs:
             continue
-        L += [f"### {c}, 200 years", "", "| dose acf1 | c_bar | (i) | (ii) | (iii) | (iv) | ratio (i) | ratio (ii) | ratio (iii) | ratio (iv) |", "|---|---|---|---|---|---|---|---|---|---|"]
+        L += [
+            f"### {c}, 200 years",
+            "",
+            "| dose acf1 | c_bar | (i) | (ii) | (iii) | (iv) | ratio (i) | ratio (ii) | ratio (iii) | ratio (iv) |",
+            "|---|---|---|---|---|---|---|---|---|---|",
+        ]
         for r in rs:
-            L.append(f"| {r['rho']:g} | {r['c_bar']:.3f} | " + " | ".join(_pct(r["power_bar"][k]) for k in READINGS) + " | " + " | ".join(f"{r['ratio'][k]:.3f}" for k in READINGS) + " |")
+            L.append(
+                f"| {r['rho']:g} | {r['c_bar']:.3f} | "
+                + " | ".join(_pct(r["power_bar"][k]) for k in READINGS)
+                + " | "
+                + " | ".join(f"{r['ratio'][k]:.3f}" for k in READINGS)
+                + " |"
+            )
         L.append("")
-    L += ["## Size held at 5%: power at pooled IR 0.30 against the cell's own simulated 5% value c_05 (%), 200 years", "",
-          "| cell | dose acf1 | c_05 | (i) | (ii) | (iii) | (iv) |", "|---|---|---|---|---|---|---|"]
+    L += [
+        "## Size held at 5%: power at pooled IR 0.30 against the cell's own simulated 5% value c_05 (%), 200 years",
+        "",
+        "| cell | dose acf1 | c_05 | (i) | (ii) | (iii) | (iv) |",
+        "|---|---|---|---|---|---|---|",
+    ]
     for c in cells:
         for r in _rows(m, c, 200):
-            L.append(f"| {c} | {r['rho']:g} | {r['c_05']:.3f} | " + " | ".join(_pct(r["power_05"][k]) for k in READINGS) + " |")
+            L.append(
+                f"| {c} | {r['rho']:g} | {r['c_05']:.3f} | "
+                + " | ".join(_pct(r["power_05"][k]) for k in READINGS)
+                + " |"
+            )
     L.append("")
-    L += ["## False-positive checks: size at nominal one-sided 5% on the 100,000 null draws (%)", "",
-          "T1 the gate's DK t (12 lags) >= 1.645 (goes with reading (i)); T2 the iid Sharpe t mean / SD x sqrt(T) >= 1.645 (the test reading (ii)'s sqrt(12) presumes); "
-          "T3 the annual-sum t >= Student-t(years - 1) 95% (reading (iii)); T4 the HAC-Sharpe t, 12 lags, >= 1.645 (reading (iv)). MC SE about 0.07 pp at 5%.", ""]
+    L += [
+        "## False-positive checks: size at nominal one-sided 5% on the 100,000 null draws (%)",
+        "",
+        "T1 the gate's DK t (12 lags) >= 1.645 (goes with reading (i)); T2 the iid Sharpe t mean / SD x sqrt(T) >= 1.645 (the test reading (ii)'s sqrt(12) presumes); "
+        "T3 the annual-sum t >= Student-t(years - 1) 95% (reading (iii)); T4 the HAC-Sharpe t, 12 lags, >= 1.645 (reading (iv)). MC SE about 0.07 pp at 5%.",
+        "",
+    ]
     for y in years:
-        L += [f"### {y} years", "", "| dose acf1 | " + " | ".join(f"{c} T1 / T2 / T3 / T4" for c in cells) + " |", "|---|" + "---|" * len(cells)]
+        L += [
+            f"### {y} years",
+            "",
+            "| dose acf1 | " + " | ".join(f"{c} T1 / T2 / T3 / T4" for c in cells) + " |",
+            "|---|" + "---|" * len(cells),
+        ]
         for rho in rhos:
             e = []
             for c in cells:
                 r = by.get((c, rho, y))
-                e.append(" / ".join(_pct(r["size"][k]) for k in ("T1", "T2", "T3", "T4")) if r else "-")
+                e.append(
+                    " / ".join(_pct(r["size"][k]) for k in ("T1", "T2", "T3", "T4")) if r else "-"
+                )
             L.append(f"| {rho:g} | " + " | ".join(e) + " |")
         L.append("")
     return L
 
 
 def report_probe(pr: Sequence[Mapping[str, Any]]) -> list[str]:
-    L = ["## (a) guard_power's ratio probe: 500 draws (5 probe seeds; the first is the recorded one) against 50,000 draws (3 probe seeds)", "",
-         "Main run as recorded (seed 1313, 2,000 draws, 100,000 null draws), so the critical value and the power draws are the recorded run's; only the plant moves. Power at pooled IR 0.30 against the own critical value, %.", "",
-         "| design | cell | years | crit | recorded probe: ratio_t / ratio_s | mean-t | direct Sharpe | 500 draws, 5 seeds: ratio_t range | mean-t range | direct Sharpe range | 50,000 draws, 3 seeds: ratio_t range | mean-t range | direct Sharpe range |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    L = [
+        "## (a) guard_power's ratio probe: 500 draws (5 probe seeds; the first is the recorded one) against 50,000 draws (3 probe seeds)",
+        "",
+        "Main run as recorded (seed 1313, 2,000 draws, 100,000 null draws), so the critical value and the power draws are the recorded run's; only the plant moves. Power at pooled IR 0.30 against the own critical value, %.",
+        "",
+        "| design | cell | years | crit | recorded probe: ratio_t / ratio_s | mean-t | direct Sharpe | 500 draws, 5 seeds: ratio_t range | mean-t range | direct Sharpe range | 50,000 draws, 3 seeds: ratio_t range | mean-t range | direct Sharpe range |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
     guards: dict[str, dict[tuple[int, int], float]] = {}
     for r in pr:
         st = r["settings"]
@@ -447,14 +555,21 @@ def report_probe(pr: Sequence[Mapping[str, Any]]) -> list[str]:
             f = _pct if pct else (lambda z: f"{z:.4f}")
             return f"{f(min(v))}-{f(max(v))}"
 
-        L.append(f"| #{ {'586': 586, '604': 604, '607': 607}[r['design']] } | {r['cell']} | {r['years']:.1f} | {r['null_crit']:.3f} | {rec['ratio_t']:.4f} / {rec['ratio_s']:.4f} | {_pct(rec['power_t'])} | {_pct(rec['power_s'])} | "
-                 f"{rng(old, 'ratio_t', False)} | {rng(old, 'power_t', True)} | {rng(old, 'power_s', True)} | {rng(new, 'ratio_t', False)} | {rng(new, 'power_t', True)} | {rng(new, 'power_s', True)} |")
+        L.append(
+            f"| #{ {'586': 586, '604': 604, '607': 607}[r['design']] } | {r['cell']} | {r['years']:.1f} | {r['null_crit']:.3f} | {rec['ratio_t']:.4f} / {rec['ratio_s']:.4f} | {_pct(rec['power_t'])} | {_pct(rec['power_s'])} | "
+            f"{rng(old, 'ratio_t', False)} | {rng(old, 'power_t', True)} | {rng(old, 'power_s', True)} | {rng(new, 'ratio_t', False)} | {rng(new, 'power_t', True)} | {rng(new, 'power_s', True)} |"
+        )
         g = guards.setdefault(r["design"], {})
         for x in st:
             key = (x["probe_draws"], x["probe_seed"])
             g[key] = min(g.get(key, 1.0), x["power_t"], x["power_s"])
-    L += ["", "Guard figure (lowest over the design's cells and both readings) per probe setting, %:", "",
-          "| design | 500 draws, per probe seed | 50,000 draws, per probe seed |", "|---|---|---|"]
+    L += [
+        "",
+        "Guard figure (lowest over the design's cells and both readings) per probe setting, %:",
+        "",
+        "| design | 500 draws, per probe seed | 50,000 draws, per probe seed |",
+        "|---|---|---|",
+    ]
     for d, g in guards.items():
         o = ", ".join(_pct(v) for (pdr, _), v in sorted(g.items()) if pdr == 500)
         n = ", ".join(_pct(v) for (pdr, _), v in sorted(g.items()) if pdr != 500)
@@ -464,14 +579,23 @@ def report_probe(pr: Sequence[Mapping[str, Any]]) -> list[str]:
 
 
 def report() -> str:  # pragma: no cover - reads results
-    L = ["# r1-persistence-map-1: results (generated by `research/lib/r1persist1.py report`)", "",
-         "Synthetic only; card `research/cards/r1-persistence-map-1.md`. Record: `research/r1-persistence-map-1.md`.", ""]
+    L = [
+        "# r1-persistence-map-1: results (generated by `research/lib/r1persist1.py report`)",
+        "",
+        "Synthetic only; card `research/cards/r1-persistence-map-1.md`. Record: `research/r1-persistence-map-1.md`.",
+        "",
+    ]
+    L += report_algebra()
     pf = RESULTS / "r1-persistence-map-1-probe.json"
     if pf.exists():
         L += report_probe(json.loads(pf.read_text()))
-    mf = RESULTS / "r1-persistence-map-1-map.json"
-    if mf.exists():
-        L += report_map(json.loads(mf.read_text()))
+    m = [
+        r
+        for f in sorted(RESULTS.glob("r1-persistence-map-1-map-*.json"))
+        for r in json.loads(f.read_text())
+    ]
+    if m:
+        L += report_map(m)
     return "\n".join(L) + "\n"
 
 
@@ -479,8 +603,12 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
     what = argv[0] if argv else "map"
     workers = int(argv[1]) if len(argv) > 1 else 4
     if what == "map":
-        res = run_map(workers)
-        (RESULTS / "r1-persistence-map-1-map.json").write_text(json.dumps(res, indent=1) + "\n")
+        ys = [int(y) for y in argv[2].split(",")] if len(argv) > 2 else list(YEARS)
+        res = run_map(workers, ys)
+        tag = "-".join(str(y) for y in ys)
+        (RESULTS / f"r1-persistence-map-1-map-{tag}.json").write_text(
+            json.dumps(res, indent=1) + "\n"
+        )
     elif what == "point":
         print(
             json.dumps(
