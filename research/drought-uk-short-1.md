@@ -1,4 +1,4 @@
-# drought-uk-short-1 (card and step 1; GO): design B1 for W32's re-test holds R1's power guard on the untouched leg 1767-1961, lowest 80.0% at pooled IR 0.30 over four cells, both readings and four seeds (binding 50,000-draw probe; 80.3% with the 500-draw probe); card amendment A closes the step-2 forks; no outcome read, step 2 not run
+# drought-uk-short-1 (card, step 1 GO, step 2 gate W132: FAIL): design B1 for W32's re-test held R1's power guard on the untouched leg 1767-1961 (lowest 80.0% at pooled IR 0.30, binding 50,000-draw probe), and the gate fails: t -0.353 against c 3.311 on 2,336 rows, "Fail: W32 stays dead"; +1 gate in N (133)
 
 Lane `drought-uk-short-1` (lead 4), 2026-12-15 (UTC). Branch `drought-uk-short-1` from `main`
 81114e7f, PR #616. Card [`cards/drought-uk-short-1.md`](cards/drought-uk-short-1.md), pushed
@@ -133,3 +133,31 @@ Full table: [`results/drought-uk-short-1-step1.md`](results/drought-uk-short-1-s
   real-null bootstrap with `aqrcentury1.stationary_indices` (ten chunks of 10,000, seeds
   20261215 + k), c = the largest of the three terms, the card's three verdict phrases. One run,
   under `p8audit.py`; the script refuses a second run once its results file exists.
+
+### Step 2 result (one run, 21:26 UTC, code f7d56e18; results e8b90495)
+
+W132 fails: **"Fail: W32 stays dead"**. +1 gate in N (132 to 133); mechanisms unchanged (150).
+
+- Checks before the outcome: the step-1 guard re-read from both step-1 JSONs (every seed at
+  least 0.70 in both runs; binding 80.0% against twice the earlier best, 1.2%: held); own critical
+  value 3.311158786775505 as carded; both sha256 values matched; only sheet M10 column 10 and
+  sheet M9 columns 2 and 14 were parsed (the CSV mirror was not read). The run went under
+  `p8audit.py` with the P8 flag unset: exit 0, no refusal.
+- Rows: **2,336 of 2,336 kept** (outcome months 1767-05 .. 1961-12), none lost; the 1914-08 ..
+  1914-12 closure months kept as amendment A (a) says.
+- Gate: OLS of y_out on P(t) = D1(t-2): b -0.0081 (outcome units per SD of one month's rain),
+  **t -0.353** (`powercalib1.dk_bt`, Newey-West 12 lags, no small-sample factor). The sign is the
+  predicted one; the size is nowhere near the bar.
+- Critical value c = max(z 3.209, own 3.311, real-null 3.211) = **3.311**; the own simulated value
+  binds. Real null: 100,000 stationary-bootstrap resamples (all finite), t* median -0.008, SD 1.008,
+  5% / 95% -1.653 / +1.654.
+- Shown, never deciding: 3-lag t -0.357; outcome months to 1846-06 (950 rows) t -0.36, from 1846-07
+  (1,386 rows) t -0.16; whole span 1767-05 .. 2015-06 (2,978 rows, includes years W32 and R32
+  saw) t -0.10.
+- In plain words: one month's English rain, held one month, tells nothing about the consol's
+  excess return over 1767-1961. With 80% power at a pooled IR of 0.30, an effect of that size is
+  unlikely; a smaller one is not ruled out. W32 stays dead; nothing is re-run under another lag,
+  hold, window or leg.
+- Numbers: [`results/drought-uk-short-1-step2.md`](results/drought-uk-short-1-step2.md) / `.json`
+  (statistics only). Gate row and count: `gate-null.md` "W132" and "Count after W132"; `tries.md`
+  row 2026-12-15 21:26.

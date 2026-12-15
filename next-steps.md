@@ -3821,6 +3821,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - NEXT (lead): W32 B1 step 2 after a fresh review of the card; gate id from the lead; bar on `main` that day; +1 gate in N whatever it finds.
   - Resumed 2026-12-15 after review-616 (FIX): card amendment A (750c5f6f) closes the step-2 forks (closure kept, named bootstrap and seed, dk_bt t, no xtsmom row drops, files pinned without the CSV mirror, aborts book no gate, abort under 2,300 rows); binding 50,000-draw probe re-run on four seeds: lowest 80.0% (81.6 / 81.7 / 80.0 / 80.8), GO stands, own critical value 3.311. Step 2 still after a fresh review of the amended card.
 - IN PROGRESS 2026-12-15 drought-uk-short-1-step2: step 2 (the gate) of W32's short-hold re-test, design B1, exactly as carded (card + amendment A); +1 gate in N whatever it finds; branch drought-uk-short-1-step2
+- DONE 2026-12-15 drought-uk-short-1-step2 (PR #620; gate W132, id from the lead before any outcome; record `research/drought-uk-short-1.md` section "Step 2"; results `research/results/drought-uk-short-1-step2.md`): W32's re-test, design B1, run once exactly as carded (card + amendment A). Hashes matched, 2,336 of 2,336 rows, b -0.0081, t -0.353 (dk_bt, NW 12), c = max(z 3.209, own 3.311, real-null 3.211) = 3.311 (own binds): **"Fail: W32 stays dead"**. +1 gate: 150 mechanisms / 30 tested / 133 gates / ten kill-only passes (ledgerconsistency1); bar unchanged 0.10/150.
+  - Summary lanes: fold W132 into SUMMARY and INDEX (no headline changed by this lane).
 
 ## Lane queue (each from `main`)
 
