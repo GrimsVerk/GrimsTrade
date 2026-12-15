@@ -95,9 +95,16 @@ def chunk_job(args: tuple[int, int, str, float, float, int]) -> np.ndarray:
     return look_t(paths(rng, n, innov, rho, ir)).astype(np.float32)
 
 
-def t_matrix(seed: int, innov: str, rho: float, ir: float, n_paths: int, pool: Any = None) -> np.ndarray:
-    jobs = [(seed, i, innov, rho, ir, min(CHUNK, n_paths - s)) for i, s in enumerate(range(0, n_paths, CHUNK))]
-    parts = pool.map(chunk_job, jobs, chunksize=1) if pool is not None else [chunk_job(j) for j in jobs]
+def t_matrix(
+    seed: int, innov: str, rho: float, ir: float, n_paths: int, pool: Any = None
+) -> np.ndarray:
+    jobs = [
+        (seed, i, innov, rho, ir, min(CHUNK, n_paths - s))
+        for i, s in enumerate(range(0, n_paths, CHUNK))
+    ]
+    parts = (
+        pool.map(chunk_job, jobs, chunksize=1) if pool is not None else [chunk_job(j) for j in jobs]
+    )
     return np.concatenate(parts, axis=0)
 
 
@@ -154,7 +161,9 @@ def summarise(stop: np.ndarray) -> dict[str, Any]:
         "paths": n,
         "stopped_by": by,
         "median_stop_month_if_stopped": float(np.median(stopped)) if len(stopped) else None,
-        "q25_q75_if_stopped": [float(np.quantile(stopped, 0.25)), float(np.quantile(stopped, 0.75))] if len(stopped) else None,
+        "q25_q75_if_stopped": [float(np.quantile(stopped, 0.25)), float(np.quantile(stopped, 0.75))]
+        if len(stopped)
+        else None,
         "half_stopped_by_month": half,
     }
 
@@ -170,16 +179,27 @@ def run_calibrate(workers: int = WORKERS) -> dict[str, Any]:  # pragma: no cover
         for (innov, rho), seed in zip(CELLS, SEED_CALIB, strict=True):
             t = t_matrix(seed, innov, rho, IR_DESIGN, CALIB_PATHS, pool)
             mats.append(t)
-            cells.append({"innov": innov, "rho": rho, "seed": seed, "q": q_for_rate(min_rank(t, sorted_marg), FALSE_STOP)})
+            cells.append(
+                {
+                    "innov": innov,
+                    "rho": rho,
+                    "seed": seed,
+                    "q": q_for_rate(min_rank(t, sorted_marg), FALSE_STOP),
+                }
+            )
     q = min(c["q"] for c in cells)
     thr = thresholds(sorted_marg, q)
     for c, t in zip(cells, mats, strict=True):
-        c["false_stop_at_T"] = float((first_stop(t, thr) > 0).mean())  # the rule as applied, same draws
+        c["false_stop_at_T"] = float(
+            (first_stop(t, thr) > 0).mean()
+        )  # the rule as applied, same draws
     return {"q": q, "cells": cells, "looks": list(LOOKS), "T": [float(v) for v in thr],
             "marginal_paths": CALIB_PATHS, "calib_paths": CALIB_PATHS}  # fmt: skip
 
 
-def run_operate(cal: Mapping[str, Any], workers: int = WORKERS) -> list[dict[str, Any]]:  # pragma: no cover
+def run_operate(
+    cal: Mapping[str, Any], workers: int = WORKERS
+) -> list[dict[str, Any]]:  # pragma: no cover
     from multiprocessing import get_context
 
     thr = np.asarray(cal["T"])
@@ -189,7 +209,16 @@ def run_operate(cal: Mapping[str, Any], workers: int = WORKERS) -> list[dict[str
             for ii, (label, ir) in enumerate(IRS_OPER):
                 seed = SEED_OPER * 1000 + ci * 100 + ii
                 stop = first_stop(t_matrix(seed, innov, rho, ir, OPER_PATHS, pool), thr)
-                out.append({"innov": innov, "rho": rho, "ir_label": label, "ir": ir, "seed": seed, **summarise(stop)})
+                out.append(
+                    {
+                        "innov": innov,
+                        "rho": rho,
+                        "ir_label": label,
+                        "ir": ir,
+                        "seed": seed,
+                        **summarise(stop),
+                    }
+                )
     return out
 
 
@@ -216,7 +245,9 @@ def report_md(res: Mapping[str, Any]) -> str:
            f"q = {cal['q']:.6f} (the smallest of the four cells' q; per-look false-stop share at IR {IR_DESIGN}).", "",
            "| noise cell | q of this cell | false-stop over 120 months, rule's T_k (calibration draws) |", "|---|---:|---:|"]  # fmt: skip
     for c in cal["cells"]:
-        out.append(f"| {c['innov']}, rho {c['rho']:.2f} | {c['q']:.6f} | {pct(c['false_stop_at_T'])} |")
+        out.append(
+            f"| {c['innov']}, rho {c['rho']:.2f} | {c['q']:.6f} | {pct(c['false_stop_at_T'])} |"
+        )
     out += ["", "## 2. Thresholds T_k (stop when t_k <= T_k; t_k the NW t of the mean monthly active return)", "",
             "| month k | " + " | ".join(str(k) for k in looks if k in (6, 9, 12, 18, 24, 36, 48, 60, 84, 120)) + " |",
             "|---|" + "---:|" * 10,
@@ -228,11 +259,17 @@ def report_md(res: Mapping[str, Any]) -> str:
     for r in ops:
         by = r["stopped_by"]
         iq = r["q25_q75_if_stopped"]
-        med = "-" if r["median_stop_month_if_stopped"] is None else f"{r['median_stop_month_if_stopped']:.0f} ({iq[0]:.0f}-{iq[1]:.0f})"
+        med = (
+            "-"
+            if r["median_stop_month_if_stopped"] is None
+            else f"{r['median_stop_month_if_stopped']:.0f} ({iq[0]:.0f}-{iq[1]:.0f})"
+        )
         irs = "broken (-2 SD/month; IR -6.93)" if r["ir_label"] == "broken" else r["ir_label"]
         out.append(f"| {r['innov']}, rho {r['rho']:.2f} | {irs} | " + " | ".join(pct(by[str(m)]) for m in BY_MONTHS)
                    + f" | {med} | {months(r['half_stopped_by_month'])} |")  # fmt: skip
-    base = next(r for r in ops if r["innov"] == "normal" and r["rho"] == 0.0 and r["ir_label"] == "0.30")
+    base = next(
+        r for r in ops if r["innov"] == "normal" and r["rho"] == 0.0 and r["ir_label"] == "0.30"
+    )
     worst = max(r["stopped_by"]["120"] for r in ops if r["ir_label"] == "0.30")
     out += ["", f"Expected false stops over 10 years among the {len(BOOKS_COVERED)} covered books if each has true IR 0.30: "
             f"{len(BOOKS_COVERED) * base['stopped_by']['120']:.2f} (normal, independent; worst noise cell "
