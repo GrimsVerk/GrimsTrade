@@ -280,3 +280,13 @@ opened are the very files p8-resource-1 compared with H.15 (section 3 of that re
 in both, none on one side only, no value differing), so the input series are identical and **no
 number in this record or in `results/data-long-3.{md,json}` changes**. Details:
 `research/p8-treasury-prefix-1.md`.
+
+## Note (2026-12-15, p8-treasury-prefix-2)
+
+The coverage table (`long_x_build.coverage()`) no longer lists the P8 vintage folder: it takes
+a fixed list of its 91 series and reads the 39 with an open re-source (H.15, H.10, BLS PPI, EIA
+oil) from their publishers, cut at the copy's last day; the other 52 still read the retired
+copy. 38 of the 39 rows are unchanged; on a re-run the EIA RWTC row would show 9,286
+observations instead of 10,029 (the 743 days P8's vintage held that EIA does not list,
+p8-resource-1 section 3). `results/data-long-3.{md,json}` are not regenerated (P0 and P8 reads
+remain). No verdict or SUMMARY figure reads this table. Details: `research/p8-treasury-prefix-2.md`.
