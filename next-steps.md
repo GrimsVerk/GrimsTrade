@@ -3701,6 +3701,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   their after-hashes re-pinned; `ledger.opaque_variant` keys that exact cell as the listed id (from stage 3), so keys,
   register rows and counts are unchanged. New test runs test_ledgerconsistency1's gate-row invariant on the cleaned real
   log. Held step NOT pushed: redo it after a finished daily run, with a fresh review first.
+- DONE 2026-12-15 register-redact-3-fix, review round (PR #538): the inverting review found NO-BREAK but 25 gates'
+  rows lost their pass/fail; lead's call: the cleaned cell also keeps the verdict word. Now 32 rows keep a public head
+  (`redactions.LOG_HEADS`: gate id, PASS or FAIL, or `wide-<n> candidate`), 0 private-matcher hits; the real-log test
+  asserts `ledgerconsistency1.audit` is identical before and after. Hazard if main's old code saw the held commit: up
+  to 109 keys (77 + 32). Held step still NOT pushed.
 
 ## Lane queue (each from `main`)
 

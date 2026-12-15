@@ -154,7 +154,8 @@ pushed yet); days 2-3 see the held commit as main (merged).
 
 The daily runner reads every branch's `research/tries.md` and register. Main's code does not know
 stage 3: a pushed branch whose `research/tries.md` or register shows the stage-3 ids would make
-main's next run append them as new keys (77 lines, and a wrong N for that run; this code later
+main's next run append them as new keys (up to 109 lines: the 77 stage-3 ids and the 32 head
+cells of the fix below, measured; a wrong N for that run; this code later
 maps them back onto the same keys, see the review re-run above; #501's F2 and #507's
 held-register hazard, now also for `research/tries.md`). So this branch carries the code, tests,
 record and note row only; the clean-up and the regeneration are one commit made after a finished
@@ -199,35 +200,52 @@ W100-W102, W106; W60 and W99 keep another row). `tests/test_ledgerconsistency1.p
 failed with the held commit, and the tally and gate-null scripts of `research/lib` that find a
 gate's rows by that id (`gate_rows`) would no longer reproduce.
 
-**Fix** (lead's call: gate ids are public, only the private text goes): the cleaned Variant of
-those rows is `<gate id> <opaque id>` (e.g. `W48 src-` + 12 hex); `row_gate_id` parses the same
-id from the old and the new form of every pinned row. The other 114 rows are cleaned as before.
+**Fix** (lead's calls: gate ids are public, only the private text goes; then, after the fix's
+inverting review, the tries log is the honesty record, so the verdict stays too): the cleaned
+Variant of 32 rows is `<head> <opaque id>`, the head being short public words the research
+tables read the row by (`redactions.LOG_HEADS`, 32 keys, all of stage 2, one row each):
 
-- `redactions.LOG_GATE_IDS`: (gate id, key) for the 27 keys (all of stage 2, one row each; W61
-  has two keys); their 27 `LOG_ROWS` after-hashes re-pinned, the other 114 unchanged.
-  `register.clean_line` writes `<gate id> <opaque id>` for a listed key and refuses a row whose
-  Variant does not start with its listed gate id.
-- No key moves: `ledger.opaque_variant` keys the exact cleaned text (lower case) of these 27 cells
-  as the listed key's id (`ledger._CLEANED_KEYS`, by SHA-256: no pattern), from stage 3 (the
-  clean-up's stage) on; `register.redact` accepts it as the listed key. So the record, the
+- the gate id the Variant starts with (`row_gate_id`'s house format; 27 rows, 26 gates, W61 on
+  two rows): `W48 src-` + 12 hex;
+- the row's verdict, written PASS or FAIL (`tries_verdict`), on a gate's own row and on a row
+  the audit reads under a gate's name (26 rows: W53, W73, W99 pass, 23 fail): `W48 FAIL src-...`,
+  and one name row `FAIL src-...`;
+- the leading `wide-<n> candidate` of 4 notes logged under a gate's name, which keeps them out of
+  that gate's name rows (`NOT_GATE`) as before.
+
+The other 109 rows are cleaned to the bare id as before; so is, by design, the one pinned row
+that starts `W58 shown` (`row_gate_id` skips a shown cell; W58 keeps 12 other rows). With these
+heads `ledgerconsistency1.audit` is identical before and after the clean-up (every gate's rows,
+their verdicts, its name rows, the counts and lists; duplicate rows by line number).
+
+- Code: `register.clean_line` writes `<head> <opaque id>` and refuses a row whose Variant does
+  not start with its head's words (all but a final PASS or FAIL, which restates the verdict).
+  30 `LOG_ROWS` after-hashes re-pinned against the gate-id-only fix (32 against the first pins:
+  the 27 gate rows and the 5 others); the other 109 are the first pins.
+- No key moves: `ledger.opaque_variant` keys the exact cleaned text (lower case) of these 32 cells
+  as the listed key's id (`ledger._CLEANED_KEYS`, 32 SHA-256 strings: no pattern), from stage 3
+  (the clean-up's stage) on; `register.redact` accepts it as the listed key. So the record, the
   register and the census see the same keys and ids as before; `tree_research_keys` of the real
   log is the same before and after the clean-up (test).
-- Privacy check (registry matcher, counts only): none of the 26 gates' gate-null entries, cards
-  or records hits the private matcher (allow list excused, the `existing` note not), so keeping
-  the gate id names nothing; the gate prefix itself hits nothing; all 141 old rows hit (the
-  matcher works).
-- Tests (`tests/test_register_redact3.py`): `LOG_GATE_IDS` shape (27, listed keys, `[WR]` + digits);
-  made-up gate row: only the Variant changes, the gate id stays, the key and the register row stay,
-  a wrong gate id is refused; and the clean-up applied to a copy of the real `research/tries.md`,
-  then test_ledgerconsistency1's invariant run on it (every parsed id a gate, every gate a row:
-  the same frozen list), every pinned row with the same gate id before and after (27 with one),
-  and the file's research keys unchanged.
-- Hazard note: the 27 cleaned cells are new text to main's old code (they were not when the cell
-  was the bare id, which main's code already keys as stage 2 does). If main's old code ever ran on
-  the held commit (the order the held-step rules forbid), it would count up to 27 more keys on top
-  of the 77 above, mapped back once this code runs, as the 77 are.
-- `research/tries.md`: one correction note row (2026-12-15 13:15) to this PR's note row, which
-  said every other character stays.
+- Privacy check, with the private registry's matcher as configured (counts only): the 32 heads and
+  the 32 cleaned cells hit nothing; none of the 26 gates' gate-null entries, cards or records hits
+  (allow list excused, the `existing` note not); all 141 old rows hit (the matcher works). The
+  fix's review notes that some cards of these gates show series codes in a P8-style naming form
+  that the registry does not list as names: the same before and after the held step (a CoS
+  ruling item, not this PR's).
+- Tests (`tests/test_register_redact3.py`): `LOG_HEADS` shape (32, listed keys, heads only of the
+  three public forms); a made-up gate row: only the Variant changes, gate id and verdict stay, the
+  key and the register row stay, a wrong head is refused; and the clean-up applied to a copy of
+  the real `research/tries.md`, then test_ledgerconsistency1's invariant run on it (every parsed id
+  a gate, every gate a row: the same frozen list), `ledgerconsistency1.audit` equal before and
+  after, every pinned row with the same gate id (27) and verdict before and after, and the file's
+  research keys unchanged.
+- Hazard (measured with main 19368d04's code on the cleaned log): the 32 head cells are new text to
+  main's old code (a bare stage-2 id is not), so if main's old code ever ran on the held commit
+  (the order the held-step rules forbid) it would append up to 109 keys (the 77 above + 32) and
+  publish N that much too high for that day; this code maps all of them back at its first run.
+- `research/tries.md`: two correction note rows (2026-12-15 13:15 and 13:42) to this PR's note
+  row, which said every other character stays.
 
 **Held step, redone in scratch** (not pushed; branch 101baaee = main 19368d04 merged in plus this
 fix; offline, `unshare -rn`, the same remote refs for both codes): `--clean-log` prints `141 listed
