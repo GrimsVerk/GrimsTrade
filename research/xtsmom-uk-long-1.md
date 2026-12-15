@@ -186,4 +186,5 @@ Beside the guard, for the lead's decision (not part of the card's rule): the uns
   lane that finds an untouched long leg (another country's open monthly shares and government
   bonds before 1800, or a source the 1800-2014 multi-asset studies did not use).
 - Earlier lanes' records that call this workbook "OGL v3" (data-wide-2, insure-1709-1, ideas-hunt-9,
-  and others) carry the wrong label; a naming pass can correct them to the CoS wording.
+  and others) carry the wrong label; a naming pass can correct them to the CoS wording (taken up
+  by #587, boe-workbook-sweep-1).
