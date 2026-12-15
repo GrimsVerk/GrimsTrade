@@ -105,3 +105,33 @@ and the planted text appears in no output of this branch's runs. Example lines, 
 
 - Merge in a runner slot after a daily run, with a fresh review (runner merge rule); then check
   the next scheduled run and paper-trail's new rows.
+
+## 6. Prep 2026-12-15 lead 4 (runner-prep-1): dry run on the current main
+
+The branch merged `origin/main` 5eb2e15d (merge cf0cdbff, no conflict). Main's new `src/` since
+section 4's 3cdc0cc5 is #538 register-redact-3 (`ledger.py`, `redactions.py`, `register.py`,
+`run_daily.py`); no file this branch changes. A trial merge of this branch with #552's branch
+(`data.py`, `gym.py`) is clean, so either order works.
+
+Section 4's dry run again, same driver and modes, main 5eb2e15d against this branch cf0cdbff
+(`src/` only differs), a fresh clone of `paper-trail` at a92e72ff (the 15 Dec run) per run,
+clock 2026-12-16T10:00Z, offline, secrets unset. Every run: daily step exit 1 (sources failed),
+no commit, the same 5 modified and 1 new file (`ledger/corrections.jsonl` and
+`ledger/research_tries.jsonl` are new here: main's code applies #538's stage-3 migration, "77
+keys replaced by opaque ids, 8 idea names", in both states alike).
+
+| Mode | stdout (25 lines) | stderr (23 lines) | written files |
+|---|---|---|---|
+| refused | identical | identical but for the driver's code-path line | identical |
+| block page | identical | identical but for the driver's code-path line | identical |
+| JSON error answer, planted text | 4 intraday lines differ | 16 lines differ (+ the path line) | only `ledger/problems.jsonl` and the scoreboard's problem line |
+| HTTP 503, planted reason phrase | 10 intraday lines differ | 20 lines differ (+ the path line) | only the same two |
+
+The planted text is in 4 output files of each main run of the last two modes (stdout, stderr,
+problems, scoreboard) and in no output of any branch run. Same result as section 4.
+
+Checks on cf0cdbff (offline, one process, guard ran, not skipped): 3457 passed, 7 xfailed
+(294.7 s); ruff, ruff format --check, mypy green.
+
+Still needed at the slot: a fresh review, and this dry run again on the latest finished run
+if main's `src/` has changed by then.
