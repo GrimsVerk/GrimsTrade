@@ -94,3 +94,35 @@ answers with something that is not its CSV or zip.
   `publish.GENERIC_TAIL` as the sign of private mode; on that trial merge all 11 cases pass, the
   three expected-to-fail marks switched off.
 - Runner change: merge after the next daily run, with a fresh review (lane rules).
+
+## 6. Merge with main of 2026-12-15 (slot-522-prep)
+
+Main moved 609 commits since this branch's last merge (base eb20e07c). None touched
+`src/grimstrade/rates.py` or `tests/test_log_names.py`; `next-steps.md` and `research/tries.md`
+conflicted as append-only files (main's lines first, this branch's after).
+
+- **The tree guard changed** (names-ids-4, register-redact-2): `name_patterns` returns
+  (term, pattern) pairs and matches substrings in any case, `hits` excuses allowed runs and hex
+  ids, and without the registry it fails outside CI. All 11 cases here failed on the pair shape.
+  Now the test asks the guard's own `hits` whether a line names a private source, so the two
+  checks cannot drift apart; the mask test also covers an allowed run.
+- **#502 is merged** (`marketdata._plain`): the three private-feed cases are no longer expected
+  to fail; all 11 cases pass.
+- **New output paths in the daily job since 9 Dec**, all reached through `run_daily.main`, which
+  the test drives in both modes: private-mode decision and close lines (book name, kind), the
+  replay's problem lines (`publish.reopen`: book, time, exception type name only), the salt-secret
+  refusals (the variable's name, never its value), `publish.Generic` on stderr, the P2-priced
+  split (`pricesource`), `sources.OPEN_SOURCES`. None quotes an answer's text. Not driven by the
+  test, private mode only and off: the `publish split` and `publish guard` steps (counts and
+  record paths) and the private intraday step. `forward.py` and `desktop.py` are not in the
+  daily workflow. Nothing needed extending in the runner.
+- **Dry run** (local, `unshare -rn`, clock 2026-12-15T10:00Z, a fresh clone of `paper-trail` at
+  8b86da90 for each run, one shared research checkout at main 3551450c, secrets unset; only
+  `src/` differs between the two code states, in `rates.py`): main against this branch.
+  (a) Every request refused by the kernel: stdout identical (14 lines, `reconcile: 12 books,
+  0 new lines, 0 problems`), stderr identical but for the driver's code-path line, every written
+  file identical. (b) Every request answered by the same 136-byte block page (a stand-in for
+  the network in both runs): stdout identical; stderr and `ledger/problems.jsonl` differ only in
+  the two bill-rate lines, main quoting the page (`... column in ['<!DOCTYPE HTML>...`,
+  `not a zip file (b'<!DOCTYPE html>...`), this branch `(the answer is a web page of 136
+  bytes)`; every other file identical.
