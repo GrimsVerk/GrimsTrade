@@ -990,7 +990,8 @@ def spike_rows(d: Data) -> list[str]:
     a1, n1 = acf1(x)
     return [
         f"- BoE M15 ($/GBP) has a one-month spike in 1857-10 (levels not quoted: no workbook "
-        f"series is republished), i.e. monthly log changes {mk.x[i[0]]:+.3f} and {mk.x[i[1]]:+.3f}. It "
+        f"series is republished), i.e. monthly log changes {mk.x[i[0]]:+.3f} and "
+        f"{mk.x[i[1]]:+.3f}. It "
         f"sets the GBP-in-USD lag-1 acf in the before-scoring table at {a0:+.3f} ({n0} pairs); "
         f"without those two changes it is {a1:+.3f} ({n1} pairs). It also makes the spurious "
         "48% fall 1857-10..1861-01 of the unfiltered and peg-only books (it starts at the "
