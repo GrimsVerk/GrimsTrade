@@ -194,13 +194,14 @@ W133 fails: **"Fail: W41 stays dead"**. +1 gate in N (133 to 134); mechanisms un
   rows, 20 held) t +2.73; no skip, P(t) = D(t-1), t +1.64.
 - Said plainly, shown only: under #607's old kill-only rule (b > 0, t >= 2, rank <= 2 of 41, the
   bar only beside it) these numbers would have read as a kill-only pass. This card's rule (t >= c
-  AND rank) was fixed before the outcome and decides; nothing is re-read under the old rule. The
-  shown cells put most of the signal in the stale pre-1825 years (Neal's years t +2.73; from
-  1825-04 t +1.48).
+  AND rank) was fixed before the outcome and decides; nothing is re-read under the old rule.
+  Shown cells by era: t is weaker after 1825 because the sample halves; the slope is the same
+  (from 1825-04: b +0.439, t +1.48, 1,341 rows, 21 held; full leg b +0.437). Neal's years alone
+  give b +0.632, t +2.73.
 - In plain words: share returns in the month held after a change of Prime Minister outside an
   election were higher on average, as predicted, but not by enough to clear the bar for 150
-  mechanisms (t 2.2 against 3.6). With 73.5% power at a pooled IR of 0.30, an effect of that size
-  is less likely than not; a smaller one is not ruled out. W41 stays dead; nothing is re-run under
+  mechanisms (t 2.2 against 3.6). The gate did not reject; with 73.5% power at pooled IR 0.30,
+  an effect of that size would likely have been detected; a smaller effect is not ruled out. W41 stays dead; nothing is re-run under
   another lag, hold, window, control set or leg.
 - Numbers: [`results/cabinet-uk-short-1-step2.md`](results/cabinet-uk-short-1-step2.md) / `.json`
   (statistics only). Gate row and count: `gate-null.md` "W133" and "Count after W133"; `tries.md`
