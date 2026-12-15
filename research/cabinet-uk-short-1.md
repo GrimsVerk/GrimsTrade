@@ -1,8 +1,9 @@
-# cabinet-uk-short-1 (card and step 1; GO): design A1 for W41's re-test holds R1's power guard on the untouched leg 1721-1920 plus 1960-1975, lowest 73.5% at pooled IR 0.30 over four cells, both readings, four seeds and both probes (50,000-draw probe 73.7%); a narrow margin; no outcome read, step 2 not run
+# cabinet-uk-short-1 (card, amendment A and step 1; GO): design A1 for W41's re-test holds R1's power guard on the untouched leg 1721-1920 plus 1960-1975, lowest 73.5% at pooled IR 0.30 over four cells, both readings, four seeds and both probes, also with the placebo rank deciding (amendment A); a narrow margin; no outcome read, step 2 not run
 
 Lane `cabinet-uk-short-1` (lead 4), 2026-12-15 (UTC). Branch `cabinet-uk-short-1` from `main`
 450535f3, PR #621. Card [`cards/cabinet-uk-short-1.md`](cards/cabinet-uk-short-1.md), pushed
-4c0d0579 (21:39 UTC) before any number; it closes the step-2 forks from the start, in the form of
+4c0d0579 (21:39 UTC) before any number; **amendment A** 008c848a (22:03 UTC), after the review of
+#621 and the lead's ruling (the placebo rank decides), before the re-run; the card closes the step-2 forks from the start, in the form of
 #616's card plus its amendment A. **Card and step 1 only: no share return, no short rate and no
 statistic involving the outcome was read or computed; the Bank of England workbook was not
 opened (its file bytes were hashed for the card, nothing parsed); no cached file was read by the
@@ -12,7 +13,8 @@ bar 0.10 / 150 = 0.000667, z 3.209; after merging `main` with #620, W132, 133 ga
 `p8audit.py`, exit 0; reuses `longdatashorthold1`, `cabinetuklong1` and
 `shortrateuklong1.guard_power` unchanged); tests `tests/test_cabinetukshort1.py` (4, offline,
 synthetic); numbers [`results/cabinet-uk-short-1-step1.md`](results/cabinet-uk-short-1-step1.md) /
-`.json`. 3 worker processes, 21:40-21:47 UTC (about 7 minutes). No new host, no download.
+`.json`, and `-step1-rank.json` (amendment A's re-run, binding). 3 worker processes, 21:40-21:47
+UTC and 22:04-22:11 UTC (about 7 minutes each). No new host, no download.
 
 ## In plain words
 
@@ -41,8 +43,9 @@ synthetic); numbers [`results/cabinet-uk-short-1-step1.md`](results/cabinet-uk-s
   exactly on its three seeds (74.2 / 76.2 / 73.5%). The binding cell is the mean-t reading in
   slow20 (in t(4) for 9071; stale in the probe run for 2468). The direct-Sharpe reading is far
   higher (93-97%): for this sparse dose it is not the binding one.
-- **The margin is 3.5 points.** It holds on every seed and both probes, but it rests on the stale
-  1721-1825 index (#612: 20.5% from 1825-04 alone), on 42 held months, and on controls (c1, c12)
+- **The margin is 3.5 points.** It holds on every seed and both probes, but it needs the stale
+  1721-1825 years for its length (#612: 20.5% from 1825-04 alone; the binding cell is slow20,
+  not stale, and the review of #621 found other stale specs no worse than slow20), on 42 held months, and on controls (c1, c12)
   that step 1 does not model. The own simulated null critical value is **3.608** (the largest over
   16 cells and seeds; the probe does not move it), well above z 3.209: the sparse binary dose has a
   fat-tailed null. A wider real null at step 2 can only lower power.
@@ -50,6 +53,30 @@ synthetic); numbers [`results/cabinet-uk-short-1-step1.md`](results/cabinet-uk-s
   under 5%: a pooled IR of 0.30 from 42 held months means a very large return in those months,
   and W41 failed with the wrong sign on 18 markets 1976-2022. Step 2, if it runs, most likely
   fails.
+
+## Amendment A: the placebo rank decides (lead's ruling, 2026-12-15 about 22:01 UTC)
+
+- **The review of #621 (FIX)** found that the card dropped #607's placebo rank from the decision,
+  against `research/gate-null.md` step 4, W41's own card (`wide-25`) and #607. The lead ruled that
+  precedent stands: **a pass needs t >= c AND rank <= 2 of 41** among #607's 40 earlier-dose
+  calendars, no exemption for re-tests. Amendment A (008c848a, card only, before any new number)
+  fixes the calendars (D(t-2-k), k = 25, 27, ..., 103; a row whose shifted dose month is undefined
+  drops from that calendar only, rows 1721-01 .. 1724-09 at most), the rank rule (strictly above
+  counts; ties and undefined calendars in the true calendar's favour), the dk_bt argument order,
+  corrects 17 article pages to 16, and keeps #607's "Neal's years alone" and "no skip" cells as
+  shown only.
+- **Step 1 re-run with the rank modelled** (`cabinetukshort1.rank_power`: `powercalib1.calendars_bt`
+  with the 40 calendars on the synthetic grid, the same noise draw in every calendar; the same
+  plants, probes, cells, seeds, 2,000 power and 100,000 null draws as step 1, in the same random
+  order). The t >= c figures reproduce step 1 exactly (0 mismatches over 16 cells x 2 runs x 3 IRs;
+  null critical values identical).
+- **The rank costs no power here: in every cell, seed, run and reading the power with the rank
+  equals the power at c alone** (to the draw). Once t >= c (3.38-3.61), two of the 40 calendars
+  beating it is very rare: their t are close to null draws (rank <= 2 at IR 0: 4.8-6.5%, near
+  2/41 = 4.9%). Size of the joint rule at IR 0: 0.00-0.20% (2,000 draws; nominal 0.067%).
+- **Lower reading per seed with the rank (500 / 50,000 draws): 1313 74.2 / 75.5, 9071 76.2 /
+  76.8, 5557 73.5 / 73.7, 2468 75.3 / 75.3.** Guard 73.5%; every seed at least 0.70 in both runs;
+  twice the earlier best 21.0%: **GO stands.** Own critical value 3.608, unchanged.
 
 ## Step 1 (dose-only power; synthetic outcomes)
 
@@ -95,8 +122,9 @@ Full table: [`results/cabinet-uk-short-1-step1.md`](results/cabinet-uk-short-1-s
 5. Critical value = the largest of z on the day, 3.608 and the real-null value from
    `aqrcentury1.stationary_indices` ((y, c1, c12) resampled jointly, circular, mean block 12, leg
    rows only, ten chunks of 10,000, seeds 20261215 + k, the same t in each resample) (rule (b)).
-6. One of the card's three verdict phrases; #607's placebo calendars and surrogates shown, never
-   deciding; +1 gate in N whatever it finds; a pass is kill-only.
+6. One of the card's three verdict phrases, **pass = t >= c AND rank <= 2 of 41** among the 40
+   earlier-dose calendars (amendment A (1)-(3)); the random-month surrogates, "Neal alone" and
+   "no skip" shown only (A (7)); +1 gate in N whatever it finds; a pass is kill-only.
 
 ## Limits
 
