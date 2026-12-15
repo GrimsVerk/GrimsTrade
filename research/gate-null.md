@@ -2406,3 +2406,25 @@ with `ledgerconsistency1` on `main` 2252de69).
 
 **150 mechanisms, 30 tested by a strategy, none passed; 133 gates; ten kill-only passes**
 (unchanged list); family bar p < 0.10 / 150 = 0.00067 (0.000667; mechanism-bar z 3.209).
+
+## W133 `cabinet-collapse` re-test, design A1 (cabinet-uk-short-1-step2, #623, 2026-12-15)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W133 `cabinet-collapse` re-test of W41, design A1 (cabinet-uk-short-1, step 2 by lane cabinet-uk-short-1-step2, `cards/cabinet-uk-short-1.md` with amendment A; gate id assigned by the lead before any outcome read; counted under W41's mechanism, +1 gate whatever it finds, DECISIONS 2026-12-15; one design per mechanism, A2 and A3 never carded; step 1 R1 guard 73.5% at pooled IR 0.30, rank modelled, both probes; UK share monthly excess return over the as-known short rate (Bank of England millennium workbook) on the month of a change of Prime Minister outside a general election (cabinet-uk-long-1's event list), held in month m+2 only, predicted b > 0; controls own last-month and last-12-month log change; untouched leg outcome months 1721-01 .. 1920-12 and 1960-01 .. 1975-12) | 40 earlier-dose calendars D(t-2-k), k = 25, 27, ..., 103 (W41's; deciding, rank <= 2 of 41 needed); critical value c = the largest of z at the bar (3.209), the design's own simulated null value (3.608, step 1) and a real-null stationary block bootstrap of (y, c1, c12) jointly (100,000 resamples, mean block 12, position fixed: 3.351); shown only: 40 random-month surrogates (seed 2721) | no: the dose is the political calendar; the controls take out the index's own recent fall | b +0.437 % a month, t +2.197 (powercalib1.dk_bt on Frisch-Waugh residuals, Newey-West 12 lags), 2,589 of 2,592 rows; calendar rank 2 of 41 (calendar median +0.35, max +3.00); c 3.608 (own value binds); **fail** (t below c; the rank condition is met) | no: t well below c; shown only: surrogate rank 2 of 41, no controls t +2.44, 3-lag t +2.17, from 1825-04 t +1.48, strict leg t +2.44, Neal's years alone t +2.73, no skip t +1.64; W41 stays dead, no re-run |
+
+## Count after W133 (cabinet-uk-short-1-step2, #623, 2026-12-15; reconciliation only; W133 counted under W41's mechanism, lead's call)
+
+W133 (`cabinet-collapse`, W41's re-test with design A1, #623) has its one-row table above. Card,
+amendment A and the lead's rule (DECISIONS 2026-12-15): a re-test that runs step 2 counts +1 gate
+in N whatever it finds; no new mechanism. It fails (t +2.197 against c 3.608; rank 2 of 41).
+Anchor: "Count after W132" (150 mechanisms, 30 tested by a strategy, 133 gates, ten kill-only
+passes; recounted with `ledgerconsistency1` on `main` 3f91d262).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #620 (drought-uk-short-1-step2) | after W132; count after W132 | 150 | 30 | 133 |
+| W133 | #623 (cabinet-uk-short-1-step2) | under W41's mechanism (re-test, design A1); fails | 150 | 30 | 134 |
+
+**150 mechanisms, 30 tested by a strategy, none passed; 134 gates; ten kill-only passes**
+(unchanged list); family bar p < 0.10 / 150 = 0.00067 (0.000667; mechanism-bar z 3.209).
