@@ -562,7 +562,7 @@ def power(date: str, names: Sequence[str] = (), draws: int = 1000, null_annual: 
 
 # ------------------------------------------------------------------ R1 note: mean-t and direct-Sharpe readings (lead 4)
 
-DIRECT_GRID = tuple(round(0.02 * i, 2) for i in range(23))  # per-market IR plants 0 .. 0.44
+DIRECT_GRID = tuple(round(0.01 * i, 2) for i in range(45))  # per-market IR plants 0 .. 0.44
 TARGETS = (0.15, 0.30)
 
 
