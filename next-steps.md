@@ -3698,6 +3698,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - LEAD: #565's `final_verdict` compares p1-bonds-1's verdict text (with its "(not exposure only)" tail) to p1-joint-null-1's ORDER, which never matches, so its qualifier and fragility-flag lines cannot fire (its verdict "Too few falls" is unaffected). Fixed here in `p1railissuer1.base_verdict`; #565 merged with it (resumed 2026-12-15: still open on main, a one-line fix in `p1creditbonds1.final_verdict`).
   - Resumed 2026-12-15 (lead 4): merged main; BoE workbook label corrected to not OGL; R1 does not bind (no gate, no power guard); no number changed; marked ready.
 
+- IN PROGRESS 2026-12-15 gate-power-4 (resumed): PR #570 rows onto R1's pooled scale, P0 rows out (CoS ruling), aggregates with W96; branch gate-power-4
+- DONE 2026-12-15 gate-power-4 (PR #570; record `research/gate-power-4.md`, card amendment first; post hoc, no count change): six two-way / own-design rows (W121, W125-W128, W115) in the power table; on R1's scale (pooled per-year IR, lower of mean-t and direct Sharpe, larger of real-null and 100,000-draw synthetic critical value) power at IR 0.30 W121 3.0%, W125 27.6%, W126 26.4%, W127 1.4%, W128 26.3%, W115 3.5%. P0 rows (W19, W31, W37, seasonal-20y, weather-2) out per the CoS ruling; adapters removed, cache outputs held. Per-row aggregate with W96 back in: 91 gates, median 42.3% at r 1%. Rule (d) W123 / R123 99.6% / 100% at r 1% (per-row), consistent with DECISIONS.
+  - DEEPER: c_syn (R1's synthetic floor) for power-scale-recompute-1's 67 rows, so the R1-value aggregate covers every kept row (`gatepower4.syn_crit`, about a minute per design); rule (d) for W126 if wanted.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
