@@ -4436,14 +4436,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     reproduced t, the rank and the bootstrap value exactly.
   - Both mechanisms' short-hold routes are now used (one design each). B2, B3 and every other W32/W41 design are
     never carded.
-  - LEAD RULING (2026-12-15, from review-621): a re-test keeps the original gate's placebo-rank condition
-    (`gate-null.md` step 4; W41's wide-25: rank <= 2 of 41). R1's bar adds to it and does not replace it.
-    W132 ran without calendar placebos; an added condition can only turn a pass into a fail, so W132's fail
-    stands. Next lead: write this into DECISIONS if the CoS agrees.
+  - RULING (lead 4 from review-621, confirmed by the CoS; in DECISIONS 2026-12-15): a re-test keeps every
+    condition of the original gate, placebo ranks included (`gate-null.md` step 4; W41's wide-25: rank <= 2
+    of 41); a later rule only adds conditions. W132 ran without calendar placebos; its fail stands. A PASS
+    reached that way would not have stood.
   - Register lesson (#620): a lane that regenerates the register while another PR's branch is still under
     review picks up that branch's pre-review rows, and the append-only register keeps them for good. Before a
     merge, restore main's register files, fetch, regenerate, and check that only the PR's own ids are added.
-- Q3 (R1 reading under persistent doses), for the CoS ruling. The CoS ruled "size first, future tests only".
+- Q3 (R1 reading under persistent doses): SETTLED by the CoS (DECISIONS 2026-12-15). The guard keeps "the lower
+  of two readings"; reading (ii) is replaced by the HAC Sharpe, for future cards only, only together with the
+  size-corrected bar (power against that bar), #586/#604/#607 not re-run, the first PASS under the new reading
+  counts only after replication on separate data (post hoc in motive), and the 0.70 floor and IR 0.30 stay.
+  NEXT LEAD: implement the HAC Sharpe reading in `guard_power` for new cards (with tests; old records
+  unchanged).
   - Table: #614, `research/r1-persistence-map-1.md`. Slow20 cell, 200 years, mean-t / direct Sharpe:
     83/85 at dose acf1 0; 82/68 at 0.5; 76/48 at 0.7; 70/35 at 0.8; 36/8 at 0.97.
   - Lead 4's recommendation. Every option in #614 section 7 leaves the gate's own test and its size unchanged,
@@ -4461,10 +4466,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     all three were already killed by replication. W53, W73, W99 and W123 were not simulated.
   - No recorded PASS row is flagged. Five are NOT CHECKED: breadth-1, reentry-lean-1, p1-joint-null-1,
     p1-bonds-1, p1-railway-issuer-1.
-  - FOR THE CoS: should slow-noise cells enter future floors and critical values? Lead's proposal: for a dose
-    with acf1 >= 0.5, the critical value comes from a null that contains a slow cell, or from a real null that
-    keeps the outcome's persistence. W132 and W133 already take c as the largest of z, the own simulated value
-    and a real-null bootstrap value. Until the CoS rules, nothing else changes.
+  - RULED by the CoS (DECISIONS 2026-12-15), future cards only: for a dose with lag-1 autocorrelation >= 0.5
+    (fixed, not tuned), c comes from a null that keeps the slow part of the noise or from a real null that
+    keeps the outcome's persistence, and the bar is the LARGEST of z, the own simulated value and the real-null
+    value (W132 and W133 already did this). The size follow-ups stay methods only: they flag, they change no
+    verdict; a flagged PASS needs a replication before anyone leans on it.
   - #618's follow-ups: the full-rule size (t plus ranks) of the five unchecked passes; whether real outcomes
     carry a slow part.
   - pass-size-check-1 (#625, methods, no verdict change): the five unchecked pass rules' own size under the

@@ -2,6 +2,33 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-15 (CoS ruling on lead 4's Q3 recommendation; records #614 `r1-persistence-map-1`
+  sections 3-4, #618): **R1's guard keeps "the lower of two readings", and reading (ii), the direct
+  Sharpe annualised by the square root of 12, is replaced by the HAC Sharpe reading.** Why: the map
+  shows reading (ii) rests on the test that is most oversized under slow noise (up to 23.8% at nominal
+  5%), so its low power figures measure a wrong annualisation, not a weak design. Conditions:
+  (1) it holds only together with the size-corrected bar below: power is computed against that bar,
+  never against an independent-noise bar; (2) future cards only: #586, #604 and #607 are not re-run,
+  and their routes stay recorded as closed under the reading in force when they ran; a new attempt on
+  such data needs a new design on a leg nobody has looked at, with its own card; (3) this change was
+  made after three designs had stopped under the old reading, so it is post hoc in motive: the first
+  PASS obtained under the new reading does not count until it has replicated on separate data;
+  (4) the 0.70 power floor and the IR 0.30 target do not move. This settles the open question in the
+  Q3 entry below.
+- 2026-12-15 (CoS ruling on lead 4's proposal; records #614 F1, #618 `gate-size-persist-1`):
+  **for a dose with lag-1 autocorrelation of 0.5 or more, the critical value comes from a null that
+  keeps the slow part of the noise, or from a real null that keeps the outcome's own persistence,
+  and the bar is the LARGEST of z, the design's own simulated value and the real-null value.** Future
+  cards only. The 0.5 threshold is fixed now and is not tuned later. gate-size-persist-1 and its
+  follow-ups (which past gates were judged against an independent-noise value) stay methods only:
+  they flag, they change no verdict; a flagged PASS needs a replication before anyone leans on it.
+  W132 and W133 already used this form of bar.
+- 2026-12-15 (lead 4 ruling from review-621, confirmed by the CoS; W132 #620, W133 #623): **a
+  re-test keeps every condition of the original gate, placebo ranks included; a later rule only adds
+  conditions.** R1's bar adds to the original gate's conditions and replaces none. A fail reached
+  without one of the original conditions stands, because an added condition can only turn a pass
+  into a fail (W132 ran without calendar placebos; its fail stands). A PASS reached that way would
+  not have stood.
 - 2026-12-15 (lead 4, lane `longdata-shorthold-1`, PR #612; booking confirmed on `drought-uk-short-1`,
   PR #616): **one design per mechanism may go to step 2, and a re-test that runs step 2 counts +1
   gate in N, whatever it finds.** A step-1 stop reads no outcome and books no gate (as #604, #607).

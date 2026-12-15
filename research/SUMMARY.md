@@ -330,7 +330,10 @@ listed under "Still open".
   for short-hold doses, one design per mechanism; the two short-hold designs run so far (W32 B1
   as W132, W41 A1 as W133), each with at least 73.5% power at pooled IR 0.30, both failed**
   (2026-12-15, #620, #623; below). Both mechanisms' short-hold routes are now used (one design per
-  mechanism). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
+  mechanism). From 2026-12-15 future cards read R1 with a HAC Sharpe in place of the direct Sharpe,
+  only together with a bar from nulls that keep slow noise; the closed routes stay closed, a new
+  attempt needs a new design on an unseen leg, and its first PASS counts only after replication
+  (CoS rulings, `docs/DECISIONS.md`). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
   about 155 years, and a gate on long data must meet the guard on the years no earlier study saw
   (CoS ruling). The first long open sets fell short on years (UK shares and consols 1755-1799
   0.06, #585; the four-century commodity panel 1675-1799 0.46, #584; the UK short rate under
@@ -780,11 +783,18 @@ assigned by the lead before any outcome was read.
   out. With W32's B1 (W132), both mechanisms' short-hold routes are now used, one design per
   mechanism (A2 and A3 are never carded).
 
-### Ruling (lead 4, 2026-12-15, from the review of #621; not yet in `docs/DECISIONS.md`)
+### Rulings (2026-12-15, in `docs/DECISIONS.md`)
 
-- A re-test keeps the original gate's placebo-rank condition, and R1's bar adds to it (applied in
-  W133 above, card amendment A). W132's fail is unaffected, because an added condition can only
-  turn a pass into a fail. This is a lead ruling; it is not yet written into `docs/DECISIONS.md`.
+- A re-test keeps every condition of the original gate, placebo ranks included, and R1's bar adds
+  to them (applied in W133 above, card amendment A). W132's fail is unaffected, because an added
+  condition can only turn a pass into a fail. Lead ruling, confirmed by the CoS.
+- Future cards with a persistent dose (lag-1 autocorrelation 0.5 or more) take the bar as the
+  largest of z, the design's own simulated value and a real-null value, from nulls that keep slow
+  noise (CoS ruling). Size checks of past gates flag only; they change no verdict.
+- R1's guard replaces its direct-Sharpe reading by a HAC Sharpe reading, for future cards only and
+  only with the bar above. Because this was decided after three designs had stopped under the old
+  reading, the first PASS under the new reading counts only after it replicates on separate data.
+  The 0.70 power floor and the IR 0.30 target do not move (CoS ruling).
 
 ### Lessons
 
@@ -3721,20 +3731,16 @@ live code versions (#166).
   browser item, then a cure lane for W97 / W102 only if they carry that precision (#603, #592);
   the seven append-only rows with P8-form codes in the combined documented redaction (#595); the
   `[P8.series]` registry lines and guard words (#605, the lead's); three long-data browser items
-  (#596); added by summary-38: writing lead 4's ruling of 2026-12-15 (a re-test keeps the
-  original gate's placebo-rank condition, and R1's bar adds to it; from the review of #621) into
-  `docs/DECISIONS.md`; added by summary-37: **the five PASS rows gate-size-persist-1 did NOT CHECK** under
+  (#596); added by lead 4's hand-over (#626): implementing the HAC Sharpe reading in R1's guard for
+  new cards (CoS ruling 2026-12-15); added by summary-37: **the five PASS rows gate-size-persist-1 did NOT CHECK** under
   slow noise (breadth-1, reentry-lean-1, p1-joint-null-1, p1-bonds-1, p1-railway-issuer-1; #618);
   the gate's full rule under slow20 with its surrogate and joint-null conditions (DEEPER, #618);
-  whether real outcomes carry a slow part (needs a card, #618); whether future synthetic floors
-  add a slow-noise cell (a ruling, #618); added by summary-36:
-  **the Q3 ruling** (the CoS, from #614's table: keep the lower of the
-  two readings, take the mean-t alone, or replace the direct Sharpe by an annual-sum or HAC
-  Sharpe; the size question first, as the CoS's Q3 entry in lead 4's hand-over records, #617); C1 (`enso-commodity`) only after
+  whether real outcomes carry a slow part (needs a card, #618); added by summary-36: C1 (`enso-commodity`) only after
   NOAA NCEI's terms are read and one named reconstruction is on disk (#612); the 52 series still
   on P8 in the coverage table, publisher A's 33 from bond-resource-1's hand download once it
   lands (#611); varying the guards' main seed and a map axis on the long-run factor (optional,
-  #614). Done or dropped since summary-37: W41's A1 (step 1 GO at 73.5%, #621; gate W133,
+  #614). Done or dropped in lead 4's hand-over (#626): the Q3 ruling, the slow-noise bar ruling and
+  the re-test ruling (all in `docs/DECISIONS.md`, 2026-12-15). Done or dropped since summary-37: W41's A1 (step 1 GO at 73.5%, #621; gate W133,
   failed, #623), the INDEX row (this summary). Done or dropped since summary-36: W32's B1 step 2 (gate W132, failed, #620), the size
   check of the kept gates (#618: no recorded pass flagged, five PASS rows not checked), lead 4's
   hand-over rulings (#617), the INDEX rows (this summary). Done or dropped since summary-35: the three BEA archive files and the W97 / W102 cure
