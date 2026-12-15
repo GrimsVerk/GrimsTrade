@@ -5,7 +5,7 @@ no strategy). A market-year counts with at least 6 monthly points; 'new' = not i
 (`research/lib/datawide2.py`); falls are peak-to-trough >= 25% of the monthly level, one per
 episode, counted when the trough falls in a new year. Months after 2025-10 are dropped.
 
-BoE $/£ 1857-10 (8.924 between 4.876 and 4.843, a one-month data error) is left out (`BOE_USD_BAD`).
+BoE $/£ 1857-10 (1.83 times the month before, 1.84 times the month after, a one-month data error) is left out (`BOE_USD_BAD`).
 
 | Source | Series | Months | New market-years | of which before 1927 | New calendar years | Falls 25%+ in new years | of which before 1927 | Falls 25%+ all years |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

@@ -1,0 +1,46 @@
+{
+ "W102": {
+  "common": 832,
+  "dose_differ": 832,
+  "dose_max_abs_diff": 0.01578651788307539,
+  "n_p8_rerun": 832,
+  "only_open": 0,
+  "only_recorded": 0,
+  "rerun_gap_to_recorded": 0.0,
+  "t_open_on_common_rows": -0.06540103899346608,
+  "t_p8_rerun": -0.051964389667443996
+ },
+ "W48": {
+  "common": 403,
+  "dose_differ": 140,
+  "dose_max_abs_diff": 8.566823084255049e-10,
+  "n_p8_rerun": 403,
+  "only_open": 0,
+  "only_recorded": 0,
+  "rerun_gap_to_recorded": 0.0,
+  "t_open_on_common_rows": 0.5810431110548675,
+  "t_p8_rerun": 0.5810431111825928
+ },
+ "W96": {
+  "common": 577,
+  "dose_differ": 0,
+  "dose_max_abs_diff": 0.0,
+  "n_p8_rerun": 577,
+  "only_open": 0,
+  "only_recorded": 0,
+  "rerun_gap_to_recorded": 0.0,
+  "t_open_on_common_rows": -0.0016578225555174805,
+  "t_p8_rerun": -0.0016578225555174805
+ },
+ "W97": {
+  "common": 944,
+  "dose_differ": 944,
+  "dose_max_abs_diff": 0.0031476404603401065,
+  "n_p8_rerun": 944,
+  "only_open": 0,
+  "only_recorded": 0,
+  "rerun_gap_to_recorded": 0.0,
+  "t_open_on_common_rows": -1.4159846550294133,
+  "t_p8_rerun": -1.415555777886991
+ }
+}
