@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 432 after index-rows-1's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,11 +24,11 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 148 fail, 145 data, 80 tool, 32 killed, 12 pass, 9 open, 6 parked.
+Counts in this index: 148 fail, 145 data, 80 tool, 32 killed, 12 pass, 10 open, 6 parked.
 
 ## Themes
 
-- [Trend and timing](#trend-and-timing) (97)
+- [Trend and timing](#trend-and-timing) (98)
 - [Cross-section premia](#cross-section-premia) (15)
 - [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (113)
 - [Text and news](#text-and-news) (8)
@@ -139,6 +139,7 @@ Rules on the live book: the 12-month trend rule, its variants, crash insurance, 
 | [halving-score-1](halving-score-1.md) | 2026-12-07 | What is the one forward score of bitcoin's 2025-2026 halving window? | Not contradicted on both sources; a kill-only score, and the rule stays failed on train. | open | - | #397 |
 | [ownvol-gap-1](ownvol-gap-1.md) | 2026-12-07 | Why does research own-vol differ from the replay of the live own-vol module? | A replay artefact: before warm-up the live module holds a fixed 70%. | data | - | #357 |
 | [p1-joint-null-1](p1-joint-null-1.md) | 2026-12-08 | Do the P1 crash-insurance timing verdicts survive nulls that draw all countries jointly? | Yes: bonds keep timing (p 0.000), stocks keep lower exposure only; rules out same-month co-movement, not the crisis calendar. | pass | - | #456 |
+| [p1-joint-null-2](p1-joint-null-2.md) | 2026-12-15 | Does the timing on the stale-filtered P1 equity index (p1-stale-ownvol-1) survive nulls that draw groups jointly? | The timing survives (p_J 0.001, G_cl p_J 0.001, 44 falls in 13 clusters), but the card's validity check fails (the joint worlds do not cluster falls more than the per-segment ones), so by the card no wording changes; the verdict stays "Holds, timing beyond autocorrelation". | open | - | #599 |
 
 ## Cross-section premia
 
