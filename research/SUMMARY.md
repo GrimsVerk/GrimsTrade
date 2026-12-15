@@ -241,8 +241,8 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 6,014 distinct tries
-  logged (register re-run by summary-36, 2026-12-15; the register reads every pushed branch, open ones included; since #434 rows identical
+- **The bar for a new rule is measured, and rebuilds on any computer.** 6,017 distinct tries
+  logged (register re-run by summary-37, 2026-12-15; the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
   a new pick is 1,761 (1,195 selectable tries, 554 from nine `search` rows, 12 live books), worth
   between 17 and 798 independent shots depending on how they are counted; the bar uses the
@@ -321,12 +321,14 @@ listed under "Still open".
   power is no evidence for an effect. What follows from it (a reading, not a new rule):
   (1) **fewer tests, each with power shown before any outcome.** Every gate adds to the counts
   the bars are built on whatever it finds, so a gate with a few percent power costs bar and buys
-  little information; R1's guard (0.70 at IR 0.30 on the card) now stops such designs, and no
-  gate has run since W128: every candidate since stopped at step 1 on power or on a missing
-  as-known route (verdicts of 2026-12-09/15 and of 2026-12-15 below). (2) **Long data: under
+  little information; R1's guard (0.70 at IR 0.30 on the card) now stops such designs. Between
+  W128 and W132 no gate ran: every candidate in between stopped at step 1 on power or on a missing
+  as-known route (verdicts of 2026-12-09/15 and of 2026-12-15 below); W132 (2026-12-15, #620) is
+  the first gate run with the guard met. (2) **Long data: under
   R1's current reading, closed for monthly designs that hold a position for months, at the
   longest untouched legs found (about 200 years)** (2026-12-15; #586, #596, #604, #607); **open
-  for short-hold doses, one design per mechanism, none run yet** (2026-12-15, #612; below). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
+  for short-hold doses, one design per mechanism; the first one run, W32's design B1 with 80%
+  power at pooled IR 0.30, failed** (gate W132, 2026-12-15, #620; below). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
   about 155 years, and a gate on long data must meet the guard on the years no earlier study saw
   (CoS ruling). The first long open sets fell short on years (UK shares and consols 1755-1799
   0.06, #585; the four-century commodity panel 1675-1799 0.46, #584; the UK short rate under
@@ -358,8 +360,13 @@ listed under "Still open".
   index in (20.5% from 1825). Each is a new design, so a new card. The lead chose before any
   outcome: B1 for W32, A1 for W41 (A1 waits for a seed-stable probe); only one design per
   mechanism may go to step 2; a re-test that runs step 2 counts +1 gate in N whatever it finds, a
-  stop at step 1 counts none. W32's B1 is carded, with its step 1, and in review (#616); step 2
-  has not run. A clear is the power half only: for B2 (a position held one month in
+  stop at step 1 counts none. **W32's B1 ran as gate W132 and failed** (2026-12-15): step 1
+  cleared at a binding 80.0% (50,000-draw probe, card amendment A, #616); step 2 on the untouched
+  1767-1961 leg, 2,336 rows, gave t -0.353 against c 3.311, "Fail: W32 stays dead" (#620), +1 gate
+  in N (132 to 133). It is the first long-data gate run under R1 with the guard met. What the fail
+  means: with 80% power, an edge of pooled IR 0.30 or more in that design on that leg is unlikely;
+  a smaller edge is not ruled out, and one failed design is no proof that there is no edge at all.
+  W41's A1: step 1 in progress (cabinet-uk-short-1, #621, open). A clear is the power half only: for B2 (a position held one month in
   twelve) and A1 (42 position months in 216 years), power at IR 0.30 means a large effect in
   those few months, and whether that is
   plausible is the long shot (#612). (3) **The forward record** is out of sample by construction, but it grows one year per
@@ -378,24 +385,37 @@ listed under "Still open".
   refute a modest edge.** The tests so far could not have found one (median power 2%, #591), the
   forward record needs decades (#594), and long data, as R1 is read today, is closed for monthly
   designs with a persistent position at the longest untouched legs found (#586, #604, #607) and
-  open only for short-hold doses, one design per mechanism, none run yet (#612). A stop rule on results can catch only
+  open only for short-hold doses, one design per mechanism; the first such gate, W132 (W32's B1,
+  80% power at pooled IR 0.30), failed (#620). A stop rule on results can catch only
   large failures (#601).
-- **The gate's own test can reject too often under slow noise with a persistent dose; which past
-  gates are affected is open** (2026-12-15; r1-persistence-map-1, #614, methods, synthetic; no
-  verdict re-ruled, no count change). With a fifth of the noise variance slow and a persistent
+- **The gate's own test can reject too often under slow noise with a persistent dose; the check
+  of the kept gates flags no recorded pass, and five PASS rows were not checked** (2026-12-15;
+  r1-persistence-map-1, #614; gate-size-persist-1, #618; methods, synthetic; no verdict re-ruled,
+  no count change). With a fifth of the noise variance slow and a persistent
   dose, the gate's DK t (12 lags) rejected 13.0% of the time at nominal 5% (dose lag-1
   autocorrelation 0.97, 200 years; 7.0% at 0.8). At the research bar the gap is larger for a
   gate judged against the independent-noise bar value: a normal-approximation estimate in the
   review puts it at about 20 times nominal at 0.97 and 2.5 times at 0.8. R1's critical value corrects this only where the null a gate is judged against
   keeps the slow part; a gate judged before R1, or against an independent-noise value, is not
   covered. This is a validity question for past and future gates with persistent doses, not only
-  for R1's guard. Which kept gates had such a dose under such noise is being checked
-  (gate-size-persist-1, #618, open); until then no past pass or fail is re-read.
-- **Borrowed ideas: 150 mechanisms counted, 30 tested by a strategy, none passed; 132 gates,
+  for R1's guard. gate-size-persist-1 (#618) checked the 75 kept rows on their own designs. No
+  kept gate was judged at the bar or against a synthetic value: every gate since wide-9 was
+  kill-only, judged by t >= 2 on the predicted side plus its own placebo ranks on the real
+  outcome. In the slow20 **stress cell** (a fifth of the noise variance slow; for a return outcome a
+  one-year variance ratio of about 2.7 monthly, where real returns sit near 1), t >= 2 alone is
+  above twice its nominal size in 54 of the 60 designs with a persistent dose (acf1 >= 0.5).
+  Against their own Gaussian size, of the six kill-only passes simulated only W32, W36 and W111 are
+  above twice, and all three were already killed by their replications. No recorded PASS row is
+  flagged; **five PASS rows were NOT CHECKED** (breadth-1, reentry-lean-1, p1-joint-null-1,
+  p1-bonds-1, p1-railway-issuer-1; they rest partly on a plain value or a short-memory null), so
+  for them "not flagged" means not simulated, not "not affected". slow20 is a stress case, not a
+  typical null for returns. No pass or fail is re-read.
+- **Borrowed ideas: 150 mechanisms counted, 30 tested by a strategy, none passed; 133 gates,
   ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
-  -0.19, rank 21; #188), W36 `grid-load-premium` (t -2.31, rank 1 of 41 on the US market
+  -0.19, rank 21; #188; the long-data re-test W132 on UK consols 1767-1961 failed too, t -0.353,
+  #620), W36 `grid-load-premium` (t -2.31, rank 1 of 41 on the US market
   1974-2025; R36 on 1926-1955 t -0.32, rank 13; #202), W45 `arms-fear` (US gun-check growth, t
   +3.50, rank 2 of 41 among both earlier-dose calendars and IAAFT surrogates, 2008-2023, leaning
   on few episodes; R45 on 2000-2008 t +0.54, rank 13; #230) and W53 `hh-credit` (the three-year
@@ -419,7 +439,7 @@ listed under "Still open".
   15 (#491); and W123 `news-pessimism-day` (daily newspaper pessimism before the next session's
   US market, 1927-1936: NW t -2.11, rank 2 of 41; #495); R123 on 1936-1963 t +0.07, rank 24
   (#504). The first seven passes, each at a rank p near 0.024, and W123 at rank 2 (rank p near
-  0.05) are about what chance gives in 132 gates; W114 and W117 were one signal; replication
+  0.05) are about what chance gives in 133 gates; W114 and W117 were one signal; replication
   caught every one.
   **Most gates could see only large effects** (gate-power-2, #489, descriptive, post hoc; figures after gate-power-custody, which held 14
   rows and withdrew one that were built from P8-origin reads after #406): of 65 kept gates re-run
@@ -667,20 +687,24 @@ listed under "Still open".
   W124 `beige-book-tone` (#497, new); that night W123 `news-pessimism-day` (#495, new) with R123
   (#504); 2026-12-09 W125 `invest-rate-xc` (#512, W48's mechanism) and W126 `policy-rate-xc`
   (#515, `fed-hiking`'s mechanism), the first two re-tests under the re-test rule, then W127
-  `turnover-xc` (#534, new) and W128 `top-share-xc` (#535, new);
+  `turnover-xc` (#534, new) and W128 `top-share-xc` (#535, new); 2026-12-15 W132, W32's
+  re-test with the short-hold design B1 on the untouched UK leg 1767-1961 (#620, W32's mechanism,
+  failed);
   each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
   but W53, W73, W99, W111, W114, W117 and W123 failed at the gate. W119 is held for
   fraud-revelation-1 (#477, not merged). W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), W67 (wide-40 ran no gate), W92
-  (wide-56 returned it) and W94 (wide-57 returned it).
+  (wide-56 returned it) and W94 (wide-57 returned it); W130 and W131 were reserved for #585 and
+  #586 and released unused.
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 150 = 0.00067 (`gate-null.md`: "Count after summary-33", recounted with
-  `research/lib/ledgerconsistency1.py`, #466, #506; still current on 2026-12-15, summary-34's,
-  summary-35's and summary-36's recounts give the same 150 / 30 / 132 / ten; it supersedes "Count after W128", "Count
+  test: p < 0.10 / 150 = 0.00067 (`gate-null.md`: "Count after W132", #620, 150 / 30 / 133 / ten,
+  recounted with `research/lib/ledgerconsistency1.py` (#466, #506) by summary-37 on 2026-12-15 with
+  the same result; it supersedes "Count after summary-33" (150 / 30 / 132 / ten, recounted
+  unchanged by summary-34, summary-35 and summary-36), "Count after W128", "Count
   after W127", "Count after summary-32", "Count after W126", "Count after W125", "Count after summary-31", "Count after summary-30",
   "Current counts (recount-1)", #429, and "Count after R111", #428).
   The bsv-bar-1 strategy test added one mechanism (betting against beta, BAB, #416), the 30th
@@ -689,6 +713,90 @@ listed under "Still open".
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-15 (lead 4, late evening, #616-#618, #620)
+
+In plain words: one gate ran, the first since W128 and the first on long data with the power
+guard met. W32's rainfall idea, re-tested on about 195 years of UK data nobody had tested it on,
+with a design that had an 80% chance of showing an edge of paper size, failed: W32 stays dead. That
+argues against an edge of that size in that design; it does not rule out a smaller one. A methods
+lane checked whether the gates' own test raised false alarms too often in a deliberately harsh
+noise case: it often does there, but no recorded pass rests on it, and the three kill-only passes
+most exposed were already dead; five pass rows of other kinds were not checked. Lead 4's
+hand-over wrote its rulings into `docs/DECISIONS.md`.
+
+Lead 4 merged 4 PRs after summary-36 (#619): #616, #617, #618 and #620 (none closed unmerged;
+#477, #552, #597, #606, #608, #621 and this summary, #622, open). **Counts, recounted with
+`research/lib/ledgerconsistency1.py` on main b412ad66 (2026-12-15): 150 mechanisms, 30 tested by
+a strategy, none passed; 133 gates (132 plus W132); ten kill-only passes, all ten killed by their
+replications; family bar p < 0.10 / 150 = 0.00067 (mechanism-bar z 3.21), unchanged
+(`gate-null.md`, "Count after W132").** **Pick bar unchanged: N 1,761, N_eff 798, z 4.84**
+(register re-run by summary-37 on every remote branch: 6,017 distinct tries). Gate id W132 was
+assigned by the lead before any outcome was read.
+
+### Long data: W32's short-hold re-test (gate W132; +1 gate)
+
+- **drought-uk-short-1 (#616), card and step 1:** design B1 (one month's England and Wales
+  rainfall, standardised by calendar month, held one month after a one-month skip, against the
+  consol's monthly excess return over bills; untouched leg 1767-1961, 2,336 months). Card
+  amendment A closed the step-2 choices after review (outcome closure months kept, the bootstrap
+  and its seeds named, the t named, the files pinned, aborts defined). R1's guard at pooled IR
+  0.30, four noise cells, both readings, four seeds: **binding lowest 80.0%** on the
+  50,000-draw probe (the first, 500-draw run gave 80.3%); own simulated critical value 3.311. GO,
+  no outcome read. The card put its own prior for an effect of this size under 10%.
+- **drought-uk-short-1-step2 (#620), gate W132, run once as carded:** 2,336 of 2,336 rows kept;
+  b -0.0081 per SD of rain (the predicted sign), **t -0.353** (Newey-West 12 lags) against **c
+  3.311** (the largest of z 3.209, the own value 3.311 and a real-null block bootstrap 3.211);
+  **"Fail: W32 stays dead"**. Shown only, never deciding: to 1846-06 t -0.36, from 1846-07 t
+  -0.16, the whole span 1767-2015 t -0.10. Counted under W32's mechanism: +1 gate in N (133),
+  no new mechanism; no re-run under another lag, hold, window or leg.
+- **What the fail means, plainly:** the design had 80% power at a pooled IR of 0.30, so an edge
+  that large in this design on this leg is unlikely; a smaller edge is not ruled out, and one
+  design on one leg is no proof that the idea has no edge at all. It is one design per mechanism
+  under R1's current reading (DECISIONS 2026-12-15); B2 and B3 stay uncarded. W41's design A1:
+  step 1 in progress (cabinet-uk-short-1, #621, open).
+
+### Methods (synthetic; nothing re-scored, counts unchanged)
+
+- **gate-size-persist-1 (#618), the size check asked for in the review of #614:** 75 kept rows
+  (power-floor-1's 73 plus W97 and W102), 60 with a persistent dose (acf1 >= 0.5). Every kept
+  gate predates R1, so none was judged against a synthetic value, and none at the bar: every gate
+  since wide-9 was kill-only, judged by t >= 2 on the predicted side plus its own placebo ranks on
+  the real outcome (calendar shifts in 72 of 75 rows). The t condition alone in the slow20 cell
+  is above twice its nominal 2.275% in **54 of the 60** persistent designs (10 of the 60 already
+  above twice under Gaussian noise; against each row's own Gaussian size, 34 of 60). slow20 is a
+  **stress cell** (a fifth of the noise variance in a slow AR(1); for a return outcome a one-year
+  variance ratio of about 2.7 monthly and 9 weekly, where real returns sit near 1), not a typical
+  null for returns. Of the six kill-only passes simulated, only **W32, W36 and W111** are above
+  twice their own Gaussian size, and all three were already killed by their replications (W53,
+  W73, W99 and W123 were not simulated). **No recorded PASS row is flagged; five were NOT
+  CHECKED** (breadth-1, reentry-lean-1, p1-joint-null-1, p1-bonds-1, p1-railway-issuer-1), because
+  they rest partly on a plain value or a short-memory null and are not gate designs this lane
+  could simulate. No verdict, count or figure changed. Open from it: the gate's full rule under
+  slow20 with its surrogate and joint-null conditions (DEEPER), whether real outcomes carry a slow
+  part (needs a card), and whether future synthetic floors add a slow-noise cell (a ruling).
+
+### Rulings recorded (lead 4's hand-over, #617; `docs/DECISIONS.md`, 2026-12-15)
+
+- One design per mechanism may go to step 2, and a re-test that runs step 2 counts +1 gate in N
+  whatever it finds; a step-1 stop books no gate (#612, #616; applied in W132 above).
+- The CoS's Q3 ruling: under R1's current reading long data is closed for monthly designs that
+  hold a position for months; whether that reading is right is decided from #614's map on size
+  first, then power, before the next long-data test, for future tests only.
+- The CoS's Q5 ruling: the stop rule reads each book against the yardstick registered when the
+  book was opened, also while the book is in cash; a yardstick changed after seeing the record is
+  a new book.
+- A pre-set bar missed by any margin is missed (W48's rebuild, #589, stays not cured).
+- Years our own gates have seen count as seen, whatever sign was tested (#596, #584, #586).
+
+### Lessons
+
+- **Enough power turns a fail into information** (#620): W132 is the first gate whose fail says
+  something about an edge of paper size in its design, because its power was shown before the
+  outcome was read; the many earlier fails said little either way.
+- **A harsh noise case shows where a test is fragile, not that past results were wrong** (#618):
+  the check found the exposure, found no standing pass that rests on it, and named the rows it
+  could not check.
 
 ## Verdicts of 2026-12-15 (lead 4, evening, #611-#615)
 
