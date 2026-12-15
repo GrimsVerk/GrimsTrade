@@ -40,11 +40,11 @@ def old_backtest(
 
 
 class Tup(tuple[Bar, ...]):
-    """A non-list Sequence: slicing gives a tuple, the old filter gave a list."""
+    """A non-list Sequence: a slice of it is a tuple, the old filter gave a list."""
 
 
 class Sub(list[Bar]):
-    """A list subclass: slicing gives a plain list, as the filter did."""
+    """A list subclass: a slice of it is a plain list, as the filter did."""
 
 
 def random_bars(rng: random.Random, asset_class: str, shape: str) -> Sequence[Bar]:
@@ -130,7 +130,7 @@ def test_each_call_gives_fresh_lists() -> None:
 def test_sequences_that_cannot_be_sliced_and_later_changes_to_the_lists() -> None:
     bars = [Bar(D0 + timedelta(days=k), 1.0, 1.0, 1.0, 1.0, 1.0) for k in range(10)]
     t = datetime.combine(D0 + timedelta(days=5), time(0), tzinfo=UTC)
-    q = deque(bars)  # a Sequence without slicing: the filter took it, so must the bisect
+    q = deque(bars)  # a Sequence that cannot be sliced: the filter took it, so must the bisect
     same(VisibleHistory({"BTC": q}).at(t), data.visible_history({"BTC": q}, t))
     mine = list(bars)
     view = VisibleHistory({"BTC": mine})
