@@ -11,8 +11,10 @@ is written into that line. Each series asks its source from its newest stored ro
 hours and open interest page forward from it; funding comes back for the last 12 months the
 exchange serves), so a gap inside the source's window is filled by the next run; a longer one
 stays a gap and the log says so. The first run seeds the
-folder with a copy of the newest GitHub cache entry rescued to
-`<cache root>/actions-cache-rescue/intraday-<run>-<attempt>/store`, so the series continue.
+folder with a copy of the coin series (`crypto-1h/`, `funding/`, `open-interest/`) of the newest
+GitHub cache entry rescued to `<cache root>/actions-cache-rescue/intraday-<run>-<attempt>/store`,
+so they continue; never its ETF hours or revisions log (`seed`). Revisions of stored coin rows go
+to the collector's own `coin-revisions.jsonl` there.
 
 `python -m grimstrade.desktop ledger`: the private ledger. In private mode the public record has
 no cash, units, equity or daily returns; the owner reads them here. Everything it keeps lives under
@@ -44,9 +46,10 @@ ever printed.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
-import shutil
+import stat
 import subprocess
 import sys
 import tomllib
@@ -138,25 +141,107 @@ def salt_from(cfg: Mapping[str, Any], base: Path = LOCAL.parent) -> str:
 # --- the hourly collector ---
 
 RESCUED = "actions-cache-rescue"  # <cache root>/<this>/intraday-<run>-<attempt>/store
+# The only files the seed copies: the coin series the collector continues (keyless exchanges).
+SEEDED = (
+    *(f"crypto-1h/{p}.csv" for p in intraday.CRYPTO),
+    *(f"{kind}/{s}.csv" for kind in ("funding", "open-interest") for s in intraday.PERPS),
+)
+# The desktop collector's own revisions log: coin series only, never seeded. Not the runner's
+# `intraday.REVISIONS`, whose GitHub-era copy also holds ETF-hour lines (P0) and stays in the
+# rescues.
+COIN_REVISIONS = "coin-revisions.jsonl"
 
 
 def newest_rescue(root: Path) -> Path | None:
-    """The store of the newest GitHub cache entry rescued to `root` (by run number), or None."""
+    """The store of the newest GitHub cache entry rescued to `root` (by run number), or None.
+    An entry or store that is a symbolic link is never taken (its rows could be anything)."""
     found = []
     for d in (root / RESCUED).glob("intraday-*-*"):
         parts = d.name.split("-")
-        if (d / "store").is_dir() and parts[1].isdigit() and parts[2].isdigit():
-            found.append(((int(parts[1]), int(parts[2])), d / "store"))
+        store = d / "store"
+        if d.is_symlink() or store.is_symlink() or not store.is_dir():
+            continue
+        if parts[1].isdigit() and parts[2].isdigit():
+            found.append(((int(parts[1]), int(parts[2])), store))
     return max(found)[1] if found else None
 
 
+_CLOEXEC = getattr(os, "O_CLOEXEC", 0)
+_DIR = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | _CLOEXEC  # a folder, never through a link
+_NEW = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | _CLOEXEC  # a new file, no overwrite
+
+
+def _copy_one(src_root: int, dst_root: Callable[[], int], rel: str) -> bool:
+    """Copy `rel` (`<folder>/<name>`) from the open rescued store `src_root` into the store opened
+    by `dst_root`, each step relative to an open folder with O_NOFOLLOW (a link swapped in at any
+    step makes the open fail; no check-then-use race). The source must be a regular file with one
+    hard link (`fstat` of the open file); the destination is created new (O_EXCL), never written
+    through a link and never overwritten. False if anything does not hold."""
+    folder, name = rel.split("/")
+    fds: list[int] = []
+    try:
+        fds.append(os.open(folder, _DIR, dir_fd=src_root))
+        src = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | _CLOEXEC, dir_fd=fds[-1])
+        fds.append(src)
+        st = os.fstat(src)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+            return False
+        root = dst_root()
+        with contextlib.suppress(FileExistsError):
+            os.mkdir(folder, 0o755, dir_fd=root)
+        fds.append(os.open(folder, _DIR, dir_fd=root))
+        dst = os.open(name, _NEW, 0o600, dir_fd=fds[-1])
+        fds.append(dst)
+        while chunk := os.read(src, 1 << 20):
+            view = memoryview(chunk)
+            while view:
+                view = view[os.write(dst, view) :]
+        os.fchmod(dst, stat.S_IMODE(st.st_mode))
+        os.utime(dst, ns=(st.st_atime_ns, st.st_mtime_ns))
+        return True
+    except OSError:
+        return False
+    finally:
+        for fd in reversed(fds):
+            os.close(fd)
+
+
 def seed(base: Path, rescued: Path | None) -> str | None:
-    """Before the first run: copy (never move) the newest rescued GitHub store into `base`, so
-    every series continues where the GitHub collection stopped. Only into an empty `base`."""
-    if rescued is None or (base.exists() and any(base.rglob("*.csv"))):
+    """Before the first run: copy (never move) the coin series (`SEEDED`: `crypto-1h/`, `funding/`,
+    `open-interest/`) of the newest rescued GitHub store into `base`, so each continues where the
+    GitHub collection stopped. Nothing else: not the ETF hours (`etf-1h/`, held P0 rows from the
+    old price host, which may never feed the RL work this store is for and, once copied, could
+    never be deleted) and not the runner's `revisions.jsonl` (its ETF-hour lines; the collector
+    keeps its own `COIN_REVISIONS`). Only into a `base` with no CSV file under it. Nothing is
+    seeded when `base`, the rescued store, or a target folder or file in `base` is a symbolic
+    link. Each file is copied by `_copy_one`: opened once, through no link, a regular file with
+    one hard link, written to a new file only. Returns the rescued entry's name if anything was
+    copied."""
+    if rescued is None or rescued.is_symlink() or base.is_symlink():
         return None
-    shutil.copytree(rescued, base, dirs_exist_ok=True)
-    return rescued.parent.name
+    if base.exists() and any(base.rglob("*.csv")):
+        return None
+    dirs = {Path(rel).parent for rel in SEEDED}
+    if any((base / d).is_symlink() for d in dirs) or any((base / r).is_symlink() for r in SEEDED):
+        return None
+    try:
+        src_root = os.open(rescued, _DIR)
+    except OSError:
+        return None
+    opened: list[int] = []
+
+    def dst_root() -> int:  # `base` is made and opened only when there is a file to copy
+        if not opened:
+            base.mkdir(parents=True, exist_ok=True)
+            opened.append(os.open(base, _DIR))
+        return opened[0]
+
+    try:
+        copied = [rel for rel in SEEDED if _copy_one(src_root, dst_root, rel)]
+    finally:
+        for fd in (src_root, *opened):
+            os.close(fd)
+    return rescued.parent.name if copied else None
 
 
 def collect(
@@ -170,7 +255,7 @@ def collect(
     if log.exists() and (lines := log.read_text().splitlines()):
         previous = ledger.parse_time(json.loads(lines[-1])["time"])
     try:
-        results = intraday.collect(base, now, get, etf_hours=False)
+        results = intraday.collect(base, now, get, etf_hours=False, revisions=COIN_REVISIONS)
     except Exception as e:  # noqa: BLE001 - a log line is written whatever happens
         results = {"intraday": f"error: {e!r}"}
     entry: dict[str, Any] = {"time": ledger.iso(now), "results": results}

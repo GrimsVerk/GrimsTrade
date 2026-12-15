@@ -26,7 +26,8 @@ the cache root), `snaps.p8_origin` (P8) and a few absolute paths (`install`):
 - P2 (plain code only; no agent reads P2 rows): its row folder (private registry `[P2]
   minute_base`), the desktop's private ledger, the table built from P2 rows, copies whose writer
   is not established and every file of the desktop's hourly store outside its origin table
-  (`DESKTOP_STORE_TABLE`: coin series and run log open, seeded ETF hours P0, anything else P2;
+  (`DESKTOP_STORE_TABLE`: coin series, run log and coin revisions log open, ETF hours and a
+  runner revisions log P0 (no longer seeded since desktop-seed-coin-only-1), anything else P2;
   CoS ruling 2026-12-10); no flag at all.
 - Key files (the market-data key, its endpoint config, the private-mode salt; local.toml
   `[marketdata]`, `[private]`, `~/.config/grimstrade/`, and the key material rescued with the
@@ -175,8 +176,9 @@ ORIGINS: dict[str, tuple[str, str]] = {
 }
 # The desktop's hourly store (grimstrade.desktop, job `intraday`; `<cache root>/intraday-desktop/`)
 # by writer, file by file (CoS ruling 2026-12-10; research/intraday-origin-1.md). Its writers: the
-# first run's seed (`desktop.seed`, a copy of the newest GitHub cache entry rescued under
-# `actions-cache-rescue/`), then the hourly collector (`intraday.collect(..., etf_hours=False)`:
+# first run's seed (`desktop.seed`, a copy of the coin series only of the newest GitHub cache
+# entry rescued under `actions-cache-rescue/`; desktop-seed-coin-only-1), then the hourly
+# collector (`intraday.collect(..., etf_hours=False, revisions=desktop.COIN_REVISIONS)`:
 # keyless exchange requests only; the job never reads the market-data key, and no code writes
 # here with it). Relative path inside the store -> (source or None for open, label, writer); first
 # match wins; the last line takes every other name: P2, the strictest class, whatever wrote it
@@ -199,16 +201,25 @@ DESKTOP_STORE_TABLE: tuple[tuple[re.Pattern[str], str | None, str, str], ...] = 
     ),
     (re.compile(r"collect-log\.jsonl"), None, "", "the collector's run log (times, counts)"),
     (
+        re.compile(r"coin-revisions\.jsonl"),
+        None,
+        "",
+        "the collector's own revisions log (coin series only, never seeded; since "
+        "desktop-seed-coin-only-1)",
+    ),
+    (
         re.compile(r"etf-1h(?:/.*)?", re.S),
         "P0",
         "<P0 ETF hours>",
-        "the first-run seed only (the runner's ETF hours from the old price host)",
+        "the first-run seed before desktop-seed-coin-only-1 (the runner's ETF hours from the old "
+        "price host); the seed no longer copies them, the row stays (stricter)",
     ),
     (
         re.compile(r"revisions\.jsonl"),
         "P0",
         "<P0 ETF hours>",
-        "the seed's copy of the runner's log (ETF hour revisions), then coin lines appended",
+        "the seed's copy of the runner's log (ETF hour revisions) before desktop-seed-coin-only-1; "
+        "no longer seeded or written (the collector writes coin-revisions.jsonl); stays P0",
     ),
     (
         re.compile(r".*", re.S),

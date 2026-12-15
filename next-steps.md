@@ -3778,6 +3778,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (`redactions.LOG_HEADS`: gate id, PASS or FAIL, or `wide-<n> candidate`), 0 private-matcher hits; the real-log test
   asserts `ledgerconsistency1.audit` is identical before and after. Hazard if main's old code saw the held commit: up
   to 109 keys (77 + 32). Held step still NOT pushed.
+- IN PROGRESS 2026-12-15 desktop-seed-coin-only-1: desktop.seed copies only the coin series (crypto-1h, funding, open-interest), never ETF hours or the runner revisions log; desktop collector keeps a fresh coin-only revisions log; branch desktop-seed-coin-only-1
+- DONE 2026-12-15 desktop-seed-coin-only-1 (PR #606; record `research/desktop-seed-coin-only-1.md`; code and synthetic tests only, counts unchanged): `desktop.seed` copies only the 6 coin series files (`crypto-1h/`, `funding/`, `open-interest/`), never `etf-1h/` or the runner `revisions.jsonl`; the desktop collector logs coin revisions to its own `coin-revisions.jsonl` (open table row). Every file the desktop writer puts in the store is open (tested under the hook). Daily runner unchanged (`intraday.collect` gains an optional log name, default as before). Inverting review fix: the seed follows no symlink or hard link (path, store, entry, destination). Precondition for the desktop timers met; installing them stays the owner's machine setup.
 
 ## Lane queue (each from `main`)
 

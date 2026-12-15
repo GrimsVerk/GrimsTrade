@@ -217,11 +217,15 @@ def _open_interest(symbol: str, path: Path, now: datetime, get: Get) -> list[Row
     return kraken_open_interest(symbol, since, now, get)
 
 
-def collect(base: Path, now: datetime, get: Get, etf_hours: bool = True) -> dict[str, str]:
+def collect(
+    base: Path, now: datetime, get: Get, etf_hours: bool = True, revisions: str = REVISIONS
+) -> dict[str, str]:
     """Run every series once; returns {series: "+N" or "error: ..."} and never raises.
     `etf_hours=False` leaves the ETF hours out: the daily job in private mode (data-exit-2; the
     licensed vendor's rows may not be kept on GitHub, an Actions cache included, nor feed the RL
-    work) and the desktop collector (`grimstrade.desktop`; Yahoo's robots.txt disallows scripts)."""
+    work) and the desktop collector (`grimstrade.desktop`; Yahoo's robots.txt disallows scripts).
+    `revisions`: the name of the revisions log under `base` (the daily job keeps the default; the
+    desktop collector keeps its own coin-only log, `desktop.COIN_REVISIONS`)."""
     jobs: list[tuple[str, list[str], str, Callable[[], list[Row]]]] = []
     for p in CRYPTO:
         path = base / "crypto-1h" / f"{p}.csv"
@@ -238,7 +242,7 @@ def collect(base: Path, now: datetime, get: Get, etf_hours: bool = True) -> dict
     for name, fields, key, fetch in jobs:
         try:
             path = base / f"{name}.csv"
-            report[name] = f"+{append_new(path, fields, fetch(), key, now, base / REVISIONS, name)}"
+            report[name] = f"+{append_new(path, fields, fetch(), key, now, base / revisions, name)}"
         except Exception as e:  # noqa: BLE001 - one source failing must not stop the rest
             report[name] = f"error: {e!r}"
     return report
