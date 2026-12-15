@@ -1,10 +1,11 @@
-# short-rate-uk-long-1 step 1: the re-test guard FAILS by the card's rule (40.4% at pooled IR 0.30, from the slow-noise cell's direct-Sharpe reading); on independent noise it passes (80.5%). No outcome read; stopped for the lead
+# short-rate-uk-long-1 (step 1; STOPPED): the re-test guard fails on the full span (40.4% at pooled IR 0.30, slow-noise cell, direct-Sharpe reading; 80.5% on independent noise) and on the untouched leg alone (14.3%); no outcome read, no gate, W131 released
 
 Lane `short-rate-uk-long-1`, 2026-12-09 (UTC). Branch `short-rate-uk-long-1`, PR #586. Card
 [`cards/short-rate-uk-long-1.md`](cards/short-rate-uk-long-1.md), pushed before any number
 (b827eb81, 23:19 UTC; wording e1953e83; amendment A with the results). Step 1 only: **no share
 return, no excess return and no statistic involving the outcome was read or computed**; the share
-index file was not opened. Gate id W131 stays reserved; no gate ran. Code
+index file was not opened. No gate ran; **W131 is released** (lead's decision after card amendment
+B; see "Amendment B result" below). Counts unchanged. Code
 `research/lib/shortrateuklong1.py` (tests `tests/test_shortrateuklong1.py`, 6, offline); numbers
 [`results/short-rate-uk-long-1-step1.md`](results/short-rate-uk-long-1-step1.md) / `.json`. One
 process, about 25 minutes of CPU. Source: ideas-hunt-9 rank 2 (#579).
@@ -49,11 +50,16 @@ process, about 25 minutes of CPU. Source: ideas-hunt-9 rank 2 (#579).
   is stated **for the Bank of England Database only**: "Reproduction of data in the Database is
   subject to the terms of the UK Open Government Licence". The research-datasets page that links
   the workbook states no licence.
-- **For the lead / CoS:** earlier records (data-wide-2, insure-1709-1, insure-bonds-1, p1-bonds-1,
-  fx-peg-1, jst-autocorr-2) label the workbook "Open Government Licence v3"; the pages read here do
-  not support that label for this dataset. Our use (local, non-commercial, only our statistics
-  published) fits the website terms quoted. Whether the label is corrected and the source stays
-  named as open is your call; nothing was re-published.
+- Earlier records (data-wide-2, insure-1709-1, insure-bonds-1, p1-bonds-1, fx-peg-1,
+  jst-autocorr-2) label the workbook "Open Government Licence v3"; the pages read here do not
+  support that label for this dataset. Our use (local, non-commercial, only our statistics
+  published) fits the website terms quoted; nothing was re-published.
+- **Settled by the CoS (ruling labelled 23:40 UTC, card amendment B):** the workbook is **not**
+  under the Open Government Licence. It is free to download; the publisher's website terms allow
+  personal or internal non-commercial use; reuse or republication needs permission; third-party
+  series inside it (the share index from 1962-05) remain their owners'. Open in our sense; only
+  our own statistics go public. The older records' label is taken up by #587
+  (boe-workbook-sweep-1).
 
 ## The dose (as-known short rate; the card's rules)
 
@@ -111,16 +117,22 @@ which cannot change the verdict (the 0.70 floor binds).
 **Guard (card's rule): lowest new figure 40.4% (slow20, reading (ii)); needs >= 70% and >= 2 x
 18.1% = 36.1%. FAILS.** On the Gaussian and t(4) cells alone it would pass (80.5%).
 
-## What the lead decides
+## What the lead decided (questions as first written, then the answers)
 
 1. Whether step 2 runs. By the card, no: the guard fails. Running it anyway would rest on a post
    hoc choice of noise cell; the slow and stale cells say a stale monthly index costs about half
-   the power on the direct-Sharpe reading.
+   the power on the direct-Sharpe reading. **Answer: no step 2.** The CoS added that a gate on
+   long data needs the guard met on the untouched leg alone (card amendment B); it is 14.3% there,
+   so the lane stops at step 1, no replication run, W131 released.
 2. The yardstick: the direct-Sharpe reading with sqrt(12) annualisation punishes every design
    with a persistent dose and an autocorrelated outcome (here by a factor of about 0.76-0.77 in
    mean t per unit of IR). If the CoS meant the annual Sharpe of the position (autocorrelation
-   included), reading (i) is the closer one. A ruling would apply to later cards.
-3. The licence label of the Bank of England workbook (Terms, above).
+   included), reading (i) is the closer one. A ruling would apply to later cards. **Answer: R1
+   stands (the lower of the two readings counts); the annualisation question stays a follow-up
+   (below). It changes no verdict here: on the untouched leg every cell is below 70% on both
+   readings.**
+3. The licence label of the Bank of England workbook. **Answer: the CoS ruling under Terms
+   above (not OGL; open in our sense).**
 
 ## Limits
 
@@ -137,15 +149,18 @@ which cannot change the verdict (the 0.70 floor binds).
 - DEEPER (lead's call): a ruling on the annualisation in reading (ii) when the implied position's
   returns are autocorrelated; it decides whether long monthly designs on stale indices can pass
   any 0.70 guard.
-- WIDER: the same check for ideas-hunt-9 rank 1 (`xtsmom-uk-long-1`, running), which uses the
-  same stale share index as its outcome.
+- WIDER: the same check for ideas-hunt-9 rank 1 (`xtsmom-uk-long-1`, #585), which uses the
+  same stale share index as its outcome. (Since done there: its slow-noise cell gives 0.29, and it
+  too stopped at step 1 on the untouched-leg rule.)
 
 ## Amendment B result (CoS ruling labelled 23:40 UTC; card amendment B pushed f2dda6c9 before this run)
 
 Untouched leg alone (dose months 1781-1875 and 1914-1951, 1,338 rows, 111.5 years), lowest power at
 pooled IR 0.30 over the three cells and both readings, own null critical value (100,000 draws):
 **14.3%** (slow20, direct-Sharpe; Gaussian 35.4 / 46.0, t(4) 41.2 / 48.1). Needs 70%: **not met;
-the lane stops at step 1.** Shown: outcome months before 1962-05, 66.4 / 71.0 (Gaussian). Numbers
+the lane stops at step 1; no replication run; W131 is released.** (The 40.2% in the power table above is the same
+leg's Gaussian cell against a critical value from 20,000 null draws, 3.368; with 100,000 draws,
+3.490, that cell gives 35.4%. 14.3% is the lowest over the card's three cells.) Shown: outcome months before 1962-05, 66.4 / 71.0 (Gaussian). Numbers
 in `results/short-rate-uk-long-1-step1.md`, section "Card amendment B". Wording on the Bank of
 England workbook now follows the CoS ruling (card amendment B): not OGL; free to download,
 personal or internal non-commercial use, reuse needs permission, share index from 1962-05 third party.

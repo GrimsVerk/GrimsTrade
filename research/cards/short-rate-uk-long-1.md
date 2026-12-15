@@ -291,3 +291,9 @@ leg's Gaussian-cell power, 40.2%, was already shown) and before the computation 
    rest on it. **Pre-registered beside the full sample** (if a gate ever runs): the same
    statistic, controls and placebos on the gate rows whose outcome month m+2 is before 1962-05
    (dose months 1781-01 .. 1962-02). Its dose-only power is shown in step 1.
+
+## Outcome of amendment B (2026-12-09, recorded 2026-12-15; no new number)
+
+The untouched leg's guard figure is **14.3%** (record, "Amendment B result"): below 0.70, so by
+rule 2 above **the lane stops at step 1**. No outcome was read, no replication run, no gate ran;
+**W131 is released**. Counts unchanged. The full-span figure (40.4%) failed the guard too.
