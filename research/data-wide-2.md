@@ -47,7 +47,7 @@ What decides the ranking:
   - currencies 1791-1970: USD/GBP and NOK.
 
   These are the only additions that share no crash calendar with what has been scored. All of
-  them except the NYSE are free of P1's terms (BoE: Open Government Licence; Norges Bank: cite).
+  them except the NYSE are free of P1's terms (BoE: free to download, website terms allow personal or internal non-commercial use, no series republished, not OGL; Norges Bank: cite).
 - **JST changes the count a lot.** With insure-1870-1's annual JST equity panel (16 countries
   1871-2020) counted as seen, the Norway (1914-2001) and Swiss (1924-1997) monthly stock
   indices add no new market-years. They add monthly detail inside years that were already
@@ -61,7 +61,8 @@ What decides the ranking:
    about 2,702 commodity-years. These figures come from the series titles on the chapter page
    (doc), not from the files. **Manual download only** (robots.txt).
 4. BoE millennium monthly sheet: 707 new market-years, 540 of them before 1927, and 262 new
-   calendar years. Cached; Open Government Licence.
+   calendar years. Cached; not OGL: free to download, website terms allow personal or internal
+   non-commercial use, no series republished.
 5. Norges Bank government bond yields from 1820 (96 new years, 46 new calendar years) and
    exchange rates from 1819 (199 and 152; were 187 and 140 before the #224 date fix). End of
    month to 1914, monthly averages after. Fetched.
@@ -89,7 +90,7 @@ actually kept. Spans and counts are read from the files unless marked (doc).
 | 1b | P1 original sections | <P1 section file> (govt "stocks"), three more <P1 section file>s | same | monthly | 1869-1929 | complete per section | yes | 14.5 MB fetched; Misc 90 MB, Railways and Banks not fetched | Stocks only |
 | 2 | P1 St Petersburg / NYSE comparison | <P1 comparison file> ; <P1 St Petersburg file> | same as 1 | monthly, USD price indices | 1865-01..1917-02 | 2 (SPSE, NYSE) | yes | 0.2 MB | yes |
 | 3 | P1 NYSE 1815-1925  | .../2021-12/<P1 NYSE index file> (a CSV) | same as 1 | monthly price returns | 1815-02..1925-12 | 1 index (+ 1815-1925 security file, not fetched) | yes | 67 kB | yes |
-| 4 | Bank of England "A millennium of macroeconomic data" v3.1, monthly sheet | bankofengland.co.uk/-/media/boe/files/statistics/research-datasets/a-millennium-of-macroeconomic-data-for-the-uk.xlsx | Open Government Licence v3 | monthly (mixed timing per series) | share index 1709-04.., consols 1753-08.., corp bonds 1854.., USD/GBP 1791.., PPI 1790.. to 2016-17 | 26 monthly series | yes (robots allow; HEAD 200, 27.5 MB) | 6.3 MB long CSV | yes (datahub long-CSV copy cached by jst-autocorr-2; xlsx not refetched) |
+| 4 | Bank of England "A millennium of macroeconomic data" v3.1, monthly sheet | bankofengland.co.uk/-/media/boe/files/statistics/research-datasets/a-millennium-of-macroeconomic-data-for-the-uk.xlsx | not OGL: free to download; website terms allow personal or internal non-commercial use; no series republished | monthly (mixed timing per series) | share index 1709-04.., consols 1753-08.., corp bonds 1854.., USD/GBP 1791.., PPI 1790.. to 2016-17 | 26 monthly series | yes (robots allow; HEAD 200, 27.5 MB) | 6.3 MB long CSV | yes (datahub long-CSV copy cached by jst-autocorr-2; xlsx not refetched) |
 | 5 | Norges Bank Historical Monetary Statistics | norges-bank.no/globalassets/upload/hms/data/{bond_yields,fx,stockprices,shortterm_ir,cpi}.xlsx | free, cite Eitrheim, Klovland and Qvigstad (2004); disclaimer | monthly; bonds and FX to 1914 end of month | govt bond yields 1820-05..2005, FX 1819-04.., stocks 1914-01..2001 (total + 5 sectors) | 1 + 6 + 7 used | yes (crawl delay 5 s) | 1.9 MB | yes (stocks: jst-autocorr-2's copy) |
 | 6 | SNB historical time series, capital market | snb.ch/dam/jcr:2478e077-fd40-4dea-88d5-33e6b60f5035/histz_km.n.xls | free, cite SNB | monthly, end of month | equity index 1924-01..1968-08 (+ sectors), SBC index 1959-1997, bond price index 1943-1981, bond yield index 1924-1943 | 2 spliced/used | yes | 5.4 MB | yes |
 | 7 | AQR "Commodities for the Long Run" | images.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Commodities-for-the-Long-Run-Index-Level-Data-Monthly.xlsx | free download, copyright the authors, AQR disclosures; no robots.txt served | monthly returns | 1877-02..2025-05 | aggregates only: EW excess, spot, carry; long/short; no single commodities | yes | 0.45 MB (+ paper version 0.27 MB) | yes |
@@ -245,9 +246,10 @@ allowed (total < 3 GB), with a loader in `research/lib/` and an offline test on 
   +152 months, +12 new market-years and new calendar years (1915-1926), no new falls. Moved:
   currencies union 367 -> 379; Norges Bank FX 187 -> 199 new market-years, 96 -> 108 before
   1927, 140 -> 152 new calendar years, 2,232 -> 2,384 months.
-- BoE $/£ spike (#224, found in the fx-peg-1 review): the BoE millennium sheet's $/£ (M15) reads
-  8.924 in 1857-10, between 4.876 (1857-09) and 4.843 (1857-11), a one-month data error: gold
-  par is about 4.87, and a sterling rate 83% above par is impossible under convertibility, even
+- BoE $/£ spike (#224, found in the fx-peg-1 review): the BoE millennium sheet's $/£ (M15) jumps
+  in 1857-10 to almost twice its neighbours 1857-09 and 1857-11 (levels not quoted: no workbook
+  series is republished), a one-month data error: both neighbours sit near gold par, and a
+  sterling rate 83% above par is impossible under convertibility, even
   in the 1857 panic. It made a 48% "fall" from 1857-10 to 1861-01 with its trough in a new year.
   `datawide2_run.py` now leaves that month out (`BOE_USD_BAD`; the cached source is unchanged;
   the results header states the exclusion). Moved: BoE $/£ falls new / all 2 / 3 -> 1 / 2; BoE

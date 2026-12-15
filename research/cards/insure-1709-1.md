@@ -28,7 +28,7 @@ than an autocorrelation-preserving null allows?**
   (`research/results/data-wide-2.md` on that branch) were **not** read by this lane, and are
   not read before the results here are written.
 - The BoE cached CSV (`<cache_root>/jst-autocorr-2/boe/monthly.csv`, the datahub mirror of
-  "A millennium of macroeconomic data" v3.1, OGL v3): variable names, units and first/last year
+  "A millennium of macroeconomic data" v3.1; not OGL; free to download; the Bank's website terms allow personal or internal non-commercial use; no series republished): variable names, units and first/last year
   with a value only. Share index: 1709-2017, 3,695 monthly values (so some months are missing;
   where not yet looked at). Consol yield (corrected for Goschen's conversion): 1753-2017.
   Discount rate on prime short-term paper (spliced): 1718-2017. No value was read.
