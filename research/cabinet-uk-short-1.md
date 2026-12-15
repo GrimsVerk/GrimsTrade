@@ -145,3 +145,22 @@ Full table: [`results/cabinet-uk-short-1-step1.md`](results/cabinet-uk-short-1-s
 - NEXT (lead): W41 A1 step 2 after a fresh review of the card (`cards/cabinet-uk-short-1.md`); a
   gate id from the lead; the bar on `main` on that day.
 - A step-1 stop books no gate (DECISIONS 2026-12-15); moot here (GO).
+
+## Step 2 (gate W133; lane `cabinet-uk-short-1-step2`, PR #623)
+
+- **Gate id W133, assigned by the lead 2026-12-15 about 22:18 UTC, before any outcome read.**
+  Mechanism: `cabinet-collapse` (W41's), re-test with design A1; counted under W41's mechanism,
+  +1 gate in N whatever it finds.
+- Bar on `main` on the day (3f91d262, recounted with `ledgerconsistency1`): 150 mechanisms,
+  133 gates, 0.10 / 150 = 0.000667, z 3.209.
+- Code `research/lib/cabinetukshort1step2.py` (tests `tests/test_cabinetukshort1step2.py`, offline,
+  synthetic) pushed before the outcome run. It follows the card and amendment A step by step: the
+  step-1 guard and own critical value (3.607974) re-read from the step-1 JSON (both probes) and the
+  rank run's JSON; the dose manifest's sha256, every manifest entry, `check_sources()` and the
+  workbook's sha256 before any parse; only sheet M13 column 23 and sheet M9 columns 4-14; the
+  2,556-row abort before any t; Frisch-Waugh on [1, c1, c12] and `powercalib1.dk_bt` 12 lags
+  (z = the position's residual); the 40 earlier-dose calendars and the strict rank (deciding);
+  the real-null bootstrap with `aqrcentury1.stationary_indices` (ten chunks of 10,000, seeds
+  20261215 + k, (y, c1, c12) jointly, P fixed); c = the largest of the three terms; the card's
+  three verdict phrases. One run, under `p8audit.py` with the P8 flag unset; the script refuses a
+  second run once its results file exists.
