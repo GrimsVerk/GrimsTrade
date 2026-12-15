@@ -33,7 +33,16 @@ nothing re-scored, **no verdict, count or SUMMARY figure changed**, no download.
   railway 24 outer worlds a cell, 40 null worlds per null (record: 1,000). Seeds 4000+ and 5000+.
   3 worker processes, one BLAS thread each, under `research/lib/p8audit.py` with the P8 flag unset.
 
-## Result (WIP: p1-joint-null-1 done, railway running)
+## Post hoc second batch (decided after the first batch's table, before its numbers)
+
+The first railway batch was oversized already under Gaussian noise (below), and the per-segment
+AR(1)/BB nulls draw segments independently while the worlds carry a 0.40 common share; the
+record's final verdict also needed the joint nulls. So a second railway batch was run **after**
+seeing the first: fresh seeds (offset 100), 24 outer worlds a cell, 40 null worlds per null, with
+the joint nulls (JAR1, JBB) added per world (`RAIL_JOINT=1`). It is post hoc and reported as
+such; the card's flag rests on the first batch.
+
+## Result (WIP: first batch done, second railway batch running)
 
 | row | nominal | Gaussian | t(4) | stale | slow20 (stress) | x own Gaussian: t(4) / stale / slow20 | flagged (non-stress > 2 x nominal) |
 |---|---:|---:|---:|---:|---:|---|---|
