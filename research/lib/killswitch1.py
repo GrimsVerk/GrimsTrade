@@ -236,7 +236,8 @@ def report_md(res: Mapping[str, Any]) -> str:
     worst = max(r["stopped_by"]["120"] for r in ops if r["ir_label"] == "0.30")
     out += ["", f"Expected false stops over 10 years among the {len(BOOKS_COVERED)} covered books if each has true IR 0.30: "
             f"{len(BOOKS_COVERED) * base['stopped_by']['120']:.2f} (normal, independent; worst noise cell "
-            f"{len(BOOKS_COVERED) * worst:.2f}); an upper bound on the mean under positive correlation, the count itself is lumpier."]  # fmt: skip
+            f"{len(BOOKS_COVERED) * worst:.2f}). The mean count is this whatever the correlation; it is also an upper bound on the chance "
+            f"of at least one false stop. Positive correlation makes the count lumpier (fewer runs with any stop, more with several)."]  # fmt: skip
     return "\n".join(out) + "\n"
 
 
