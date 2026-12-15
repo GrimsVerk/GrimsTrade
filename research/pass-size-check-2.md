@@ -32,3 +32,9 @@ nothing re-scored, **no verdict, count or SUMMARY figure changed**, no download.
 - Budget (time, 75-minute lane): jointnull 48 outer worlds a cell, 60 null worlds per null;
   railway 24 outer worlds a cell, 40 null worlds per null (record: 1,000). Seeds 4000+ and 5000+.
   3 worker processes, one BLAS thread each, under `research/lib/p8audit.py` with the P8 flag unset.
+
+## Result (WIP: p1-joint-null-1 done, railway running)
+
+| row | nominal | Gaussian | t(4) | stale | slow20 (stress) | x own Gaussian: t(4) / stale / slow20 | flagged (non-stress > 2 x nominal) |
+|---|---:|---:|---:|---:|---:|---|---|
+| p1-joint-null-1 (bonds, p_J G < 0.05) | 5.000 | 4.17 (2.88) | 4.17 (2.88) | 10.42 (4.41) | 100.00 (1.04) | 1.0 / 2.5 / 24.0 | yes |
