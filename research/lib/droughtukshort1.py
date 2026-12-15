@@ -34,7 +34,9 @@ NULL_DRAWS = 100_000
 MARK = 0.70
 EARLIER_BEST = {"W32": 0.006, "R32": 0.005}  # power-floor-1, R1 lower readings at pooled IR 0.30
 SHOWN_604 = 0.385  # drought-uk-long-1's step-1 figure (no gate ran): shown only
-PROBE_AVAILABLE = False  # r1-persistence-map-1's seed-stable probe: not on main at run time (#614 open)
+PROBE_AVAILABLE = (
+    False  # r1-persistence-map-1's seed-stable probe: not on main at run time (#614 open)
+)
 
 Job = lds.Job
 
@@ -95,7 +97,9 @@ def report_md(o: Mapping[str, Any]) -> str:
     L += ["", "## Lower reading per seed (lowest at pooled IR 0.30 over the four cells and both readings)", "",
           "| Seed | Lower reading | Cell, reading | At least 0.70 |", "|---:|---:|---|---|"]  # fmt: skip
     for s, x in v["per_seed"].items():
-        L.append(f"| {s} | {100 * x['power']:.1f} | {x['cell']}, {x['reading']} | {'yes' if x['power'] >= MARK else 'no'} |")
+        L.append(
+            f"| {s} | {100 * x['power']:.1f} | {x['cell']}, {x['reading']} | {'yes' if x['power'] >= MARK else 'no'} |"
+        )
     L += ["", "## Step-1 stop rule (card)", "",
           f"- Guard figure (lowest over seeds): **{100 * v['guard']:.1f}%**; every seed at least 70%: **{'yes' if v['every_seed_ok'] else 'no'}**.",
           f"- Twice the earlier best (power-floor-1: W32 0.6%, R32 0.5%): {100 * v['twice_best']:.1f}%. Shown, never deciding: twice #604's step-1 figure = {100 * v['shown_twice_604']:.1f}%.",
