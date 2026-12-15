@@ -144,7 +144,9 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   order. One-off exception to the append-only `research/tries.md`: the 141 rows whose key the
   record keeps as an id show that id (Variant, and Idea for a listed idea), every other character
   unchanged, pinned by line and hash before and after (`redactions.LOG_ROWS`); a cleaned row keeps
-  its old register id, so N does not move. Ruled the last stage: a new row naming a private source
+  its old register id, so N does not move. A Variant that starts with a gate id keeps it in front
+  of the id (`W48 src-...`, 27 rows; gate ids are public and the research tables find a gate's
+  rows by them; lead's call 2026-12-15 after runner-slot-1), keyed as the same id. Ruled the last stage: a new row naming a private source
   fails the guard's key check (substring matcher) before it is pushed and is reworded; a source
   ruled private later is a CoS call. Counts and the held-commit steps in
   `research/register-redact-3.md`.

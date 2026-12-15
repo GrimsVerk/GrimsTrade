@@ -3695,6 +3695,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   lead's scratch). Next: a fix on this branch first (e.g. a public opaque-id-to-gate-id table that `row_gate_id` reads,
   or keep the gate id in the cleaned cell; the pinned after-hashes then change), a fresh review, then redo the held step
   after a finished daily run.
+- DONE 2026-12-15 register-redact-3-fix (branch register-redact-3, PR #538; record `research/register-redact-3.md`,
+  "Fix: the clean-up keeps the gate id"): lead's call, the cleaned Variant keeps its gate id: `W48 src-...` on the 27
+  rows (27 stage-2 keys, `redactions.LOG_GATE_IDS`; no gate's gate-null entry, card or record hits the private matcher),
+  their after-hashes re-pinned; `ledger.opaque_variant` keys that exact cell as the listed id (from stage 3), so keys,
+  register rows and counts are unchanged. New test runs test_ledgerconsistency1's gate-row invariant on the cleaned real
+  log. Held step NOT pushed: redo it after a finished daily run, with a fresh review first.
 
 ## Lane queue (each from `main`)
 
