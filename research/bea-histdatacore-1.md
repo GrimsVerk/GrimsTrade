@@ -1,4 +1,4 @@
-# bea-histdatacore-1: BEA's data is public domain and nothing in its terms bars scripts, but the release archive's own pages (`/histdata/`) are robots-disallowed; only `/histdatacore/` is open, and its root redirects there. No vintage was listed or fetched. The archive cannot hold a *different* "gate's own vintage" for W97, W102 or W48 unless their P8 copies were stale
+# bea-histdatacore-1: BEA's data is public domain and nothing in its terms bars scripts, but the release archive is robots-closed: its pages (`/histdata/`) and, per the CoS's browser read, its files (`/HistData/Files/...`) fall under the generic `Disallow: /`; only `/histdatacore/` is open, and its root redirects there. No vintage file was fetched. The archive cannot hold a *different* "gate's own vintage" for W97, W102 or W48 unless their P8 copies were stale
 
 **Verdict, plainly:**
 - **Terms: open.** BEA's linking policy says: "unless stated otherwise, the information posted on
@@ -13,14 +13,16 @@
   browsing pages therefore fall under the generic `Disallow: /`. **Tier:** for `/histdata/` this
   is the CoS's Tier 2 (a generic Disallow, no named agent): no scripted access. `/histdatacore/`
   stays open to scripts (no named agent, and the terms allow it), but only for URLs we already know.
-- **What exists: not mapped.** The lane did not follow the redirect and guessed no URLs under
-  `/histdatacore/`. So it has not seen which past releases the archive lists for NIPA 2.4.5,
-  3.9.5, Fixed Assets 7.1 or the inventory tables (1AU2 and 1BU). From memory `[memory]`: the
-  archive lists each NIPA release (advance, second, third, annual update) back to the late 1990s,
-  with the tables as section files, and links the files from `/histdata/` pages to paths under
-  `/histdatacore/`. Not verified; a browser item (section 4) settles it.
+- **What exists (CoS browser round 8, section 6).** The lane itself did not follow the redirect
+  and guessed no URLs. The CoS read the archive's pages in the browser: NIPA releases back to
+  2002, 22 of them dated 2025-2026 (the 2026-09-30 release carried the annual update); Fixed
+  Assets annual updates only, the latest **2025-09-26** (data year 2024; the 2026 update that the
+  interactive tables already show is not archived yet). The files are .xlsx section files under
+  **`/HistData/Files/Releases/...`** (capital H and D), not under `/histdatacore/`. Robots
+  matching is case-sensitive, so the generic `Disallow: /` closes those files to scripts
+  (checked with the lane's matcher on the saved copy, no request).
 - **Fetched: no vintage file.** 11 requests, 9 files saved (robots copies of two hosts, seven
-  policy pages and the redirect stub), 264,167 bytes. Two answers were lost to a cache-path
+  policy pages and the redirect stub), 262,912 bytes of answers. Two answers were lost to a cache-path
   collision in the lane's script and were requested again (section 1).
 - **Cure lane for W97, W102 and W48 with the gates' own vintage: not opened by the archive.** All
   three gates used "today's vintage" (their records say so). The gates' P8 copies were fetched
@@ -83,9 +85,20 @@ public HTML pages, fetched again. They were never written to disk, so nothing do
 deleted.
 
 **Files.** `<cache>/bea-histdatacore-1/2026-12-15/`: 9 answers, each with a `.status` file
-(status and content type), 264,167 bytes in all. Each answer has one line in the cache root's
+(status and content type), 262,912 bytes of answers (264,167 bytes for the folder, with the
+`.status` files and `SHA256SUMS`). Each answer has one line in the cache root's
 sha256 manifest and in the folder's `SHA256SUMS`. Never committed, never deleted. Resume rule: the
 script skips a file already on disk, so a resumed run does not fetch it again.
+
+**Script hardening after review (#592, no new request).** `allowed()` checked the raw path, but
+curl normalises dot segments before it sends a request, so a URL such as
+`/histdatacore/../histdata/` passed the check and would have requested the disallowed
+`/histdata/`. None of the 11 URLs above had a dot segment. The script now refuses any path or
+query with a `.` or `..` segment, an encoded dot, slash or backslash (`%2e`, `%2f`, `%5c`, any
+case) or a backslash, and it calls curl with `--path-as-is`. It never follows a redirect and now
+writes the `Location` header into the `.status` file. The 5 s gap is now enforced across
+processes through a `LAST_REQUEST` time stamp in the lane's cache folder; this run's 11 requests
+were at least 5 s apart anyway (manifest times). Tests in `tests/test_beahist1.py`.
 
 ## 2. Terms (quotes, read 2026-12-15)
 
@@ -150,8 +163,14 @@ script with `beahist1.py get <url> ...` (robots allows it, the terms allow it). 
 browser agent downloads them into `<cache root>/manual-<date>/bea-histdata/` with a sha256
 manifest.
 
-## 5. Design sketch of a cure lane (only if the browser item finds the files)
+## 5. Design sketch of a cure lane (only if the flagged P8 look shows a stale copy)
 
+- **Cheaper first step: held-rows-rebuild-3's flagged look at the P8 copies.** A look at the
+  copies' own dates or values under the P8 reproduction flag (its WIDER item; the CoS or lead
+  decides whether the flag covers it) tells directly whether the gaps are a stale vintage or
+  rounding and aggregation. If they are rounding, the steps below are not worth doing. The
+  browser item and the cure lane only make sense if that look shows a stale copy, or if it is
+  not allowed.
 - **Card first**, before any number. Rows: W97 and W102 only (W48 excluded by the lead's ruling).
   The candidate vintages are fixed on the card in a stated order: for W97, NIPA 2.4.5 annual from
   each release between the 2025 annual update and 2026-11-25. For W102, NIPA 3.9.5 quarterly from
@@ -175,11 +194,58 @@ manifest.
   housing figure in billions (an estimate from memory of the 1940s level, `[memory]`; not checked
   here). So rounding or aggregation is at least as likely, and the archive cannot cure that.
 
+## 6. The archive's file paths (CoS browser round 8, 2026-12-15) and robots
+
+Source: CoS browser round 8, 2026-12-15 (four archive pages read in the browser, nothing
+downloaded; notes kept privately by the CoS, BEA paths only). The archive's pages are a
+script-driven application; its file links are:
+
+- NIPA: `https://apps.bea.gov/HistData/Files/Releases/GDP_and_PI/<YYYY>/Q<n>/<Vintage>_<Month-DD-YYYY>/Section<k>all_xls.xlsx`,
+  underlying detail in a `UND/` subfolder (`UND/Section0all_xls.xlsx` = real inventories and
+  sales). Seen for the 2026-11-25 release only; for other releases the pattern is inferred.
+- Fixed Assets: `https://apps.bea.gov/HistData/Files/Releases/FA/<data year>/AnnualUpdate_<Month-DD-YYYY>/Section<k>all_xls.xlsx`
+  (Section 7 = government fixed assets). Latest listed: data year 2024, released **2025-09-26**;
+  no 2026 Fixed Assets release in the list yet.
+- NIPA releases dated 2025-2026: 22 (from 2025-01-31 to 2026-11-25). No row is labelled
+  "annual update"; the release notes say the 2026-09-30 release included the annual update.
+- File sizes and whether the URLs serve: not checked by anyone.
+
+**Robots verdict (matcher on the saved copy, no request).** `/HistData/Files/...` matches no
+Allow line: robots paths are case-sensitive (RFC 9309), so `Allow: /histdatacore/` does not
+cover it, and neither does any other Allow. The longest matching rule is `Disallow: /`, for
+`*`, `ClaudeBot` and `Claude-User`. The files are therefore **closed to scripts (Tier 2)**, as
+are the `/histdata/` pages and their data calls. Test:
+`test_archive_file_paths_are_closed_robots_matching_is_case_sensitive`. Under the CoS's Tier-2
+rule a later lane may ask the CoS browser agent for at most 15 named files; this lane does not
+ask.
+
+**Deferred option: at most 15 named files, only after the flagged P8 look.** The flagged look
+at the P8 copies (held-rows-rebuild-3's WIDER item, section 5) comes first: it says directly
+whether the gaps are a stale vintage or rounding and aggregation, at no download cost. Only if it
+shows a stale copy do these files matter, because the gate's own vintage (BEA as of 2026-12-07)
+is already on disk from bea-fetch-1 and missed the bar; an older file can only reproduce a P8
+copy that was itself older. Candidates, in this order:
+
+| # | Row | File | Why |
+|---|---|---|---|
+| 1 | W102 | FA `2024/AnnualUpdate_September-26-2025/Section7all_xls.xlsx` | the government net stock before the 2026 update: the single most likely stale input (one annual vintage moves every row's dose, which fits "differs on all 832 rows") |
+| 2 | W97 | NIPA `2026/Q2/Second_August-26-2026/Section2all_xls.xlsx` | PCE 2.4.5 annual just before the 2026-09-30 annual update |
+| 3 | W102 | NIPA `2026/Q2/Second_August-26-2026/Section3all_xls.xlsx` | 3.9.5 quarterly just before the annual update |
+| 4-5 | W97, W102 | NIPA `2026/Q3/Second_November-25-2026/Section2all` and `Section3all` | control: should equal bea-fetch-1's interactive-table copy (the gate's own vintage) |
+| 6-7 | W97, W102 | NIPA `2025/Q2/Third_September-26-2025/Section2all` and `Section3all` | the 2025 annual-update vintage, if 2-3 do not match |
+| 8-11 | W97, W102 | NIPA `2026/Q2/Third_September-30-2026` and `2026/Q3/Advance_October-29-2026`, sections 2 and 3 | the releases between the annual update and 2026-11-25 (annual 2.4.5 should not change in them; 3.9.5 quarterly can) |
+
+At most 11 files. W48 gets none (its miss is rounding; the lead's ruling). A cure lane would card
+the order and the bar before any number (section 5).
+
 ## Follow-ups
 
-- **CoS browser item** (section 4): four named pages of `apps.bea.gov/histdata/`.
-- WIDER (only after the browser item, and only if the file links are listed): the cure lane of
-  section 5 for W97 and W102. Card first.
+- First, if the flag allows it: held-rows-rebuild-3's flagged look at the P8 copies (stale
+  vintage or rounding?). It decides whether the archive route is worth anything (sections 5, 6).
+- ~~CoS browser item (section 4)~~: done by the CoS (browser round 8, section 6). The files are
+  under `/HistData/`, robots-closed: any file fetch is a CoS browser item of at most 15 named
+  files (section 6's list), deferred until the flagged look shows a stale copy.
+- WIDER (only after that): the cure lane of section 5 for W97 and W102. Card first.
 - WIDER (optional, a new design and not a cure): as-known versions of W97 (annual-update vintages
   of 2.4.5) or W102 (after 1996), carded as new tries that count toward N, if anyone wants them.
 - The public-domain sentence (section 2) can replace "A public-domain sentence was not found on a
