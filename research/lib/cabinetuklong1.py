@@ -208,6 +208,9 @@ SOURCES = {  # cached file -> revision id (English Wikipedia, read 2026-12-15)
     "16th_Parliament_of_the_United_Kingdom.html": 1379854743,
     "17th_Parliament_of_the_United_Kingdom.html": 1389856937,
     "List_of_MPs_elected_in_the_1865_United_Kingdom_general_election.html": 1363693838,
+    # read, no date used: the 19th Parliament title redirected to the 1865 general-election
+    # article (no meeting date on it; review of #607)
+    "19th_Parliament_of_the_United_Kingdom.html": 1389427001,
 }
 FIRST_MET_SOURCE = {
     1741: "9th_Parliament_of_Great_Britain.html",

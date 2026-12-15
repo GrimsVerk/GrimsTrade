@@ -137,3 +137,72 @@ def test_p8_series_fills_the_registry_template(
     with pytest.raises(snaps.privdata.PrivateDataError, match="need the private registry"):
         snaps.p8_series("credit (P8 copy)", "US")
     snaps._p8_series.cache_clear()
+
+
+def test_per_country_labels_map_to_and_from_p8_ids(
+    snaps: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """names-pass-p8codes-2: code and results carry `p8_label(key, c)`; `p8_id`, `p8path` and
+    `p8_key` map it to and from P8's own id through `[P8.series]` (two- and three-letter
+    countries, keys without a country). Without the registry the label stays as it is. Made-up
+    ids."""
+    two, three, plain = "rate <cc> (P8 copy)", "price <ccc> (P8 copy)", "metal (P8 copy)"
+    reg: dict[str, object] = {
+        "dir": "d8",
+        "vintage_dir": "v8",
+        "ids": {"H.0 X": "XX"},
+        "series": {two: "R{c}X", three: "{c}PX", plain: "MTL", "old (P8 copy)": "O{c}"},
+    }
+
+    def section(pid: str) -> dict[str, object]:
+        assert pid == "P8"
+        return reg
+
+    def value(pid: str, key: str) -> object:
+        return section(pid)[key]
+
+    def text(pid: str, key: str) -> str:
+        return str(section(pid)[key])
+
+    def clear() -> None:
+        for f in (snaps._p8_series, snaps._p8_labels, snaps._p8_ids_back, snaps._p8_ids):
+            f.cache_clear()
+
+    assert snaps.p8_label(two, "JP") == "rate JP (P8 copy)"
+    assert snaps.p8_label(three, "GBR") == "price GBR (P8 copy)"
+    assert snaps.p8_label(plain) == plain
+    assert snaps.p8_label_country(two, "rate JP (P8 copy)") == "JP"
+    assert snaps.p8_label_country(two, "price GBR (P8 copy)") is None
+    assert snaps.p8_label_country(plain, plain) == ""
+    monkeypatch.setattr(snaps.privdata, "section", section)
+    monkeypatch.setattr(snaps.privdata, "value", value)
+    monkeypatch.setattr(snaps.privdata, "text", text)
+    clear()
+    try:
+        assert snaps.p8_id("rate JP (P8 copy)") == "RJPX"
+        assert snaps.p8_id("price GBR (P8 copy)") == "GBRPX"
+        assert snaps.p8_id(plain) == "MTL"
+        assert snaps.p8_id("H.0 X") == "XX" and snaps.p8_id("other") == "other"
+        assert snaps.p8path("a/<P8V>/rate JP (P8 copy).csv") == "a/v8/RJPX.csv"
+        assert snaps.p8path("<P8>/metal (P8 copy).csv") == "d8/MTL.csv"
+        assert snaps.p8_key("RJPX") == "rate JP (P8 copy)"
+        assert snaps.p8_key("GBRPX") == "price GBR (P8 copy)"
+        assert snaps.p8_key("MTL") == plain
+        assert snaps.p8_key("OUS") == "OUS"  # a key without a placeholder has no labels
+        assert snaps.p8_key("XX") == "H.0 X"
+    finally:
+        clear()
+
+    def gone(pid: str, *a: object) -> dict[str, object]:
+        raise snaps.privdata.PrivateDataError("none")
+
+    monkeypatch.setattr(snaps.privdata, "section", gone)
+    monkeypatch.setattr(snaps.privdata, "value", gone)
+    monkeypatch.setattr(snaps.privdata, "text", gone)
+    clear()
+    try:
+        assert snaps.p8_id("rate JP (P8 copy)") == "rate JP (P8 copy)"
+        assert snaps.p8path("<P8>/rate JP (P8 copy).csv") == "<P8>/rate JP (P8 copy).csv"
+        assert snaps.p8_key("RJPX") == "RJPX"
+    finally:
+        clear()

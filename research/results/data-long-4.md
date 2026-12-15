@@ -72,17 +72,17 @@ US (Shiller, monthly D/P 1871-01..2023-06, E/P 1871-01..2023-06): December D/P a
 
 | Series | From | to | Months |
 |---|---|---|---:|
-| `SPASTT01USM661N` | 1957-01 | 2025-09 | 825 |
-| `SPASTT01JPM661N` | 1959-01 | 2025-09 | 801 |
-| `SPASTT01GBM661N` | 1957-12 | 2025-09 | 814 |
-| `SPASTT01CHM661N` | 1955-01 | 2025-09 | 849 |
-| `SPASTT01CAM661N` | 1956-01 | 2025-09 | 837 |
-| `SPASTT01DEM661N` | 1960-01 | 2025-09 | 789 |
-| `SPASTT01EZM661N` | 1986-12 | 2025-09 | 466 |
-| `SPASTT01AUM661N` | 1958-01 | 2025-09 | 813 |
-| `SPASTT01NZM661N` | 1967-01 | 2025-09 | 705 |
-| `SPASTT01SEM661N` | 1950-01 | 2025-09 | 909 |
-| `SPASTT01NOM661N` | 1986-01 | 2025-09 | 477 |
+| `publisher A MEI SPASTT01 US share price index (P8 copy)` | 1957-01 | 2025-09 | 825 |
+| `publisher A MEI SPASTT01 JP share price index (P8 copy)` | 1959-01 | 2025-09 | 801 |
+| `publisher A MEI SPASTT01 GB share price index (P8 copy)` | 1957-12 | 2025-09 | 814 |
+| `publisher A MEI SPASTT01 CH share price index (P8 copy)` | 1955-01 | 2025-09 | 849 |
+| `publisher A MEI SPASTT01 CA share price index (P8 copy)` | 1956-01 | 2025-09 | 837 |
+| `publisher A MEI SPASTT01 DE share price index (P8 copy)` | 1960-01 | 2025-09 | 789 |
+| `publisher A MEI SPASTT01 EZ share price index (P8 copy)` | 1986-12 | 2025-09 | 466 |
+| `publisher A MEI SPASTT01 AU share price index (P8 copy)` | 1958-01 | 2025-09 | 813 |
+| `publisher A MEI SPASTT01 NZ share price index (P8 copy)` | 1967-01 | 2025-09 | 705 |
+| `publisher A MEI SPASTT01 SE share price index (P8 copy)` | 1950-01 | 2025-09 | 909 |
+| `publisher A MEI SPASTT01 NO share price index (P8 copy)` | 1986-01 | 2025-09 | 477 |
 
 ## Real exchange rate inputs (month-end spot x BIS CPI ratio, each CPI as known at the month's end; AUD, NZD by quarter)
 

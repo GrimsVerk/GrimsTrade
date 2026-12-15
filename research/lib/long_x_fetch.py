@@ -32,7 +32,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from snaps import p8_id, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    PUBA_3M,
+    PUBA_CALL,
+    PUBA_LONG,
+    PUBB_COPPER,
+    PUBB_DISCOUNT,
+    PUBB_MAIZE,
+    PUBB_NATGAS,
+    PUBB_OIL,
+    PUBB_TBILL,
+    PUBB_WHEAT,
+    p8_id,
+    p8_label,
+    p8path,
+)
 
 from grimstrade import cache  # noqa: E402
 
@@ -88,15 +102,15 @@ FX = [
 # publisher A's indicator set via P8: 3-month interbank, call money, 10y government
 COUNTRIES = ["JP", "GB", "CH", "CA", "DE", "EZ", "AU", "NZ", "SE", "NO", "US"]
 PUB_A = (
-    [f"IR3TIB01{c}M156N" for c in COUNTRIES]
-    + [f"IRSTCI01{c}M156N" for c in COUNTRIES]
-    + [f"IRLTLT01{c}M156N" for c in COUNTRIES]
+    [p8_label(PUBA_3M, c) for c in COUNTRIES]
+    + [p8_label(PUBA_CALL, c) for c in COUNTRIES]
+    + [p8_label(PUBA_LONG, c) for c in COUNTRIES]
 )
 # publisher B's financial statistics via P8 (monthly; fill publisher A short-rate gaps
-# before the mid-1980s): discount rate, Treasury bill rate (money market INTMMR*: 404)
+# before the mid-1980s): discount rate, Treasury bill rate (money market rate: 404)
 PUB_B = [
-    f"{k}{c}M193N"
-    for k in ("INTDSR", "INTGST")
+    p8_label(k, c)
+    for k in (PUBB_DISCOUNT, PUBB_TBILL)
     for c in ("JP", "GB", "CH", "CA", "DE", "AU", "NZ", "SE", "NO", "US")
 ]
 # BLS producer prices (commodity groups) and EIA/Dow Jones oil
@@ -120,7 +134,7 @@ COMMOD = [
     "EIA RWTC",
 ]
 # publisher B's commodity prices via P8 (monthly averages, from 1990): cross-checks only
-PUB_B_PCPS = ["POILWTIUSDM", "PCOPPUSDM", "PWHEAMTUSDM", "PMAIZMTUSDM", "PNGASUSUSDM"]
+PUB_B_PCPS = [PUBB_OIL, PUBB_COPPER, PUBB_WHEAT, PUBB_MAIZE, PUBB_NATGAS]
 YAHOO_ETFS = ["FXE", "FXY", "FXB", "FXF", "FXC", "FXA"]
 
 

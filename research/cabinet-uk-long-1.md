@@ -33,9 +33,11 @@ processes, about 45 seconds of wall time. Source: `longdata-hunt-1` (#596) rank 
   fourth noise cell (lag-1 autocorrelation 0.50 on those 1,251 rows), as the card fixed.
 - **Power at a pooled IR of 0.30:** 78.7-88.3% on independent noise (Gaussian, t(4); both
   readings), 77.1% / 60.9% in the stale cell, **66.5% / 46.8% in the slow20 cell** (mean-t /
-  direct-Sharpe). Guard = the lowest = **46.8% < 70%: STOP at step 1.** Even the mean-t reading
-  in the slow cell (66.5%) misses 70%, because the sparse event position widens that cell's null
-  (own critical value 3.74 against 3.47 on Gaussian noise).
+  direct-Sharpe). Guard = the lowest = **46.8% < 70%: STOP at step 1.** The slow cell also
+  widens this sparse design's null (own critical value 3.74 against 3.47 on Gaussian noise).
+  Its mean-t reading is seed-sensitive (66.5% with the card's seeds, 74.3% with another seed in
+  the review of #607, through `guard_power`'s 500-draw ratio probe), so no claim rests on it; the
+  guard figure holds under both seeds (46.8% and 46.1%).
 - An event dose did **not** avoid the slow-noise collapse: holding each event for six months makes
   the position persistent (acf1 0.83), close to #586's dose (0.83) and below #604's (0.94); the
   guard figure lands a little higher (46.8% against 40.4% and 38.5%), not near 70%.
@@ -50,8 +52,9 @@ processes, about 45 seconds of wall time. Source: `longdata-hunt-1` (#596) rank 
   pages, but not dynamically-generated pages please." `foundation.wikimedia.org` the same.
 - **Wikimedia Terms of Use** (`foundation.wikimedia.org/wiki/Policy:Terms_of_Use`, sha256
   `1b4b2344...d8902`): text under CC BY-SA 4.0 (and GFDL); forbidden are automated uses "that are
-  abusive or disruptive of the services" and "an undue burden". Our use: 16 article pages on
-  en.wikipedia.org, the Terms page and two robots files, one request each,
+  abusive or disruptive of the services" and "an undue burden". Our use: 16 article pages read
+  on en.wikipedia.org (15 give a date the code uses), the Terms page and two robots files, one
+  request each,
   at least five seconds apart, a plain research User-Agent naming the project's public repository.
 - **Pages read** (English Wikipedia, CC BY-SA 4.0, cached with a sha256 manifest under
   `<cache_root>/cabinet-uk-long-1/wikipedia/2026-12-15/`, never committed; only dates, historical
@@ -62,8 +65,10 @@ processes, about 45 seconds of wall time. Source: `longdata-hunt-1` (#596) rank 
   1802): ten parliament articles, which redirect to the election's MPs list or the election
   article ("9th / 12th / 13th Parliament of Great Britain", "3rd / 8th / 9th / 12th / 16th / 17th /
   19th Parliament of the United Kingdom"); the 19th redirected to the 1865 election article,
-  which has no meeting date, so the "List of MPs elected in the 1865 United Kingdom general
-  election" page (1363693838) was read for it (the parliament's own infobox; a one-page extension
+  which has no meeting date (that page, "1865 United Kingdom general election", revision
+  1389427001, cached under the 19th Parliament's title and listed in `SOURCES`, gives no date the
+  code uses), so the "List of MPs elected in the 1865 United Kingdom general election" page
+  (1363693838) was read for it (the parliament's own infobox; a one-page extension
   of amendment A's fallback, which named the election article, recorded here). For 1806 and 1835
   the date is the one the parliament was "summoned to meet" (the pages' wording).
 - `check_sources()` re-reads the cached pages before every run: each revision id, each of the 62
@@ -98,6 +103,15 @@ Only changes in an election year or the year after can be at an election. Decide
 | 1895-06-25 | Salisbury | 1895 | 1895-07-13 | - | event (before polling) |
 | 1951-10-26, 1964-10-16, 1970-06-19, 1974-03-04 | Churchill, Wilson, Heath, Wilson | same | list | - | at election (dose months for calendars or outside rows) |
 | 1955-04-06 | Eden | 1955 | 1955-05-26 | - | event (before polling; calendars only) |
+
+**Which first-meeting date** (review of #607): for 1826 and 1830 the pages say the parliament
+"assembled 25 July 1826 (prorogued until 14 November)" and "assembled 14 September 1830 (but
+prorogued to 26 October)"; the code uses the date after the prorogation (14 November 1826, 26
+October 1830, the first session's start in the infobox). No class changes with the earlier date:
+Canning 1827 is out either way (149 or 261 days), Grey 1830 in either way (27 or 69 days). 1761
+uses the 19 May 1761 first session, 1806 and 1835 the "summoned to meet" date. The one case that
+depends on the convention is Wilmington 1742 (77 days after 1 December 1741, the only date on its
+page): one event of 42 either way; STOP is unaffected.
 
 Nearest the 90-day edge: 1807 Portland (108 days, event) and 1742 Wilmington (77 days, at
 election); a 60-day window would have made 1742 an event and left 1835 (58) at election. Fixed
@@ -150,8 +164,10 @@ the guard cells, 20,000 for the shown cells); 2,000 draws per power cell. Power 
   the implied position's monthly returns are autocorrelated over the six holding months, the
   sqrt(12)-annualised Sharpe overstates what the t can see, and a direct Sharpe of 0.30 carries
   mean t 3.71 (slow20) and 3.82 (stale).
-- The slow20 cell also widens the null of this sparse design (3.744 against 3.465), which is why
-  even its mean-t reading falls under 70%.
+- The slow20 cell also widens the null of this sparse design (3.744 against 3.465). Its mean-t
+  reading moves with the seed of the 500-draw ratio probe (66.5% here, 74.3% in the review of
+  #607 with seed 9071, 1,000 draws, 20,000 null draws); the direct-Sharpe reading, which sets the
+  guard, does not (46.8% / 46.1%).
 - Strict leg (the years W41's and W41n's own controls touched, 1918-1920 and 1975-02 .. 1975-12,
   dropped): 2-3 points lower; it never decides.
 
@@ -179,6 +195,10 @@ the guard cells, 20,000 for the shown cells); 2,000 draws per power cell. Power 
 - Literature on the event rule is `[memory]` (card); the rule was fixed before the list was read.
 
 ## Follow-ups
+
+- DEEPER (engine, from the review of #607): `shortrateuklong1.guard_power` sets each reading's
+  plant from a 500-draw probe; a larger probe would make the mean-t reading less seed-sensitive.
+  The direct-Sharpe reading (also from a 500-draw probe) moved under a point between seeds here.
 
 - DEEPER (lead's call, shared with #586 and #604): the ruling on reading (ii)'s sqrt(12)
   annualisation when the implied position's returns are autocorrelated. Under the present rule,

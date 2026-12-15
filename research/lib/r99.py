@@ -34,7 +34,9 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 from snaps import (  # noqa: E402
     FRENCH_PIN,
+    PUBB_TBILL,
     p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8_label,
     p8path,
 )
 from wide27 import mi  # noqa: E402
@@ -49,7 +51,7 @@ SHIFTS = tuple(range(25, 104, 2))  # 40 earlier-dose calendars, k months (W99's)
 SEED = 5799
 C3 = "r99-1/boc/C3_MONTHLY.csv"
 TB_BOC = "r99-1/boc/V122531.csv"
-TB_PUBB = p8path("r99-1/<P8>/INTGSTCAM193N.csv")
+TB_PUBB = p8path(f"r99-1/<P8>/{p8_label(PUBB_TBILL, 'CA')}.csv")
 INTL = "r99-1/french/F-F_International_Countries.zip"
 DAILY_US = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 GATE_LAST = mi(2008, 12)  # gate rows m <= 2008-12; the gate's dose ends there too

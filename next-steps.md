@@ -1082,6 +1082,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   **Results withdrawn under p8-exit-1** (p8-slip-2, 2026-12-09): its readings rested on W50 / W53-W56 designs rebuilt from
   P8-origin files after the rule; the record is a stub, figures only in a private note.
   - Follow-ups: none from its results; a per-market reading only on gates not resting on P8-origin files, under a new card.
+- DONE (code; HELD STEP OPEN) register-redact-3 (PR #538; `research/register-redact-3.md`): stage 3, the last, of
+  the hash-listed research keys (77 keys, one idea as `idea-` + 12 hex) and the one-off clean-up of the 141 old
+  rows of `research/tries.md` (pinned before/after). Offline chain: 63, then 77 + 8 idea lines, then 0 replaced;
+  research N, scoreboard N, Sharpes, register N 1,761, N_eff 798, z 4.84, BAR.md unchanged; old code refuses the
+  migrated record (fix forward only). NEXT (whoever merges): after a finished daily run with none queued, do the
+  held commit (`register --clean-log`, steps in the record), three-state replay, merge before the next run;
+  then check the run's corrections line (count 77, ideas 8). Follow-ups: register2's moments.jsonl and returns
+  store (one plain-text variant each); drop `LOG_CHECKED_FROM` and names-ids-4's `existing` entries for the two
+  logs after the stage-3 run; merge the key test with #533's matcher (whichever lands second).
 - [folded: summary-33] DONE ideas-hunt-6 (branch ideas-hunt-6; `research/ideas-hunt-6.md`): daily and event-level doses. On the annual-IR yardstick a daily
   dose's N_eff counts unit-years, not days: power at IR 0.15 needs a country-dated dose across many markets (N_eff about 530 for 50%).
   Lead's ruling 2026-12-09: `fsr-tone-xc` counts under W105 (re-test rule); PARKED until a separate data lane (30-35 central-bank
@@ -3747,6 +3756,32 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - IN PROGRESS 2026-12-15 drought-uk-long-1: step 1 only of a `drought-inflation` (W32) re-test on England-Wales monthly rainfall and UK consol excess returns 1767-1961 (card, dose-only power, R1 lower reading on the untouched leg; no outcome); branch drought-uk-long-1
 - DONE 2026-12-15 drought-uk-long-1 (PR #604; card `research/cards/drought-uk-long-1.md` pushed before any number, record `research/drought-uk-long-1.md`; step 1 only: no outcome read, no gate, no gate id, counts unchanged): re-test of `drought-inflation` (W32) on England-Wales monthly rainfall (Met Office HadUKP, OGL, one named file, robots and terms re-read) and UK consol excess returns, untouched leg 1767-1961. Sign fixed WET (English agrarian history: excess summer rain, not drought, hurt the wheat harvest). R1 lower reading at pooled IR 0.30 on the untouched leg (194.7 years, 2,336 rows): 80% on independent noise, **38.5%** in the slow20 cell (direct-Sharpe reading): **STOP** (needs 70%).
   - LEAD: counting call if ever re-opened (wet sign = W32's channel or a new claim); the slow-cell annualisation question shared with #586 decides whether any long monthly design with a persistent dose can pass.
+- BLOCKED 2026-12-15 runner-slot-1 (#538 held step; branch register-redact-3): after main 88607ba2 was merged in,
+  `python -m grimstrade.register --clean-log` did what the record says (141 rows of `research/tries.md`; register 77 rows
+  changed, same ids in order, +79 new lane rows; `BAR.md` byte for byte main's code's regeneration on the same refs:
+  N 1,761, N_eff 798, z 4.84; the five named tests pass with the guard running). But the full suite fails
+  `tests/test_ledgerconsistency1.py::test_every_parsed_id_is_a_gate_and_every_gate_has_a_row` (passes without the
+  held commit): the clean-up replaces whole Variant cells, so 27 rows lose their gate id and 24 gates (R36, W48, W50,
+  W51, W53-W55, W61, W73, W80-W83, W86, W88, W90, W93, W96-W98, W100-W102, W106) have no row carrying it; the tally and
+  gate-null scripts in `research/lib` find rows by that id. The held commit was NOT pushed (kept as a patch in the
+  lead's scratch). Next: a fix on this branch first (e.g. a public opaque-id-to-gate-id table that `row_gate_id` reads,
+  or keep the gate id in the cleaned cell; the pinned after-hashes then change), a fresh review, then redo the held step
+  after a finished daily run.
+- DONE 2026-12-15 register-redact-3-fix (branch register-redact-3, PR #538; record `research/register-redact-3.md`,
+  "Fix: the clean-up keeps the gate id"): lead's call, the cleaned Variant keeps its gate id: `W48 src-...` on the 27
+  rows (27 stage-2 keys, `redactions.LOG_GATE_IDS`; no gate's gate-null entry, card or record hits the private matcher),
+  their after-hashes re-pinned; `ledger.opaque_variant` keys that exact cell as the listed id (from stage 3), so keys,
+  register rows and counts are unchanged. New test runs test_ledgerconsistency1's gate-row invariant on the cleaned real
+  log. Held step NOT pushed: redo it after a finished daily run, with a fresh review first.
+- DONE 2026-12-15 register-redact-3-fix, review round (PR #538): the inverting review found NO-BREAK but 25 gates'
+  rows lost their pass/fail; lead's call: the cleaned cell also keeps the verdict word. Now 32 rows keep a public head
+  (`redactions.LOG_HEADS`: gate id, PASS or FAIL, or `wide-<n> candidate`), 0 private-matcher hits; the real-log test
+  asserts `ledgerconsistency1.audit` is identical before and after. Hazard if main's old code saw the held commit: up
+  to 109 keys (77 + 32). Held step still NOT pushed.
+- IN PROGRESS 2026-12-15 names-pass-p8codes-2: publisher A/B series in P8's id form in the long-run macro builders, their tests and generated results -> plain-words keys read through `snaps.p8_series` (mechanical, no number changes); branch names-pass-p8codes-2
+- DONE 2026-12-15 names-pass-p8codes-2 (PR #605; record `research/names-pass-p8codes-2.md`; mechanical, counts unchanged): p8codes-1's deferred places (275 occurrences on 228 lines in 20 files: 11 builders, 3 tests, 6 result files) now carry plain-words labels citing the publisher's own code (`snaps.PUBA_*`, `PUBB_*`, `p8_label`); `p8_id`, `p8path`, `p8_key` resolve them through the registry's `[P8.series]`. bond-resource-1 re-run byte-identical after relabelling (5 gate t values computed and unchanged; W70 and R76 blocked by a missing input, as before); data-long-3, data-long-4, smooth-screen-1 byte-identical main vs branch in a synthetic-read equivalence harness (no gate allows a real re-run). Append-only: 0 occurrences.
+  - LEAD: add the proposed `[P8.series]` lines and guard words (lane's registry-lines file) at merge; the guard words flag main's 228 lines if added earlier.
+  - WIDER (data change, own lane): `long_x_build.validate_bonds` still builds P8's own Treasury ids and reads the retired copies instead of the re-sourced H.15 files; `smoothscreen1_run.load_long_x` tests that prefix for its yield/price kind (record section 4).
 - IN PROGRESS 2026-12-15 cabinet-uk-long-1: step 1 of a long UK re-test of W41 (cabinet change outside a general election, UK share excess return over 6 months): card, event dates (dose only), R1 lower reading simulated on the untouched leg; branch cabinet-uk-long-1
 - DONE 2026-12-15 cabinet-uk-long-1 (PR #607; card `research/cards/cabinet-uk-long-1.md` pushed before any number, amendment A before any count; record `research/cabinet-uk-long-1.md`; step 1 only: no outcome read, no gate, no gate id, counts unchanged): re-test of `cabinet-collapse` (W41, b > 0) on UK shares, untouched leg outcome months 1721-1920 and 1960-1975 (216 years). Event rule (constitutional practice for a ministry beaten at the polls): a change of Prime Minister counts unless the new head was appointed between a general election's first polling day and 90 days after the new parliament first met (death in office always counts); dates from English Wikipedia list and parliament pages (CC BY-SA 4.0; robots allow article pages; Terms read), 16 article pages, checked by code. 42 events (41 in 1721-1920), 15 changes at an election. Stale 1721-1825 index INCLUDED (one-month skip, NW 12, a stale noise cell). Power at pooled IR 0.30 (mean-t / direct-Sharpe, own crit, 100,000 null draws): Gaussian 78.7 / 88.3, t(4) 79.7 / 87.5, slow20 66.5 / 46.8, stale 77.1 / 60.9; guard 46.8% < 70%: STOP. From 1825-04 alone 28.5 / 44.4 (Gaussian). An event dose held six months is persistent (acf1 0.83), so it did not avoid the slow-cell collapse of #586 / #604.
   - DEEPER (lead, shared with #586 / #604): the reading-(ii) annualisation ruling decides whether any multi-month monthly design passes at about 200 years.
