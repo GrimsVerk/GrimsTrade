@@ -35,6 +35,7 @@ import numpy as np  # noqa: E402
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import powerfloor1 as pf  # noqa: E402
+import powerscale1 as ps  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 LANE = "gate-power-5"
@@ -68,7 +69,10 @@ def first_step(fig: Mapping[str, Any], target: float = 0.3) -> bool:
 
 def same_json(a: Any, b: Any) -> bool:
     """Equal after a JSON round trip (NaN equal to NaN)."""
-    dump = lambda x: json.dumps(x, sort_keys=True, default=float)  # noqa: E731
+
+    def dump(x: Any) -> str:
+        return json.dumps(x, sort_keys=True, default=float)
+
     return dump(json.loads(dump(a))) == dump(json.loads(dump(b)))
 
 
@@ -144,7 +148,7 @@ def r1_row(gid: str) -> dict[str, Any] | None:  # pragma: no cover - needs the c
         zf = np.load(ff)
         tf = -zf["t"]
         null_ok = bool(np.allclose(tf[0], tp[0], rtol=1e-9, atol=0, equal_nan=True))
-        gaps = [(r, pf.t_gap(tf[pf.R_FINE.index(r)], tp[pf.ps.R_GRID.index(r)]))
+        gaps = [(r, pf.t_gap(tf[pf.R_FINE.index(r)], tp[ps.R_GRID.index(r)]))
                 for r in pf.SHARED_R]  # fmt: skip
         fok = null_ok and all(g <= 1e-9 for _, g in gaps)
         ffig = pf.figures(tf, zf["sharpe"], float(zf["years"]), float(syn["c_syn"]))

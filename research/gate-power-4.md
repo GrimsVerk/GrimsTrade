@@ -249,3 +249,11 @@ linearly on the r grid. Where the target IR lies below the r 0.5% point they are
   Done 2026-12-15 by power-floor-1 (#591): 73 kept rows, median 2.0% at IR 0.30 against R1's value. The same lane made
   `pooled_report`'s reproduction check an exact count; the six rows pass it, so "equals" above stands.
 - The held rows stay with the held-rows lanes (#561, #589).
+
+## Dated note 2026-12-15 (gate-power-5, #615)
+
+With W97 and W102 back in on their open copies (held-rows-cure-4, #613), the per-row aggregate
+line above (91 gates, median main-rule power at r 1% 42.3%) becomes **93 gates, 43.1%**;
+expected passes at r 1% 43.3 to 44.6; realistic / moderate / large only 40 / 17 / 36. Per-row r
+scale, as before. The R1 column over every kept row (power-floor-1's) is now 75 rows, median 2.2%
+at IR 0.30. Details: [`gate-power-5.md`](gate-power-5.md).
