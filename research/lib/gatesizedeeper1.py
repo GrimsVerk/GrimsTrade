@@ -70,12 +70,16 @@ def conditions(placebos: str) -> dict[str, Any]:
     surrogates), simulated with N_JOINT."""
     s = placebos.lower()
     out: dict[str, Any] = {"surr": None, "joint": None}
-    if re.search(r"(#284|shared-phase joint)", s) and re.search(r"(#284|shared-phase)[^;|]*(gating|kill)", s):
+    if re.search(r"(#284|shared-phase joint)", s) and re.search(
+        r"(#284|shared-phase)[^;|]*(gating|kill)", s
+    ):
         out["joint"] = "shared"
     m = re.search(r"1,000 phase surrogates[^;|]*gating", s)
     if m:
         out["joint"] = "phase"
-    m40 = re.search(r"\b40 (multivariate phase surrogates with shared phases|iaaft|phase) surrogates", s)
+    m40 = re.search(
+        r"\b40 (multivariate phase surrogates with shared phases|iaaft|phase) surrogates", s
+    )
     if m40 is None:
         m40 = re.search(r"\b40 (multivariate phase) surrogates", s)
     if m40 is not None:
@@ -268,9 +272,13 @@ def collect() -> dict[str, Any]:  # pragma: no cover - needs the cache
     rows: dict[str, Any] = {}
     for gid in row_ids():
         f = cache_dir("full") / f"{gid}.json"
-        r: dict[str, Any] = {"acf1": res[gid]["acf1"], "value_type": res[gid]["value_type"],
-                             "kill_only_pass": gid in gsp.KILL_ONLY_PASSES,
-                             "size618": res[gid].get("size"), "ruleb618": res[gid].get("ruleb")}  # fmt: skip
+        r: dict[str, Any] = {
+            "acf1": res[gid]["acf1"],
+            "value_type": res[gid]["value_type"],
+            "kill_only_pass": gid in gsp.KILL_ONLY_PASSES,
+            "size618": res[gid].get("size"),
+            "ruleb618": res[gid].get("ruleb"),
+        }
         if not f.exists():
             r["status"] = "not run (time)"
         else:
@@ -283,10 +291,13 @@ def collect() -> dict[str, Any]:  # pragma: no cover - needs the cache
                 r["flag"] = flag_of({c: d[c]["full"] for c in CELL_NAMES})
         rows[gid] = r
     run = [g for g, r in rows.items() if r["status"] == "run"]
-    agg: dict[str, Any] = {"rows": len(rows), "run": len(run),
-                           "not_run": {g: r["status"] for g, r in rows.items() if r["status"] != "run"},
-                           "flagged": sorted(g for g in run if rows[g]["flag"] == "flagged"),
-                           "stress": sorted(g for g in run if rows[g]["flag"] == "stress note")}  # fmt: skip
+    agg: dict[str, Any] = {
+        "rows": len(rows),
+        "run": len(run),
+        "not_run": {g: r["status"] for g, r in rows.items() if r["status"] != "run"},
+        "flagged": sorted(g for g in run if rows[g]["flag"] == "flagged"),
+        "stress": sorted(g for g in run if rows[g]["flag"] == "stress note"),
+    }
     for c in CELL_NAMES:
         v = sorted(rows[g][c]["full"] for g in run)
         if v:
@@ -330,25 +341,34 @@ def table_md(res: Mapping[str, Any]) -> str:
             cm.append(f"{r['joint']} joint {N_JOINT} (#284 / 1,000)")
         full = " / ".join(pct(r[c]["full"]) for c in CELL_NAMES)
         gs = r["Gaussian"]["full"]
-        rat = " / ".join("-" if gs <= 0 else f"{r[c]['full'] / gs:.1f}x" for c in ("slow20", "stale"))
+        rat = " / ".join(
+            "-" if gs <= 0 else f"{r[c]['full'] / gs:.1f}x" for c in ("slow20", "stale")
+        )
         rb = f"{pct(r['Gaussian']['ruleb'])} / {pct(r['slow20']['ruleb'])}"
         tt = (f"{pct(r['Gaussian']['t2'])} / {pct(r['slow20']['t2'])}"
               + (f" ({pct(r['size618']['Gaussian']['t2'])} / {pct(r['size618']['slow20']['t2'])})"
                  if r.get("size618") else ""))  # fmt: skip
         L.append(f"| {name} | {r['acf1']:.3f} | {'; '.join(cm)} | {full} | {rat} | {rb} | {tt} | "
                  f"{r['flag']} |")  # fmt: skip
-    L += ["", "## Aggregate", "",
-          f"- Rows: {a['rows']}; run: {a['run']}; not run: "
-          + (", ".join(f"{g} ({s})" for g, s in a["not_run"].items()) or "none") + ".",
-          f"- Flagged (full rule above 2 x nominal in Gaussian, t(4) or stale): "
-          f"{len(a['flagged'])} ({', '.join(a['flagged']) or 'none'}).",
-          f"- Stress note only (slow20): {len(a['stress'])} ({', '.join(a['stress']) or 'none'}).",
-          f"- slow20 above 2 x the row's own Gaussian full-rule size: "
-          f"{len(a['slow_over2_own_gauss'])} ({', '.join(a['slow_over2_own_gauss']) or 'none'})."]  # fmt: skip
+    L += [
+        "",
+        "## Aggregate",
+        "",
+        f"- Rows: {a['rows']}; run: {a['run']}; not run: "
+        + (", ".join(f"{g} ({s})" for g, s in a["not_run"].items()) or "none")
+        + ".",
+        f"- Flagged (full rule above 2 x nominal in Gaussian, t(4) or stale): "
+        f"{len(a['flagged'])} ({', '.join(a['flagged']) or 'none'}).",
+        f"- Stress note only (slow20): {len(a['stress'])} ({', '.join(a['stress']) or 'none'}).",
+        f"- slow20 above 2 x the row's own Gaussian full-rule size: "
+        f"{len(a['slow_over2_own_gauss'])} ({', '.join(a['slow_over2_own_gauss']) or 'none'}).",
+    ]
     for c in CELL_NAMES:
         if f"{c}_median" in a:
-            L.append(f"- {c}: median full-rule size {pct(a[f'{c}_median'])}% (max "
-                     f"{pct(a[f'{c}_max'])}%); above 2 x nominal in {a[f'{c}_over2nom']} rows.")  # fmt: skip
+            L.append(
+                f"- {c}: median full-rule size {pct(a[f'{c}_median'])}% (max "
+                f"{pct(a[f'{c}_max'])}%); above 2 x nominal in {a[f'{c}_over2nom']} rows."
+            )
     return "\n".join(L) + "\n"
 
 
