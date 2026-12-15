@@ -9,7 +9,7 @@ Tables: [`results/fx-peg-1.md`](results/fx-peg-1.md). Code: `lib/fxpeg1.py`, tes
 
 Data, read locally (only statistics are committed):
 - Bank of England, "A millennium of macroeconomic data" v3.1, sheet M15, $ per GBP from 1791
-  (Open Government Licence);
+  (not OGL; free to download; the Bank's website terms allow personal or internal non-commercial use; no series republished);
 - Norges Bank Historical Monetary Statistics, exchange rates (Klovland 2004): Table A1 (end of
   month, 1819-1914) and Table A2 (monthly averages, from 1914);
 - the Ilzetzki-Reinhart-Rogoff de facto classification and anchors, stable versions, used
@@ -176,8 +176,8 @@ month. Its p values come from demeaned worlds, i.e. worlds with no drift.)
   market-years, 5 falls of 25%+) therefore miss 1914-1927 of the A2 series, and the 5 falls
   may include the spurious 1857 BoE fall (data note). The dw2-dates-1 lane is fixing
   data-wide-2's parser; this lane does not edit data-wide-2's files.
-- **Data note: a one-month spike in BoE M15.** The $/GBP rate reads 4.876 (1857-09), 8.924
-  (1857-10) and 4.843 (1857-11): one month at almost twice its neighbours (log changes +0.604
+- **Data note: a one-month spike in BoE M15.** The $/GBP rate for 1857-10 is almost twice
+  its neighbours 1857-09 and 1857-11 (levels not quoted: no workbook series is republished) (log changes +0.604
   and -0.611). It stays below the card's ln 10 break rule, so the card's data rules keep it.
   - It sets the GBP-in-USD lag-1 autocorrelation in the before-scoring table at -0.092; without
     those two changes it is +0.321.

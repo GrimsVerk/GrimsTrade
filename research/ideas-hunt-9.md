@@ -33,7 +33,8 @@ one-sided z **3.209**.
   a little wider than normal. JST (annual, 1871-2020) fails (0.68 before the small-sample
   correction, about 0.57 after).
 - **Only one open series in the cache clears 155 years with margin:** the Bank of England's "A
-  millennium of macroeconomic data" v3.1 monthly sheets (Open Government Licence v3; ruled open
+  millennium of macroeconomic data" v3.1 monthly sheets (not OGL: free to download, the Bank's website terms allow personal or internal
+  non-commercial use, no series republished; ruled open
   and cached by data-wide-2 / jst-autocorr-2 / insure-1709-1): a UK share index 1709-2017
   (end month; three shares to 1824, 681 companies cap-weighted 1825-1866, then spliced), the
   consol yield 1753-2015 (corrected for Goschen's conversion), the discount rate on prime
@@ -116,7 +117,7 @@ one-sided z **3.209**.
   1962-2025, 64 years, 0.21). Twice the best is at most 0.42 here, so the 0.70 floor binds for
   every candidate.
 - **Sources.** Every data source named here was ruled open by an earlier lane (BoE millennium:
-  OGL v3, data-hunt-check-1 / insure-1709-1; Goyal-Welch, Ken French, JST: open by the CoS
+  open in our sense, not OGL, data-hunt-check-1 / insure-1709-1; Goyal-Welch, Ken French, JST: open by the CoS
   rulings) or is a private id (P1, P15). No new host: nothing needs a robots or terms read
   before step 1. `[memory]` = not re-read; `[search snippet]` = read only in a search result's
   summary. A card checks both against the paper first.
