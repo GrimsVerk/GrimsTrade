@@ -250,7 +250,7 @@ def test_validate_bonds_treasury_yields_come_from_h15(
 ) -> None:
     """p8-treasury-prefix-1: the ETF checks' daily Treasury yields are the open H.15 series,
     never a P8 copy (no reproduction flag is needed to read them)."""
-    import long_x_build as lb  # type: ignore[import-not-found]
+    import long_x_build as lb
 
     assert sorted(lb.UST_DAILY) == [1, 2, 5, 7, 10, 20, 30]
     for m, sid in lb.UST_DAILY.items():
