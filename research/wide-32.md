@@ -104,7 +104,7 @@ P8 current-account series.
 
 **Why V1 and V2 are parked, not gated.**
 
-- **V1 data.** P8's publisher A series `BPBLTT01<CC>Q188S` (current account, % of GDP,
+- **V1 data.** P8's copy of the publisher A current account balance (MEI BPBLTT01) (% of GDP,
   quarterly) exist for 19 countries but **all end in 2013-10 .. 2014-04**, and 13 of them start
   only in 1987-1997 (US, UK and Australia from 1960, Germany 1971, Switzerland and Norway
   1980-81). That leaves about 17 years for
@@ -140,7 +140,7 @@ after publication: none new (Mian, Sufi and Verner's household-debt result is cl
 same dose).
 
 **Data terms.** P8 `G.19 DTCTLR.M` (Federal Reserve G.19, public domain; 29 vintage files,
-1.5 MB); P8 `BPBLTT01<CC>Q188S` coverage for 19 countries (publisher A data via P8, 0.1 MB; only
+1.5 MB); P8 publisher A current account balance (MEI BPBLTT01) coverage for 19 countries (publisher A data via P8, 0.1 MB; only
 dates were read); Ken French Data Library factors (cached 2026-11-12). Raw files are in the
 local cache under `wide-32/` (about 1.6 MB); only statistics are committed.
 
