@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's, 443 after summary-35's, 448 after summary-36's, 450 after summary-37's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's, 443 after summary-35's, 448 after summary-36's, 450 after summary-37's, 451 after summary-38's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,7 +24,7 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 154 data, 149 fail, 87 tool, 32 killed, 12 pass, 10 open, 6 parked.
+Counts in this index: 154 data, 150 fail, 87 tool, 32 killed, 12 pass, 10 open, 6 parked.
 
 ## Themes
 
@@ -32,7 +32,7 @@ Counts in this index: 154 data, 149 fail, 87 tool, 32 killed, 12 pass, 10 open, 
 - [Cross-section premia](#cross-section-premia) (15)
 - [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (113)
 - [Text and news](#text-and-news) (8)
-- [Old and historical markets](#old-and-historical-markets) (34)
+- [Old and historical markets](#old-and-historical-markets) (35)
 - [Data surveys](#data-surveys) (41)
 - [Engineering and rules](#engineering-and-rules) (141)
 
@@ -338,6 +338,7 @@ Pre-1950 and pre-1900 markets, and the checks on old data.
 | [cabinet-uk-long-1](cabinet-uk-long-1.md) | 2026-12-15 | Can `cabinet-collapse` be re-tested on UK shares after changes of Prime Minister outside an election, untouched 1721-1920 plus 1960-1975? | Stopped at step 1, no outcome read: 42 events; 78.7-88.3% at pooled IR 0.30 on independent noise, 46.8% in the slow-noise cell on the direct-Sharpe reading (position acf1 0.83); an event dose did not escape the slow-cell collapse; no gate. | data | - | #607 |
 | [longdata-shorthold-1](longdata-shorthold-1.md) | 2026-12-15 | Which long-data designs with a short-hold dose (position held about a month) clear R1's step-1 guard on an untouched leg? | Under R1 as read today, three do on about 200 untouched years (dose-only power, no outcome read): B1 one month's rainfall held one month (W32) 80.7% (80.3% on a third seed), B2 summer rainfall held in October 75.9%, A1 a ministry-change month held one month (W41) 74.2% (73.5% at the lowest of three seeds), only with the stale 1721-1825 index in (from 1825 20.5%); C1 only on a stand-in dose. Lead's pick before any outcome: B1 for W32, A1 for W41 (waits for a seed-stable probe); one design per mechanism. | data | - | #612 |
 | [drought-uk-short-1](drought-uk-short-1.md) | 2026-12-15 | Does one month's England and Wales rainfall, held one month, come before lower UK consol excess returns on the untouched 1767-1961 (W32's re-test, design B1)? | No: step 1 cleared R1's guard (lowest 80.0% at pooled IR 0.30, binding 50,000-draw probe, card amendment A); gate W132 t -0.353 against c 3.311 on 2,336 of 2,336 rows, "Fail: W32 stays dead"; +1 gate in N (133). An edge of IR 0.30 or more in this design is unlikely; a smaller one is not ruled out. | fail | W132 | #616, #620 |
+| [cabinet-uk-short-1](cabinet-uk-short-1.md) | 2026-12-15 | Are UK share excess returns higher in the month held after a change of Prime Minister outside an election, on the untouched 1721-1920 plus 1960-1975 (W41's re-test, design A1)? | No: step 1 cleared R1's guard (lowest 73.5% at pooled IR 0.30, both probes, placebo rank modelled; card amendment A: a pass needs t >= c and rank <= 2 of 41); gate W133 t +2.197 against c 3.608 (own value binds), rank 2 of 41, on 2,589 of 2,592 rows, "Fail: W41 stays dead"; +1 gate in N (134). Shown only: under the old t >= 2 rule it would have read as a kill-only pass. An effect of IR 0.30 would likely have been detected; a smaller one is not ruled out. | fail | W133 | #621, #623 |
 
 ## Data surveys
 
