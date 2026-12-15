@@ -1,4 +1,4 @@
-"""held-rows-rebuild-3: BEA period dating, the W48 splice rule, row and dose comparison (offline)."""
+"""held-rows-rebuild-3: BEA period dating, the W48 splice, row and dose comparison (offline)."""
 
 from __future__ import annotations
 
