@@ -3725,6 +3725,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - LEAD: the record challenges #584's untouched commodity-trend leg 1675-1799 (a trend book reports pre-1800 wheat and rice; search level). Counting call.
   - CoS browser items (3): Allen-Unger commodity prices (open licence by catalogue records, Tier 2 hosts: terms tab and readme only); the trend book's pre-1800 coverage (text, a login or preview page); the UK government bond panel 1694-2017 (Tier 1 repository, owner by hand only).
   - WIDER: if wanted, a step-1 card for rank 1 `drought-inflation` (fix W32's dose and sign; simulate R1's lower reading on the dose before any outcome).
+- IN PROGRESS 2026-12-15 drought-uk-long-1: step 1 only of a `drought-inflation` (W32) re-test on England-Wales monthly rainfall and UK consol excess returns 1767-1961 (card, dose-only power, R1 lower reading on the untouched leg; no outcome); branch drought-uk-long-1
 
 ## Lane queue (each from `main`)
 
