@@ -164,3 +164,44 @@ Full table: [`results/cabinet-uk-short-1-step1.md`](results/cabinet-uk-short-1-s
   20261215 + k, (y, c1, c12) jointly, P fixed); c = the largest of the three terms; the card's
   three verdict phrases. One run, under `p8audit.py` with the P8 flag unset; the script refuses a
   second run once its results file exists.
+
+### Step 2 result (one run, 22:22 UTC, code 54a165ef; results eb5f7127)
+
+W133 fails: **"Fail: W41 stays dead"**. +1 gate in N (133 to 134); mechanisms unchanged (150).
+
+- Order: the code and the W133 id (54a165ef) were pushed at 22:22:21 UTC and confirmed on GitHub;
+  the run started at 22:22:27 and wrote its results at 22:22:42 (exit 0).
+- Checks before the outcome: the step-1 guard re-read from the step-1 JSON (both probes) and the
+  rank run's JSON (16 figures, lowest 73.5%, every seed at least 0.70; twice the earlier best,
+  21.0%: held); own critical value 3.607974004780206 as carded; the dose manifest's sha256, all 19
+  manifest entries, `check_sources()` (16 pages, 62 appointments, 54 elections) and the workbook's
+  sha256 all matched; only sheet M13 column 23 and sheet M9 columns 4-14 were parsed (the CSV
+  mirror was not read). The run went under `p8audit.py` with the P8 flag unset: exit 0, no refusal.
+- Rows: **2,589 of 2,592 kept**; lost 1798-02, 1798-03, 1798-04 (a needed index or rate value is
+  missing there; rule (a): no fill); above the 2,556 abort line. The 1914-08 .. 1914-12 closure
+  months are kept. 42 held rows (P = 1).
+- Gate: b +0.437 (% a month in a held month), **t +2.197** (Frisch-Waugh on [1, c1, c12],
+  `powercalib1.dk_bt`, Newey-West 12 lags, no small-sample factor). The predicted sign.
+- Critical value c = max(z 3.209, own 3.608, real-null 3.351) = **3.608**; the own simulated value
+  binds. Real null: 100,000 stationary-bootstrap resamples (all finite), t* median -0.013, SD
+  1.037, 5% / 95% -1.700 / +1.690.
+- Placebo rank (deciding): **2 of 41** (one earlier-dose calendar above the true t; calendar t
+  median +0.35, min -1.82, max +3.00; all 40 finite; 2,544 .. 2,589 rows per calendar). Met.
+- Verdict: t is below c, so the gate fails although the rank condition is met.
+- Shown, never deciding: random-month surrogates (seed 2721) rank 2 of 41 (median -0.03, max
+  +2.58); t without controls +2.44; 3-lag t +2.17; outcome months from 1825-04 (1,341 rows, 21
+  held) t +1.48; #607's strict leg (2,542 rows) t +2.44; Neal's years alone, to 1811-02 (1,079
+  rows, 20 held) t +2.73; no skip, P(t) = D(t-1), t +1.64.
+- Said plainly, shown only: under #607's old kill-only rule (b > 0, t >= 2, rank <= 2 of 41, the
+  bar only beside it) these numbers would have read as a kill-only pass. This card's rule (t >= c
+  AND rank) was fixed before the outcome and decides; nothing is re-read under the old rule. The
+  shown cells put most of the signal in the stale pre-1825 years (Neal's years t +2.73; from
+  1825-04 t +1.48).
+- In plain words: share returns in the month held after a change of Prime Minister outside an
+  election were higher on average, as predicted, but not by enough to clear the bar for 150
+  mechanisms (t 2.2 against 3.6). With 73.5% power at a pooled IR of 0.30, an effect of that size
+  is less likely than not; a smaller one is not ruled out. W41 stays dead; nothing is re-run under
+  another lag, hold, window, control set or leg.
+- Numbers: [`results/cabinet-uk-short-1-step2.md`](results/cabinet-uk-short-1-step2.md) / `.json`
+  (statistics only). Gate row and count: `gate-null.md` "W133" and "Count after W133"; `tries.md`
+  row 2026-12-15 22:22.
