@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from datetime import UTC, datetime
 from pathlib import Path
 from types import ModuleType
@@ -119,6 +120,46 @@ def test_the_seed_copies_only_the_coin_series(tmp_path: Path, p8audit: ModuleTyp
     _write(empty / intraday.REVISIONS)
     assert desktop.seed(tmp_path / "from-etf-only", empty) is None  # nothing to seed
     assert not (tmp_path / "from-etf-only").exists()
+
+
+def test_the_seed_follows_no_link(tmp_path: Path) -> None:
+    """Review of #606: a link anywhere on the path (a series folder, the store, the entry), a hard
+    link, or a link in the destination never brings another file's bytes into the store."""
+    p0 = _write(tmp_path / "held" / "BTC-USD.csv", b"P0 row\n")
+    _write(tmp_path / "held" / "ETH-USD.csv", b"P0 row\n")
+    # a symlinked series folder: its files are not copied, the plain folders are
+    rescued = _rescued_store(tmp_path / "a")
+    shutil.rmtree(rescued / "crypto-1h")
+    (rescued / "crypto-1h").symlink_to(tmp_path / "held", target_is_directory=True)
+    base = tmp_path / "a" / "intraday-desktop"
+    assert desktop.seed(base, rescued) == "intraday-100-1"
+    assert set(_tree(base)) == SEEDED - {f"crypto-1h/{p}.csv" for p in intraday.CRYPTO}
+    # a hard link under a coin name: not copied
+    rescued = _rescued_store(tmp_path / "b")
+    (rescued / "crypto-1h" / "ETH-USD.csv").unlink()
+    os.link(p0, rescued / "crypto-1h" / "ETH-USD.csv")
+    base = tmp_path / "b" / "intraday-desktop"
+    assert desktop.seed(base, rescued) == "intraday-100-1"
+    assert "crypto-1h/ETH-USD.csv" not in _tree(base)
+    assert all(b"P0" not in v for v in _tree(base).values())
+    # a symlinked store or entry: never picked, never seeded from
+    root = tmp_path / "c"
+    plain = _rescued_store(root)  # intraday-100-1
+    linked = root / desktop.RESCUED / "intraday-200-1"
+    linked.mkdir(parents=True)
+    (linked / "store").symlink_to(plain, target_is_directory=True)
+    (root / desktop.RESCUED / "intraday-300-1").symlink_to(linked, target_is_directory=True)
+    assert desktop.newest_rescue(root) == plain
+    assert desktop.seed(tmp_path / "c" / "x", linked / "store") is None
+    assert not (tmp_path / "c" / "x").exists()
+    # a symlinked target folder in the destination: nothing seeded, the outside file untouched
+    outside = _write(tmp_path / "outside" / "keep.txt", b"mine\n")
+    base = tmp_path / "d" / "intraday-desktop"
+    base.mkdir(parents=True)
+    (base / "funding").symlink_to(outside.parent, target_is_directory=True)
+    assert desktop.seed(base, plain) is None
+    assert sorted(os.listdir(outside.parent)) == ["keep.txt"]
+    assert sorted(os.listdir(base)) == ["funding"]
 
 
 def test_every_file_the_desktop_collector_writes_is_open(

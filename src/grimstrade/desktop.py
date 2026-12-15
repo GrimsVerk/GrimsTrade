@@ -49,6 +49,7 @@ import argparse
 import json
 import os
 import shutil
+import stat
 import subprocess
 import sys
 import tomllib
@@ -152,13 +153,27 @@ COIN_REVISIONS = "coin-revisions.jsonl"
 
 
 def newest_rescue(root: Path) -> Path | None:
-    """The store of the newest GitHub cache entry rescued to `root` (by run number), or None."""
+    """The store of the newest GitHub cache entry rescued to `root` (by run number), or None.
+    An entry or store that is a symbolic link is never taken (its rows could be anything)."""
     found = []
     for d in (root / RESCUED).glob("intraday-*-*"):
         parts = d.name.split("-")
-        if (d / "store").is_dir() and parts[1].isdigit() and parts[2].isdigit():
-            found.append(((int(parts[1]), int(parts[2])), d / "store"))
+        store = d / "store"
+        if d.is_symlink() or store.is_symlink() or not store.is_dir():
+            continue
+        if parts[1].isdigit() and parts[2].isdigit():
+            found.append(((int(parts[1]), int(parts[2])), store))
     return max(found)[1] if found else None
+
+
+def _plain_file(path: Path, real: Path) -> bool:
+    """`path` is a regular file reached through no symbolic link (`real`: what it must resolve
+    to) and has no other hard link (a second name could be a file of another class)."""
+    try:
+        st = os.stat(path, follow_symlinks=False)
+    except OSError:
+        return False
+    return stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and path.resolve() == real
 
 
 def seed(base: Path, rescued: Path | None) -> str | None:
@@ -167,17 +182,28 @@ def seed(base: Path, rescued: Path | None) -> str | None:
     GitHub collection stopped. Nothing else: not the ETF hours (`etf-1h/`, held P0 rows from the
     old price host, which may never feed the RL work this store is for and, once copied, could
     never be deleted) and not the runner's `revisions.jsonl` (its ETF-hour lines; the collector
-    keeps its own `COIN_REVISIONS`). Only into an empty `base`. Returns the rescued entry's name
-    if anything was copied."""
-    if rescued is None or (base.exists() and any(base.rglob("*.csv"))):
+    keeps its own `COIN_REVISIONS`). Only into a `base` with no CSV file under it. A file is
+    copied only if it is a regular file with one hard link reached through no symbolic link
+    (the rescued store, its folders and the file itself), and only to a destination that is not
+    a link either: nothing is seeded when the rescued store, or a target folder or file in `base`,
+    is a symbolic link. Returns the rescued entry's name if anything was copied."""
+    if rescued is None or rescued.is_symlink() or (base.exists() and any(base.rglob("*.csv"))):
         return None
+    dirs = {Path(rel).parent for rel in SEEDED}
+    if any((base / d).is_symlink() for d in dirs) or any((base / r).is_symlink() for r in SEEDED):
+        return None
+    real = rescued.resolve()
     copied = False
     for rel in SEEDED:
-        src = rescued / rel
-        if src.is_file() and not src.is_symlink():
-            (base / rel).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, base / rel)
-            copied = True
+        src, dst = rescued / rel, base / rel
+        if not _plain_file(src, real / rel):
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if dst.parent.resolve() != base.resolve() / Path(rel).parent or dst.exists():
+            continue
+        shutil.copyfile(src, dst, follow_symlinks=False)
+        shutil.copystat(src, dst, follow_symlinks=False)
+        copied = True
     return rescued.parent.name if copied else None
 
 

@@ -8,8 +8,10 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   writer, not as one P2 folder.** CoS ruling 2026-12-10: in `<cache root>/intraday-desktop/` the
   collector's coin rows are open, the first-run seed of ETF hours is P0, files written with the
   private feed's key are P2. Decided by the agents (PR #600): every name outside the table is P2
-  with no flag (writer not established); `revisions.jsonl` (the seed's runner log plus coin
-  lines) is P0; the seeded P0 files are of the runner kind (a replay or reconciliation of the
+  with no flag (writer not established); `revisions.jsonl` (a runner log; since PR #606 neither
+  seeded nor written: the seed copies only the coin series and the desktop collector logs coin
+  revisions to its own `coin-revisions.jsonl`, open) stays P0, as do `etf-1h/` files (no longer
+  seeded); such P0 files are of the runner kind (a replay or reconciliation of the
   runner's record only); `collect-log.jsonl` is open; inside the store a stricter general origin
   wins over the table; a symlink under the root takes the stricter class of its target. Table
   `p8audit.DESKTOP_STORE_TABLE` (whole-name matches). Applying the CoS ruling of 2026-12-15 (a

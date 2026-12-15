@@ -6,7 +6,12 @@
   `open-interest/PF_{XBTUSD,ETHUSD}.csv` (`desktop.SEEDED`, built from `intraday.CRYPTO` and
   `PERPS`). It never copies `etf-1h/` (held P0 hours from the old price host) or the runner's
   `revisions.jsonl` (its ETF-hour lines); both stay in the rescues. Any other file of a rescue (a
-  stray name, a symlink) is not copied either.
+  stray name) is not copied either. Links (after the inverting review of #606, which found a
+  symlinked series folder or store followed): a file is copied only if it is a regular file with
+  one hard link reached through no symbolic link (`src.resolve()` equals the resolved store plus
+  its name; the store itself no link), into a destination folder that resolves inside the store;
+  nothing is seeded if a target folder or file in the store is a link; `newest_rescue` never
+  takes a symlinked entry or store.
 - The desktop collector writes revisions of stored coin rows to its own `coin-revisions.jsonl`
   (`desktop.COIN_REVISIONS`), a new open row in `p8audit.DESKTOP_STORE_TABLE`. So every file the
   desktop writer puts in `<cache root>/intraday-desktop/` is open: 6 coin series, `collect-log.jsonl`
@@ -52,9 +57,10 @@ seeded by the old code elsewhere is still classed strictly.
 
 | File | Change |
 |---|---|
-| `src/grimstrade/desktop.py` | `SEEDED`, `COIN_REVISIONS`; `seed` copies the `SEEDED` files only (regular files, `copy2`), returns the rescue's name only if something was copied; `collect` passes `revisions=COIN_REVISIONS`; module text |
+| `src/grimstrade/desktop.py` | `SEEDED`, `COIN_REVISIONS`; `seed` copies the `SEEDED` files only (regular, one hard link, no link on the path, none in the destination), returns the rescue's name only if something was copied; `collect` passes `revisions=COIN_REVISIONS`; module text |
 | `src/grimstrade/intraday.py` | `collect(..., revisions=REVISIONS)`: the log's name, default unchanged |
 | `research/lib/p8audit.py` | table row `coin-revisions.jsonl` open; writer texts of the P0 rows and the header updated |
+| `docs/DECISIONS.md` | the 2026-12-15 entry's `revisions.jsonl` wording (no longer seeded or written) |
 | `docs/data-sources.md` | the seed paragraph |
 | `tests/test_intraday_origin.py` | see 4 |
 | `tests/test_private_record.py` | the rescued-store test uses a collector series name (`BTC-USD.csv`; the old `XBTUSD.csv` is not a collector file and is no longer copied) |
@@ -65,6 +71,10 @@ seeded by the old code elsewhere is still classed strictly.
   runner's revisions log and a stray `crypto-1h/SOL-USD.csv`; the seed writes exactly the 6 coin
   files, byte-identical, no `etf-1h/`, no `revisions.jsonl`; the rescue is unchanged; no second
   seed into a non-empty store; a rescue with no coin series seeds nothing and creates no folder.
+- `test_the_seed_follows_no_link` (review of #606): a symlinked `crypto-1h/` in the rescue (its
+  coin files not copied, the plain folders are), a hard-linked coin file (not copied), a symlinked
+  store and entry (`newest_rescue` takes the plain older one; seeding from the link copies
+  nothing), a symlinked target folder in the store (nothing seeded, the outside folder unchanged).
 - `test_every_file_the_desktop_collector_writes_is_open`: seed plus collect, then a second collect
   an hour later: no error, the stored BTC hour kept (`+0`) and its changed close logged once in
   `coin-revisions.jsonl`, ETH appended (`+1`), only keyless hosts asked; the written files are
