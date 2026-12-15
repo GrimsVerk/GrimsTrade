@@ -635,7 +635,7 @@ three others were not. The audit hook now covers every restricted source, and th
 no longer quotes a source's answer text.
 
 Leads 3 and 4 merged 34 PRs after summary-33 (#563): #522, #553, #557-#562, #565, #566 and
-#568-#591 (#567 closed unmerged; #592-#595 and this summary open). #553, #571, #575 and #578 had already put their own lines into
+#568-#591 (#567 closed unmerged; #592, #594, #595 and this summary, #593, open). #553, #571, #575 and #578 had already put their own lines into
 "What we know now". **Counts, recounted with `research/lib/ledgerconsistency1.py` on main 3cdc0cc5
 (2026-12-15): 150 mechanisms, 30 tested by a strategy, none passed; 132 gates; ten kill-only
 passes, all ten killed by their replications; family bar p < 0.10 / 150 = 0.00067 (mechanism-bar
@@ -3131,17 +3131,17 @@ live code versions (#166).
 ## Still open or running
 
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs start late, median
-  5.2 h, longest 23.2 h, runner-health-1, #520): the 2026-12-08 slot started 2026-12-09 06:55 UTC
-  and passed, as did every scheduled run before it. The 2026-12-09 slot is the first with #502
-  and #507 merged (private mode off); its post-run checklist is in runner-health-1.
-- Open at the time of writing (2026-12-09, after #556): this summary (summary-33, #563); gate
-  W119 `fraud-revelation` (#477); the joint re-pairing tally (tally-12-joint, #553, which will
-  change the pooled equity tally wording); step-1 lanes `carbon-xc-1` (#557), `country-risk-xc-1`
-  (#560) and `tax-wedge-xc-1` (#562) and ideas-hunt-8 (#559); held power rows rebuilt from open
-  routes (held-rows-rebuild-1, #561); engineering #522 (runner output names
-  no private source), #538 (register redaction stage 3), #552 (visible-bars bisect) and #558
-  (open audit for P0, P2 and key files). #337-#556 and #564 are merged and folded, except #398, #427,
-  #435, #442, #464, #503, #529, #539 and #540 (closed unmerged; the one-commit copies #430, #444,
+  5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-14 one
+  (started 10:05 UTC) passed. #522 (log-guard-1) merged on 2026-12-15 at 13:37 UTC, after that
+  run, so the next scheduled run is the first with it.
+- Open at the time of writing (2026-12-15, after #591): this summary (summary-34, #593); gate
+  W119 `fraud-revelation` (#477, an owner item); a check of BEA's release archive for the held
+  rows (bea-histdatacore-1, #592); the forward record's length needed for power, per live book
+  (forward-record-power-1, #594); a naming pass for retired-source series codes (#595);
+  engineering #538 (register redaction stage 3) and #552 (visible-bars bisect), each waiting for
+  a runner slot after a finished daily run (lead 3's hand-over order: #538, #522 (done), #552).
+  #337-#591 are merged and folded, except #398, #427,
+  #435, #442, #464, #503, #529, #539, #540 and #567 (closed unmerged; the one-commit copies #430, #444,
   #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
   never merged) and the open PRs above.
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
@@ -3203,8 +3203,27 @@ live code versions (#166).
   #552 open); counting calls for `carbon-xc` and `country-risk-xc` (ideas-hunt-7); `cycle-fx-xc`
   only with a design of power >= 0.70 at IR 0.30 on a measured N_eff (ideas-hunt-5's ruling);
   `fsr-tone-xc` (a data lane and a power guard first) and `flu-xc` (the CoS reads the terms
-  first) (ideas-hunt-6).
-  Done or dropped this run: W127 and W128 (both dead), `turnover-us-long` (stopped at step 1),
+  first) (ideas-hunt-6); added by summary-34: R1 figures for the refused power rows once an open
+  dose exists, and W97 / W102 as labelled rebuilt rows outside the aggregates (optional) (#591,
+  #589); a change of the cure bar only prospectively in `docs/DECISIONS.md` (lead's W48 ruling);
+  the railway issuer pool with a dated default flag from the railway file's arrears clock, a
+  cluster rule that does not chain, and the tramway and utility debentures as a second pool
+  (#577); the one-line fix of #565's `final_verdict` (#577's lead note); #456's joint null on the
+  stale-filtered P1 equity index (#571); a true joint simulation of the five under-reached tally
+  links and a carded rule for which links a tally bounds (#553); BEA's release archive as the only
+  route to as-known BEA doses (#592 open); `parse_once` in the ledger, a runner change that needs
+  a slot (#569); a CoS ruling on the three raw workbook values in one append-only tries row
+  (#587); the OECD dividend-income rate for the tax wedge only with a design that has pooled-scale
+  power (#562); past governance releases from an archive, only if the lead wants
+  `country-risk-xc` alive (#560); index rows in `INDEX.md` for the records since summary-33.
+  Done or dropped since summary-33: CX1 (does not run), `country-risk-xc` and `tax-wedge-xc`
+  (stopped at step 1), `cycle-fx-xc`'s monthly route (parked), `xtsmom` and `fed-hiking` on long
+  UK data (stopped, W130 / W131 released), both long-panel proposals (parked), W96 (cured), W48
+  (not cured), W82 / W83 / W90 rebuilt rows, R1's synthetic floor and the finer grid (#591), the
+  six two-way rows (#570), the audit hook for P0, P10 and P2 (#558), the runner log guard (#522),
+  the workbook's licence label (#587), P1's corporate bonds (too few falls) and railway issuers
+  (holds, fragile), the P1 equity stale-price check (#571), the joint re-pairing tally (#553),
+  the combined country doses (#566). Done or dropped by summary-33's run: W127 and W128 (both dead), `turnover-us-long` (stopped at step 1),
   the R114 adapter (tally-r114) and R117 / W115 on it (#546), the per-market IR (withdrawn),
   the custody re-tally (tally-11-open), the P8 open audit (#551), W82's cure (not a cure; stays
   held), dated BIS snapshots (#555), W95's manifest lines (#564), the private-mode code (#502,
