@@ -149,6 +149,24 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   shiftwave2; `tests/test_p8guard.py`. (6) **Brief rule:** any "cached designs only" claim in a
   brief or record names the cache file and its origin.
 
+- 2026-12-15 (lane `append-redact-4`, CoS rulings 2026-12-15 15:10 UTC, Q1 and Q2, and later the
+  same day after review-608; extends the entry below): **stage 4, one documented one-off redaction
+  of the append-only logs, keyed on the cleaned text only.** A data-error note row
+  (`research/tries.md` 2026-11-25 23:27, fx-peg-1) quoted three monthly levels of a series of the
+  BoE millennium workbook, whose terms let no series be republished. Its row keeps the note, each
+  removed level replaced by `[value removed: BoE terms, no series republished]`
+  (`redactions.STAGE_4_TEXTS`, with the count 3). CoS: no hash of the removed values may appear in
+  the public tree, `paper-trail` or the corrections line (a hash of three short numbers is as good
+  as the numbers). So stage 4 of `ledger.REDACTED_KEYS` is keyed on the SHA-256 of the cleaned text;
+  its opaque id and the register row's id come from the cleaned text and the cleaned line; a cell
+  or line is matched by cleaning it (exactly three numbers where the markers stand, every other
+  character the same) and comparing the cleaned line's hash, pinned with its line number
+  (`redactions.LOG_ROWS_4`). The record's key becomes the id through the daily run's privacy
+  migration (one corrections line, count only); N does not move. Git history is untouched. Q2
+  (P8-form series codes count as names): their append-only occurrences fold into this slot; all
+  nine listed rows were already cleaned to opaque ids by register-redact-3's held step, and neither
+  the register nor the record holds one, so stage 4 has no code row. Held-step steps and counts in
+  `research/append-redact-4.md`.
 - 2026-12-09 (lane `register-redact-3`, CoS rulings 08:00, 08:33 and 08:36 UTC, extends the two
   entries below): **stage 3 is the last stage of the hash-listed research keys; it adds idea-level
   ids and cleans the old rows of the append-only logs once.** Stage 3 of `ledger.REDACTED_KEYS`

@@ -177,8 +177,12 @@ def parse(line: str, occurrence: int) -> Try | None:
     if sharpe is not None and not math.isfinite(sharpe):
         sharpe = None
     time, idea, variant, kind, period, start, end = row[:7]
-    # A cleaned row of the one-off clean-up keeps the id of the line it replaced (`LOG_ALIASES`).
-    base = LOG_ALIASES.get(hashlib.sha256(line.encode()).hexdigest(), line_hash(line))
+    # A cleaned row of the one-off clean-up keeps the id of the line it replaced (`LOG_ALIASES`);
+    # a stage-4 row, old or cleaned, takes the id of its cleaned line (`clean4_line`).
+    base = LOG_ALIASES.get(hashlib.sha256(line.encode()).hexdigest())
+    if base is None:
+        clean = clean4_line(line)
+        base = line_hash(line if clean is None else clean)
     ident = f"{base}-{occurrence}"
     return Try(ident, line, time, idea, variant, kind, period, start, end, sharpe)
 
@@ -194,12 +198,50 @@ def parse(line: str, occurrence: int) -> Try | None:
 LOG_ALIASES = {after: before[:16] for _, before, after in redactions.LOG_ROWS}
 
 
+def _swap(cell: str, new: str) -> str:
+    lead = len(cell) - len(cell.lstrip())
+    trail = len(cell) - len(cell.rstrip())
+    return cell[:lead] + new + cell[len(cell) - trail :]
+
+
+# append-redact-4 (stage 4, its own held commit): a row is found by its CLEANED form, never by a
+# hash of its old text. `redactions.LOG_ROWS_4` pins each row by line number and the SHA-256 of its
+# cleaned line; `redactions.STAGE_4_TEXTS` gives the cleaned Variant and how many values it removed.
+def clean4_line(line: str) -> str | None:
+    """The cleaned form of a stage-4 row: `line` (stripped) itself if it is a pinned cleaned line,
+    or `line` with its Variant set to a `redactions.STAGE_4_TEXTS` text when the Variant is that
+    text with exactly its count of numbers where the markers stand and the result hashes to a
+    pinned cleaned line (`redactions.LOG_ROWS_4`); None for any other line."""
+    if not redactions.STAGE_4_TEXTS or not line.startswith("| 20"):
+        return None
+    pinned = {after for _, after in redactions.LOG_ROWS_4}
+    for text, count in redactions.STAGE_4_TEXTS:
+        if text.split(redactions.VALUE_REMOVED, 1)[0] not in line:  # cheap first test
+            continue
+        parts = line.split("|")  # parts[0] is "" before the first bar; cells are parts[1:-1]
+        if len(parts) != COLUMNS + 2:
+            continue
+        cell = parts[3].strip()
+        if cell != text and not ledger.values_only_removed(
+            cell, text, redactions.VALUE_REMOVED, count
+        ):
+            continue
+        new = "|".join([*parts[:3], _swap(parts[3], text), *parts[4:]])
+        if hashlib.sha256(new.encode()).hexdigest() in pinned:
+            return new
+    return None
+
+
 def clean_line(line: str) -> str:
     """`line` (a stripped `research/tries.md` row whose key is listed) with its Variant cell set
-    to the key's opaque id (`<head> <opaque id>` for a key in `ledger.LOG_HEADS`) and its Idea
+    to the key's opaque id (`<head> <opaque id>` for a key in `ledger.LOG_HEADS`; a stage-4 row
+    gets its cleaned form, `clean4_line`) and its Idea
     cell to the idea's id if listed; every other character kept. Raises RegisterError if the
     row's key is not listed, or its Variant does not start with its head's leading words (all
     but a last PASS or FAIL, which restates the row's verdict)."""
+    stage4 = clean4_line(line)
+    if stage4 is not None:
+        return stage4
     parts = line.split("|")  # parts[0] is "" before the first bar; cells are parts[1:-1]
     t = parse(line, 1)
     if t is None or misshapen(line):
@@ -208,11 +250,6 @@ def clean_line(line: str) -> str:
     listed = ledger._LISTED.get(key)
     if listed is None:
         raise RegisterError("clean_line: the row's key is not listed in ledger.REDACTED_KEYS")
-
-    def swap(cell: str, new: str) -> str:
-        lead = len(cell) - len(cell.lstrip())
-        trail = len(cell) - len(cell.rstrip())
-        return cell[:lead] + new + cell[len(cell) - trail :]
 
     variant = listed.id
     head = ledger.LOG_HEADS.get(key)
@@ -223,21 +260,32 @@ def clean_line(line: str) -> str:
         if not t.variant.startswith(lead) or (lead and after not in ("", " ", ",", ":", ";")):
             raise RegisterError("clean_line: the row's Variant does not start with its head")
         variant = f"{head} {listed.id}"
-    parts[3] = swap(parts[3], variant)
+    parts[3] = _swap(parts[3], variant)
     idea = ledger.opaque_idea(t.idea.strip().lower())
     if idea != t.idea.strip().lower():
-        parts[2] = swap(parts[2], idea)
+        parts[2] = _swap(parts[2], idea)
     return "|".join(parts)
 
 
 def clean_log(repo: Path) -> int:
-    """Apply the one-off clean-up to `repo`'s `research/tries.md` (`redactions.LOG_ROWS`): each
+    """Apply the one-off clean-up to `repo`'s `research/tries.md` (`redactions.LOG_ROWS`; for
+    append-redact-4, `redactions.LOG_ROWS_4`, by `clean4_line`): each
     listed line, found in its old form, is replaced by `clean_line` of it, which must hash to the
     pinned "after" value. Returns how many lines changed (0 if already clean). Raises
     RegisterError on a listed line in neither form: no guess."""
     path = repo / TRIES_MD
     lines = path.read_text().split("\n")
     changed = 0
+    for n, after in redactions.LOG_ROWS_4:
+        raw = lines[n - 1]
+        line = raw.strip()
+        if hashlib.sha256(line.encode()).hexdigest() == after:
+            continue
+        new = clean4_line(line)
+        if new is None or hashlib.sha256(new.encode()).hexdigest() != after:
+            raise RegisterError(f"{TRIES_MD}:{n}: stage-4 row in neither its old nor its new form")
+        lines[n - 1] = raw.replace(line, new, 1)
+        changed += 1
     for n, before, after in redactions.LOG_ROWS:
         raw = lines[n - 1]
         line = raw.strip()
@@ -304,9 +352,9 @@ def redact(t: Try) -> Try:
     if r is None or t.variant == r.id:
         return t
     key = ledger.register_key_variant(t.line, t.variant)
-    digest = hashlib.sha256(key.encode()).hexdigest()
-    # a cleaned row of `research/tries.md` that kept its gate id is keyed as the listed key
-    if ledger._CLEANED_KEYS.get(digest, digest) != r.key:
+    # a cleaned row of `research/tries.md` that kept its gate id, or a stage-4 row in either
+    # form, is keyed as the listed key
+    if ledger.listed_key(key) != r.key:
         raise RegisterError(f"register row {t.id}: its key does not match the redaction list")
     if idea == t.idea.strip().lower():
         idea = t.idea  # not listed: kept as written
@@ -334,6 +382,14 @@ def read_register(text: str, where: str) -> list[Try]:
         except (ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
             raise RegisterError(f"{where}:{n}: not a register line ({e})") from e
         t = parse(line, occurrence)
+        # append-redact-4: a stage-4 row written before the clean-up carries its old line's own
+        # hash as id; it is read under its cleaned line's id (`parse`), the same try.
+        old4 = t is not None and t.id != ident and ident == f"{line_hash(line)}-{occurrence}"
+        if t is not None and old4 and clean4_line(line) not in (None, line):
+            if dataclasses.replace(t, id=ident).to_json() != raw.strip():
+                raise RegisterError(f"{where}:{n}: does not match its own line (edited by hand?)")
+            out.append(t)
+            continue
         r = REDACTIONS.get(ident)
         if t is not None and r is not None and t.variant == r.id:
             t = dataclasses.replace(t, id=ident)
@@ -900,7 +956,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument(
         "--clean-log",
         action="store_true",
-        help="first apply the one-off clean-up of research/tries.md (register-redact-3)",
+        help="first apply the one-off clean-up of research/tries.md (register-redact-3, -4)",
     )
     args = p.parse_args(argv)
     if args.clean_log:

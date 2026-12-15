@@ -80,8 +80,8 @@ def three(use) -> list[ledger.Redaction]:  # type: ignore[no-untyped-def]
 # --- the shipped lists ---
 
 
-def test_stage_3_is_shipped_last_and_holds_hashes_only() -> None:
-    assert ledger.STAGES == (0, 1, 2, 3)
+def test_stage_3_is_shipped_and_holds_hashes_only() -> None:
+    assert ledger.STAGES == (0, 1, 2, 3, 4)  # stage 4: append-redact-4
     s3 = [r for r in ledger.REDACTED_KEYS if r.stage == 3]
     assert len(s3) == len(redactions.STAGE_3) == 77 and len({r.key for r in s3}) == 77
     assert {r.key for r in s3}.isdisjoint({r.key for r in ledger.REDACTED_KEYS if r.stage < 3})
@@ -214,6 +214,7 @@ def test_clean_log_keeps_ids_keys_and_counts(tmp_path: Path, use, monkeypatch) -
         (first + i, sha(x), sha(register.clean_line(x))) for i, x in enumerate(rows) if x != PLAIN
     )
     monkeypatch.setattr(redactions, "LOG_ROWS", pinned)
+    monkeypatch.setattr(redactions, "LOG_ROWS_4", ())  # append-redact-4's row: not here
     monkeypatch.setattr(register, "LOG_ALIASES", {a: b[:16] for _, b, a in pinned})
     keys = ledger.tree_research_keys(tmp_path)
     census = register.census({"r": Counter(rows)})
@@ -267,6 +268,7 @@ def test_clean_line_keeps_the_gate_id_verdict_and_key(tmp_path: Path, use, monke
     keys = ledger.tree_research_keys(tmp_path)
     pinned = ((3, sha(GATE), sha(new)),)
     monkeypatch.setattr(redactions, "LOG_ROWS", pinned)
+    monkeypatch.setattr(redactions, "LOG_ROWS_4", ())  # append-redact-4's row: not here
     monkeypatch.setattr(register, "LOG_ALIASES", {sha(new): sha(GATE)[:16]})
     assert register.clean_log(tmp_path) == 1
     assert ledger.tree_research_keys(tmp_path) == keys
