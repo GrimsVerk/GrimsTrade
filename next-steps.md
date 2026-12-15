@@ -3692,9 +3692,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `research/log-guard-1.md` section 6 (only the two bill-rate problem lines differ). Runner change: the lead merges
   after a daily run, with a fresh review of the delta.
 
-- DONE 2026-12-09 gate-power-4 (PR #570; record `research/gate-power-4.md`; card first; post hoc, no count change): six more open gates in the power table through a two-way row adapter (W121, W125-W128) and W115's own design, all reproducing their record t. Rule (b) power at r 1% (per-row scale) W121 91.5%, W125 83.5%, W126 100%, W127 58.0%, W128 40.9%, W115 29.9%; at a pooled IR of 0.30 (the guard's scale, post hoc) 52 / 77 / 22 (coarse) / 25 (coarse) / 66 / 36%. Rule (d) for W123 / R123 at r 1%: 99.6% / 100% (daily rows; per-row scale). With gate-power-4 rows: 90 kept gates, median 42.2% at r 1%. Early own-statistic gates: none reported (P0 outcomes, or no t / side). Scale per power column stated (CoS ruling after power-calib-1).
-  - DEEPER: these rows on the pooled scale with a finer r grid near r 0 (W126, W127, W115), or by the pooled-scale lane.
-  - LEAD: whether a power simulation on held P0 rows counts as reproduction use (W19, W31, W37, seasonal-20y, weather-2; adapters in `gatepower4.py`); rule (d) for W126 if wanted (about an hour on one worker).
+- IN PROGRESS 2026-12-15 gate-power-4 (resumed): PR #570 rows onto R1's pooled scale, P0 rows out (CoS ruling), aggregates with W96; branch gate-power-4
 
 ## Lane queue (each from `main`)
 
