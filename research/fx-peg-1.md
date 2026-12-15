@@ -177,8 +177,8 @@ month. Its p values come from demeaned worlds, i.e. worlds with no drift.)
   may include the spurious 1857 BoE fall (data note). The dw2-dates-1 lane is fixing
   data-wide-2's parser; this lane does not edit data-wide-2's files.
 - **Data note: a one-month spike in BoE M15.** The $/GBP rate for 1857-10 is almost twice
-  its neighbours 1857-09 and 1857-11 (levels not quoted: no workbook series is republished) (log changes +0.604
-  and -0.611). It stays below the card's ln 10 break rule, so the card's data rules keep it.
+  its neighbours 1857-09 and 1857-11 (log changes +0.604 and -0.611;
+  levels not quoted: no workbook series is republished). It stays below the card's ln 10 break rule, so the card's data rules keep it.
   - It sets the GBP-in-USD lag-1 autocorrelation in the before-scoring table at -0.092; without
     those two changes it is +0.321.
   - It creates a spurious 48% fall, 1857-10 to 1861-01, in the unfiltered book (cluster 3 of
