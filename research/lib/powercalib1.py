@@ -472,6 +472,7 @@ def design_power(
     w_slow: float = 0.0,
     phi_slow: float = 0.5,
     null_draws: int = 0,
+    keep_t: bool = False,
 ) -> dict[str, Any]:
     """Simulated power of a dose-only design: the card's own dose grid (T x M, NaN where missing)
     is held fixed, the outcome is synthetic noise (a common factor of share eg plus independent
@@ -484,7 +485,9 @@ def design_power(
     that means a pooled (per-year portfolio) IR theta plants theta x ir / yardstick_ir per market.
     With null_draws > 0 (at least 100,000 for a guard, DECISIONS 2026-12-09) the design's own IR-0 critical value at the mechanism
     bar is simulated (`null_crit`) and `power_a_null` = share of draws beyond it (the small-sample
-    correction for a DK t on few periods; a floor: real nulls are wider). Never reads an outcome, never computes a gate's t."""
+    correction for a DK t on few periods; a floor: real nulls are wider). keep_t=True (r1-hac-reading-1)
+    adds `t_draws`, the (len(irs), draws) array of the true-calendar t per plant, so a caller can
+    take power against a bar fixed after the null; it changes no other number. Never reads an outcome, never computes a gate's t."""
     if irs[0] != 0.0:
         raise ValueError("irs must start with 0 (the null draws set the #284 thresholds)")
     x = np.asarray(dose, dtype=float)
@@ -538,6 +541,8 @@ def design_power(
         if crit is not None:
             row["power_a_null"] = float((t >= crit).mean())
         out["rows"].append(row)
+    if keep_t:
+        out["t_draws"] = t_all[:, :, 0].copy()
     return out
 
 
