@@ -518,6 +518,16 @@ def load_gold(root: Path) -> list[Item]:
     ]
 
 
+# The daily raw series `load_long_x` screens, with their declared kind (yield: first
+# differences; price: log changes). Declared, not inferred from an id (p8-treasury-prefix-1: the
+# old test on P8's Treasury prefix stopped matching once labels-3 renamed the 10-year key).
+DAILY_RAW = {
+    "H.15 RIFLGFCY10_N.B": "yield",
+    "H.10 RXI_N.B.JA": "price",
+    "H.10 RXI$US_N.B.UK": "price",
+}
+
+
 def load_long_x(root: Path) -> list[Item]:
     import long_x as lx
     import long_x_build as lb
@@ -556,14 +566,14 @@ def load_long_x(root: Path) -> list[Item]:
     w = lb.p8v("EIA RWTC")
     days, vals = [d for d, _ in w], [v for _, v in w]
     out.append(daily_item("P8 vintage", "EIA RWTC WTI daily", days, vals))
-    for sid in ("H.15 RIFLGFCY10_N.B", "H.10 RXI_N.B.JA", "H.10 RXI$US_N.B.UK"):
+    for sid, kind in DAILY_RAW.items():
         s = lb.p8v(sid)
         out.append(
             Item(
                 "P8 vintage",
                 f"{sid} daily (level)",
                 "D",
-                "yield" if sid.startswith("DGS") else "price",
+                kind,
                 {i: v for i, (_, v) in enumerate([x for x in s if x[0] <= LAST_DAY])},
                 days=[d for d, _ in s if d <= LAST_DAY],
             )

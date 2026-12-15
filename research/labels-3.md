@@ -116,3 +116,11 @@ passing meanwhile).
   constant, `CREDIT_DIR` since names-ids-5, its folder name from the registry): renaming them
   needs `snaps.old_variant` tokens for the P8 mnemonics in every module that matches frozen rows (deep-1, slow-1, rl).
 - `p8sub`'s parameter names still say `p8_id` where they now take a public key.
+
+## Correction note (2026-12-15, p8-treasury-prefix-1)
+
+Two readers still built or tested P8's own prefix for the Treasury constant-maturity yields after
+this lane: `long_x_build.validate_bonds` (so it read the retired P8 copies, not the H.15 file
+behind the public keys) and `smoothscreen1_run.load_long_x` (its yield-or-price test, which
+stopped matching the renamed ten-year key, so a re-run would have screened that yield as a price).
+Both fixed by p8-treasury-prefix-1; no committed number changes (`research/p8-treasury-prefix-1.md`).
