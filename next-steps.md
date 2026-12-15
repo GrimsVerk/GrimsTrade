@@ -845,7 +845,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   before any price, none gated; eight are a tested mechanism in other words or fail a filter.
 - Open follow-ups from wide-50 (not run; full text in the record):
   - WIDER: P1 `public-capital` (score 5, new; Belo and Yu 2013: a high government investment rate, a higher premium), ready to card: P8 `BEA A782RC quarterly` quarterly 1947 on and `BEA government net capital stock annual` annual 1925 on; P8 vintages of the investment series from 2012-13 only (the Philadelphia Fed's real-time government purchases were not opened); about 290 quarterly rows, kill-only; cycle control in the gate cell.
-  - WIDER: P2 `maturity-wall` (score 4, new; short-term share of non-financial corporate debt, P8 `BOGZ1FL104140006Q`, usable from 1952; P8 vintages from 2019 only, so today's vintage with the revision caveat; cycle control in the gate cell).
+  - WIDER: P2 `maturity-wall` (score 4, new; short-term share of non-financial corporate debt, P8 Z.1 FL104140006.Q, usable from 1952; P8 vintages from 2019 only, so today's vintage with the revision caveat; cycle control in the gate cell).
   - DEEPER (method): gates whose dose is a transform of a variable that stays in the regression (a kink, an interaction): the plain shifted family was tight and off-centre on W81 (SD 0.51, all 40 at or above -0.01), the pair-shifted one wider and off-centre too (SD 1.35, median +1.43); a planted-null size study with shift-wave-1's machinery, and the pair shift as the carded family for such gates.
   - Parked with the reason: P4 `coin-resuspension` (score 4; no active-supply metric in Coin Metrics' community tier), P3, P7, P8, P9 (score 3, a tested mechanism in other words), P11 `difficulty-drop` (wide-1's C4, killed), P6 (score 2); filtered P5, P10 (F1); the Livingston expected change read as a required return (b > 0; power 0); the output-gap class across countries (wide-22's item, low prior).
 - Cloud data facts found by wide-50 (2026-12-07): blocked by the proxy: `coinmetrics.io` (the API host `community-api.coinmetrics.io` is reachable and has no robots.txt); the Philadelphia Fed's real-time workbooks and Livingston files are reachable (robots.txt disallows `/api/` and search only).
@@ -3255,7 +3255,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   ivcall1 and e4indep1 re-run byte-identical, smoothscreen1_run identical to main's re-run after
   relabelling; daily dry run main vs branch identical. One `note` row in `tries.md`.
   - FOLLOW-UP: open publishers' series under P8 mnemonics (H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B, H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B, BLS LNS14000000, BLS CES0000000001,
-    spliced monthly WTI spot price (P8 copy), G.5 monthly German mark rate (P8 copy), NY Fed overnight reverse repo total (P8 copy), BEA ids such as BEA A576RC and BEA DPCERC quarterly, BIS ids Q..HAM770A) still
+    spliced monthly WTI spot price (P8 copy), G.5 monthly German mark rate (P8 copy), NY Fed overnight reverse repo total (P8 copy), BEA ids such as BEA A576RC and BEA DPCERC quarterly, BIS ids such as BIS household credit to GDP (P8 copy)) still
     carry P8's ids; relabel them with their publishers' own names if the CoS wants that too
     (cache file names are P8 ids, so code needs registry lookups like `p8_copy`).
   - FOLLOW-UP: smooth-screen-1's committed results predate p8-resource-1: a re-run (main or this
@@ -4019,8 +4019,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    carriers of W54 (IE), W55 (NZ), W66 (DE) and W41 (JPN + NZL).
    (j4) WIDER, the same matched null for W41 (its random event-month surrogates) and W41n
    (shifts only), skipped by lomo-null-1's card.
-   Data notes: P8 vintage has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
-   2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
+   Data notes: P8 vintage has BIS credit vintages (BIS household credit to GDP (P8 copy), BIS non-financial corporate credit to GDP (P8 copy)) from
+   2016-06-06 and real property-price vintages (BIS real residential property prices (P8 copy)) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
    777 of 798 market-quarters. The IHPD archive (releases hp1102-hp2504, dated by file) is keyless
    and vintaged; no publisher A price-to-rent series was found on P8. Re-gating W55's

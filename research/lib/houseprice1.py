@@ -3,11 +3,11 @@ before this script's first run) and its replication R55 on JST R6.
 
 Does a country's market lag its peers over the twelve months after its real house prices rose
 faster than theirs? Dose: three-year real log growth of BIS residential property prices
-(P8 `Q<ISO2>R628BIS`, CPI-deflated, 2010 = 100), as known at the end of decision quarter
-d (P8 vintages from 2014Q2; before, the first vintage 2014-06-08 with L = d - 3), demeaned
-across markets by quarter. Outcome: the country's French USD market minus the other markets'
-mean, twelve months after d. hh-credit-1's design (W53), reused by import from `hhcredit1`,
-`hhcredit1_r53` and `corpcredit1` (none edited).
+(P8 copy, `snaps.BIS_REAL_PROPERTY`, CPI-deflated, 2010 = 100), as known at the end of
+decision quarter d (P8 vintages from 2014Q2; before, the first vintage 2014-06-08 with
+L = d - 3), demeaned across markets by quarter. Outcome: the country's French USD market
+minus the other markets' mean, twelve months after d. hh-credit-1's design (W53), reused by
+import from `hhcredit1`, `hhcredit1_r53` and `corpcredit1` (none edited).
 
 Descriptive only: no strategy, no backtest. Nothing after 2025-10 is used. The cached files are
 untrusted downloads: run with `python -I`.

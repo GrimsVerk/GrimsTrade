@@ -54,7 +54,7 @@ Shown per cell: rows, b, true t, shifted median, SD, 5/95%, lean (median / SD), 
 the 41. No surrogate family (not part of the question).
 
 W55's dose is rebuilt in this lane's code from its cached files with `hhcredit1`'s functions
-(three-year 100 x log change of `Q<ISO2>R628BIS`, as-known from 2014Q2, first vintage
+(three-year 100 x log change of BIS real residential property prices (P8 copy), as-known from 2014Q2, first vintage
 2014-06-08 with L = d - 3 before), since PR #261 is not merged; it must reproduce W55's record
 (t -1.37, shifted median -0.74, rank 5, 2,500 rows) or W55 is reported as not reproduced and
 skipped.

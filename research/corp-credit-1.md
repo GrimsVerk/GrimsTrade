@@ -25,7 +25,7 @@ value or return was read (a75c365, 13:41 UTC). Code `lib/corpcredit1.py` (gate) 
 offline). Results [`results/corp-credit.md`](results/corp-credit.md).
 
 - **Dose.** x(i, d) = C(i, L) - C(i, L - 12 quarters), C = BIS total credit to non-financial
-  corporations, adjusted for breaks, % of GDP (P8 `Q<ISO2>NAM770A`: bank loans, bonds
+  corporations, adjusted for breaks, % of GDP (P8 BIS non-financial corporate credit to GDP: bank loans, bonds
   and cross-border credit). From 2016Q2 the P8 vintage of the quarter's last day (L = its
   last quarter); before, the first vintage (2016-06-06) with L = d - 3 (not as-known). D = x
   minus the cross-market mean at d.
@@ -109,7 +109,7 @@ My guess (b slightly negative, t between -2 and +1, middle ranks; pass 5%) was r
 - **P8 vintages of the BIS corporate-credit series run 2016-06-06 .. 2026-09-14 for every
   country**, as for the household series; nothing earlier. Pre-2016Q2 doses are from the first
   vintage with a three-quarter lag (labelled not as-known on the card and here).
-- All 22 P8 ids `Q<ISO2>NAM770A` exist (first quarter: US 1947Q4 .. MY 2006Q1), no gaps.
+- All 22 P8 ids BIS non-financial corporate credit to GDP (P8 copy) exist (first quarter: US 1947Q4 .. MY 2006Q1), no gaps.
 - BIS statistics via P8 (attribution: Bank for International Settlements); Ken French Data
   Library; household vintages reused from hh-credit-1's cache (not re-downloaded); JST R6 (CC
   BY-NC-SA, data-long-4's cache; header and availability counts only). Raw files in the local

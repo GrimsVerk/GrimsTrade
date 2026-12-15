@@ -3,7 +3,7 @@ before this script's first run).
 
 Does a country's market lag its peers over the twelve months after its non-financial firms
 borrowed faster than theirs? Dose: three-year change of BIS credit to non-financial corporations
-to GDP (P8 `Q<ISO2>NAM770A`), as known at the end of decision quarter d (P8 vintages
+to GDP (P8 copy, `snaps.BIS_CORP_CREDIT`), as known at the end of decision quarter d (P8 vintages
 from 2016Q2; before, the first vintage 2016-06-06 with L = d - 3), demeaned across markets by
 quarter. Outcome: the country's French USD market minus the other markets' mean, twelve months
 after d. hh-credit-1's design (W53), reused by import from `hhcredit1` (not edited).

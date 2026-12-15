@@ -118,7 +118,7 @@ Not reachable or not available (2026-11-24, from this machine):
   on a generated workbook) read it if someone downloads it by hand in a browser into
   `<cache_root>/data-long-3/worldbank/<date>/`. It would add metals (copper, gold, silver) and
   softs from 1960 as monthly averages.
-- Daily German mark (`H.10 daily German mark rate (P8 copy)`, `DEXFRUS`): 404 on P8 vintage, not in the Fed's H.10 data package;
+- Daily German mark (`H.10 daily German mark rate (P8 copy)`, H.10 daily French franc rate (P8 copy)): 404 on P8 vintage, not in the Fed's H.10 data package;
   Bundesbank's API answers a JavaScript bot check; LBMA gold JSON: HTTP 403. Gold stays the
   datahub monthly series (data-long-2).
 

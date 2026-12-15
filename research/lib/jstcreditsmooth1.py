@@ -2,8 +2,9 @@
 
 Descriptive (card `research/cards/jst-credit-smooth-1.md`, pushed before any number). Compares
 JST R6 bank credit (`tloans`, `thh`, `tbus`) over `gdp` with BIS credit to GDP from all lenders
-(P8 `Q<ISO2>HAM770A` + `Q<ISO2>NAM770A`, cached by hh-credit-1 / corp-credit-1), and finds
-near-linear (benchmark-interpolated) stretches in the JST series. No gate, no verdict change.
+(households plus non-financial corporations, P8 copies, cached by hh-credit-1 /
+corp-credit-1), and finds near-linear (benchmark-interpolated) stretches in the JST series.
+No gate, no verdict change.
 
     uv run python -I research/lib/jstcreditsmooth1.py   # -> results/jst-credit-smooth.md
 

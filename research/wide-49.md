@@ -43,7 +43,7 @@ not killed 1; passing F2 only with controls costs 1).
 | M1 | `output-variability` (physiology: loss of heart-rate variability; macro-volatility premium) | **6** | new (card) | **gated as W80: fails, wrong sign** |
 | M6 | `capacity-drop` (traffic flow: flow falls beyond a critical density; a hinge of capacity utilisation) | 5 | W36 `grid-load-premium` (output gap) | not gated; data reachable (P8 `G.17 CAPUTL.B50001.S`, 1967 on) |
 | M2 | `underwriting-cycle` (insurance mathematics: scarce insurer capital in a hard market) | 4 | W39 `bank-capital-premium` | parked: blocked in the cloud: `api.bls.gov`; no P8 series found |
-| M3 | `order-bullwhip` (control engineering: delay amplifies orders over shipments) | 4 | W48 `inventory-build` | not gated; P8 `AMTMNO` / `AMTMVS` from 1992 only |
+| M3 | `order-bullwhip` (control engineering: delay amplifies orders over shipments) | 4 | W48 `inventory-build` | not gated; P8 Census M3 total manufacturing new orders / Census M3 total manufacturing shipments (P8 copy) from 1992 only |
 | M5 | `bottleneck-minimum` (soil science: Liebig's law of the minimum on industry capacity) | 4 | W36 / W32 | not gated; sign not clear in advance |
 | M8 | `forecaster-switching` (evolutionary game theory: share of extrapolating forecasters, Livingston Survey) | 4 | new | not gated; F1 contested; about 146 surveys (kill-only) |
 | M4 | `policy-gain` (control engineering: the policy rule's loop gain) | 3 | W24 | parked: three or four regimes; a yield transform for bonds |

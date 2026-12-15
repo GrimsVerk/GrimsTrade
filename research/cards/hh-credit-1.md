@@ -18,11 +18,11 @@ record.
 - P8's robots.txt (crawl delay 1 s; P8's graph CSV and `/series/` allowed) and
   P8's robots.txt (crawl delay 2 s; P8's vintage CSV and `/series` allowed),
   read 2026-12-02 13:13 UTC.
-- P8 series pages `QUSHAM770A` ("Total Credit to Households and NPISHs, Adjusted for Breaks,
+- P8 series pages BIS household credit to GDP (P8 copy) ("Total Credit to Households and NPISHs, Adjusted for Breaks,
   for United States", BIS, % of GDP, quarterly, end of quarter, not seasonally adjusted) and
-  `HDTGPDUSQ163N` (publisher B Financial Soundness Indicators, household debt to GDP; **not used**:
+  publisher B US household debt to GDP (P8 copy) (publisher B Financial Soundness Indicators, household debt to GDP; **not used**:
   short and not BIS).
-- `P8 graph CSV?id=Q<ISO2>HAM770A` for 22 markets, curl's default UA, 1.5 s apart: **only
+- P8 graph CSVs of BIS household credit to GDP for 22 markets, curl's default UA, 1.5 s apart: **only
   first and last observation dates and the row count were printed, no value.** First quarter:
   US 1947Q4, IT 1960Q4, JP 1964Q4, GB 1966Q4, CA 1969Q1, FI and DE 1970Q4, NO 1975Q1, AU and FR
   1977Q4, BE, ES and SE 1980Q4, HK, NL and NZ 1990Q4, SG 1991Q1, DK 1994Q4, AT 1995Q4, CH
@@ -51,7 +51,7 @@ country dummies; the shifted placebo calendars use earlier doses only.
 ## Data (keyless) and dating
 
 - **Credit**: BIS total credit to households and NPISHs, adjusted for breaks, % of GDP, via
-  P8 `Q<ISO2>HAM770A`. HH(i, q) = the value for quarter q.
+  P8 BIS household credit to GDP. HH(i, q) = the value for quarter q.
 - **Decision dates**: the last day of each calendar quarter d.
 - **As-known from 2016Q2**: for d from 2016Q2 to 2025Q3 the dose uses the P8 vintage known
   on the last day of d (P8's vintage CSV, at most 12 vintage dates per request, 2.5 s apart);
