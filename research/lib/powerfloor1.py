@@ -46,7 +46,7 @@ SYN_NULL = 100_000  # R1 (b): at least 100,000 null draws for a guard
 SPAN_TOL = 1e-8  # residual share below which the projection spans the period dummies
 WORKERS = 3
 GP4 = ("W121", "W125", "W126", "W127", "W128", "W115")
-FINE_IDS = ("W41", "W40", "W18")
+FINE_IDS = ("W41", "W40", "W18", "W126")  # W126 added on the lead's call (review of #591)
 R_FINE = (0.0, 1e-6, 2.5e-6, 5e-6, 1e-5, 2.5e-5, 5e-5, 1e-4, 2.5e-4, 5e-4, 1e-3, 2.5e-3, 5e-3,
           0.01, 0.02, 0.04)  # fmt: skip
 SHARED_R = (0.0025, 0.005, 0.01, 0.02, 0.04)  # on both grids: pass counts must be equal
@@ -60,6 +60,20 @@ REPRO_N = 1000  # gate-power-2's draws: the reproduction compares counts out of 
 def same_count(a: float, b: float, n: int = REPRO_N) -> bool:
     """Two shares of the same n draws are the same count (exact equality in draws)."""
     return round(a * n) == round(b * n)
+
+
+def t_gap(a: np.ndarray, b: np.ndarray) -> float:
+    """Largest relative gap between two t vectors (NaN where both are NaN counts as equal;
+    NaN on one side only is an infinite gap)."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    na, nb = np.isnan(a), np.isnan(b)
+    if np.any(na != nb):
+        return math.inf
+    ok = ~na
+    if not ok.any():
+        return 0.0
+    d = np.abs(a[ok] - b[ok]) / np.maximum(np.abs(b[ok]), 1e-300)
+    return float(d.max())
 
 
 def spans_periods(q: np.ndarray, p0: np.ndarray, seed: int = 0, tol: float = SPAN_TOL) -> bool:
@@ -129,10 +143,25 @@ def cache_dir(sub: str = "") -> Path:  # pragma: no cover - needs the cache
     return c
 
 
+def refused() -> frozenset[str]:
+    """Ids refused before any load: powerscale1.OUT (held, withdrawn, p8-slip-3) plus the
+    code gate's gate-power-2 refusals (snaps.GP2_UNTOUCHED_P8_RUN, W56, W74)."""
+    from snaps import GP2_UNTOUCHED_P8_RUN
+
+    return frozenset(ps.OUT) | frozenset(GP2_UNTOUCHED_P8_RUN) | {"W56", "W74"}
+
+
 def psr1_rows() -> dict[str, dict[str, Any]]:
-    """power-scale-recompute-1's rows as recorded (only rows whose reproduction passed)."""
+    """power-scale-recompute-1's rows as recorded (reproduction passed, not refused)."""
     rows = json.loads((RESULTS / "power-scale-recompute-1.json").read_text())["rows"]
-    return {g: v for g, v in rows.items() if v.get("repro_ok") and g not in ps.OUT}
+    out = refused()
+    return {g: v for g, v in rows.items() if v.get("repro_ok") and g not in out}
+
+
+def psr1_refused() -> list[str]:
+    """power-scale-recompute-1's recorded rows this lane refuses before a load (W59)."""
+    rows = json.loads((RESULTS / "power-scale-recompute-1.json").read_text())["rows"]
+    return sorted(g for g in rows if g in refused())
 
 
 def w96_info() -> dict[str, Any]:
@@ -154,8 +183,13 @@ def load_built(gid: str) -> tuple[Any, str]:  # pragma: no cover - needs the cac
 
         f = cache_dir().parent / "held-rows-rebuild-3" / "designs" / "W96.pkl"
         return pickle.loads(f.read_bytes()), ""
-    if gid in ps.OUT:
-        raise SystemExit(f"{gid}: held or withdrawn (gate-power-custody, p8-slip-3): refused")
+    if gid in refused():
+        raise SystemExit(f"{gid}: held, withdrawn or code-gate refused: refused before a load")
+    if gid in GP4:
+        import gatepower4 as gp4
+
+        gp4._patch_pp()  # gate-power-4's pooled_row set-up (two-way planted rows)
+        return gp4.load(gid)
     src = psr1_rows()[gid]["src"]
     if src == "gp2":
         return gp2.load(gid)
@@ -166,6 +200,10 @@ def load_built(gid: str) -> tuple[Any, str]:  # pragma: no cover - needs the cac
 
 
 def years_of(gid: str) -> float:
+    if gid in GP4:  # gate-power-4's pooled draws carry their years
+        return float(
+            np.load(cache_dir().parent / "gate-power-4" / "pooled" / f"{gid}.npz")["years"]
+        )
     if gid == "W96":
         import gatepower2 as gp2
 
@@ -286,6 +324,7 @@ def report() -> dict[str, Any]:  # pragma: no cover - needs the cache
     rows: dict[str, Any] = {}
     checks: dict[str, Any] = {"psr1_match": [], "psr1_mismatch": [], "repro_fail": [],
                               "gp4_match": [], "gp4_mismatch": [], "missing": []}  # fmt: skip
+    checks["refused"] = psr1_refused()
     psr_dir = cache_dir().parent / "power-scale-recompute-1"
     for gid, rec in psr.items():
         fs = cache_dir("syn") / f"{gid}.json"
@@ -359,24 +398,33 @@ def report() -> dict[str, Any]:  # pragma: no cover - needs the cache
         if gid not in rows or not ff.exists():
             continue
         z = np.load(ff)
-        tc = -np.load(p8_guard(psr_dir / f"{gid}.npz"))["t"]
+        src_dir = gp4_dir if gid in GP4 else psr_dir
+        tc = -np.load(p8_guard(src_dir / f"{gid}.npz"))["t"]
         tf = -z["t"]
         null_ok = bool(np.allclose(tf[0], tc[0], rtol=1e-9, atol=0, equal_nan=True))
-        cnt = []
+        gaps = []  # the t's at every r on both grids, compared directly
         for r in SHARED_R:
             i, j = R_FINE.index(r), ps.R_GRID.index(r)
-            a = int((np.nan_to_num(tf[i], nan=-np.inf) >= ps.Z_BAR).sum())
-            b = int((np.nan_to_num(tc[j], nan=-np.inf) >= ps.Z_BAR).sum())
-            cnt.append((r, a, b))
-        ok = null_ok and all(a == b for _, a, b in cnt)
+            gaps.append((r, t_gap(tf[i], tc[j])))
+        cnt = [(r, int((np.nan_to_num(tf[R_FINE.index(r)], nan=-np.inf) >= ps.Z_BAR).sum()))
+               for r in SHARED_R]  # fmt: skip
+        ok = null_ok and all(g <= 1e-9 for _, g in gaps)
         fig = figures(tf, z["sharpe"], float(z["years"]), rows[gid]["syn"]["c_syn"])
-        fine[gid] = {"repro_ok": ok, "null_equal": null_ok, "bar_counts": cnt,
+        fine[gid] = {"repro_ok": ok, "null_equal": null_ok, "t_rel_gap": gaps, "bar_counts": cnt,
                      **{f"{r}_low": fig[f"{r}_low"] for r in "abc"},
                      **{f"{r}": fig[r] for r in ("a", "b", "c")},
                      **{f"{r}_dir": fig[f"{r}_dir"] for r in ("a", "b", "c")},
                      "ir": fig["ir"], "dir_ir": fig["dir_ir"], "c_own": fig["c_own"]}  # fmt: skip
     coarse = {g: v for g, v in rows.items() if v["repro_ok"]}
     deciding = dict(coarse)
+    first_step = {}  # coarse-grid rows whose IR 0.30 lies inside the first grid step
+    for g, v in coarse.items():
+        if g in fine and fine[g]["repro_ok"]:
+            continue
+        if v["ir"][1] > 0.3 or ("dir_ir" in v and v["dir_ir"][1] > 0.3):
+            first_step[g] = {"ir1": v["ir"][1], "dir_ir1": v.get("dir_ir", [math.nan] * 2)[1],
+                             "power_c_r1": v["rates_c"][1]}  # fmt: skip
+    checks["first_step"] = first_step
     for gid, v in fine.items():
         if v["repro_ok"] and gid in deciding:
             deciding[gid] = {**deciding[gid], **{k: v[k] for k in ("a_low", "b_low", "c_low")},
@@ -465,7 +513,7 @@ def report_md(out: Mapping[str, Any]) -> str:  # pragma: no cover - formatting
             f"{dec.get(gid, 'out: reproduction failed')} |"
         )
     if out["fine"]:
-        L += ["", "## Finer r grid (W41, W40, W18)", "",
+        L += ["", "## Finer r grid (W41, W40, W18; W126 on the lead's call)", "",
               "| Gate | reproduces | (c) coarse 0.15 / 0.30 | (c) fine 0.15 / 0.30 | "
               "mean-t (c) fine | direct (c) fine | "
               "mean-t IR at r 1e-5 / 1e-4 / 1e-3 | direct IR same |",
@@ -495,6 +543,17 @@ def report_md(out: Mapping[str, Any]) -> str:  # pragma: no cover - formatting
         f"- Reproduction (draws with t >= 3.19 among the first 1,000 at r 1% and 4%, exact "
         f"count): failed {', '.join(c['repro_fail']) or 'none'}.",
         f"- Missing c_syn or draws: {', '.join(c['missing']) or 'none'}.",
+        f"- Refused before a load (code gate): {', '.join(c['refused']) or 'none'}.",
+        "- Fine grid: t's at r 0.25-4% equal the coarse draws' t's (largest relative gap "
+        + "; ".join(f"{g} {max(x for _, x in v['t_rel_gap']):.1e}" for g, v in out["fine"].items())
+        + ").",
+        "- Coarse-grid rows whose IR 0.30 lies inside the first grid step (either reading; "
+        "power against R1's value at that step): "
+        + (
+            ", ".join(f"{g} {_p(v['power_c_r1'])}%" for g, v in sorted(c["first_step"].items()))
+            or "none"
+        )
+        + ".",
         "",
     ]
     return "\n".join(L)

@@ -67,3 +67,11 @@ def test_aggregate_r1_counts_moves() -> None:
     assert a["ge70_at_0.3"]["c"] == 1
     assert a["0.3"]["c"]["median"] == 0.6
     assert math.isclose(a["0.3"]["c"]["expected"], 1.5)
+
+
+def test_t_gap_compares_t_directly() -> None:
+    a = np.array([1.0, np.nan, -2.0])
+    assert pf.t_gap(a, a.copy()) == 0.0
+    assert math.isclose(pf.t_gap(np.array([1.0, np.nan, -2.0]), np.array([1.0, np.nan, -2.2])),
+                        0.2 / 2.2)  # fmt: skip
+    assert pf.t_gap(np.array([1.0, 2.0]), np.array([1.0, np.nan])) == math.inf
