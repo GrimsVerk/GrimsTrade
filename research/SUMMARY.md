@@ -1,4 +1,4 @@
-# Research summary (2026-11-25/26, night 6; updated 2026-12-09)
+# Research summary (2026-11-25/26, night 6; updated 2026-12-15)
 
 Every research record in one plain-language table, by theme: [`INDEX.md`](INDEX.md).
 
@@ -41,7 +41,12 @@ listed under "Still open".
   credit slides (private dataset P1, 13 clusters) trend shows timing beyond autocorrelation,
   also with countries drawn jointly (#456), which rules out same-month co-movement but not the
   crisis calendar itself; the gain is handed back in the rebound (#399).** That last reading is
-  one sample, a sterling holder, 13 clusters, cluster-level p 0.01-0.05.
+  one sample, a sterling holder, 13 clusters, cluster-level p 0.01-0.05. On P1's corporate and
+  railway bonds (country medians of many lines) there are too few falls to test private credit
+  (#565); issuer by issuer on P1's railway debentures it holds (120 falls in 10 clusters
+  1875-1926; per fall beyond joint worlds, per cluster at the 10% level; fragile: price only
+  (coupon credited in default not ruled out) loses it) (#577). 7 of those 10 clusters overlap
+  the sovereign calendar, so it is not independent of the sovereign reading.
   On floating currencies no timing is shown. Norwegian bonds 1823-1984 do not hold (4 of 11 falls of 5%), UK
   consols 1867-1926 are in between (9 of 10; share 0.42 against 0.24 fixed, p_rot 0.069, not
   shown) (#219); JST bonds in 14 countries lost less in 9 of 12 falls of 10%, timing gap below
@@ -233,8 +238,8 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,913 distinct tries
-  logged (the register reads every pushed branch, open ones included; since #434 rows identical
+- **The bar for a new rule is measured, and rebuilds on any computer.** 6,000 distinct tries
+  logged (register re-run by summary-34, 2026-12-15; the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
   a new pick is 1,761 (1,195 selectable tries, 554 from nine `search` rows, 12 live books), worth
   between 17 and 798 independent shots depending on how they are counted; the bar uses the
@@ -287,6 +292,38 @@ listed under "Still open".
   Beige Book failed too (W124, #497). Daily newspaper pessimism (a fixed negative-word share of
   financial articles, word counts only) before the next session's US market passed kill-only on
   1927-1936 (W123, #495) and failed on 1936-1963 (R123, #504): dead. Low power is the honest caveat for the daily FOMC designs (#418).
+- **Read on the power scale the guard now uses, the past gates had almost no chance to detect
+  an effect of realistic size, so "nothing passed" says little about whether the ideas were
+  wrong** (2026-12-15; power-floor-1, #591, with gate-power-4, #570, and power-scale-recompute-1,
+  #578; post hoc, descriptive, nothing re-scored, no count change). The scale is the CoS ruling
+  R1 (#575): the Sharpe per year of the position a gate's statistic implies, pooled over its
+  markets, simulated on the gate's own design, judged against the larger of the design's own
+  null critical value and a synthetic floor, on the lower of two readings. On that scale the 73
+  kept gate rows that can be put on it (out: held and refused rows, W59 by the lead's custody
+  call, and seven gates without a period calendar) had a **median power of 2.0% to detect a true
+  pooled IR of 0.30** (the size published papers report in sample) and **0.6% at 0.15** (a
+  realistic live size); **no row reaches 50%**. If every one of the 73 had carried a true IR of
+  0.30, about **4.2** would have been expected to clear that line (0.7 at 0.15). The best rows
+  are W111 33.8%, W35 32.0%, R106 28.0%, W125 27.6% and W128 26.3%; at the plain bar 3.209,
+  without each design's own critical value, the median would be 12.9%. The gates themselves were
+  judged at the weaker kill-only line (|t| >= 2 with a placebo rank), where power was higher
+  (median about 37% at 0.30, gate-power-2), but a pass there was never evidence. What this
+  means: the record still rules out large effects, as before; it is nearly silent on effects of
+  paper size and silent on realistic ones. It does not show that any idea works either: low
+  power is no evidence for an effect. What follows from it (a reading, not a new rule):
+  (1) **fewer tests, each with power shown before any outcome.** Every gate adds to the counts
+  the bars are built on whatever it finds, so a gate with a few percent power costs bar and buys
+  little information; R1's guard (0.70 at IR 0.30 on the card) now stops such designs, and no
+  gate has run since W128: every candidate since stopped at step 1 on power or on a missing
+  as-known route (verdicts of 2026-12-09/15 below). (2) **Long data.** On this scale the mean t
+  is about IR x sqrt(years), so 0.70 at IR 0.30 needs about 155 years, and a gate on long data
+  must meet the guard on the years no earlier study saw (CoS ruling); the long open sets found so
+  far fall short there (UK shares and consols 1755-1799 0.06, #585; the UK short rate's untouched
+  leg 14.3%, #586; the four-century commodity panel 1675-1799 0.46, #584). (3) **The forward
+  record** is out of sample by construction, but it grows one year per year, so it cannot settle
+  an effect of paper size soon either (an edge of +0.10 Sharpe over `tsmom12` by a book
+  correlated 0.95 with it needs 72 years at 80% power, #150): it guards against fitting, not
+  against low power.
 - **Borrowed ideas: 150 mechanisms counted, 30 tested by a strategy, none passed; 132 gates,
   ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
@@ -324,14 +361,16 @@ listed under "Still open".
   median gate had about 20% power at a realistic live IR of 0.15 and 37% at the in-sample paper
   size of 0.30. gate-power-3 (#518) added 20 more gates, no stronger (median 36% at r 1%; R36
   withdrawn, 19 kept; all 84 kept rows 41.5%); for those 19, about 8.0 passes were expected if each
-  had a true effect of r 1% and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). Over all 84 kept rows, about 38.6 passes were expected at r 1% and 4.7 with none (gate-power-custody, #550). So the record is good evidence against large effects and weak evidence against
+  had a true effect of r 1% and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). Over all 84 kept rows, about 38.6 passes were expected at r 1% and 4.7 with none (gate-power-custody, #550); with W96 cured on BEA's own table and back (#589) 85 rows, 42.2%, 39.2 expected at r 1%, and with gate-power-4's six (#570) 91 rows, 42.3% (per-row r figures overstate power on the pooled scale). So the record is good evidence against large effects and weak evidence against
   small ones; the reading "rules out large, not small" is post hoc (the card's fixed reading is
   the r classes). Those IR figures are on the pooled per-period scale of the anchors, not per row,
-  but they measure the kill-only rule at |t| >= 2: at the bar (3.209) the 67 kept rows that could
-  be rebuilt had a median 15.9% power at a pooled IR of 0.30 (5.2% at 0.15), and 5.0% (1.2%)
-  against each design's own real-null critical value, which is above the bar in 60 of 67 (median
-  3.99; power-scale-recompute-1, #578, post hoc); on the lower of that and the direct Sharpe of
-  the implied portfolio (the lead's note under R1) 12.8% and 2.6% (4.1% and 0.7% at 0.15). The short-panel DK t over-rejects (about 1% of
+  but they measure the kill-only rule at |t| >= 2; at the bar and on R1's scale see the bullet
+  above. power-scale-recompute-1 (#578) rebuilt the rows (66 of them kept since W59 stays out,
+  the lead's custody call); on the lower of the mean-t and direct-Sharpe readings those 66 have a
+  median 12.5% at the bar at IR 0.30, 2.5% against each design's own real-null critical value
+  alone and 1.8% against R1's value with the synthetic floor (power-floor-1, #591; the floor
+  binds in 28 of the 73 rows and lifts all 7 critical values that were at or below the bar above
+  it). The short-panel DK t over-rejects (about 1% of
   null draws pass a 3.2 bar on about 22 annual periods, against 0.067% nominal), so past kill-only
   passes on short annual panels were likelier to be noise than stated; no count change. **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
   confirmed by the CoS): only if the card shows, computed and pushed before any outcome, power
@@ -340,7 +379,11 @@ listed under "Still open".
   fail: W125 (#512, W48's mechanism, t -1.31) and W126 (#515, `fed-hiking`'s mechanism, t -2.07,
   missed narrowly; its guard passed only on the month-demeaned dose). Both guards (and W128's power rule) were met on
   the per-row scale; on the pooled scale of the CoS ruling R1 (#575) they would not be (analytic
-  0.56, 0.06, 0.47 at IR 0.30); results and counts stand (#578). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  0.56, 0.06, 0.47 at IR 0.30; simulated against R1's value 27.6%, 4.7% and 26.3%, #570, #591);
+  results and counts stand (#578). A gate on long data must also meet the guard on the years no
+  earlier study saw (CoS ruling): the first two re-tests carded on long UK data stopped at step 1
+  on it (`xtsmom` on shares and consols, untouched 1755-1799 0.06, #585; the short rate under
+  `fed-hiking`, untouched leg 14.3%, #586). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -566,7 +609,8 @@ listed under "Still open".
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 150 = 0.00067 (`gate-null.md`: "Count after summary-33", recounted with
-  `research/lib/ledgerconsistency1.py`, #466, #506; it supersedes "Count after W128", "Count
+  `research/lib/ledgerconsistency1.py`, #466, #506; still current on 2026-12-15, summary-34's
+  recount gives the same 150 / 30 / 132 / ten; it supersedes "Count after W128", "Count
   after W127", "Count after summary-32", "Count after W126", "Count after W125", "Count after summary-31", "Count after summary-30",
   "Current counts (recount-1)", #429, and "Count after R111", #428).
   The bsv-bar-1 strategy test added one mechanism (betting against beta, BAB, #416), the 30th
