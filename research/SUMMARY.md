@@ -620,6 +620,161 @@ listed under "Still open".
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
+## Verdicts of 2026-12-09/15 (lead 3, evening, and lead 4, #522, #553, #557-#591)
+
+In plain words: no gate ran. The main result is about the tests already done: put on the scale
+the power guard now uses (the CoS ruling R1), the 73 past gates that can be read on it had a
+median chance of about 2% to detect an effect of the size published papers report, and under 1%
+for a realistic live effect, so the long run of fails says little about whether those ideas were
+wrong (the power bullet of "What we know now"). That guard, or a missing as-known route, stopped
+every new candidate before any outcome was read: three country panels, a modern currency design and two re-tests on long UK
+data. Three long open data sets arrived, but none has enough untouched years to carry a gate of
+its own. On private dataset P1's railway debentures, trend's crash-insurance timing shows issuer
+by issuer, fragile on one check. One held power row (W96) was cured on its publisher's own table;
+three others were not. The audit hook now covers every restricted source, and the runner's log
+no longer quotes a source's answer text.
+
+Leads 3 and 4 merged 34 PRs after summary-33 (#563): #522, #553, #557-#562, #565, #566 and
+#568-#591 (#567 closed unmerged; #592-#595 and this summary open). #553, #571, #575 and #578 had already put their own lines into
+"What we know now". **Counts, recounted with `research/lib/ledgerconsistency1.py` on main 3cdc0cc5
+(2026-12-15): 150 mechanisms, 30 tested by a strategy, none passed; 132 gates; ten kill-only
+passes, all ten killed by their replications; family bar p < 0.10 / 150 = 0.00067 (mechanism-bar
+z 3.21), unchanged since "Count after summary-33" (`gate-null.md`).** **Pick bar unchanged: N
+1,761, N_eff 798, z 4.84** (register re-run by summary-34 on every remote branch: 6,000 distinct
+tries). Gate ids W129 (carbon), W130 (`xtsmom` on UK data) and W131 (UK short rate) were reserved
+and not used; W119 (`fraud-revelation`, #477) is still open, not counted.
+
+### Power on the guard's scale (post hoc, descriptive; nothing re-scored)
+
+- **power-calib-1 (#575; CoS ruling R1, `docs/DECISIONS.md` 2026-12-09).** On gate-shaped
+  synthetic panels the analytic per-market formula the cards quoted is conservative at its own
+  IR but on a scale where IR 0.30 is a pooled Sharpe of several units. R1: power guards are
+  stated on the pooled per-year IR of the implied portfolio, simulated on the card's own design,
+  against the larger of the design's real-null critical value and a synthetic floor; past guards
+  get dated re-read notes and keep their results. On that scale the mean t is about IR x
+  sqrt(years), so 0.70 at IR 0.30 needs about 155 years.
+- **power-scale-recompute-1 (#578).** The gate-power IR columns were already pooled, but at the
+  kill-only line; the rows were rebuilt at the bar and against each design's own critical value
+  (above the bar in most rows). The lead's note under R1: where the mean-t and direct-Sharpe
+  readings differ, the lower counts. Re-read notes: W125 0.56, W126 0.06, W128 0.47 analytic at
+  IR 0.30; carbon-xc-1's CX1 does not run (0.088 simulated). Its row figures are quoted for 66
+  rows since W59 stays out (lead's call).
+- **gate-power-4 (#570).** Six two-way and own-design gates (W121, W125-W128, W115) added; P0
+  rows left out by the CoS ruling (a power simulation on held P0 rows would be a new
+  computation). On R1's scale at IR 0.30: W125 27.6%, W128 26.3%, W126 26.4% on the coarse grid
+  (4.7% on the fine one, #591), W115 3.5%, W121 3.0%, W127 1.4%. On the per-row scale with W96
+  back: 91 gates, median 42.3% at r 1% (per-row figures overstate power on the pooled scale).
+  W123 / R123 pass rule (d) in 99.6% / 100% of draws at r 1%, an effect far larger than plausible.
+- **power-floor-1 (#591): the headline.** R1's synthetic floor (100,000 draws) added for the 66
+  rows and W96's open copy, so R1's column covers all 73 kept rows with a calendar: median 2.0%
+  at IR 0.30, 0.6% at 0.15, no row at 50%, 4.2 expected passes if every gate carried IR 0.30
+  (0.7 at 0.15). The floor binds in 28 rows and lifts all 7 critical values that sat at or below
+  the bar above it. A finer effect grid lowers the sparse event rows a lot (W41 38.6% -> 10.5%,
+  W40 7.5% -> 1.8%, W18 6.7% -> 1.7%) and W126 (26.4% -> 4.7%). Limits: t only (no rank or
+  #284 condition), a lag-0 linear plant, power interpolated in IR; the medians are if anything
+  slight upper bounds.
+
+### Stopped at step 1 by the power guard or the data (no outcome read, counts unchanged)
+
+- **carbon-xc-1 (#557):** the carbon-transition dose on 37 World Bank archive vintages (88
+  markets, 2000-2024) had power 1.00 per row but 0.088 at a pooled IR of 0.30; after R1 the
+  lead ruled that CX1 does not run (#578).
+- **country-risk-xc-1 (#560):** governance-change dose: no as-known route (the open archive holds
+  the estimates only from its 2023-12 vintage), power at most 0.69; stopped.
+- **tax-wedge-xc-1 (#562):** corporate tax-rate changes across 90 markets (Tax Foundation data,
+  open for non-commercial use): 0.043 / 0.109 at pooled IR 0.15 / 0.30, simulated null critical
+  value 4.81; stopped.
+- **cycle-fx-modern-1 (#568):** the monthly as-known route for `cycle-fx-xc` has measured N_eff
+  42 (16 currencies, 1974-1998), power 0.079 at IR 0.30; stays parked.
+- **ideas-hunt-8 (#559), ideas-hunt-9 (#579):** on R1's scale annual designs need about 155 years;
+  ideas-hunt-8's four candidates reach 0.03-0.52. Only the Bank of England's millennium workbook
+  (UK monthly series from 1709) clears it with margin, which gave the next two lanes.
+- **xtsmom-uk-long-1 (#585):** a re-test of `xtsmom` on UK shares and consols 1755-2017: 0.93 at
+  pooled IR 0.30 on the full span against the earlier best 0.27, but the untouched leg (1755-1799,
+  since a published 1800-2014 sample counts as seen) has 0.06; stopped, W130 released.
+- **short-rate-uk-long-1 (#586):** a re-test of `fed-hiking` on the UK short rate: 40.4% on the
+  full span in the card's guard cell (slow noise, direct-Sharpe reading), 14.3% on the untouched
+  leg; stopped, W131 released.
+- **longpanel-data-1 (#573), longpanel-data-2 (#584):** three long open panels (sovereign bonds
+  since 1822, a four-century commodity panel, real commodity prices 1850-2025; the CoS ruled all
+  three open, cite the authors). None can carry a stand-alone gate under R1: four-century
+  commodities 0.94 on all years but 0.46 on the untouched 1675-1799 leg; 1850-2025 commodities
+  0.55-0.59; sovereign bonds 0.50 (0.25 outside P1's years), with no prices after 1980. Both
+  proposals parked (lead 3); the sovereign panel serves cross-check cells only.
+- **p1-default-split-1 (#582):** P1's cleaned bond file has no dated default notes; stopped as
+  the brief said (the railway section file has an arrears clock, a route for #577's follow-up).
+
+### Crash insurance on P1 credit (descriptive; no gate, counts unchanged)
+
+- **p1-credit-bonds-1 (#565):** P1's corporate and railway bonds as country medians: "Too few
+  falls" (19 falls in 11 clusters, 11 of the falls Russian 1918-1925; 6 clusters with a gap
+  where 8 were needed). Per fall beyond the joint null, per cluster not.
+- **p1-railway-issuer-1 (#577): "Holds, timing beyond autocorrelation", outcome (B).** Issuer
+  indices of P1's railway debentures (311 segments of 223 issuers, 1870-1926): 120 falls at 20% in
+  10 linked clusters; the rule lost less in 9 of 10 clusters; per-fall gap +0.127 (joint p
+  0.002), per cluster +0.123 (joint p 0.085); handed back in the rebound; cheaper than holding
+  less. Fragile: price only (coupon credited in default not ruled out) chains into 5 clusters and
+  loses it; both eras alone have too few falls; 7 of 10 clusters overlap the sovereign calendar.
+- **p1-stale-ownvol-1 (#571):** already in "What we know now" (the P1 equity line).
+
+### Data custody and held rows (no verdict changes)
+
+- **held-rows-rebuild-1, -2 (#561, #576):** W82, W83 and W90 rebuilt as labelled rows on open
+  real-time doses, outside every aggregate; W73 / R73 have no open script route, and W51 only a
+  chained rebuild from the Board's release archive.
+- **bea-fetch-1 (#583):** BEA's interactive tables for the held BEA rows fetched within robots
+  and terms (16 table views, current vintage only): they cover W48, W96, W97 and W102 in full,
+  but no as-known dose can be built from them.
+- **held-rows-rebuild-3 (#589): W96 cured** (same 577 rows, t equal to the last digit, power row
+  equal) and back in the aggregates. W97 and W102 do not reproduce (the P8 copies carried other
+  numbers than BEA's table). W48 misses the card's 1e-10 bar at rounding level (t gap 1.28e-10)
+  and stays not cured: the lead ruled that loosening a bar fixed before the number would be
+  post hoc; a change must be made prospectively in DECISIONS.
+- **hook-replay-1 (#572), p8-gap-3 (#580):** every script behind a number recorded since
+  2026-12-08 22:00 UTC re-run under the audit hook: one unguarded P8 read (h8-cell-1, W100's
+  cell), now guarded; a re-run of two cells on P8 classed a minor slip with no new value (CoS).
+  W59's cached gate-power draws are refused; W59 stays out of the R1 aggregates (lead's call).
+- **restricted-audit-2 (#558):** the open-audit hook now also refuses held P0 copies, runner-
+  written P0 copies, P10 (held, frozen, reproduction only) and P2 rows, the private ledger and key
+  files, classed by the code that wrote each file; full suite with flags unset: 0 refusals.
+- **boe-workbook-sweep-1 (#587):** the millennium workbook is not under the Open Government
+  Licence (CoS): free to download, the publisher's website terms allow personal or internal
+  non-commercial use, no series republished. The wrong label was taken off 22 places; no number
+  changed. Three raw monthly values remain in one append-only tries row and its mirrors, pending
+  a CoS ruling.
+
+### Methods (descriptive, post hoc; nothing re-scored)
+
+- **tally-12-joint (#553):** already in "What we know now": SUMMARY relies on the most cautious
+  reading (CoS ruling R2): equity common r about 0.70%, IR95 about 0.275 / 0.32; the chain and
+  joint figures are named beside it.
+- **combine-xc-1 (#566):** the combination of the four failed open country-panel doses (W121,
+  W126-W128) is not clearly stronger than the best single one (t +2.23 against +1.75, inside the
+  shared-phase null; nothing on the wider frame): "no signal" stays the better reading.
+
+### Runner, records and tools (counts unchanged)
+
+- **log-guard-1 (#522), a runner change merged after a daily run:** the two bill-rate parsers
+  quoted an answer's text into the public log; they now describe it instead, and an offline test
+  finds no private name or host in any output, public or private mode. The first scheduled run
+  with it is the next one after 2026-12-14's (which passed).
+- **ci-speed-3 (#569):** one research-tally reading 10.8 s -> 5.3 s CPU by parsing identical rows
+  once; no check weakened.
+- **names-ids-5 (#574), review-nits-1 (#581), review-nits-2 (#590):** labels and wording only (a
+  10-year yield column label in plain words; the private-name guard now fails, not skips, without
+  the registry outside CI; rounding and wording nits of #584-#589); no number changed.
+- **handover-lead3 (#588):** lead 3's hand-over in `next-steps.md`.
+
+### Lessons
+
+- **A guard shown on the wrong scale buys nothing.** Guards met per row (W125, W126, W128,
+  carbon) give 0.05-0.28 when simulated on the pooled scale; the scale has to be fixed before a
+  card, which R1 now does.
+- **Low power argues for fewer, better-powered tests, not for looser bars.** The past gates rule
+  out large effects only; the useful next tests are the few with long untouched data, and the
+  forward record, which is slow.
+- **A bar fixed on the card holds at rounding level too** (W48).
+
 ## Verdicts of 2026-12-09 (desktop lead, day, #502, #507, #523-#556, #564)
 
 In plain words: two new ideas were tested and died. Markets whose share trading rose above its
