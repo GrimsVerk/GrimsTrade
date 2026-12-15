@@ -108,6 +108,26 @@ def web_pages(names: Names) -> Get:
     return get
 
 
+def json_errors(names: Names) -> Get:
+    """Every request answers in the open hosts' error shapes (openhost-errors-1), each field and
+    cell naming every private source: the exchange's `error` list, the chart API's `error`
+    object, a `message`, and rows whose cells are names instead of numbers or times."""
+    words = " ".join(names.words)
+    cells = [words] * 4
+    answer = {
+        "error": [words],
+        "chart": {"error": {"code": words, "description": words}, "result": None},
+        "message": words,
+        "rates": [{"timestamp": words, "fundingRate": words, "relativeFundingRate": words}],
+        "result": {"timestamp": [1762041600], "data": [cells], "more": False},
+    }
+
+    def get(url: str) -> bytes:
+        return json.dumps(answer).encode()
+
+    return get
+
+
 def p2_error_answer(names: Names, base: Get) -> Get:
     """The private feed answers in its error shape, its text naming private sources; every other
     host answers normally."""
@@ -212,7 +232,7 @@ def assert_clean(names: Names, where: str, out: str, err: str, trail: Path) -> N
 
 # --- public mode: the runner as it runs today ---
 
-PUBLIC_CASES = ["good", "refused", "wrong_certificate", "web_pages"]
+PUBLIC_CASES = ["good", "refused", "wrong_certificate", "web_pages", "json_errors"]
 
 
 def public_get(case: str, names: Names) -> Get:
@@ -221,6 +241,7 @@ def public_get(case: str, names: Names) -> Get:
         "refused": refused,
         "wrong_certificate": wrong_certificate,
         "web_pages": web_pages(names),
+        "json_errors": json_errors(names),
     }[case]
 
 

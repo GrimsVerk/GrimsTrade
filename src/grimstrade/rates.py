@@ -175,23 +175,26 @@ def parse_h15(body: bytes) -> dict[date, float]:
         raise ValueError(f"h15: no *_data.xml in the zip (its member list: {others})")
     out: dict[date, float] = {}
     inside = found = False
-    with z.open(names[0]) as f:
-        for event, el in ET.iterparse(f, events=("start", "end")):
-            tag = el.tag.rsplit("}", 1)[-1]
-            if tag == "Series":
-                if event == "start":
-                    inside = el.get("SERIES_NAME") == H15_SERIES
-                    found = found or inside
-                elif inside:
-                    break
-                else:
+    try:
+        with z.open(names[0]) as f:
+            for event, el in ET.iterparse(f, events=("start", "end")):
+                tag = el.tag.rsplit("}", 1)[-1]
+                if tag == "Series":
+                    if event == "start":
+                        inside = el.get("SERIES_NAME") == H15_SERIES
+                        found = found or inside
+                    elif inside:
+                        break
+                    else:
+                        el.clear()
+                elif tag == "Obs" and event == "end":
+                    if inside and el.get("OBS_STATUS") == "A":
+                        rate = sources.read(el.get("OBS_VALUE", ""), float, "h15: a rate")
+                        when = el.get("TIME_PERIOD", "")
+                        out[sources.read(when, date.fromisoformat, "h15: a date")] = rate
                     el.clear()
-            elif tag == "Obs" and event == "end":
-                if inside and el.get("OBS_STATUS") == "A":
-                    rate = sources.read(el.get("OBS_VALUE", ""), float, "h15: a rate")
-                    when = el.get("TIME_PERIOD", "")
-                    out[sources.read(when, date.fromisoformat, "h15: a date")] = rate
-                el.clear()
+    except zipfile.BadZipFile:  # its text names the member ("Bad CRC-32 for file '...'")
+        raise zipfile.BadZipFile(f"h15: the zip's data file is damaged ({answer(body)})") from None
     if not found:
         raise ValueError(f"h15: no series {H15_SERIES} in the zip's data file")
     return out

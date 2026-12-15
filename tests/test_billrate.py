@@ -81,8 +81,10 @@ def test_the_13_week_bank_discount_column_is_read_by_name() -> None:
 def test_a_csv_without_the_column_is_an_error() -> None:
     with pytest.raises(ValueError, match="13 WEEKS BANK DISCOUNT"):
         rates.parse_treasury(b"Date,1 Mo,3 Mo\n11/02/2026,4.1,4.2\n")
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError) as e:
         rates.parse_treasury(b"<html>maintenance</html>")
+    # The answer is described, never quoted (log-guard-1; needs no private registry).
+    assert "web page of 24 bytes" in str(e.value) and "maintenance" not in str(e.value)
 
 
 def zip_of(name: str, xml: str) -> bytes:
@@ -110,8 +112,9 @@ def test_h15_and_the_treasury_publish_the_same_quote_in_the_same_convention() ->
 
 
 def test_an_h15_answer_that_is_not_the_release_zip_is_an_error() -> None:
-    with pytest.raises(ValueError, match="not a zip"):
+    with pytest.raises(ValueError, match="not a zip") as e:
         rates.parse_h15(b"<html>maintenance</html>")
+    assert "web page of 24 bytes" in str(e.value) and "maintenance" not in str(e.value)
     with pytest.raises(ValueError, match="no \\*_data.xml"):
         rates.parse_h15(zip_of("readme.txt", "x"))
     other = '<m xmlns:kf="k"><kf:Series SERIES_NAME="RIFLGFCM03_N.B"><Obs OBS_STATUS="A" ' \
