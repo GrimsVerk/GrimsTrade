@@ -2,9 +2,10 @@
 
 Descriptive only, no gate: is Ireland's weight in W53 `hh-credit`'s (k 27-33) and W54
 `corp-credit`'s (k 24-37) leaning shifted bands an artefact of Ireland's 2015 GDP level jump?
-Ireland's BIS credit-to-GDP ratios (`QIEHAM770A`, `QIENAM770A`, every P8 vintage) are
+Ireland's BIS credit-to-GDP ratios (households and non-financial corporations, P8 copies, every
+P8 vintage) are
 rescaled to a denominator without the jump: ratio_alt(t) = ratio(t) * GDP4(t) / DEN(t), with
-GDP4 the four-quarter sum of Ireland's nominal GDP (P8 `CPMNACNSAB1GQIE`, the vintage of
+GDP4 the four-quarter sum of Ireland's nominal GDP (Eurostat, P8 copy, the vintage of
 the same date as the ratio's vintage) and DEN one of three variants (card):
 
 - V1 (primary) GNI* splice: DEN = GDP4 up to 2014Q4; after, GDP4(2014Q4) times the growth of
@@ -39,10 +40,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hhcredit1 as hc  # noqa: E402
 import w54lomo1 as wl  # noqa: E402
+from snaps import BIS_CORP_CREDIT, BIS_HH_CREDIT, IE_GDP, p8_series  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 OUT_DIR = "irish-dose-1/2026-12-02"
-GDP_ID = "CPMNACNSAB1GQIE"  # Ireland, GDP at current prices, NSA, EUR million (Eurostat)
+GDP_KEY = IE_GDP  # P8's own id via snaps.p8_series (private registry)
 CSO_URL = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/NA001/CSV/1.0/en"
 GNI_ITEM = "10. Modified gross national income at current market prices"
 SPLICE = hc.qi(2014, 4)
@@ -61,7 +63,7 @@ PARTLY = 0.75  # below this (and not below ARTEFACT): "partly"
 @dataclass(frozen=True)
 class GateDef:
     name: str
-    series: str  # P8 vintage id prefix of Ireland's ratio
+    series: str  # public key of the ratio (P8 vintage id prefix: snaps.p8_series)
     folder: str
     band: tuple[int, ...]
     check: tuple[float, float, float, int, int]  # t, shifted median, SD, rank, rows (record)
@@ -71,7 +73,7 @@ class GateDef:
 GATES = (
     GateDef(
         "W53",
-        "QIEHAM770A",
+        BIS_HH_CREDIT,
         hc.P8V_DIR,
         tuple(range(27, 34)),
         (-2.71, -0.91, 1.20, 1, 3114),
@@ -87,7 +89,7 @@ GATES = (
     ),
     GateDef(
         "W54",
-        "QIENAM770A",
+        BIS_CORP_CREDIT,
         wl.W54_DIR,
         wl.BAND,
         wl.CHECK,
@@ -237,12 +239,13 @@ def fetch() -> None:  # pragma: no cover - network
     out = hc.cache() / OUT_DIR
     out.mkdir(parents=True, exist_ok=True)
     dates = hc.vintage_dates()
+    gdp_id = p8_series(GDP_KEY)
     for k in range(0, len(dates), hc.BATCH):
         chunk = dates[k : k + hc.BATCH]
-        path = out / f"{GDP_ID}_{chunk[0]}_{chunk[-1]}.csv"
+        path = out / f"{gdp_id}_{chunk[0]}_{chunk[-1]}.csv"
         if path.exists():
             continue
-        url = hc.URL.format(ids=",".join([GDP_ID] * len(chunk)), dates=",".join(chunk))
+        url = hc.URL.format(ids=",".join([gdp_id] * len(chunk)), dates=",".join(chunk))
         subprocess.run(["curl", "-s", "-f", "-m", "120", "-o", str(path), url], check=True)
         print(path.name, path.stat().st_size, flush=True)
         time.sleep(2.5)
@@ -253,7 +256,7 @@ def fetch() -> None:  # pragma: no cover - network
 
 def load_gdp() -> dict[str, dict[int, float]]:  # pragma: no cover - needs the cache
     v: dict[str, dict[int, float]] = {}
-    for p in sorted((hc.cache() / OUT_DIR).glob(f"{GDP_ID}_20*.csv")):
+    for p in sorted((hc.cache() / OUT_DIR).glob(f"{p8_series(GDP_KEY)}_20*.csv")):
         v.update(hc.parse_vintages(p.read_text()))
     return v
 
@@ -265,7 +268,7 @@ def load_gni4() -> dict[int, float]:  # pragma: no cover - needs the cache
 def load_ratio_vintages(g: GateDef) -> dict[str, dict[str, hc.Series]]:  # pragma: no cover
     out: dict[str, dict[str, hc.Series]] = {}
     for c in hc.MARKETS:
-        prefix = g.series.replace("IE", c, 1)
+        prefix = p8_series(g.series, c)
         v: dict[str, hc.Series] = {}
         for p in sorted((hc.cache() / g.folder).glob(f"{prefix}_*.csv")):
             v.update(hc.parse_vintages(p.read_text()))

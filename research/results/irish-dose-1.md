@@ -25,7 +25,7 @@ GDP vintages read: 40 (2016-06-06 .. 2025-11-30).
 - vintage 2017-09-30: +34.7%
 - vintage 2017-12-31: +34.7%
 
-## W53 (band k 27-33, Ireland's series QIEHAM770A)
+## W53 (band k 27-33, Ireland's series BIS credit to households and NPISHs, % of GDP, break-adjusted (P8 copy))
 
 Reproduction of W53's record (t -2.71, median -0.91, SD 1.20, rank 1, 3114 rows): **yes** (t -2.71, median -0.91, SD 1.20, rank 1, rows 3114).
 
@@ -91,7 +91,7 @@ Half-way lines use each variant's own base: B0 (band median) and M0 (family medi
 
 Reading (card's rule, V1): Ireland's band share +54% -> +53%: **not an artefact**; robustness: V2 not an artefact, V3 not an artefact.
 
-## W54 (band k 24-37, Ireland's series QIENAM770A)
+## W54 (band k 24-37, Ireland's series BIS credit to non-financial corporations, % of GDP, break-adjusted (P8 copy))
 
 Reproduction of W54's record (t -1.20, median -1.21, SD 1.34, rank 21, 3077 rows): **yes** (t -1.20, median -1.21, SD 1.34, rank 21, rows 3077).
 

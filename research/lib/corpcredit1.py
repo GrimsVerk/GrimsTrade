@@ -33,7 +33,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatepower as gp  # noqa: E402
 import hhcredit1 as h  # noqa: E402
-from snaps import CORP_CREDIT_P8V_PIN, p8_guard  # noqa: E402
+from snaps import BIS_CORP_CREDIT, CORP_CREDIT_P8V_PIN, p8_guard, p8_series  # noqa: E402
 from wide25 import excess, null_stats, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -44,7 +44,8 @@ SEED = 5454
 
 
 def sid(c: str) -> str:
-    return f"Q{c}NAM770A"
+    """P8's own id of market `c`'s series (file names of the P8 copies; private registry)."""
+    return p8_series(BIS_CORP_CREDIT, c)
 
 
 def fetch() -> None:  # pragma: no cover - network

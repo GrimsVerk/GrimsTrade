@@ -8,15 +8,20 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 import corpcredit1 as cc  # type: ignore[import-not-found]  # noqa: E402
 import hhcredit1 as h  # type: ignore[import-not-found]  # noqa: E402
+import snaps  # type: ignore[import-not-found]  # noqa: E402
 
 
-def test_series_id_is_the_corporate_one() -> None:
-    assert cc.sid("US") == "QUSNAM770A"
-    assert h.sid("US") == "QUSHAM770A"
+def test_series_id_is_the_corporate_one(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[tuple[str, str]] = []
+    monkeypatch.setattr(cc, "p8_series", lambda key, c: seen.append((key, c)) or key)
+    monkeypatch.setattr(h, "p8_series", lambda key, c: seen.append((key, c)) or key)
+    cc.sid("US"), h.sid("US")
+    assert seen == [(snaps.BIS_CORP_CREDIT, "US"), (snaps.BIS_HH_CREDIT, "US")]
 
 
 def test_doses_use_lagged_first_vintage_then_asknown() -> None:

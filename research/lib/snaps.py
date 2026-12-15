@@ -61,6 +61,34 @@ def p8_id(key: str) -> str:
     return _p8_ids()[0].get(key, key)
 
 
+# Public keys of open publishers' per-country series held as P8 copies (`p8_series`; P8's own
+# ids in the private registry, `[P8.series]`).
+BIS_HH_CREDIT = "BIS credit to households and NPISHs, % of GDP, break-adjusted (P8 copy)"
+BIS_CORP_CREDIT = "BIS credit to non-financial corporations, % of GDP, break-adjusted (P8 copy)"
+BIS_REAL_PROPERTY = "BIS real residential property prices, 2010 = 100 (P8 copy)"
+UNEMP_HARMONISED = "publisher A harmonised unemployment rate, monthly, SA (P8 copy)"
+UNEMP_REGISTERED = "publisher A registered unemployment rate, monthly, SA (P8 copy)"
+IE_GDP = "Eurostat Ireland quarterly GDP, current prices, NSA, EUR million (P8 copy)"
+
+
+def p8_series(key: str, c: str = "") -> str:
+    """P8's own id of the per-country series with plain-words public key `key` (e.g. 'BIS
+    household credit to GDP (P8 copy)') for two-letter country code `c`, from the private
+    registry (`[P8.series]`, a template with a `{c}` field): the file names and column headers
+    of the retired P8 copies (names-pass-p8codes-1; P8's own series codes count as names, so
+    public text and code use the key). Without a private registry (CI, another machine) the key
+    and country come back as `'<key> <c>'`, so code that never touches the cache still runs; a
+    registry without the key raises, so a reproduction never reads the wrong files."""
+    try:
+        table = privdata.section("P8")
+    except privdata.PrivateDataError:
+        return f"{key} {c}".strip()
+    series = table.get("series", {})
+    if key not in series:
+        raise privdata.PrivateDataError(f"{privdata.REGISTRY} [P8.series] has no key {key!r}")
+    return str(series[key]).format(c=c)
+
+
 # ---------------------------------------------------------------- P8 read gate (p8-slip-2)
 # p8-exit-1 (DECISIONS 2026-12-08) quarantined the P8-origin files; p8-slip-2 (DECISIONS
 # 2026-12-09) puts the rule in code. A gate's RECORDED results (t, counts, pass or fail) may be

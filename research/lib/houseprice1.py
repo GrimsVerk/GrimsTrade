@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corpcredit1 as cc  # noqa: E402
 import hhcredit1 as h  # noqa: E402
 import hhcredit1_r53 as r53  # noqa: E402
-from snaps import HOUSE_PRICE_P8V_PIN  # noqa: E402
+from snaps import BIS_REAL_PROPERTY, HOUSE_PRICE_P8V_PIN, p8_series  # noqa: E402
 from wide25 import excess, null_stats, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -51,7 +51,8 @@ SEED_R55 = 5556
 
 
 def sid(c: str) -> str:
-    return f"Q{c}R628BIS"
+    """P8's own id of market `c`'s series (file names of the P8 copies; private registry)."""
+    return p8_series(BIS_REAL_PROPERTY, c)
 
 
 def vintage_dates() -> list[str]:
