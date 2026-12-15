@@ -1,4 +1,4 @@
-# killswitch-card-1: a carded stop rule for the live paper books; it stops a healthy book (active IR 0.30) at most 5% of the time in 10 years, a broken book at month 6, half of books with IR -1.0 within about 3.6 years, but a book with IR 0 only 14% of the time in 10 years
+# killswitch-card-1: a carded stop rule for the live paper books; it stops a healthy book (active IR 0.30) at most 5% of the time in 10 years, a broken book in about two thirds of cases at the first look (month 6) and 99.6% within a year, half of books with IR -1.0 within about 3.6 years, but a book with IR 0 only 14% of the time in 10 years
 
 Design lane `killswitch-card-1`, 2026-12-15 (UTC), lead 4 (WIDER, purpose question; follow-up of
 forward-record-power-1, #594). Branch from `main` cc7b99e4, PR #601. Card
@@ -11,7 +11,9 @@ to any book, and no runner, scoreboard or `src/` file is changed.**
   thresholds, every cell).
 - Data: synthetic series only. **No book's record was read**: no equity, no return, no mean,
   Sharpe or t of any book. The only facts about the books used are their names, rules and
-  yardsticks (`strategies.LIVE` / `NOTES`, #594's card). No P2 row, no cache, no paper-trail read.
+  yardsticks (`strategies.LIVE` / `NOTES`, #594's card), and one position fact from #594's record
+  (crypto_mean_reversion all in cash so far; not a return statistic). No P2 row, no cache, no
+  paper-trail read.
 - Run under the P8 open-audit hook (exit 0); 3 processes, one BLAS thread each; no GPU; about
   25 s of wall time (1.56 million simulated 10-year paths).
 
@@ -77,8 +79,13 @@ T_k themselves on the same draws.
 | 0 | 2.1% | 4.1% | 5.7% | 8.3% | **13.6%** [12.9-15.4] | never in 10 y |
 | -0.30 | 3.6% | 7.6% | 11.7% | 19.3% | **37.5%** [37.5-40.7] | never in 10 y |
 | -1.0 | 10.1% | 25.6% | 41.1% | 67.7% | **95.0%** [95.0-95.9] | month 43 [37-43] |
-| broken: mean loss 2 monthly SD a month (IR -6.93) | **99.6%** [98.7-99.8] | 100% | 100% | 100% | 100% | **month 6** (the first look) in every cell |
+| broken: mean loss 2 monthly SD a month (IR -6.93) | **99.6%** [98.7-99.8] | 100% | 100% | 100% | 100% | month 6 (the first look) in every cell |
 
+- Broken book, share stopped **at** month 6 (the first look): 65.2% (normal), 71.7% (t(4)),
+  70.8% (normal, AR 0.10), 76.2% (t(4), AR 0.10); by month 8 91-93%; by month 12 98.7-99.8%
+  (same seeds as the table, re-counted after the review of #601). "Half stopped by month 6"
+  in the table means at least half, not all. In the AR 0.10 cells the planted loss is 2
+  long-run SD a month, about 2.2 monthly SD (the monthly SD is 0.905 of the long-run SD).
 - The 5.1% of the normal AR 0.10 cell at IR 0.30 is the fresh draws' sampling noise around the
   calibrated 5.0% (20,000 paths: standard error 0.15 points).
 - Among the 8 covered books, if each has true IR 0.30, the expected number of false stops in
@@ -92,7 +99,8 @@ T_k themselves on the same draws.
 The rule is a tripwire, not a judge. It keeps healthy books running: a book with the edge it was
 chosen for (active IR 0.30) is stopped by mistake about 4% of the time over ten years, and a book
 with a realistic smaller edge (0.15) about 7-9%. It stops a broken book (one that loses two
-months' worth of normal swings every month) at the first look, month 6, and a book that trails
+months' worth of normal swings every month) at the first look, month 6, about two times in
+three, and within a year 99.6% of the time; a book that trails
 its yardstick badly (active IR -1.0) within about three and a half years for half of such books.
 It does **not** stop a book that merely has no edge: with true active IR 0, only about 14% are
 stopped within ten years, and with IR -0.30 (a clear but modest loser) only about 38%. That is
@@ -118,7 +126,7 @@ book: the rule cannot stop anything earlier.
 - A book whose active return is mostly one sign by construction (for example a book in cash
   while its yardstick rises) reads as a loser on this rule; that is a property of the book
   against its yardstick, not a fault the rule invents. crypto_mean_reversion, all in cash so far
-  (#594), is such a book: whether its yardstick (buy_hold_btc) is the right one is a design
+  (#594's record, section 4), is such a book: whether its yardstick (buy_hold_btc) is the right one is a design
   question for the runner slot, fixed before the rule is applied.
 - Ten years of monthly looks only; a book still running at month 120 needs a new card.
 - Per book. Across the 8 books the false-stop chance adds up (0.33 expected in ten years). A
@@ -142,3 +150,11 @@ book: the rule cannot stop anything earlier.
 
 One `note` row (no configuration run through the harness, no gate; precedent power-calib-1 and
 forward-record-power-1).
+
+## Corrections
+
+- 2026-12-15 (review of #601, F1): the title, "Plainly", the PR body and the next-steps line said
+  the broken book is stopped at month 6 ("99.6% at month 6"). 99.6% is the share stopped within
+  12 months; at month 6 it is 65-76% by noise cell (Operating figures). Wording fixed; the tries
+  row stands, with a correction note row after it. Nits: the AR 0.10 broken loss in monthly SD,
+  and the all-cash note cited to #594's record.
