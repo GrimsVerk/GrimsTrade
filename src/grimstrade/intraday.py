@@ -30,6 +30,8 @@ from datetime import UTC, datetime, timedelta
 from functools import partial
 from pathlib import Path
 
+from grimstrade.sources import read
+
 Get = Callable[[str], bytes]
 Row = dict[str, str]
 
@@ -59,7 +61,10 @@ def _bar(t: datetime, o: float, h: float, lo: float, c: float, v: float) -> Row:
     vals = [o, h, lo, c, v]
     return {
         "open_time": iso(t),
-        **{k: repr(float(x)) for k, x in zip(BAR_FIELDS[1:6], vals, strict=True)},
+        **{
+            k: repr(read(x, float, "a bar's value"))
+            for k, x in zip(BAR_FIELDS[1:6], vals, strict=True)
+        },
         "available_at": iso(t + HOUR + SETTLE),
     }
 
@@ -98,12 +103,14 @@ def kraken_funding(symbol: str, get: Get) -> list[Row]:
     url = f"https://futures.kraken.com/derivatives/api/v4/historicalfundingrates?symbol={symbol}"
     rows = []
     for r in json.loads(get(url))["rates"]:
-        t = parse(r["timestamp"])
+        t = read(r["timestamp"], parse, "a funding time")
         rows.append(
             {
                 "time": iso(t),
-                "funding_rate": repr(float(r["fundingRate"])),
-                "relative_funding_rate": repr(float(r["relativeFundingRate"])),
+                "funding_rate": repr(read(r["fundingRate"], float, "a funding rate")),
+                "relative_funding_rate": repr(
+                    read(r["relativeFundingRate"], float, "a funding rate")
+                ),
                 "available_at": iso(t + SETTLE),
             }
         )
@@ -132,7 +139,7 @@ def kraken_open_interest(symbol: str, since: datetime, now: datetime, get: Get) 
         stamps = res["timestamp"]
         for ts, vals in zip(stamps, res["data"], strict=True):
             t = datetime.fromtimestamp(ts, UTC)
-            o, h, lo, c = (repr(float(v)) for v in vals)
+            o, h, lo, c = (repr(read(v, float, "an open interest value")) for v in vals)
             out[iso(t)] = {"time": iso(t), "oi_open": o, "oi_high": h, "oi_low": lo,
                            "oi_close": c, "available_at": iso(t + HOUR + SETTLE)}  # fmt: skip
         if not res.get("more"):

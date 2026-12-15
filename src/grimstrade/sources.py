@@ -11,10 +11,12 @@ import json
 import math
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
+from http import HTTPStatus
 from typing import Any
 
 from grimstrade.data import CRYPTO, DAY, UNIVERSE, Bar, Dividend, settled
@@ -45,7 +47,8 @@ def http_get(
     (`read(n)` would wait for all n of them), so a body trickled byte by byte stops at the cap,
     plus at most one socket timeout if the server then goes silent. Not covered: a server
     trickling the status line or headers; `urlopen` reads those before this can check, under
-    the per-operation socket timeout only."""
+    the per-operation socket timeout only. An HTTP error or a malformed status line keeps its
+    type, but its text comes from our side (`_unquote`), never the server's."""
     deadline = None if cap is None else clock() + cap
     host = urllib.parse.urlsplit(url).hostname or ""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -53,18 +56,83 @@ def http_get(
     # plain http), which would hand the vendor's credentials to wherever a redirect points.
     for name, value in HEADERS.get(host, {}).items():
         req.add_unredirected_header(name, value)
-    with urllib.request.urlopen(req, timeout=SOCKET_TIMEOUT) as resp:
-        chunks = []
-        while chunk := resp.read1(1 << 16):
-            chunks.append(chunk)
-            if deadline is not None and clock() > deadline:
-                raise TimeoutError(f"no whole answer within {cap:g} s")
-        body = b"".join(chunks)
-        # `read1` ends on the closed connection without a word; `read()` used to raise here.
-        # Bytes still owed: > 0 after an early end, 0 after a whole one, None if chunked.
-        if missing := getattr(resp, "length", None):
-            raise http.client.IncompleteRead(body, missing)
-        return body
+    try:
+        with urllib.request.urlopen(req, timeout=SOCKET_TIMEOUT) as resp:
+            chunks = []
+            while chunk := resp.read1(1 << 16):
+                chunks.append(chunk)
+                if deadline is not None and clock() > deadline:
+                    raise TimeoutError(f"no whole answer within {cap:g} s")
+            body = b"".join(chunks)
+            # `read1` ends on the closed connection without a word; `read()` used to raise here.
+            # Bytes still owed: > 0 after an early end, 0 after a whole one, None if chunked.
+            if missing := getattr(resp, "length", None):
+                raise http.client.IncompleteRead(body, missing)
+            return body
+    except (urllib.error.HTTPError, http.client.BadStatusLine, http.client.UnknownProtocol) as e:
+        _unquote(e)
+        raise
+
+
+def _unquote(e: Exception) -> None:
+    """Replace, in place, the text an HTTP failure took from the server: an error's reason
+    phrase (`HTTP Error 404: <the server's words>`) becomes the standard phrase for its status
+    code, a malformed status line or protocol version a description of its size. The type,
+    the status code and everything else stay. The run's problem lines and the Actions log are
+    public, and an open host's own words could name anything (openhost-errors-1; log-guard-1
+    did the same for the bill-rate answers)."""
+    if isinstance(e, urllib.error.HTTPError):
+        loop = urllib.request.HTTPRedirectHandler.inf_msg
+        try:
+            phrase = HTTPStatus(e.code).phrase
+        except ValueError:
+            phrase = "a status without a standard phrase; its text not shown"
+        e.msg = loop + phrase if str(e.msg).startswith(loop) else phrase
+    elif isinstance(e, http.client.RemoteDisconnected):
+        return  # our library's own words: "Remote end closed connection without response"
+    elif isinstance(e, http.client.BadStatusLine):
+        _say(e, "line", f"a status line of {len(str(e))} characters; its text not shown")
+    elif isinstance(e, http.client.UnknownProtocol):
+        _say(e, "version", f"a protocol version of {len(str(e))} characters; its text not shown")
+
+
+def _say(e: Exception, field: str, what: str) -> None:
+    """Set an http.client error's text and the attribute that holds the server's words."""
+    e.args = (what,)
+    vars(e)[field] = what
+
+
+def _plural(n: int, one: str) -> str:
+    return f"{n} {one}" if n == 1 else f"{n} {one}s"
+
+
+def shown(value: object) -> str:
+    """A value taken from an open host's answer, in our own words: its kind and size, never its
+    text. Error fields and unreadable cells go into problem lines and the Actions log, which are
+    public; an answer's text could name anything, a private source included (openhost-errors-1,
+    following log-guard-1's `rates.answer`)."""
+    if isinstance(value, str):
+        return f"a text of {_plural(len(value), 'character')}"
+    if isinstance(value, list | tuple):
+        return f"a list of {_plural(len(value), 'item')}"
+    if isinstance(value, dict):
+        return f"an object with {_plural(len(value), 'key')}"
+    if value is None or isinstance(value, bool):
+        return f"the value {value!r}"
+    if isinstance(value, int | float):
+        return "a number"
+    return f"a value of type {type(value).__name__}"
+
+
+def read[T](value: Any, convert: Callable[[Any], T], what: str) -> T:
+    """`convert(value)` for a cell of an open host's answer. A ValueError (Python's own words
+    quote the cell: "could not convert string to float: '...'", "time data '...' does not match")
+    is raised again as a ValueError that describes the cell (`shown`) instead. Other errors
+    (a TypeError names types only) pass unchanged; so do the converted values."""
+    try:
+        return convert(value)
+    except ValueError:
+        raise ValueError(f"{what} could not be read ({shown(value)}; its text not shown)") from None
 
 
 def runner_get(url: str) -> bytes:
@@ -105,12 +173,12 @@ def kraken(pair: str, since: date, get: Get) -> list[Bar]:
     url = f"https://api.kraken.com/0/public/OHLC?pair={pair}&interval=1440&since={_ts(since) - 1}"
     payload: dict[str, Any] = json.loads(get(url))
     if payload.get("error"):
-        raise ValueError(f"kraken error: {payload['error']}")
+        raise ValueError(f"kraken error ({shown(payload['error'])}; its text not shown)")
     result: dict[str, Any] = payload["result"]
     rows = next(v for k, v in result.items() if k != "last")
     # [time, open, high, low, close, vwap, volume, count]
     return [
-        Bar(_day(r[0]), float(r[1]), float(r[2]), float(r[3]), float(r[4]), float(r[6]))
+        Bar(_day(r[0]), *(read(r[i], float, "kraken: a bar's value") for i in (1, 2, 3, 4, 6)))
         for r in rows
         if _day(r[0]) >= since
     ]
@@ -126,7 +194,7 @@ def coinbase(product: str, since: date, get: Get) -> list[Bar]:
     rows: list[list[float]] = json.loads(get(url))
     # [time, low, high, open, close, volume]
     bars = [
-        Bar(_day(r[0]), float(r[3]), float(r[2]), float(r[1]), float(r[4]), float(r[5]))
+        Bar(_day(r[0]), *(read(r[i], float, "coinbase: a bar's value") for i in (3, 2, 1, 4, 5)))
         for r in rows
         if _day(r[0]) >= since
     ]
@@ -146,7 +214,7 @@ def yahoo(ticker: str, since: date, get: Get) -> list[Bar]:
     payload: dict[str, Any] = json.loads(get(url))
     chart = payload["chart"]
     if chart.get("error"):
-        raise ValueError(f"yahoo error: {chart['error']}")
+        raise ValueError(f"yahoo error ({shown(chart['error'])}; its text not shown)")
     res = chart["result"][0]
     q = res["indicators"]["quote"][0]
     bars = []
@@ -159,8 +227,8 @@ def yahoo(ticker: str, since: date, get: Get) -> list[Bar]:
         if any(v is None for v in vals):
             empty.add(d)
             continue
-        o, h, lo, c = (float(v) for v in vals)
-        bars.append(Bar(d, o, h, lo, c, float(q["volume"][i] or 0)))
+        o, h, lo, c = (read(v, float, "yahoo: a price") for v in vals)
+        bars.append(Bar(d, o, h, lo, c, read(q["volume"][i] or 0, float, "yahoo: a volume")))
     # An empty newest day is normal (not published yet; it is asked for again tomorrow). An empty
     # day with priced days after it would become a permanent hole, since only newer bars are
     # ever appended: refuse the whole answer instead.
@@ -182,13 +250,13 @@ def yahoo_dividends(ticker: str, since: date, get: Get) -> list[Dividend]:
     payload: dict[str, Any] = json.loads(get(url))
     chart = payload["chart"]
     if chart.get("error"):
-        raise ValueError(f"yahoo error: {chart['error']}")
+        raise ValueError(f"yahoo error ({shown(chart['error'])}; its text not shown)")
     events: dict[str, Any] = (chart["result"][0].get("events") or {}).get("dividends") or {}
     out = []
     for e in events.values():
-        amount = float(e["amount"])
-        if not (math.isfinite(amount) and amount > 0):
-            raise ValueError(f"yahoo: dividend amount {e['amount']!r} is not a positive number")
+        amount = read(e["amount"], float, "yahoo: a dividend amount")
+        if not (math.isfinite(amount) and amount > 0):  # a number: shown, no text in it
+            raise ValueError(f"yahoo: dividend amount {amount!r} is not a positive number")
         if (d := _day(e["date"])) >= since:
             out.append(Dividend(d, amount))
     return sorted(out, key=lambda d: d.ex_date)

@@ -5,10 +5,11 @@ commits to the record. Until 2026-12-07 the fallback ETF price source (private i
 its name there whenever it answered with a web page. This test runs the daily job's entry point
 (`run_daily.main`, which sets up the log streams as the job does) offline, with fake answers:
 good ones, refused requests whose error text carries the URL asked for or the host's
-certificate name, and web pages that are full of private names. It then checks that no private
-name or host appears on stdout or stderr or in any file of the record, in public mode and in
-private mode with dummy keys (the private feed's real host from the registry, so a URL echoed
-from its config would show).
+certificate name, web pages that are full of private names, and JSON answers in the open
+hosts' error shapes whose fields and cells are those names (openhost-errors-1). It then checks
+that no private name or host appears on stdout or stderr or in any file of the record, in
+public mode and in private mode with dummy keys (the private feed's real host from the
+registry, so a URL echoed from its config would show).
 
 The names are private too, so they are not in this file: they come from the private registry's
 `[guard]` table and its URL hosts, read through the tree guard's own loader
@@ -104,6 +105,26 @@ def wrong_certificate(url: str) -> bytes:
 def web_pages(names: Names) -> Get:
     def get(url: str) -> bytes:
         return names.page()
+
+    return get
+
+
+def json_errors(names: Names) -> Get:
+    """Every request answers in the open hosts' error shapes (openhost-errors-1), each field and
+    cell naming every private source: the exchange's `error` list, the chart API's `error`
+    object, a `message`, and rows whose cells are names instead of numbers or times."""
+    words = " ".join(names.words)
+    cells = [words] * 4
+    answer = {
+        "error": [words],
+        "chart": {"error": {"code": words, "description": words}, "result": None},
+        "message": words,
+        "rates": [{"timestamp": words, "fundingRate": words, "relativeFundingRate": words}],
+        "result": {"timestamp": [1762041600], "data": [cells], "more": False},
+    }
+
+    def get(url: str) -> bytes:
+        return json.dumps(answer).encode()
 
     return get
 
@@ -212,7 +233,7 @@ def assert_clean(names: Names, where: str, out: str, err: str, trail: Path) -> N
 
 # --- public mode: the runner as it runs today ---
 
-PUBLIC_CASES = ["good", "refused", "wrong_certificate", "web_pages"]
+PUBLIC_CASES = ["good", "refused", "wrong_certificate", "web_pages", "json_errors"]
 
 
 def public_get(case: str, names: Names) -> Get:
@@ -221,6 +242,7 @@ def public_get(case: str, names: Names) -> Get:
         "refused": refused,
         "wrong_certificate": wrong_certificate,
         "web_pages": web_pages(names),
+        "json_errors": json_errors(names),
     }[case]
 
 
