@@ -3783,6 +3783,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - LEAD: add the proposed `[P8.series]` lines and guard words (lane's registry-lines file) at merge; the guard words flag main's 228 lines if added earlier.
   - WIDER (data change, own lane): `long_x_build.validate_bonds` still builds P8's own Treasury ids and reads the retired copies instead of the re-sourced H.15 files; `smoothscreen1_run.load_long_x` tests that prefix for its yield/price kind (record section 4).
 - IN PROGRESS 2026-12-15 p8-treasury-prefix-1: switch long_x_build.validate_bonds from P8 Treasury ids to the open H.15 re-source, and smoothscreen1_run's yield-or-price test to a declared series kind; branch p8-treasury-prefix-1
+- DONE 2026-12-15 p8-treasury-prefix-1 (PR #609; record `research/p8-treasury-prefix-1.md`; counts unchanged, no committed number changed): `long_x_build.validate_bonds` reads the seven daily Treasury yields by their H.15 keys (`UST_DAILY`, open H.15 file) instead of P8's prefix ids; `smoothscreen1_run.DAILY_RAW` declares each daily raw row's kind (ten-year: yield). Input identity from the path check plus p8-resource-1's equality table; smooth-screen's three daily rows recomputed from open data equal the committed rows (main's code would have screened the ten-year as a price); harness: only the eight ETF cases differ main vs branch. Correction notes in data-long-3, smooth-screen-1, labels-3.
+  - WIDER: `long_x_build.coverage()` still lists and reads the whole P8 vintage folder (re-sourced copies included); smooth-screen's "P8 vintage" group label on H.15/H.10 rows (record section 4).
 
 ## Lane queue (each from `main`)
 
