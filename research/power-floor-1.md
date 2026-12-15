@@ -178,3 +178,14 @@ where the mean t shift is already large. The lower (mean-t) counts, as the R1 no
 
 One note row (no gate, nothing re-scored), and one correction note row after the review of #591
 (W126 on the fine grid; aggregate 4.4 -> 4.2 expected passes).
+
+## Dated note 2026-12-15 (gate-power-5, #615)
+
+W97 and W102, cured on BEA's release-archive files by held-rows-cure-4 (#613), were put on this
+column by this lane's W96 steps unchanged (20,000 pooled draws, reproduction exact; c_syn 3.41
+and 3.23). Against R1's value at IR 0.30 (0.15): W97 31.6% (8.3%), W102 24.2% (2.8%), both on the
+mean-t reading alone (their direct-Sharpe reading never reaches 0.30). With them the column has
+**75 rows: median 2.0% to 2.2% at IR 0.30 (0.6% to 0.7% at 0.15), expected passes 4.2 to 4.8 (0.7 to
+0.8), still no row at 50%**; floor binds in 29 of 75, and 8 below-bar real-null values move above
+the bar (W102 2.83 to 3.23). This record's 73-row figures stand as computed. Details:
+[`gate-power-5.md`](gate-power-5.md).

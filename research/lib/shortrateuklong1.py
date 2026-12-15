@@ -260,21 +260,40 @@ def direct_sharpe(
     return float(np.concatenate(out).mean())
 
 
+def _cell_kw(ppy: int, lags: int, effects: str, cell: Mapping[str, Any]) -> dict[str, Any]:
+    return {"ppy": ppy, "lags": lags, "effects": effects, "eg": cell.get("eg", 0.40),
+            "df": cell.get("df"), "w_slow": cell.get("w_slow", 0.0),
+            "phi_slow": cell.get("phi_slow", 0.5)}  # fmt: skip
+
+
+def probe_ratios(
+    dose: np.ndarray, ppy: int, lags: int, effects: str, cell: Mapping[str, Any],
+    probe_draws: int = 500, probe_seed: int = SEED,
+) -> tuple[float, float]:  # fmt: skip
+    """guard_power's two plant ratios at per-market IR 0.30: (i) mean-t yardstick / 0.30 and
+    (ii) direct Sharpe / 0.30, from `probe_draws` draws seeded by probe_seed + 1 and + 2."""
+    kw = _cell_kw(ppy, lags, effects, cell)
+    probe = pc.design_power(dose, irs=(0.0, 0.30), draws=probe_draws, seed=probe_seed + 1, **kw)
+    ratio_t = probe["rows"][1]["yardstick_ir"] / 0.30
+    ratio_s = direct_sharpe(dose, ppy, effects, 0.30, probe_draws, probe_seed + 2, eg=kw["eg"], df=kw["df"],
+                            w_slow=kw["w_slow"], phi_slow=kw["phi_slow"]) / 0.30  # fmt: skip
+    return float(ratio_t), float(ratio_s)
+
+
 def guard_power(
     dose: np.ndarray, ppy: int, effects: str, lags: int, null_draws: int, cell: Mapping[str, Any],
-    draws: int = DRAWS, seed: int = SEED,
+    draws: int = DRAWS, seed: int = SEED, probe_draws: int = 500, probe_seed: int | None = None,
 ) -> dict[str, Any]:  # fmt: skip
     """Power at pooled (per-year) IRs 0.15 / 0.30 / 0.50 by both readings, against the design's
     own simulated null critical value at 0.10 / MECHANISMS. Reading (i): the per-market IR whose
     mean-t yardstick (mean t shift / sqrt(years)) is the pooled IR; reading (ii): the per-market
-    IR whose implied portfolio's direct annualised Sharpe is the pooled IR."""
-    kw: dict[str, Any] = {"ppy": ppy, "lags": lags, "effects": effects, "eg": cell.get("eg", 0.40),
-                          "df": cell.get("df"), "w_slow": cell.get("w_slow", 0.0),
-                          "phi_slow": cell.get("phi_slow", 0.5)}  # fmt: skip
-    probe = pc.design_power(dose, irs=(0.0, 0.30), draws=500, seed=seed + 1, **kw)
-    ratio_t = probe["rows"][1]["yardstick_ir"] / 0.30
-    ratio_s = direct_sharpe(dose, ppy, effects, 0.30, 500, seed + 2, eg=kw["eg"], df=kw["df"],
-                            w_slow=kw["w_slow"], phi_slow=kw["phi_slow"]) / 0.30  # fmt: skip
+    IR whose implied portfolio's direct annualised Sharpe is the pooled IR. The two ratios come
+    from a probe of `probe_draws` draws seeded by `probe_seed` (None: `seed`); the defaults are
+    the recorded runs' (500, seed). Options added by r1-persistence-map-1 (#614), which tests
+    a 50,000-draw probe against the 500-draw one (review-607: slow-noise mean-t seed-sensitive)."""
+    kw = _cell_kw(ppy, lags, effects, cell)
+    ratio_t, ratio_s = probe_ratios(dose, ppy, lags, effects, cell, probe_draws,
+                                    seed if probe_seed is None else probe_seed)  # fmt: skip
     irs = (0.0, *(v / ratio_t for v in IRS_POOLED), *(v / ratio_s for v in IRS_POOLED))
     res = pc.design_power(dose, irs=irs, draws=draws, seed=seed, null_draws=null_draws, **kw)
     n = len(IRS_POOLED)
