@@ -69,7 +69,7 @@ axis.
   cells built like syn_crit's (common share 0.40): Gaussian (control), t(4), slow20 (a fifth of
   the variance in an AR(1) with annual autocorrelation 0.5) and stale (60% in an AR(1) with
   monthly autocorrelation 0.5). 100,000 draws per row and cell. **Check: the Gaussian cell with
-  syn_crit's seed reproduces the recorded c_syn exactly in all 58 simulated rows that have one (W97 and W102 have none).**
+  syn_crit's seed reproduces the recorded c_syn exactly in all 60 simulated rows (58 against power-floor-1, W97 and W102 against gate-power-5, #615, merged while this lane ran).**
 - **Rule (b).** The same noise on the panel's own rows against the dose at k = 0 and at each
   recovered shift (controls dropped, as syn_crit; outcome replaced by zeros before any use):
   t <= -2 on the predicted side and rank <= need of 1 + K (gate-power-2's `need_of`), 20,000

@@ -241,8 +241,8 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 6,009 distinct tries
-  logged (register re-run by summary-35, 2026-12-15; the register reads every pushed branch, open ones included; since #434 rows identical
+- **The bar for a new rule is measured, and rebuilds on any computer.** 6,014 distinct tries
+  logged (register re-run by summary-36, 2026-12-15; the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
   a new pick is 1,761 (1,195 selectable tries, 554 from nine `search` rows, 12 live books), worth
   between 17 and 798 independent shots depending on how they are counted; the bar uses the
@@ -298,18 +298,22 @@ listed under "Still open".
 - **Read on the power scale the guard now uses, the past gates had almost no chance to detect
   an effect of realistic size, so "nothing passed" says little about whether the ideas were
   wrong** (2026-12-15; power-floor-1, #591, with gate-power-4, #570, and power-scale-recompute-1,
-  #578; post hoc, descriptive, nothing re-scored, no count change). The scale is the CoS ruling
+  #578; figures updated 2026-12-15 by gate-power-5, #615, with the cured rows W97 and W102 added
+  (#613): were 73 rows, 2.0% / 0.6%, 4.2 / 0.7 expected; post hoc, descriptive, nothing
+  re-scored, no count change). The scale is the CoS ruling
   R1 (#575): the Sharpe per year of the position a gate's statistic implies, pooled over its
   markets, simulated on the gate's own design, judged against the larger of the design's own
-  null critical value and a synthetic floor, on the lower of two readings. On that scale the 73
+  null critical value and a synthetic floor, on the lower of two readings. On that scale the 75
   kept gate rows that can be put on it (out: held and refused rows, W59, whose design the code
   refuses since p8-gap-3 and which the lead keeps out, and seven gates without a period
-  calendar) had a **median power of 2.0% to detect a true
-  pooled IR of 0.30** (the size published papers report in sample) and **0.6% at 0.15** (a
-  realistic live size); **no row reaches 50%**. If every one of the 73 had carried a true IR of
-  0.30, about **4.2** would have been expected to clear that line (0.7 at 0.15). The best rows
-  are W111 33.8%, W35 32.0%, R106 28.0%, W125 27.6% and W128 26.3%; at the plain bar 3.209,
-  without each design's own critical value, the median would be 12.9%. The gates themselves were
+  calendar) had a **median power of 2.2% to detect a true
+  pooled IR of 0.30** (the size published papers report in sample) and **0.7% at 0.15** (a
+  realistic live size); **no row reaches 50%**. If every one of the 75 had carried a true IR of
+  0.30, about **4.8** would have been expected to clear that line (0.8 at 0.15). The best rows
+  are W111 33.8%, W35 32.0%, W97 31.6%, R106 28.0%, W125 27.6% and W128 26.3% (W97 and W102,
+  24.2%, on the mean-t reading alone: their direct-Sharpe reading never reaches 0.30; if those
+  two rows count as 0, the low bound: median 1.9%, about 4.2 passes); at the
+  plain bar 3.209, without each design's own critical value, the median would be 13.2%. The gates themselves were
   judged at the weaker kill-only line (|t| >= 2 with a placebo rank), where power was higher
   (median about 37% at 0.30, #578), but a pass there was never evidence. What this
   means: the record still rules out large effects, as before; it is nearly silent on effects of
@@ -321,7 +325,8 @@ listed under "Still open".
   gate has run since W128: every candidate since stopped at step 1 on power or on a missing
   as-known route (verdicts of 2026-12-09/15 and of 2026-12-15 below). (2) **Long data: under
   R1's current reading, closed for monthly designs that hold a position for months, at the
-  longest untouched legs found (about 200 years)** (2026-12-15; #586, #596, #604, #607). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
+  longest untouched legs found (about 200 years)** (2026-12-15; #586, #596, #604, #607); **open
+  for short-hold doses, one design per mechanism, none run yet** (2026-12-15, #612; below). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
   about 155 years, and a gate on long data must meet the guard on the years no earlier study saw
   (CoS ruling). The first long open sets fell short on years (UK shares and consols 1755-1799
   0.06, #585; the four-century commodity panel 1675-1799 0.46, #584; the UK short rate under
@@ -341,7 +346,23 @@ listed under "Still open".
   design whose position is that persistent. **Whether that reading is the right one is an open
   question, put to the Chief of Staff (2026-12-15)** (filed as a DEEPER item for the lead's call
   in #586, #604 and #607); any change would apply to future tests only, and these designs stay
-  stopped. (3) **The forward record** is out of sample by construction, but it grows one year per
+  stopped. #614 laid out the table for that ruling (methods, synthetic, no count change): in the
+  slow-noise cell at 200 years the direct-Sharpe reading falls through 0.70 at a dose lag-1
+  autocorrelation of 0.45 and the mean-t reading at 0.79; with independent noise the two agree;
+  a 50,000-draw probe leaves all three stopped guards under 70%; no reading is recommended.
+  **Short-hold doses** (a position held about a month) on the same untouched legs keep both
+  readings above 70% at pooled IR 0.30 (dose-only power at step 1, no outcome read; longdata-shorthold-1,
+  #612): English rainfall, one month's total held one month (B1, `drought-inflation`), 80.7% (80.3-81.7% over three seeds);
+  the June-August total held in October only (B2), 75.9%; a ministry-change month held one month
+  (A1, `cabinet-collapse`), 74.2% on two seeds and 73.5% at the lowest of three, a border case that clears only with the stale 1721-1825 share
+  index in (20.5% from 1825). Each is a new design, so a new card. The lead chose before any
+  outcome: B1 for W32, A1 for W41 (A1 waits for a seed-stable probe); only one design per
+  mechanism may go to step 2; a re-test that runs step 2 counts +1 gate in N whatever it finds, a
+  stop at step 1 counts none. W32's B1 is carded, with its step 1, and in review (#616); step 2
+  has not run. A clear is the power half only: for B2 (a position held one month in
+  twelve) and A1 (42 position months in 216 years), power at IR 0.30 means a large effect in
+  those few months, and whether that is
+  plausible is the long shot (#612). (3) **The forward record** is out of sample by construction, but it grows one year per
   year (forward-record-power-1, #594, R1's scale): for an even chance of confirming an edge at
   one-sided 5%, a book needs about 30 years at a pooled IR of 0.30 (11 at 0.50, 120 at 0.15),
   and 114 years at the research bar; the books move together (mean correlation of daily returns
@@ -356,8 +377,20 @@ listed under "Still open".
   in ten years. **Plainly, for the project (2026-12-15): it has no near-term route to confirm or
   refute a modest edge.** The tests so far could not have found one (median power 2%, #591), the
   forward record needs decades (#594), and long data, as R1 is read today, is closed for monthly
-  designs with a persistent position at the longest untouched legs found (#586, #604, #607). A stop rule on results can catch only
+  designs with a persistent position at the longest untouched legs found (#586, #604, #607) and
+  open only for short-hold doses, one design per mechanism, none run yet (#612). A stop rule on results can catch only
   large failures (#601).
+- **The gate's own test can reject too often under slow noise with a persistent dose; which past
+  gates are affected is open** (2026-12-15; r1-persistence-map-1, #614, methods, synthetic; no
+  verdict re-ruled, no count change). With a fifth of the noise variance slow and a persistent
+  dose, the gate's DK t (12 lags) rejected 13.0% of the time at nominal 5% (dose lag-1
+  autocorrelation 0.97, 200 years; 7.0% at 0.8). At the research bar the gap is larger for a
+  gate judged against the independent-noise bar value: a normal-approximation estimate in the
+  review puts it at about 20 times nominal at 0.97 and 2.5 times at 0.8. R1's critical value corrects this only where the null a gate is judged against
+  keeps the slow part; a gate judged before R1, or against an independent-noise value, is not
+  covered. This is a validity question for past and future gates with persistent doses, not only
+  for R1's guard. Which kept gates had such a dose under such noise is being checked
+  (gate-size-persist-1, #618, open); until then no past pass or fail is re-read.
 - **Borrowed ideas: 150 mechanisms counted, 30 tested by a strategy, none passed; 132 gates,
   ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
@@ -395,7 +428,7 @@ listed under "Still open".
   median gate had about 20% power at a realistic live IR of 0.15 and 37% at the in-sample paper
   size of 0.30. gate-power-3 (#518) added 20 more gates, no stronger (median 36% at r 1%; R36
   withdrawn, 19 kept; all 84 kept rows 41.5%); for those 19, about 8.0 passes were expected if each
-  had a true effect of r 1% and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). Over all 84 kept rows, about 38.6 passes were expected at r 1% and 4.7 with none (gate-power-custody, #550); with W96 cured on BEA's own table and back (#589) 85 rows, 42.2%, 39.2 expected at r 1%, and with gate-power-4's six (#570) 91 rows, 42.3% (per-row r figures overstate power on the pooled scale). So the record is good evidence against large effects and weak evidence against
+  had a true effect of r 1% and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). Over all 84 kept rows, about 38.6 passes were expected at r 1% and 4.7 with none (gate-power-custody, #550); with W96 cured on BEA's own table and back (#589) 85 rows, 42.2%, 39.2 expected at r 1%, with gate-power-4's six (#570) 91 rows, 42.3%, and with W97 and W102 cured (#613) 93 rows, 43.1% (2026-12-15, gate-power-5, #615) (per-row r figures overstate power on the pooled scale). So the record is good evidence against large effects and weak evidence against
   small ones; the reading "rules out large, not small" is post hoc (the card's fixed reading is
   the r classes). Those IR figures are on the pooled per-period scale of the anchors, not per row,
   but they measure the kill-only rule at |t| >= 2; at the bar and on R1's scale see the bullet
@@ -403,8 +436,8 @@ listed under "Still open".
   the lead's custody call); on the lower of the mean-t and direct-Sharpe readings those 66 have a
   median 12.5% at the bar at IR 0.30, 2.5% against each design's own real-null critical value
   alone and 1.8% against R1's value with the synthetic floor (power-floor-1, #591; the floor
-  binds in 28 of the 73 rows and lifts all 7 critical values that were at or below the bar above
-  it). The short-panel DK t over-rejects (about 1% of
+  binds in 29 of the 75 rows and lifts all 8 critical values that were at or below the bar above
+  it; 2026-12-15, gate-power-5, #615, with W97 and W102: was 28 of 73 and 7). The short-panel DK t over-rejects (about 1% of
   null draws pass a 3.2 bar on about 22 annual periods, against 0.067% nominal), so past kill-only
   passes on short annual panels were likelier to be noise than stated; no count change. **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
   confirmed by the CoS): only if the card shows, computed and pushed before any outcome, power
@@ -646,8 +679,8 @@ listed under "Still open".
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 150 = 0.00067 (`gate-null.md`: "Count after summary-33", recounted with
-  `research/lib/ledgerconsistency1.py`, #466, #506; still current on 2026-12-15, summary-34's
-  and summary-35's recounts give the same 150 / 30 / 132 / ten; it supersedes "Count after W128", "Count
+  `research/lib/ledgerconsistency1.py`, #466, #506; still current on 2026-12-15, summary-34's,
+  summary-35's and summary-36's recounts give the same 150 / 30 / 132 / ten; it supersedes "Count after W128", "Count
   after W127", "Count after summary-32", "Count after W126", "Count after W125", "Count after summary-31", "Count after summary-30",
   "Current counts (recount-1)", #429, and "Count after R111", #428).
   The bsv-bar-1 strategy test added one mechanism (betting against beta, BAB, #416), the 30th
@@ -656,6 +689,93 @@ listed under "Still open".
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-15 (lead 4, evening, #611-#615)
+
+In plain words: no gate ran. Long data is not closed for every design: the same untouched UK
+legs of about 200 years give a design whose position lasts about a month enough power under the
+guard as it is read today, while designs that hold for months stay stopped. The lead chose one
+such design for W32 and one for W41 before any outcome; W32's is carded and in review, and none
+has been run. A methods lane laid out the table the Chief of Staff asked for on how to read the
+guard, and found on the way that the gate's own test rejects too often when part of the noise is
+slow and the dose persistent; which past gates that touches is being checked, and nothing has
+been re-ruled. Two held BEA rows (W97, W102) were cured from archive files the Chief of Staff
+fetched by hand and are back in the power figures, which barely move. 39 of the coverage
+table's 91 P8 series now come from open publishers.
+
+Lead 4 merged 5 PRs after summary-35 (#610): #611-#615 (none closed unmerged; #477, #552, #597,
+#606, #608, #616, #617, #618 and this summary, #619, open). **Counts, recounted with
+`research/lib/ledgerconsistency1.py` on main e72787c2 (2026-12-15): 150 mechanisms, 30 tested by
+a strategy, none passed; 132 gates; ten kill-only passes, all ten killed by their replications;
+family bar p < 0.10 / 150 = 0.00067 (mechanism-bar z 3.21), unchanged since "Count after
+summary-33" (`gate-null.md`).** **Pick bar unchanged: N 1,761, N_eff 798, z 4.84** (register
+re-run by summary-36 on every remote branch: 6,014 distinct tries). No gate id was reserved.
+
+### Long data: short-hold doses (step 1 only; no outcome read, counts unchanged)
+
+- **longdata-shorthold-1 (#612), planning on dose-only power:** on the same untouched legs, with
+  the same engine and noise cells as #604 and #607, the lowest power at pooled IR 0.30 over four
+  cells and both readings is B1 (`drought-inflation`, one month's standardised rainfall held one
+  month after a one-month skip, 1767-1961, dose acf1 0.05) **80.7%** (80.3-81.7% over three seeds), B2 (June-August rainfall
+  held in October only) **75.9%**, A1 (`cabinet-collapse`, #607's 42 event months held one month,
+  216 years) **74.2%** on two seeds and **73.5%** at the lowest of three, but only with the stale 1721-1825 index in (from
+  1825, 20.5%); C1 (`enso-commodity`, annual) 88.8-90.0% on a synthetic stand-in dose only (the
+  real reconstruction is not on disk). Persistence map on the same legs: acf1 about 0.5 67-75%,
+  0.66 71%, 0.83 47% (#607), 0.94 39% (#604). A clear is the power half only; for B2 (one
+  position month a year) and A1 (42 position months in 216 years), whether an effect that large
+  in so few position months is plausible is the long shot.
+- **Lead's decision (2026-12-15, on dose-only power, before any outcome):** W32 gets B1; B2 and B3 (a
+  two-month rainfall hold) are not to be carded for W32. W41 gets A1 only, a border case that waits for the seed-stable
+  probe before any card. Only one design per mechanism may go to step 2; a re-test that runs step
+  2 counts +1 gate in N whatever it finds, a stop at step 1 counts none. W32's B1: card and step 1
+  in review (drought-uk-short-1, #616); step 2 not run.
+
+### Methods (synthetic; nothing re-scored, counts unchanged)
+
+- **r1-persistence-map-1 (#614), the table for the CoS's Q3 (how to read R1's pooled IR):** one
+  market, monthly, DK t with 12 lags, AR(1) dose, four noise cells, 100 to 400 years. In the
+  slow-noise cell at 200 years the direct-Sharpe reading falls through 0.70 at dose acf1 0.451
+  (stale cell 0.413), the mean-t reading at 0.794; in the independent-noise cells the two agree
+  within 2.5 points at every acf1. Cause: the direct Sharpe's sqrt(12) assumes the implied
+  position's monthly returns are serially uncorrelated, which a persistent dose times slow noise
+  breaks; the DK t sees it. Each option for the ruling (keep the lower reading, take the mean-t
+  alone, or replace the direct Sharpe by an annual-sum or HAC Sharpe) is laid out with its power
+  and own size; no reading is recommended. `guard_power` gained a seed-stable probe (defaults
+  unchanged): with 50,000 probe draws the stopped guards read #586 41.1-41.5%, #604 40.0-40.2%,
+  #607 43.4%, all under 70%. Post hoc, the three stopped doses sit at about acf1 0.75 on the
+  AR(1) axis (their persistence fades by lag 12).
+- **The gate's own size (review of #614):** under slow noise with a persistent dose the DK t
+  rejects 13.0% at nominal 5% (acf1 0.97; 7.0% at 0.8); at the bar about 20 and 2.5 times nominal
+  by a normal-approximation estimate. R1 corrects this only where a gate's critical value comes
+  from a null that keeps the slow part; no option of the Q3 ruling changes a gate's own size.
+  Which kept gates are exposed: gate-size-persist-1 (#618, open). No verdict is re-read here.
+- **gate-power-5 (#615):** W97 and W102 on R1's scale (open-copy designs): 31.6% and 24.2% at
+  pooled IR 0.30, both on the mean-t reading alone. The R1 column moves from 73 to 75 rows:
+  median 2.0% to 2.2% at 0.30 (0.6% to 0.7% at 0.15), expected passes about 4.2 to 4.8; no row at
+  50%; with the two rows at 0 (the low bound) 1.9% and about 4.2. The per-row line moves to 93
+  rows, 43.1% at r 1%. Already in the power bullet of "What we know now" (updated by #615).
+
+### Data custody and held rows (no verdict changes)
+
+- **held-rows-cure-4 (#613): W97 and W102 cured.** On three BEA release-archive files the CoS
+  fetched by hand (to the million), W97 gives the same 944 row months and W102 the same 832, each
+  with t equal to the recorded t (gap 0.0) and power rows equal to the recorded ones; #603's
+  diagnosis (rounding, and one stale capital stock) holds. `wide59` and `wide61` read the archive
+  files for these inputs. gate-power-2's rows 68, 47.55% at r 1%; all kept rows 87, 42.3%.
+- **p8-treasury-prefix-2 (#611):** the long-run coverage table takes a fixed list of the P8
+  vintage folder's 91 series (no listing) and reads the 39 with an open re-source from their
+  publishers; 52 stay on P8 (read only under a reproduction flag), among them publisher A's 33
+  monthly rates, whose open route is bond-resource-1's pending hand download. The US ten-year
+  rate check stays on P8 (no open copy on disk). smooth-screen-1's three Board daily rows are
+  grouped under the Board's name. No recorded verdict or SUMMARY figure changed.
+
+### Lessons
+
+- **For the long-data guard, how long a position is held mattered more than how long the data
+  is** (#604, #607, #612): on the same 200 years, a one-month hold clears and a months-long hold
+  does not, under today's reading. The clear says nothing about whether the effect is there.
+- **A power question can turn up a size question** (#614): checking how the guard reads power
+  showed that the gate's own test can over-reject in one noise case; the size check comes first.
 
 ## Verdicts of 2026-12-15 (lead 4, afternoon, #538, #592, #594-#596, #598-#605, #607, #609)
 
@@ -856,7 +976,8 @@ and not used; W119 (`fraud-revelation`, #477) is still open, not counted.
   the bar above it. A finer effect grid lowers the sparse event rows a lot (W41 38.6% -> 10.5%,
   W40 7.5% -> 1.8%, W18 6.7% -> 1.7%) and W126 (26.4% -> 4.7%). Limits: t only (no rank or
   #284 condition), a lag-0 linear plant, power interpolated in IR; the medians are if anything
-  slight upper bounds.
+  slight upper bounds. (2026-12-15: with W97 and W102 cured, 75 rows, 2.2% / 0.7%, 4.8 expected;
+  gate-power-5, #615; see the power bullet of "What we know now".)
 
 ### Stopped at step 1 by the power guard or the data (no outcome read, counts unchanged)
 
@@ -3318,13 +3439,15 @@ live code versions (#166).
   5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-14 slot
   (started 2026-12-15 16:08 UTC, the first with #522) passed. #538 (register-redact-3) merged on
   2026-12-15 at 16:30 UTC, after that run, so the next scheduled run is the first with it.
-- Open at the time of writing (2026-12-15, after #607): this summary (summary-35, #610); gate
-  W119 `fraud-revelation` (#477, an owner item); runner changes waiting for a runner slot after a
-  finished daily run: #552 (visible-bars bisect), #597 (open hosts' error lines described, not
-  quoted) and #606 (the desktop store's first-run seed copies only the coin series, a
-  precondition for installing the desktop timers); stage 4 of the append-only log redaction
-  (append-redact-4, #608, ready, with a held step).
-  #337-#609 are merged and folded, except #398, #427,
+- Open at the time of writing (2026-12-15, after #615): this summary (summary-36, #619); gate
+  W119 `fraud-revelation` (#477, an owner item); W32's short-hold re-test, design B1, card and
+  step 1 (drought-uk-short-1, #616, in review; step 2 not run); the size check of kept gates
+  under slow noise (gate-size-persist-1, #618, draft); lead 4's hand-over (#617, draft). The
+  runner-slot queue, each after a finished daily run, in this order: #552 (visible-bars bisect),
+  #608 (stage 4 of the append-only log redaction, with a held step), #597 (open hosts' error
+  lines described, not quoted), #606 (the desktop store's first-run seed copies only the coin
+  series, a precondition for installing the desktop timers), then the stop rule (#601's card).
+  #337-#615 are merged and folded, except #398, #427,
   #435, #442, #464, #503, #529, #539, #540 and #567 (closed unmerged; the one-commit copies #430, #444,
   #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
   never merged) and the open PRs above.
@@ -3410,7 +3533,19 @@ live code versions (#166).
   browser item, then a cure lane for W97 / W102 only if they carry that precision (#603, #592);
   the seven append-only rows with P8-form codes in the combined documented redaction (#595); the
   `[P8.series]` registry lines and guard words (#605, the lead's); three long-data browser items
-  (#596). Done or dropped since summary-34: the BEA archive by script (robots-closed, #592), the
+  (#596); added by summary-36: **the Q3 ruling** (the CoS, from #614's table: keep the lower of the
+  two readings, take the mean-t alone, or replace the direct Sharpe by an annual-sum or HAC
+  Sharpe; the size question first, as the CoS's Q3 entry in lead 4's hand-over records, #617); **gate-size-persist-1** (#618: which kept gates had a
+  persistent dose judged against a null without a slow part; size check only, no count change
+  unless a verdict is re-ruled); **W32's B1 step 2** after review of #616 (+1 gate in N whatever it
+  finds); W41's A1 only after the seed-stable probe (#612, #614); C1 (`enso-commodity`) only after
+  NOAA NCEI's terms are read and one named reconstruction is on disk (#612); the 52 series still
+  on P8 in the coverage table, publisher A's 33 from bond-resource-1's hand download once it
+  lands (#611); varying the guards' main seed and a map axis on the long-run factor (optional,
+  #614). Done or dropped since summary-35: the three BEA archive files and the W97 / W102 cure
+  (#613, both cured), the R1-scale columns with W97 and W102 (#615), the table for the R1 reading
+  question (#614; the ruling stays open), the coverage table's open re-sources (#611), the INDEX
+  rows (this summary). Done or dropped since summary-34: the BEA archive by script (robots-closed, #592), the
   forward record's years (#594), the stop rule's card (#601), #565's verdict-code fix (#598),
   #456's joint null on the filtered P1 equity index (#599, no wording change), the held P0 draws'
   class (#600), why W97 / W102 miss (#603), `drought-inflation` and `cabinet-collapse` on long UK
