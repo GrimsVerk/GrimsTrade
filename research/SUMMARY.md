@@ -3305,16 +3305,17 @@ live code versions (#166).
 ## Still open or running
 
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs start late, median
-  5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-13 slot
-  (started 2026-12-14 10:05 UTC) passed. #522 (log-guard-1) merged on 2026-12-15 at 13:37 UTC,
-  after that run, so the next scheduled run is the first with it.
-- Open at the time of writing (2026-12-15, after #591): this summary (summary-34, #593); gate
-  W119 `fraud-revelation` (#477, an owner item); a check of BEA's release archive for the held
-  rows (bea-histdatacore-1, #592); the forward record's length needed for power, per live book
-  (forward-record-power-1, #594); a naming pass for retired-source series codes (#595);
-  engineering #538 (register redaction stage 3) and #552 (visible-bars bisect), each waiting for
-  a runner slot after a finished daily run (lead 3's hand-over order: #538, #522 (done), #552).
-  #337-#591 are merged and folded, except #398, #427,
+  5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-14 slot
+  (started 2026-12-15 16:08 UTC, the first with #522) passed. #538 (register-redact-3) merged on
+  2026-12-15 at 16:30 UTC, after that run, so the next scheduled run is the first with it.
+- Open at the time of writing (2026-12-15, after #607): this summary (summary-35, #610); gate
+  W119 `fraud-revelation` (#477, an owner item); runner changes waiting for a runner slot after a
+  finished daily run: #552 (visible-bars bisect), #597 (open hosts' error lines described, not
+  quoted) and #606 (the desktop store's first-run seed copies only the coin series, a
+  precondition for installing the desktop timers); stage 4 of the append-only log redaction
+  (append-redact-4, #608, draft); the Treasury series of the long-run builders from the open
+  source (p8-treasury-prefix-1, #609, draft).
+  #337-#607 are merged and folded, except #398, #427,
   #435, #442, #464, #503, #529, #539, #540 and #567 (closed unmerged; the one-commit copies #430, #444,
   #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
   never merged) and the open PRs above.
@@ -3389,7 +3390,23 @@ live code versions (#166).
   a slot (#569); a CoS ruling on the three raw workbook values in one append-only tries row
   (#587); the OECD dividend-income rate for the tax wedge only with a design that has pooled-scale
   power (#562); past governance releases from an archive, only if the lead wants
-  `country-risk-xc` alive (#560); index rows in `INDEX.md` for the records since summary-33.
+  `country-risk-xc` alive (#560); index rows in `INDEX.md` for the records since summary-33;
+  added by summary-35: a CoS or owner ruling on whether R1's direct-Sharpe reading in a
+  slow-noise cell is right for persistent monthly designs (future cards only; #586, #604, #607);
+  `inflation-memory` on UK prices only after that ruling (#596's rank 3, a persistent dose);
+  the stop rule in the runner, after crypto_mean_reversion's yardstick is confirmed (runner slot;
+  a tracking-error leg and a family-wise rate optional) (#601); a sequential design for the
+  forward record's looks (optional, #594); the forward record's purpose stated as operational
+  (#594's suggestion, the lead's call); three BEA archive files at million precision as a CoS
+  browser item, then a cure lane for W97 / W102 only if they carry that precision (#603, #592);
+  the seven append-only rows with P8-form codes in the combined documented redaction (#595); the
+  `[P8.series]` registry lines and guard words (#605, the lead's); three long-data browser items
+  (#596). Done or dropped since summary-34: the BEA archive by script (robots-closed, #592), the
+  forward record's years (#594), the stop rule's card (#601), #565's verdict-code fix (#598),
+  #456's joint null on the filtered P1 equity index (#599, no wording change), the held P0 draws'
+  class (#600), why W97 / W102 miss (#603), `drought-inflation` and `cabinet-collapse` on long UK
+  data (stopped at step 1, #604, #607), P8's series codes in the current tree (#595, #605),
+  register redaction stage 3 (#538), the INDEX rows (#602 and this summary).
   Done or dropped since summary-33: CX1 (does not run), `country-risk-xc` and `tax-wedge-xc`
   (stopped at step 1), `cycle-fx-xc`'s monthly route (parked), `xtsmom` and `fed-hiking` on long
   UK data (stopped, W130 / W131 released), both long-panel proposals (parked), W96 (cured), W48
