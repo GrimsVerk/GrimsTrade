@@ -8,8 +8,9 @@ D(m) = ln(H(m-3) / H(m-15)), H = world official gold holdings in fine troy ounce
 W96: French Mkt-RF of month m+2 (row m enters at the end of m+1, wide-28's timing) on
 D(m) = ln s(m-1) minus the mean of ln s over m-120 .. m-1, s = wage and salary disbursements
 (BEA A576RC) over BEA DPCERC monthly; controls c12, c1, rv; NW 2. Predicted b > 0. The gate read
-P8 copies; since held-rows-rebuild-3 the inputs come from BEA's own NIPA table 2.6 (same rows,
-same t), and the P8 copies only from that lane's flagged reproduction.
+P8 copies; since held-rows-rebuild-3 W96's wages and PCE come from BEA's own NIPA table 2.6
+(same rows, same t), and their P8 copies are read only by that lane's flagged reproduction.
+`main` still reads one P8 copy: the BLS labour share for shown cell 4 (via `p8sub`).
 
 Gate machinery (ranks, nulls, dry-run head) comes from `wide55.py`; the fit from `wide28.fit`.
 

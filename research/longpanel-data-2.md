@@ -36,9 +36,11 @@ The input hashes match the CoS's (206db96e..., 8d9ef01f..., 565ca692...). The la
 - **On the pooled-IR scale (CoS R1, #575) one source passes the 0.70 line: the four-century
   commodity panel.** All of its years (1674-2005) give 0.98 at pooled IR 0.30 (0.94 on the lower
   of R1's two readings). Its years before 1877 alone give **0.77** (lower reading 0.71-0.77),
-  simulated on the design against the design's own null critical value. Those are the years the
-  futures-era trend and commodity-style samples never covered. But the leg no published trend
-  sample saw, 1675-1799, gives only **0.46** (lower reading): see lead 3's ruling.
+  simulated on the design against the design's own null critical value. The futures-era trend
+  and commodity-style samples (from about 1877) never covered those years, but one published
+  multi-asset momentum sample did from 1800: Geczy and Samonov's, with commodities 1800-2014
+  (`survey-9` row 5). So only 1675-1799 is untouched, and that leg gives only **0.46** (lower
+  reading): see lead 3's ruling.
 - **The 1850-2025 commodity file misses: 0.65-0.68 at its own critical value, 0.55-0.59 on the
   lower reading** (174 annual periods, own null critical value 3.45 against the bar's 3.21). Its years after about 1877
   overlap the published commodity trend and style samples. It also covers the same commodities as
@@ -72,7 +74,7 @@ The input hashes match the CoS's (206db96e..., 8d9ef01f..., 565ca692...). The la
 
 ### Sovereign bonds (Meyer, Reinhart and Trebesch)
 
-The price file `returns_prices_1820_2016_withoutEMBIG` has 36 columns and 235,382 bond-months.
+The archival price file (the version without a paid sovereign-bond index's series) has 36 columns and 235,382 bond-months.
 Of these, 209,890 have a price. There are 911 bonds of 54 borrowers, in sterling and dollars,
 priced from 1822 to 1980. Every year from 1822 to 1980 has prices. The return columns
 (`return_nom`, `return_real`) are empty in the archival file: a user computes returns from the
@@ -208,7 +210,7 @@ null value in the table above. Synthetic only: no price, return or outcome enter
 | Four-century, 1674-1876, 1-year dose | 203 | 0.77 | 0.81 | 0.77 | **0.77** | 0.13 |
 | Four-century, 1675-1876, dose skips a year | 202 | 0.77 | 0.78 | 0.71 | **0.71** | 0.11 |
 | Four-century, 1678-1876, 5-year look-back | 199 | 0.78 | 0.79 | 0.75 | **0.75** | 0.12 |
-| Four-century, 1675-1799, dose skips a year (new row: lead 3's untouched leg) | 125 | 0.48 | 0.49 | 0.46 | **0.46** | 0.05 |
+| Four-century, 1675-1799, dose skips a year (new row: lead 3's untouched leg) | 125 | 0.48 | 0.49 | 0.46 | **0.46** | 0.06 |
 | 1850-2025 file, 1851-2024, 1-year dose | 174 | 0.65 | 0.67 | 0.55 | **0.55** | 0.06 |
 | 1850-2025 file, 1855-2024, 5-year look-back | 170 | 0.68 | 0.68 | 0.59 | **0.59** | 0.08 |
 | Sovereign, 1822-1980, monthly | 158 | 0.68 | 0.69 | 0.50 | **0.50** | 0.06 |
@@ -218,15 +220,16 @@ null value in the table above. Synthetic only: no price, return or outcome enter
 
 (The 1675-1799 row's "recorded" figure is `design_power` run the same way as the others on
 2026-12-15, 100,000 null draws, own null critical value 3.39, 15 series; it is in the results
-file's `power` list.) The direct reading is the lower one in every row. It costs the even
+file's `power` list. The monthly sovereign designs' own null critical values come from 20,000
+null draws, fewer than the 100,000 R1 asks for a guard; a card re-runs them at 100,000.) The direct reading is the lower one in every row. It costs the even
 four-century designs 0.03-0.07 and the uneven ones more: the 1850-2025 file 0.09-0.12 and the
 whole sovereign panel 0.19 (0.69 to 0.50). The mean-t figures of this run sit within 0.04 of
 the recorded ones (different draws, interpolated plants). Size at IR 0 is at most 0.002 in every
 design (the critical value is the design's own).
 
 **What it means for using these panels.** On the guard's reading only the four-century panel
-reaches 0.70 at pooled IR 0.30, and only over spans that the published trend samples have partly
-seen (1674-1876: 0.71-0.77). Its untouched leg, 1675-1799, has 0.46: no stand-alone gate on it
+reaches 0.70 at pooled IR 0.30, and only over spans that a published trend sample has partly
+seen (1674-1876: 0.71-0.77; Geczy and Samonov's commodities from 1800, `survey-9` row 5). Its untouched leg, 1675-1799, has 0.46: no stand-alone gate on it
 can pass the R1 guard, which a gate on long data must meet on the untouched leg. The 1850-2025
 file (0.55-0.59) and the sovereign panel (0.50 whole, 0.25 outside P1's years) cannot carry a
 gate alone. At the realistic live anchor 0.15 every design is at or under 0.22. Restated power
@@ -262,7 +265,9 @@ book earned money.
 1. **`commodity-trend-1674`**: commodity time-series trend on the four-century panel,
    1675-1876, with a one-year skip dose. Simulated power 0.77 at pooled IR 0.30 against its
    own null critical value 3.38. These years are unseen by the trend and commodity-style
-   literature (futures-era samples start about 1877-1880). Harvey et al. saw them, but they
+   literature (futures-era samples start about 1877-1880). [Note 2026-12-15: true of the
+   futures-era samples only; Geczy and Samonov's multi-asset momentum sample covers commodities
+   from 1800 (`survey-9` row 5), so 1800-1876 counts as seen. See lead 3's ruling.] Harvey et al. saw them, but they
    tested a secular trend, not timing. Before a card, three checks: (a) read the paper's data
    appendix on how the early years were built, and drop series that are proxies or interpolated
    before their first real quote (if dropping them leaves fewer than about 10 series before 1782,
@@ -287,7 +292,8 @@ checks above.
 
 - **Proposal 1 (commodity trend on the four-century panel, 1675-1876) counts as a re-test of
   time-series momentum and is PARKED.** Its untouched leg is only 1675-1799 (the later years
-  were seen by published trend samples), and a gate on long data needs the guard met on the
+  were seen by a published trend sample: Geczy and Samonov's multi-asset momentum, commodities
+  1800-2014, `survey-9` row 5), and a gate on long data needs the guard met on the
   untouched leg. On R1's scale that leg has 0.46 at pooled IR 0.30 (lower reading, R1 check
   above), well under the 0.70 line, before the re-test guard's "twice the earlier best".
 - **Proposal 2 (five-year reversal) is PARKED too.**

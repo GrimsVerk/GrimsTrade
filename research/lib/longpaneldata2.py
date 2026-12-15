@@ -149,6 +149,10 @@ def readme(date: str) -> None:
 
 # ------------------------------------------------------------------ structure (counts only)
 
+# SOV_FILE and the "EMBIGsource" column below are the open CC0 deposit's own file and column names
+# (they carry a paid sovereign-bond index's product name); kept only because the code must match
+# the deposit. Our own key "embig" / "embig_rows" echoes that column. Public text says "a paid
+# sovereign-bond index" (generic wording for paid vendors).
 SOV_FILE = "returns_prices_1820_2016_withoutEMBIG.tab"
 ERAS = ((1815, 1869), (1870, 1913), (1914, 1945), (1946, 1980), (1981, 1994), (1995, 2016))
 P1_SPAN = (1870, 1926)  # P1's sovereign pool in p1-bonds-1 (record: 1870-1926)
