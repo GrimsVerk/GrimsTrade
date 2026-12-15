@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import importlib
 import math
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import passsizecheck1 as m  # noqa: E402
+m: Any = importlib.import_module("passsizecheck1")
 
 
 def test_noise_cells_have_unit_variance_and_the_stated_memory() -> None:
