@@ -130,7 +130,7 @@ SOURCES: dict[str, Source] = {
     "P0": Source(
         P0AuditError,
         lambda s: str(s.P0_REPRODUCE_ENV),
-        lambda s, why, named: any(s.p0_allowed(n, why) for n in named),
+        lambda s, why, named: why != FROZEN and any(s.p0_allowed(n, why) for n in named),
         "open-audit (restricted-audit-2): P0 path {shown} opened outside a reproduction; P0 is "
         "held, frozen, reproduction only (never a new test, gate, feature or re-score). Set "
         "{flag} to {need} only to re-run it and check its recorded number.",
@@ -168,7 +168,8 @@ ORIGINS: dict[str, tuple[str, str]] = {
     "private-ledger": ("P2", "<private ledger>"),  # grimstrade.desktop.LEDGER_DIR
     "derived/micro-1": ("P2", "<table built from P2 rows>"),  # micro1_days.py's daily table
     # gate-power-4's draws and captures built on held P0 rows, moved aside by #570 (CoS ruling: a
-    # power simulation on P0 rows is a new computation; the rows are out, the outputs held)
+    # power simulation on P0 rows is a new computation; the rows are out, the outputs held). Kind
+    # `FROZEN`: no flag opens them (lead's call on #600; a later need takes a ruling).
     "gate-power-4/p0-held-2026-12-15": ("P0", "<P0 held power draws>"),
     # The desktop's hourly store `intraday-desktop/` is classed file by file: `DESKTOP_STORE`.
 }
@@ -182,37 +183,47 @@ ORIGINS: dict[str, tuple[str, str]] = {
 # (a file written with the private feed's key, or any writer not established).
 DESKTOP_STORE = "intraday-desktop"
 DESKTOP_STORE_TABLE: tuple[tuple[re.Pattern[str], str | None, str, str], ...] = (
-    (re.compile(r"^$"), None, "", "the store folder itself (its names are the collector's)"),
+    # each pattern must match the WHOLE name (`re.fullmatch`; a trailing newline is no match)
+    (re.compile(r""), None, "", "the store folder itself (its names are the collector's)"),
     (
-        re.compile(r"^crypto-1h(?:/(?:BTC-USD|ETH-USD)\.csv)?$"),
+        re.compile(r"crypto-1h(?:/(?:BTC-USD|ETH-USD)\.csv)?"),
         None,
         "",
         "seed copy of the GitHub store's coin hours, then the collector (Coinbase, keyless)",
     ),
     (
-        re.compile(r"^(?:funding|open-interest)(?:/PF_(?:XBTUSD|ETHUSD)\.csv)?$"),
+        re.compile(r"(?:funding|open-interest)(?:/PF_(?:XBTUSD|ETHUSD)\.csv)?"),
         None,
         "",
         "seed copy of the GitHub store's perpetual series, then the collector (Kraken, keyless)",
     ),
-    (re.compile(r"^collect-log\.jsonl$"), None, "", "the collector's run log (times, counts)"),
+    (re.compile(r"collect-log\.jsonl"), None, "", "the collector's run log (times, counts)"),
     (
-        re.compile(r"^etf-1h(?:/|$)"),
+        re.compile(r"etf-1h(?:/.*)?", re.S),
         "P0",
         "<P0 ETF hours>",
         "the first-run seed only (the runner's ETF hours from the old price host)",
     ),
     (
-        re.compile(r"^revisions\.jsonl$"),
+        re.compile(r"revisions\.jsonl"),
         "P0",
         "<P0 ETF hours>",
         "the seed's copy of the runner's log (ETF hour revisions), then coin lines appended",
     ),
-    (re.compile(r""), "P2", "<desktop store, other writer>", "any other name: writer unknown"),
+    (
+        re.compile(r".*", re.S),
+        "P2",
+        "<desktop store, other writer>",
+        "any other name: writer unknown",
+    ),
 )
 # Labels of P0 paths written by the daily runner (kind "runner" in `snaps.p0_allowed`): only a
 # replay or reconciliation of a recorded run opens them, never a gate's flag.
 RUNNER_LABELS = frozenset(("<P0 runner copy>", "<P0 ETF hours>"))
+# Labels of P0 outputs computed on held P0 rows after the P0 ruling (kind `FROZEN`): no flag opens
+# them, not even a record from before the ruling; reading them needs a new ruling.
+FROZEN = "frozen"
+FROZEN_LABELS = frozenset(("<P0 held power draws>",))
 # The live coins (grimstrade.data.UNIVERSE, kind crypto): open exchange data wherever stored.
 COINS = ("BTC", "ETH")
 _NOT_COIN = r"(?!(?:" + "|".join(COINS) + r")\.csv$)"
@@ -429,7 +440,7 @@ def desktop_origin(sub: str) -> tuple[str | None, str, str]:
     store (`DESKTOP_STORE_TABLE`; posix separators, "" for the store folder itself)."""
     sub = sub.strip("/")
     for pat, src, label, writer in DESKTOP_STORE_TABLE:
-        if pat.search(sub):
+        if pat.fullmatch(sub):
             return src, label, writer
     raise AssertionError("the table's last line matches every name")  # pragma: no cover
 
@@ -445,22 +456,55 @@ def classify(rel: str) -> tuple[str, str, str] | None:
         return "P8", why, _redact(rel, why)
     posix = rel.replace(os.sep, "/")
     parts = posix.split("/")
-    if parts[0] == DESKTOP_STORE:
-        src, label, _ = desktop_origin("/".join(parts[1:]))
-        if src is None:
-            return None
-        return src, "runner" if label in RUNNER_LABELS else src, label
+    general = _general(posix, parts)
+    if parts[0] != DESKTOP_STORE:
+        return general
+    # The desktop store: its table, unless a general origin (a registry folder, a P10 lane
+    # folder, a pattern) is stricter.
+    src, label, _ = desktop_origin("/".join(parts[1:]))
+    table = None if src is None else (src, _why(src, label), label)
+    return stricter(table, general)
+
+
+def _why(src: str, label: str) -> str:
+    """The kind a label carries: "runner" (runner-written P0), `FROZEN` (P0 outputs no flag
+    opens) or the source id."""
+    if label in RUNNER_LABELS:
+        return "runner"
+    return FROZEN if label in FROZEN_LABELS else src
+
+
+def _general(posix: str, parts: list[str]) -> tuple[str, str, str] | None:
+    """The origin of a path by `_origins`, `_segments` and `PATTERNS` (first match wins)."""
     for n in range(1, min(len(parts), 4) + 1):
         hit = _origins.get("/".join(parts[:n]))
         if hit is not None:
-            return hit[0], hit[0], hit[1]
+            return hit[0], _why(*hit), hit[1]
     for part in parts:
         if (seg := _segments.get(part)) is not None:
-            return seg[0], seg[0], seg[1]
+            return seg[0], _why(*seg), seg[1]
     for pat, src, label in PATTERNS:
         if pat.search(posix):
-            return src, "runner" if label in RUNNER_LABELS else src, label
+            return src, _why(src, label), label
     return None
+
+
+def _strictness(hit: tuple[str, str, str] | None) -> int:
+    """3: no flag opens it (P2, key files, frozen P0); 2: only a replay of the runner's record
+    (runner P0); 1: a reproduction flag (P0 held, P8, P10); 0: open."""
+    if hit is None:
+        return 0
+    src, why, _ = hit
+    if src in ("P2", "keys") or why == FROZEN:
+        return 3
+    return 2 if why == "runner" else 1
+
+
+def stricter(
+    a: tuple[str, str, str] | None, b: tuple[str, str, str] | None
+) -> tuple[str, str, str] | None:
+    """The stricter of two classifications (`a` on a tie)."""
+    return b if _strictness(b) > _strictness(a) else a
 
 
 def check(path: object) -> None:
@@ -489,13 +533,18 @@ def check(path: object) -> None:
     rel = _under(s)
     if rel is not None:
         hit = classify(rel)
-        if hit is None:
-            # A symlink inside the root (to a restricted folder or file) is tested by its target.
-            # Only paths under the root pay for `realpath`; a link from outside the root into it
-            # is not followed (the cache holds no links).
-            real = os.path.realpath(s)
-            if real != s and (r := _under(real)) is not None:
-                hit = classify(r)
+        # A symlink inside the root is tested by its target too, and the stricter class counts
+        # (a link from an open name into a restricted folder or file, under the root or to an
+        # absolute watched path such as the key folder). Only paths under the root pay for
+        # `realpath`; a link from outside the root into it is not followed (the cache holds no
+        # links).
+        real = os.path.realpath(s)
+        if real != s:
+            r = _under(real)
+            target = classify(r) if r is not None else None
+            if target is None and (a := _absolute(real)) is not None:
+                target = (a[0], a[0], a[1])
+            hit = stricter(hit, target)
     if hit is None and (a := _absolute(os.path.normpath(s))) is not None:
         hit = (a[0], a[0], a[1])
     if hit is None and placeholder and rel is None:
@@ -522,6 +571,12 @@ def check(path: object) -> None:
         }.get(src, "")
         if src == "P0" and why == "runner":
             need = "name the replay or reconciliation of that run (snaps.P0_RUNNER_RECORDS)"
+        if src == "P0" and why == FROZEN:
+            raise source.error(
+                f"open-audit (intraday-origin-1): P0 path {shown} opened; outputs computed on held "
+                "P0 rows after the P0 ruling are read by nothing. No flag opens it; a later need "
+                "takes a ruling first."
+            )
     raise source.error(source.message.format(shown=shown, flag=flag, need=need))
 
 

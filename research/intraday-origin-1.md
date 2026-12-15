@@ -9,9 +9,10 @@
   reconciliation of the runner's record opens them), and **every other name is P2** with no flag:
   a file written with the private feed's key, or any writer not established.
 - `gate-power-4/p0-held-2026-12-15/` (gate-power-4's draws and captures built on held P0 rows,
-  moved aside by #570) is **P0** (`ORIGINS`, label `<P0 held power draws>`); a pattern also takes
-  any `p0-held-<date>/` folder a lane moves P0-built outputs into. Unflagged opens and listings are
-  refused; checked on the real cache root (listing refused, exit 3; `gate-power-4/pooled/` open).
+  moved aside by #570) is **P0 of a kind no flag opens** (`ORIGINS`, label `<P0 held power
+  draws>`, kind `FROZEN`; lead's call on review); a pattern also takes any `p0-held-<date>/` folder
+  a lane moves P0-built outputs into. Opens and listings are refused with every flag; checked on
+  the real cache root (listing refused, exit 3; `gate-power-4/pooled/` open).
 - Readers: no research code reads the desktop store, a rescued intraday store or the held P0
   folder. The only readers are plain code under `src/` (the desktop collector and the daily
   runner's own Actions-cache store), which never load the hook. **The daily runner is not
@@ -80,10 +81,30 @@ the same as the hours in the rescued stores, so they open only for `snaps.P0_RUN
 - `ORIGINS["gate-power-4/p0-held-2026-12-15"] = ("P0", "<P0 held power draws>")`, and in
   `PATTERNS` any `p0-held-<suffix>/` folder below the root (only this one exists today; the root's
   own `p0-held/` was already P0).
-- P0 held kind: a flag naming a record from before the P0 ruling (`snaps.P0_RECORDS`,
-  `P0_LANES`) opens it, as every held P0 path; `gate-power-4`, `power-floor-1`, later gate ids and
-  runner records do not. No code on main reads it (gatepower4 and powerfloor1 read only
+- Kind `FROZEN` (`FROZEN_LABELS`): no flag opens it, not W1-W111, not `P0_LANES`, not
+  `gate-power-4`, `power-floor-1` or a runner record. The draws are a new computation made after
+  the P0 ruling and are read by nothing; a later need takes a ruling (lead's call on the review of
+  #600; the first version let pre-ruling records open it, as every held P0 path). No code on main
+  reads it (gatepower4 and powerfloor1 read only
   `gate-power-4/{pooled,draws-b-v1,capture}/`; their globs stay inside `draws-*`).
+
+## 4a. Review fixes (inverting review of be51c8b9: NO-BREAK)
+
+- Whole-name matches: the table's rows use `re.fullmatch` (a `$` anchor also matched before a
+  trailing newline, so `collect-log.jsonl\n` was open; no writer makes such names). Test rows
+  with a trailing newline are P2 (P0 under `etf-1h/`).
+- Inside the store, `classify` takes the stricter of the table and the general origin
+  (`_origins`, `_segments`, `PATTERNS`; order: no flag > runner P0 > a reproduction flag > open).
+  The private registry places nothing under the store today; this is defence in depth.
+- Symlinks: every path under the root is also tested by its `realpath` target (under the root,
+  or an absolute watched path such as the key folder) and the stricter class counts; before, the
+  target was tested only when the link's own name was restricted-free, and an absolute target
+  outside the root was not tested. Cost: one `realpath` per audited path under the root.
+- The no-key test runs `desktop.main(["intraday"])` whole, with the real collector (fake exchange
+  answers) and a config naming synthetic key, endpoint and salt files that the hook watches as
+  key files: none is opened, `sources.HEADERS` stays empty, no secret enters the environment.
+- `desktop.seed` is not changed here: the lead queues it as its own src lane, a precondition for
+  installing the desktop timers.
 
 ## 5. Readers of intraday files on main
 
@@ -100,7 +121,7 @@ the same as the hours in the rescued stores, so they open only for `snaps.P0_RUN
 - `research/lib/p8audit.py`: `DESKTOP_STORE`, `DESKTOP_STORE_TABLE`, `desktop_origin`; `classify`
   uses the table for paths in the store; `intraday-desktop` out of `ORIGINS`; the held P0 folder in
   `ORIGINS` and the `p0-held-<date>` pattern; docstring.
-- `tests/test_intraday_origin.py` (new, 22 tests): the writer's run classed file by file, the
+- `tests/test_intraday_origin.py` (new, 29 tests after the review fixes): the writer's run classed file by file, the
   table's rows, the coin names equal `intraday.CRYPTO` and `PERPS`, the `intraday` job reads no
   key, the held P0 folder refused without a valid flag (open, listing), its siblings open.
 - `tests/test_restricted_audit.py`: the desktop-store P2 case is now a file outside the table
@@ -108,7 +129,7 @@ the same as the hours in the rescued stores, so they open only for `snaps.P0_RUN
 
 ## 7. Follow-ups
 
-- FOR THE LEAD (src change, a slot if wanted): before the desktop timers are installed, make
+- QUEUED BY THE LEAD as its own src lane (precondition for the timers): before the desktop timers are installed, make
   `desktop.seed` copy only the coin series (`crypto-1h/`, `funding/`, `open-interest/`) and not
   `etf-1h/` or `revisions.jsonl`. Then the desktop store never holds a P0 file, the collector
   never reads one, and the table's P0 rows stay empty. Small, but it changes a desktop job's

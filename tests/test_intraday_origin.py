@@ -19,7 +19,7 @@ from urllib.parse import urlparse
 
 import pytest
 
-from grimstrade import desktop, intraday
+from grimstrade import desktop, intraday, sources
 
 P0 = "GRIMSTRADE_P0_REPRODUCE"
 NOW = datetime(2026, 12, 15, 12, 0, tzinfo=UTC)
@@ -159,6 +159,11 @@ def test_every_file_the_desktop_collector_writes_is_classed_by_its_writer(
         ("collect-log.jsonl.1", "P2"),
         ("minute/SPY.csv", "P2"),  # e.g. a file written with the private feed's key
         ("private/state.json", "P2"),
+        ("crypto-1h/BTC-USD.csv\n", "P2"),  # a trailing newline is another name
+        ("collect-log.jsonl\n", "P2"),
+        ("crypto-1h\n", "P2"),
+        ("revisions.jsonl\n", "P2"),
+        ("etf-1h/SPY.csv\n", "P0"),
     ],
 )
 def test_desktop_store_table(rel: str, cls: str | None, p8audit: ModuleType) -> None:
@@ -179,32 +184,42 @@ def test_the_tables_coin_names_are_the_collectors(p8audit: ModuleType) -> None:
     assert p8audit.DESKTOP_STORE not in p8audit.ORIGINS  # no whole-folder P2 any more
 
 
-def test_the_intraday_job_never_reads_the_market_data_key(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+def test_the_intraday_job_opens_no_key_and_sets_no_header(
+    tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The store's writer holds no key: the `intraday` job never calls the key or salt readers
-    and sets no secret in its environment."""
-
-    def no_key(*a: object, **k: object) -> dict[str, str]:
-        raise AssertionError("the intraday job read a key")
-
-    seen: dict[str, Any] = {}
-
-    def fake_collect(
-        base: Path, now: datetime, get: object, etf_hours: bool = True
-    ) -> dict[str, str]:
-        seen.update(base=base, etf_hours=etf_hours, env=dict(os.environ))
-        return {}
-
-    monkeypatch.setattr(desktop, "settings", lambda path=None: {"cache": {"root": str(tmp_path)}})
-    monkeypatch.setattr(desktop, "secrets_from", no_key)
-    monkeypatch.setattr(desktop, "salt_from", no_key)
-    monkeypatch.setattr(intraday, "collect", fake_collect)
+    """The store's writer holds no key: the `intraday` job, run whole with the real collector (fake
+    exchange answers) and a local config naming key, endpoint and salt files, opens none of them
+    (watched by the hook as key files), calls no key reader and sets no request header."""
+    root = tmp_path / "cache"
+    keys = root / "actions-cache-rescue" / "_keys-synthetic"  # classed as key files by the hook
+    env_file = _write(keys / "key.env", b"MARKETDATA_API_KEY=synthetic:synthetic\n")
+    config = _write(keys / "config.json", b"{}")
+    salt = _write(keys / "salt.key", b"0" * 64)
+    cfg = {
+        "cache": {"root": str(root)},
+        "marketdata": {"env_file": str(env_file), "config_file": str(config)},
+        "private": {"salt_file": str(salt)},
+    }
+    urls: list[str] = []
+    monkeypatch.setattr(desktop, "settings", lambda path=None: cfg)
+    monkeypatch.setattr(desktop.collect, "__defaults__", (_fake_get(urls), None))
+    monkeypatch.setattr(sources, "HEADERS", {})
     for name in ("MARKETDATA_API_KEY", "MARKETDATA_API_CONFIG", "PRIVATE_SALT_KEY"):
         monkeypatch.delenv(name, raising=False)
-    desktop.main(["intraday"], clock=lambda: NOW)
-    assert seen["base"] == tmp_path / "intraday-desktop" and seen["etf_hours"] is False
-    assert not {"MARKETDATA_API_KEY", "MARKETDATA_API_CONFIG"} & set(seen["env"])
+    with p8audit.watching(root), p8audit.expected() as got:
+        desktop.main(["intraday"], clock=lambda: NOW)
+    assert got == []  # no key, config or salt file opened
+    assert sources.HEADERS == {}
+    assert urls and {urlparse(u).hostname for u in urls} <= KEYLESS
+    assert not {"MARKETDATA_API_KEY", "MARKETDATA_API_CONFIG", "PRIVATE_SALT_KEY"} & set(os.environ)
+    assert (root / p8audit.DESKTOP_STORE / "crypto-1h" / "BTC-USD.csv").exists()
+    with (  # the watch does see the key files
+        p8audit.watching(root),
+        p8audit.expected() as got,
+        pytest.raises(p8audit.KeyFileAuditError),
+    ):
+        env_file.read_bytes()
+    assert got == ["<key or salt file> (keys)"]
 
 
 @pytest.mark.parametrize(
@@ -216,24 +231,27 @@ def test_the_intraday_job_never_reads_the_market_data_key(
         "some-lane/p0-held-2026-12-20/draws/x.npz",  # any lane's moved-aside P0 outputs
     ],
 )
-def test_held_p0_power_draws_are_refused_without_the_flag(
+def test_held_p0_power_draws_open_for_no_flag(
     rel: str, tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    """Outputs computed on held P0 rows after the P0 ruling: no flag opens them, not even a
+    record from before the ruling (lead's call on #600)."""
     f = _write(tmp_path / rel)
+    flags = (None, "W27", "W111", "ideas-1", "gate-power-4", "power-floor-1", "runner-faults-2")
     with p8audit.watching(tmp_path), p8audit.expected() as got:
-        for flag in (None, "gate-power-4", "power-floor-1", "W112", "runner-faults-2"):
+        for flag in flags:
             if flag is None:
                 monkeypatch.delenv(P0, raising=False)
             else:
                 monkeypatch.setenv(P0, flag)
             with pytest.raises(p8audit.P0AuditError) as err:
                 f.read_bytes()
+            assert "No flag opens it" in str(err.value)
             assert str(tmp_path) not in str(err.value) and "w19" not in str(err.value)
+        monkeypatch.setenv(P0, "W27")
         with pytest.raises(p8audit.P0AuditError):
             os.listdir(f.parent)
-        monkeypatch.setenv(P0, "W27")  # P0's held kind: a record before the ruling
-        assert f.read_bytes() == b"x"
-    assert got == ["<P0 held power draws> (P0)"] * 6
+    assert got == ["<P0 held power draws> (P0)"] * (len(flags) + 1)
 
 
 def test_gate_power_4s_other_outputs_stay_open(tmp_path: Path, p8audit: ModuleType) -> None:
@@ -243,3 +261,67 @@ def test_gate_power_4s_other_outputs_stay_open(tmp_path: Path, p8audit: ModuleTy
         assert f.read_bytes() == b"x"
         assert sorted(os.listdir(tmp_path / "gate-power-4")) == ["draws-b-v1", "p0-held-2026-12-15"]
     assert got == []
+
+
+def test_a_stricter_general_origin_inside_the_store_wins(
+    tmp_path: Path, p8audit: ModuleType
+) -> None:
+    """The store's table never loosens a general origin (a registry folder, a P10 lane folder)."""
+    coin = _write(tmp_path / "intraday-desktop" / "crypto-1h" / "BTC-USD.csv")
+    eth = _write(tmp_path / "intraday-desktop" / "crypto-1h" / "ETH-USD.csv")
+    with (
+        p8audit.watching(
+            tmp_path,
+            origins={"intraday-desktop/crypto-1h/BTC-USD.csv": ("P2", "<P2 rows>")},
+            segments={"crypto-1h": ("P10", "<P10 held files>")},
+        ),
+        p8audit.expected() as got,
+    ):
+        with pytest.raises(p8audit.P2AuditError):
+            coin.read_bytes()
+        with pytest.raises(p8audit.P10AuditError):
+            eth.read_bytes()
+        # a table result stricter than the general one stays: seeded hours (runner P0) over P10
+        shown = p8audit.classify("intraday-desktop/etf-1h/SPY.csv")
+        assert shown is not None and shown[1] == "runner"
+    assert got == ["<P2 rows> (P2)", "<P10 held files> (P10)"]
+
+
+def test_a_symlink_takes_the_stricter_class_of_its_target(
+    tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    store = tmp_path / "intraday-desktop"
+    hours = _write(store / "etf-1h" / "SPY.csv")
+    ledger = _write(tmp_path / "private-ledger" / "state.json")
+    outside = _write(tmp_path.parent / f"{tmp_path.name}-outside" / "key.env")
+    monkeypatch.setitem(
+        p8audit._abs_files, os.path.normpath(outside), ("keys", "<key or salt file>")
+    )
+    (store / "crypto-1h").mkdir(parents=True)
+    links = {
+        store / "crypto-1h" / "BTC-USD.csv": hours,  # open name -> seeded hours (P0)
+        store / "crypto-1h" / "ETH-USD.csv": ledger,  # open name -> private ledger (P2)
+        store / "etf-1h" / "QQQ.csv": ledger,  # P0 name -> P2: the stricter wins
+        store / "collect-log.jsonl": outside,  # open name -> a watched key file outside the root
+    }
+    for link, target in links.items():
+        link.symlink_to(target)
+    monkeypatch.setenv(P0, "runner-faults-2")  # opens the seeded hours themselves
+    with p8audit.watching(tmp_path), p8audit.expected() as got:
+        assert hours.read_bytes() == b"x"
+        assert (store / "crypto-1h" / "BTC-USD.csv").read_bytes() == b"x"
+        monkeypatch.delenv(P0)
+        with pytest.raises(p8audit.P0AuditError):
+            (store / "crypto-1h" / "BTC-USD.csv").read_bytes()
+        monkeypatch.setenv(P0, "runner-faults-2")
+        for link in list(links)[1:3]:
+            with pytest.raises(p8audit.P2AuditError):
+                link.read_bytes()
+        with pytest.raises(p8audit.KeyFileAuditError):
+            (store / "collect-log.jsonl").read_bytes()
+    assert got == [
+        "<P0 ETF hours> (P0)",
+        "<private ledger> (P2)",
+        "<private ledger> (P2)",
+        "<key or salt file> (keys)",
+    ]
