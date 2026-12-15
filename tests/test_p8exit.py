@@ -106,7 +106,7 @@ FETCHERS: list[tuple[str, Callable[[], Any]]] = [
     (
         "r99_fetch._curl",
         lambda: r99_fetch._curl(
-            next(u for k, u in r99_fetch.FILES.items() if "INTGSTCAM193N" in k),
+            r99_fetch.FILES[r99_fetch.TB_PUBB],
             Path("/nonexistent/x.csv"),
         ),
     ),

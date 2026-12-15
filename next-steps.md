@@ -3778,6 +3778,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (`redactions.LOG_HEADS`: gate id, PASS or FAIL, or `wide-<n> candidate`), 0 private-matcher hits; the real-log test
   asserts `ledgerconsistency1.audit` is identical before and after. Hazard if main's old code saw the held commit: up
   to 109 keys (77 + 32). Held step still NOT pushed.
+- IN PROGRESS 2026-12-15 names-pass-p8codes-2: publisher A/B series in P8's id form in the long-run macro builders, their tests and generated results -> plain-words keys read through `snaps.p8_series` (mechanical, no number changes); branch names-pass-p8codes-2
+- DONE 2026-12-15 names-pass-p8codes-2 (PR #605; record `research/names-pass-p8codes-2.md`; mechanical, counts unchanged): p8codes-1's deferred places (275 occurrences on 228 lines in 20 files: 11 builders, 3 tests, 6 result files) now carry plain-words labels citing the publisher's own code (`snaps.PUBA_*`, `PUBB_*`, `p8_label`); `p8_id`, `p8path`, `p8_key` resolve them through the registry's `[P8.series]`. bond-resource-1 re-run byte-identical after relabelling (5 gate t values computed and unchanged; W70 and R76 blocked by a missing input, as before); data-long-3, data-long-4, smooth-screen-1 byte-identical main vs branch in a synthetic-read equivalence harness (no gate allows a real re-run). Append-only: 0 occurrences.
+  - LEAD: add the proposed `[P8.series]` lines and guard words (lane's registry-lines file) at merge; the guard words flag main's 228 lines if added earlier.
+  - WIDER (data change, own lane): `long_x_build.validate_bonds` still builds P8's own Treasury ids and reads the retired copies instead of the re-sourced H.15 files; `smoothscreen1_run.load_long_x` tests that prefix for its yield/price kind (record section 4).
 - IN PROGRESS 2026-12-15 append-redact-4: stage 4 of the documented redaction of the append-only logs (one data-error note row, its register row and its record key; CoS rulings 15:10); held step documented, not run; branch append-redact-4
 
 ## Lane queue (each from `main`)

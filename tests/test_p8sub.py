@@ -229,16 +229,17 @@ def test_long_x_build_reads_primary_for_public_ids(
     assert lb.p8v("H.15 RIFLGFCY10_N.B") == [(date(2025, 1, 2), 4.57)]
     assert lb.has("H.15 RIFLGFCY10_N.B")
     # a third-party id with no retired file left fails clearly
-    assert not lb.has("IRLTLT01USM156N")
+    us_long = lb.p8_label(lb.PUBA_LONG, "US")
+    assert not lb.has(us_long)
     # p8-slip-2: the retired copy is refused outright unless a reproduction names a gate ...
     monkeypatch.delenv("GRIMSTRADE_P8_REPRODUCE", raising=False)
     with pytest.raises(RuntimeError, match="quarantined"):
-        lb.p8v("IRLTLT01USM156N")
+        lb.p8v(us_long)
     # ... p8-slip-3: a gate this reader does not serve is refused too ...
     monkeypatch.setenv("GRIMSTRADE_P8_REPRODUCE", "W36")
     with pytest.raises(RuntimeError, match="quarantined"):
-        lb.p8v("IRLTLT01USM156N")
+        lb.p8v(us_long)
     # ... and with the flag naming a bond gate, a missing copy still fails clearly
     monkeypatch.setenv("GRIMSTRADE_P8_REPRODUCE", "W63")
     with pytest.raises(FileNotFoundError, match="not re-sourced"):
-        lb.p8v("IRLTLT01USM156N")
+        lb.p8v(us_long)
