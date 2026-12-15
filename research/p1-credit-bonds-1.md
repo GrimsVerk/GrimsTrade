@@ -160,3 +160,11 @@ second; longer gaps break the series; the A1 per-100 screen; the sovereign-overl
   1875-77 and 1916-18); the securities per country in "Why so few falls" are now the post-A1
   counts of the segment table (USA 50, ARG 77, BRA 59, CAN 120, GBR 498; they were the pre-A1
   counts); the cluster sign p is marked as description.
+- 2026-12-15 (p1-credit-verdict-fix-1, PR #598): code fix, not a new test. `final_verdict`, the
+  qualifier text and the fragility flags compared p1-bonds-1's verdict text with its
+  "(not exposure only)" tail against p1-joint-null-1's order, which never matched, so those three
+  could not act on a top-rung verdict (same fix as #577's `p1railissuer1.base_verdict`). The
+  report step re-run offline under the open-audit hook (cached null worlds, sha256 unchanged, no
+  new draws, 0 refusals) rewrites `results/p1-credit-bonds-1.md` byte for byte: the verdict
+  ("Too few falls") and every number are unchanged. `tests/test_p1creditbonds1.py` now has 10
+  tests (three new, made-up inputs: the weaker-of rule, the qualifier text, the fragility flags).
