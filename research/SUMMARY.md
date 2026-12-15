@@ -722,8 +722,8 @@ re-run by summary-36 on every remote branch: 6,014 distinct tries). No gate id w
   real reconstruction is not on disk). Persistence map on the same legs: acf1 about 0.5 67-75%,
   0.66 71%, 0.83 47% (#607), 0.94 39% (#604). A clear is the power half only; whether an
   effect of that size in so few position months is plausible is the long shot.
-- **Lead's decision (2026-12-15, on dose-only power, before any outcome):** W32 gets B1; B2 and B3
-  are not to be carded for W32. W41 gets A1 only, a border case that waits for the seed-stable
+- **Lead's decision (2026-12-15, on dose-only power, before any outcome):** W32 gets B1; B2 and B3 (a
+  two-month rainfall hold) are not to be carded for W32. W41 gets A1 only, a border case that waits for the seed-stable
   probe before any card. Only one design per mechanism may go to step 2; a re-test that runs step
   2 counts +1 gate in N whatever it finds, a stop at step 1 counts none. W32's B1: card and step 1
   in review (drought-uk-short-1, #616); step 2 not run.
@@ -3437,13 +3437,15 @@ live code versions (#166).
   5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-14 slot
   (started 2026-12-15 16:08 UTC, the first with #522) passed. #538 (register-redact-3) merged on
   2026-12-15 at 16:30 UTC, after that run, so the next scheduled run is the first with it.
-- Open at the time of writing (2026-12-15, after #607): this summary (summary-35, #610); gate
-  W119 `fraud-revelation` (#477, an owner item); runner changes waiting for a runner slot after a
-  finished daily run: #552 (visible-bars bisect), #597 (open hosts' error lines described, not
-  quoted) and #606 (the desktop store's first-run seed copies only the coin series, a
-  precondition for installing the desktop timers); stage 4 of the append-only log redaction
-  (append-redact-4, #608, ready, with a held step).
-  #337-#609 are merged and folded, except #398, #427,
+- Open at the time of writing (2026-12-15, after #615): this summary (summary-36, #619); gate
+  W119 `fraud-revelation` (#477, an owner item); W32's short-hold re-test, design B1, card and
+  step 1 (drought-uk-short-1, #616, in review; step 2 not run); the size check of kept gates
+  under slow noise (gate-size-persist-1, #618, draft); lead 4's hand-over (#617, draft). The
+  runner-slot queue, each after a finished daily run, in this order: #552 (visible-bars bisect),
+  #608 (stage 4 of the append-only log redaction, with a held step), #597 (open hosts' error
+  lines described, not quoted), #606 (the desktop store's first-run seed copies only the coin
+  series, a precondition for installing the desktop timers), then the stop rule (#601's card).
+  #337-#615 are merged and folded, except #398, #427,
   #435, #442, #464, #503, #529, #539, #540 and #567 (closed unmerged; the one-commit copies #430, #444,
   #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
   never merged) and the open PRs above.
@@ -3529,7 +3531,19 @@ live code versions (#166).
   browser item, then a cure lane for W97 / W102 only if they carry that precision (#603, #592);
   the seven append-only rows with P8-form codes in the combined documented redaction (#595); the
   `[P8.series]` registry lines and guard words (#605, the lead's); three long-data browser items
-  (#596). Done or dropped since summary-34: the BEA archive by script (robots-closed, #592), the
+  (#596); added by summary-36: **the Q3 ruling** (the CoS, from #614's table: keep the lower of the
+  two readings, take the mean-t alone, or replace the direct Sharpe by an annual-sum or HAC
+  Sharpe; the size question first); **gate-size-persist-1** (#618: which kept gates had a
+  persistent dose judged against a null without a slow part; size check only, no count change
+  unless a verdict is re-ruled); **W32's B1 step 2** after review of #616 (+1 gate in N whatever it
+  finds); W41's A1 only after the seed-stable probe (#612, #614); C1 (`enso-commodity`) only after
+  NOAA NCEI's terms are read and one named reconstruction is on disk (#612); the 52 series still
+  on P8 in the coverage table, publisher A's 33 from bond-resource-1's hand download once it
+  lands (#611); varying the guards' main seed and a map axis on the long-run factor (optional,
+  #614). Done or dropped since summary-35: the three BEA archive files and the W97 / W102 cure
+  (#613, both cured), the R1-scale columns with W97 and W102 (#615), the table for the R1 reading
+  question (#614; the ruling stays open), the coverage table's open re-sources (#611), the INDEX
+  rows (this summary). Done or dropped since summary-34: the BEA archive by script (robots-closed, #592), the
   forward record's years (#594), the stop rule's card (#601), #565's verdict-code fix (#598),
   #456's joint null on the filtered P1 equity index (#599, no wording change), the held P0 draws'
   class (#600), why W97 / W102 miss (#603), `drought-inflation` and `cabinet-collapse` on long UK
