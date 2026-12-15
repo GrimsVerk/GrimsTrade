@@ -255,3 +255,13 @@ before 1802**, which rule 1 needs. Fixed now, before any count or power figure:
 3. **Unit check.** The First Lord list has two short interruptions that the Prime Minister list
    does not (1746: two days; 1757: four days). By the card's unit (the Prime Minister list from
    1721) neither is a change.
+
+## Outcome of step 1 (2026-12-15; no outcome read)
+
+Guard figure **46.8%** (slow20 cell, direct-Sharpe reading; untouched leg, own critical value from
+100,000 null draws): below 0.70, so by the stop rule **the lane stops at step 1**. No gate ran,
+no gate id was used, counts unchanged. Record: `research/cabinet-uk-long-1.md`. One note on
+amendment A's fallback: the 19th Parliament's article redirected to the 1865 election article,
+which has no meeting date; the "List of MPs elected in the 1865 United Kingdom general election"
+page (that parliament's own infobox) gave it (1 February 1866). It decides one change (1866-06-28,
+an event either way unless the parliament had first met after 1866-03-30).
