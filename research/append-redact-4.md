@@ -189,7 +189,7 @@ Exact post-run steps (whoever merges; nothing else may be in that commit):
 `replay3.sh <paper-trail commit of the run>` with `PR507_HEAD=<this branch's head with the held
 commit>` (S3 = main + this branch; #502 is in main, so S2 = S1) and:
 
-    EXPECT_KEYS=1 EXPECT_ROWS=1 EXPECT_IDEAS=0
+    EXPECT_KEYS=1 EXPECT_ROWS=1 EXPECT_IDEAS=0 EXPECT_ID_CHANGES=1
 
 - RM (the real run vs its parent): `EXPECT_RUN_KEYS=77 EXPECT_RUN_IDEAS=8` if the replayed run is
   the one that applied stage 3 (the first run after #538's merge); `EXPECT_RUN_KEYS=0
@@ -201,7 +201,7 @@ commit>` (S3 = main + this branch; #502 is in main, so S2 = S1) and:
      variant change x -> y when y == `"src-" + sha256(t.lower())[:12]` for such a text t and x
      fullmatches `t.lower()` with each marker `[value removed: boe terms, no series republished]`
      replaced by `[0-9]+(\.[0-9]+)?` (exactly 3 slots). Expected: 1 such line.
-  2. R3: one register id changes. S2R's code keeps the row under its old line's hash, S3's under
+  2. R3: one register id changes (`EXPECT_ID_CHANGES=1`, review-608 delta D1). S2R's code keeps the row under its old line's hash, S3's under
      `2428ca75e5ae1d29-1`, at the same place; so `ida == idb` must allow exactly that one
      position (and `nd == 1` for the same row). `BAR.md` identical.
 - Corrections: S3's privacy line has count +1 against S2's (or S3 adds one line with count 1 when
