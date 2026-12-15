@@ -80,8 +80,8 @@ def three(use) -> list[ledger.Redaction]:  # type: ignore[no-untyped-def]
 # --- the shipped lists ---
 
 
-def test_stage_3_is_shipped_last_and_holds_hashes_only() -> None:
-    assert ledger.STAGES == (0, 1, 2, 3)
+def test_stage_3_is_shipped_and_holds_hashes_only() -> None:
+    assert ledger.STAGES == (0, 1, 2, 3, 4)  # stage 4: append-redact-4
     s3 = [r for r in ledger.REDACTED_KEYS if r.stage == 3]
     assert len(s3) == len(redactions.STAGE_3) == 77 and len({r.key for r in s3}) == 77
     assert {r.key for r in s3}.isdisjoint({r.key for r in ledger.REDACTED_KEYS if r.stage < 3})
@@ -100,12 +100,15 @@ def test_log_rows_are_pinned_in_order() -> None:
     assert len(rows) == 141
     assert [n for n, _, _ in rows] == sorted({n for n, _, _ in rows})
     assert all(len(b) == len(a) == 64 and b != a for _, b, a in rows)
-    assert len(register.LOG_ALIASES) == len({a for _, _, a in rows})
+    # append-redact-4's stage-4 rows (`redactions.LOG_ROWS_4`) are aliased the same way
+    assert len(register.LOG_ALIASES) == len({a for _, _, a in (*rows, *redactions.LOG_ROWS_4)})
     heads = redactions.LOG_HEADS
-    assert len(heads) == len(ledger.LOG_HEADS) == len(ledger._CLEANED_KEYS) == 32
+    assert len(heads) == len(ledger.LOG_HEADS) == 32
     head = re.compile(r"(?:[WR]\d+(?: PASS| FAIL)?|PASS|FAIL|wide-\d+ candidate)")
     assert all(head.fullmatch(h) and k in ledger._LISTED for h, k in heads)
-    assert set(ledger._CLEANED_KEYS.values()) == set(ledger.LOG_HEADS)
+    # append-redact-4 adds its listed texts (stage 4) to the same keyed cells
+    assert len(ledger._CLEANED_KEYS) == 32 + len(ledger.LOG_TEXTS)
+    assert set(ledger._CLEANED_KEYS.values()) == set(ledger.LOG_HEADS) | set(ledger.LOG_TEXTS)
 
 
 def test_tries_md_rows_are_all_old_or_all_cleaned_and_agree_with_the_register() -> None:
@@ -214,6 +217,7 @@ def test_clean_log_keeps_ids_keys_and_counts(tmp_path: Path, use, monkeypatch) -
         (first + i, sha(x), sha(register.clean_line(x))) for i, x in enumerate(rows) if x != PLAIN
     )
     monkeypatch.setattr(redactions, "LOG_ROWS", pinned)
+    monkeypatch.setattr(redactions, "LOG_ROWS_4", ())  # append-redact-4's row: not here
     monkeypatch.setattr(register, "LOG_ALIASES", {a: b[:16] for _, b, a in pinned})
     keys = ledger.tree_research_keys(tmp_path)
     census = register.census({"r": Counter(rows)})
@@ -267,6 +271,7 @@ def test_clean_line_keeps_the_gate_id_verdict_and_key(tmp_path: Path, use, monke
     keys = ledger.tree_research_keys(tmp_path)
     pinned = ((3, sha(GATE), sha(new)),)
     monkeypatch.setattr(redactions, "LOG_ROWS", pinned)
+    monkeypatch.setattr(redactions, "LOG_ROWS_4", ())  # append-redact-4's row: not here
     monkeypatch.setattr(register, "LOG_ALIASES", {sha(new): sha(GATE)[:16]})
     assert register.clean_log(tmp_path) == 1
     assert ledger.tree_research_keys(tmp_path) == keys

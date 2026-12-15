@@ -453,6 +453,9 @@ REDACTED_KEYS: tuple[Redaction, ...] = (
     # registry's guard matched as a substring (names-pass-4's matcher with the registry's allow
     # list), one entry per register row; the rows of the one idea below are among them.
     *(Redaction(key, row, redacted, 3) for key, row, redacted in redactions.STAGE_3),
+    # append-redact-4: one documented one-off, a data-error note that quoted values of a series
+    # whose terms let no series be republished (CoS 2026-12-15); one key on one register row.
+    *(Redaction(key, row, redacted, 4) for key, row, redacted in redactions.STAGE_4),
 )
 _LISTED = {r.key: r for r in REDACTED_KEYS}
 
@@ -492,11 +495,21 @@ STAGES = tuple(sorted({0} | {r.stage for r in REDACTED_KEYS} | {r.stage for r in
 # verdict word, e.g. `W48 FAIL src-...`), so the research tables read the row as before. That cell
 # is keyed as the listed key's id (`opaque_variant`), so the clean-up changes no key, from the
 # clean-up's stage on. Listed keys only, by the SHA-256 of the exact cleaned text: no pattern.
+# A key in `redactions.LOG_TEXTS` (append-redact-4) keeps a whole public text instead: the old
+# note with each removed value replaced by a marker; that exact cell is keyed the same way (it
+# maps to a stage-4 key, so only from stage 4 on).
 LOG_STAGE = 3
 LOG_HEADS = {key: head for head, key in redactions.LOG_HEADS}
+LOG_TEXTS = dict(redactions.LOG_TEXTS)
 _CLEANED_KEYS = {
-    hashlib.sha256(f"{head} {OPAQUE_PREFIX}{key[:12]}".lower().encode()).hexdigest(): key
-    for key, head in LOG_HEADS.items()
+    **{
+        hashlib.sha256(f"{head} {OPAQUE_PREFIX}{key[:12]}".lower().encode()).hexdigest(): key
+        for key, head in LOG_HEADS.items()
+    },
+    **{
+        hashlib.sha256(text.strip().lower().encode()).hexdigest(): key
+        for key, text in LOG_TEXTS.items()
+    },
 }
 
 
@@ -521,7 +534,8 @@ def register_key_variant(line: str, variant: str) -> str:
 def opaque_variant(variant: str | None, stage: int | None = None) -> str | None:
     """`variant` as the record keeps it: an opaque id if it holds a video link or its SHA-256 is
     listed in `REDACTED_KEYS` (at `stage` or earlier; None: every stage), the listed key's id if
-    it is a cleaned row's `<head> <opaque id>` (`_CLEANED_KEYS`, from `LOG_STAGE` on), else
+    it is a cleaned row's `<head> <opaque id>` or listed text (`_CLEANED_KEYS`, from `LOG_STAGE`
+    on, and not before the listed key's own stage), else
     unchanged."""
     if not isinstance(variant, str):
         return variant
@@ -780,9 +794,9 @@ def check_append_only(path: Path) -> int:
     def read(blob_id: str) -> bytes:
         return _git(top, "cat-file", "blob", blob_id) if blob_id else b""  # "" = file absent
 
-    # The one sanctioned non-append (trail-privacy-1, register-redact-1..3): the research
-    # record's video-link and listed variants and listed ideas replaced by their opaque ids,
-    # which anyone can recompute from the parent's bytes. A child may start with the parent's
+    # The one sanctioned non-append (trail-privacy-1, register-redact-1..3, append-redact-4): the
+    # research record's video-link and listed variants and listed ideas replaced by their opaque
+    # ids, which anyone can recompute from the parent's bytes. A child may start with the parent's
     # bytes or with exactly the redaction of them through some stage k (stages 0..k all applied,
     # each in full), nothing else.
     redacts = rel in {r.as_posix() for r in REDACTED}

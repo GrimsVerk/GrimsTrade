@@ -191,12 +191,28 @@ def parse(line: str, occurrence: int) -> Try | None:
 # `redactions.LOG_ROWS` pins each row by line number with the SHA-256 of the stripped line before
 # and after. A cleaned line keeps the register id of the line it replaces (its "before" hash), so
 # the register and the census of branches that still hold the old line see one try, not two.
-LOG_ALIASES = {after: before[:16] for _, before, after in redactions.LOG_ROWS}
+# append-redact-4 adds `redactions.LOG_ROWS_4` (stage 4, its own held commit): the Variant cell of
+# a key in `ledger.LOG_TEXTS` becomes that listed public text (the old note with each removed value
+# replaced by `redactions.VALUE_REMOVED`), not the opaque id.
+LOG_ALIASES = {
+    after: before[:16] for _, before, after in (*redactions.LOG_ROWS, *redactions.LOG_ROWS_4)
+}
+_NUMBER = r"[0-9]+(?:\.[0-9]+)?"
+
+
+def values_only_removed(old: str, new: str) -> bool:
+    """True if `new` is `old` with one or more numbers each replaced by `redactions.VALUE_REMOVED`
+    and every other character kept (append-redact-4)."""
+    parts = new.split(redactions.VALUE_REMOVED)
+    if len(parts) < 2:
+        return False
+    return re.fullmatch(_NUMBER.join(re.escape(p) for p in parts), old) is not None
 
 
 def clean_line(line: str) -> str:
     """`line` (a stripped `research/tries.md` row whose key is listed) with its Variant cell set
-    to the key's opaque id (`<head> <opaque id>` for a key in `ledger.LOG_HEADS`) and its Idea
+    to the key's opaque id (`<head> <opaque id>` for a key in `ledger.LOG_HEADS`; the listed
+    text for a key in `ledger.LOG_TEXTS`, append-redact-4) and its Idea
     cell to the idea's id if listed; every other character kept. Raises RegisterError if the
     row's key is not listed, or its Variant does not start with its head's leading words (all
     but a last PASS or FAIL, which restates the row's verdict)."""
@@ -215,6 +231,11 @@ def clean_line(line: str) -> str:
         return cell[:lead] + new + cell[len(cell) - trail :]
 
     variant = listed.id
+    text = ledger.LOG_TEXTS.get(key)
+    if text is not None:
+        if not values_only_removed(t.variant, text):
+            raise RegisterError("clean_line: the listed text is not the row's Variant less values")
+        variant = text
     head = ledger.LOG_HEADS.get(key)
     if head is not None:
         words = head.split()
@@ -231,14 +252,15 @@ def clean_line(line: str) -> str:
 
 
 def clean_log(repo: Path) -> int:
-    """Apply the one-off clean-up to `repo`'s `research/tries.md` (`redactions.LOG_ROWS`): each
+    """Apply the one-off clean-up to `repo`'s `research/tries.md` (`redactions.LOG_ROWS` and, for
+    append-redact-4, `redactions.LOG_ROWS_4`): each
     listed line, found in its old form, is replaced by `clean_line` of it, which must hash to the
     pinned "after" value. Returns how many lines changed (0 if already clean). Raises
     RegisterError on a listed line in neither form: no guess."""
     path = repo / TRIES_MD
     lines = path.read_text().split("\n")
     changed = 0
-    for n, before, after in redactions.LOG_ROWS:
+    for n, before, after in (*redactions.LOG_ROWS, *redactions.LOG_ROWS_4):
         raw = lines[n - 1]
         line = raw.strip()
         digest = hashlib.sha256(line.encode()).hexdigest()
@@ -900,7 +922,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument(
         "--clean-log",
         action="store_true",
-        help="first apply the one-off clean-up of research/tries.md (register-redact-3)",
+        help="first apply the one-off clean-up of research/tries.md (register-redact-3, -4)",
     )
     args = p.parse_args(argv)
     if args.clean_log:

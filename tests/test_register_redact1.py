@@ -129,11 +129,12 @@ def test_the_committed_register_keeps_listed_rows_redacted_and_distinct() -> Non
     tries = register.read_register(path.read_text(), str(register.REGISTER))
     by_id = {t.id: t for t in tries}
     variants = [t.variant for t in tries]
-    # Stage 3 (register-redact-3) reaches the register in its held commit, after a daily run
-    # (research/register-redact-3.md): until then all of its rows are in their old form, never
-    # some; `tests/test_register_redact3.py` ties that to the clean-up of research/tries.md.
-    held = [r for r in ledger.REDACTED_KEYS if r.stage == 3 and by_id[r.row].variant != r.id]
-    assert len(held) in (0, sum(r.stage == 3 for r in ledger.REDACTED_KEYS))
+    # Stage 4 (append-redact-4) reaches the register in its held commit, after a daily run
+    # (research/append-redact-4.md): until then all of its rows are in their old form, never
+    # some; `tests/test_append_redact4.py` ties that to the clean-up of research/tries.md.
+    # Stage 3 (register-redact-3) has landed: its rows are redacted, strictly.
+    held = [r for r in ledger.REDACTED_KEYS if r.stage == 4 and by_id[r.row].variant != r.id]
+    assert len(held) in (0, sum(r.stage == 4 for r in ledger.REDACTED_KEYS))
     for r in ledger.REDACTED_KEYS:
         if r in held:
             continue
