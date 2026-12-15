@@ -3704,6 +3704,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - IN PROGRESS 2026-12-15 power-floor-1: R1's synthetic critical-value floor for power-scale-recompute-1's 67 rows and W96's open copy, so the R1 power column and aggregate cover every kept row; finer r grid for W41 / W40 / W18; gatepower4 nits; branch power-floor-1
 - DONE 2026-12-15 power-floor-1 (PR #591; record `research/power-floor-1.md`, card first; post hoc, no count change): R1's synthetic floor (c_syn, 100,000 draws) for 66 of power-scale-recompute-1's rows and W96's open copy; R1 column over 73 kept rows (lower reading, max(c_own, c_syn)): median power at pooled IR 0.30 2.0% (0.15: 0.6%), no row at 50%, 4.2 passes expected (0.7); floor binds in 28 rows, all 7 below-bar real-null values move above the bar. Finer r grid W41 / W40 / W18 / W126: 10.5 / 1.8 / 1.7 / 4.7% at IR 0.30 (coarse 38.6 / 7.5 / 6.7 / 26.4%; W126 on the lead's call after review). gatepower4 nits done (pooled usage line, exact reproduction count). W59 out (its design refused since p8-gap-3).
   - For the lead: W59 in #578's 67-row figures was rebuilt before p8-gap-3 refused its design (custody call; moves nothing here).
+- IN PROGRESS 2026-12-15 bea-histdatacore-1: check whether BEA's release archive holds as-known vintages for held rows W97, W102, W48 (robots and terms first; data lane, no gate); branch bea-histdatacore-1
 
 ## Lane queue (each from `main`)
 
