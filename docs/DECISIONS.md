@@ -2,6 +2,38 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-15 (lead 4, lane `longdata-shorthold-1`, PR #612; booking confirmed on `drought-uk-short-1`,
+  PR #616): **one design per mechanism may go to step 2, and a re-test that runs step 2 counts +1
+  gate in N, whatever it finds.** A step-1 stop reads no outcome and books no gate (as #604, #607).
+  #612's record says "each re-test card counts +1"; this entry is the precise rule. A mechanism whose earlier
+  design stopped at step 1 (no outcome read) may be re-designed on dose-only power, but the lead
+  fixes the one design before any outcome and the others are never carded. Applied the same day:
+  W32 (drought-inflation) gets design B1 (one month's rainfall held one month, untouched leg
+  1767-1961); B2/B3 are never carded. W41 (cabinet-collapse) gets A1 only, and only if its step 1
+  clears on the seed-stable probe (`r1-persistence-map-1`). Why: re-designing until one passes would
+  be a search over designs on one leg.
+- 2026-12-15 (CoS ruling on lead 4's Q5): **the kill switch reads each book against the yardstick
+  registered when the book was opened, also while the book sits in cash.** Staying out is the rule's
+  decision and is scored like any other. Changing a yardstick after seeing the record is a changed
+  rule, and a changed rule is a new book name. If no yardstick was ever registered for a book, the
+  kill-switch record says so and the yardstick (for crypto_mean_reversion: buy_hold_btc) applies from
+  the apply date forward only, with no kill decision drawn from the period before.
+- 2026-12-15 (CoS ruling on lead 4's Q3; records #586, #604, #607, #614): **under R1's current
+  reading, long data is closed for monthly designs that hold a position for months.** Three such
+  designs stopped at step 1 on about 200 untouched years (#586 on its full span, #604, #607): R1's
+  direct-Sharpe reading falls well under 0.70 when slow noise meets a persistent position. Whether
+  that reading is the right one is open. It is decided from the persistence map (#614) on SIZE first
+  (false-positive rate under the null at each persistence level), then power; a reading that gains
+  power by losing size is not a better reading. Any change is written down before the next long-data
+  test, applies to future tests only, and none of #586/#604/#607 is re-run under it: a new reading
+  needs a new design on a leg nobody has looked at.
+- 2026-12-15 (lead 4 ruling, confirmed by the CoS; W48 in #589): **a pre-set bar missed by any
+  margin is missed.** W48's rebuild missed its pre-set 1e-10 t gap by 2.8e-11 and stays not cured.
+  Why: a bar that bends for near misses is not a bar.
+- 2026-12-15 (lead 4 ruling; W41n in `longdata-hunt-1`, PR #596; precedent #584, #586): **years our
+  own gates have seen count as seen, whatever sign was tested.** A leg is untouched only if no gate
+  of ours read its outcomes, in either direction. Why: testing the opposite sign on seen years is a
+  second look at the same data.
 - 2026-12-15 (CoS ruling 2026-12-10 for the store's three classes; the rest decided by the agents,
   lane `intraday-origin-1`, PR #600, the held-folder kind on the lead's call; record
   `research/intraday-origin-1.md`): **the desktop hourly store is classed file by file, by its
