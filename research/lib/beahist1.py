@@ -14,7 +14,8 @@ Stages (each runs only when named; nothing runs by default):
   robots copy of that host allows the path for every agent (`can_fetch`, this module's own RFC
   9309 longest-match reading; a host whose robots copy is not on disk is refused). A path with a
   `.` or `..` segment, an empty segment (`//`), an encoded dot or slash (`%2e`, `%2f`, `%5c`)
-  or a backslash is refused, and curl sends the path as given (`--path-as-is`), so the path checked is the path requested.
+  or a backslash is refused, and curl sends the path as given (`--path-as-is`), so the path
+  checked is the path requested.
   apps.bea.gov is further limited to `/histdatacore/` (this lane's brief); `/iTable/` belongs
   to bea-fetch-1. No redirect is ever followed: a 3xx answer is saved as it came, with its
   Location in the `.status` file.
