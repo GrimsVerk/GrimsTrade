@@ -298,18 +298,21 @@ listed under "Still open".
 - **Read on the power scale the guard now uses, the past gates had almost no chance to detect
   an effect of realistic size, so "nothing passed" says little about whether the ideas were
   wrong** (2026-12-15; power-floor-1, #591, with gate-power-4, #570, and power-scale-recompute-1,
-  #578; post hoc, descriptive, nothing re-scored, no count change). The scale is the CoS ruling
+  #578; figures updated 2026-12-15 by gate-power-5, #615, with the cured rows W97 and W102 added
+  (#613): were 73 rows, 2.0% / 0.6%, 4.2 / 0.7 expected; post hoc, descriptive, nothing
+  re-scored, no count change). The scale is the CoS ruling
   R1 (#575): the Sharpe per year of the position a gate's statistic implies, pooled over its
   markets, simulated on the gate's own design, judged against the larger of the design's own
-  null critical value and a synthetic floor, on the lower of two readings. On that scale the 73
+  null critical value and a synthetic floor, on the lower of two readings. On that scale the 75
   kept gate rows that can be put on it (out: held and refused rows, W59, whose design the code
   refuses since p8-gap-3 and which the lead keeps out, and seven gates without a period
-  calendar) had a **median power of 2.0% to detect a true
-  pooled IR of 0.30** (the size published papers report in sample) and **0.6% at 0.15** (a
-  realistic live size); **no row reaches 50%**. If every one of the 73 had carried a true IR of
-  0.30, about **4.2** would have been expected to clear that line (0.7 at 0.15). The best rows
-  are W111 33.8%, W35 32.0%, R106 28.0%, W125 27.6% and W128 26.3%; at the plain bar 3.209,
-  without each design's own critical value, the median would be 12.9%. The gates themselves were
+  calendar) had a **median power of 2.2% to detect a true
+  pooled IR of 0.30** (the size published papers report in sample) and **0.7% at 0.15** (a
+  realistic live size); **no row reaches 50%**. If every one of the 75 had carried a true IR of
+  0.30, about **4.8** would have been expected to clear that line (0.8 at 0.15). The best rows
+  are W111 33.8%, W35 32.0%, W97 31.6%, R106 28.0%, W125 27.6% and W128 26.3% (W97 and W102,
+  24.2%, on the mean-t reading alone: their direct-Sharpe reading never reaches 0.30); at the
+  plain bar 3.209, without each design's own critical value, the median would be 13.2%. The gates themselves were
   judged at the weaker kill-only line (|t| >= 2 with a placebo rank), where power was higher
   (median about 37% at 0.30, #578), but a pass there was never evidence. What this
   means: the record still rules out large effects, as before; it is nearly silent on effects of
