@@ -15,7 +15,8 @@ computed shift by shift over all 1,000 draws (the same numbers as gate-power-2's
     uv run python -I research/lib/p8audit.py research/lib/gatepower4.py check
     uv run python -I research/lib/p8audit.py research/lib/gatepower4.py run <gid> b|d
     uv run python -I research/lib/p8audit.py research/lib/gatepower4.py run3 <gid> d   # W123 / R123
-    uv run python -I research/lib/p8audit.py research/lib/gatepower4.py report
+    uv run python -I research/lib/p8audit.py research/lib/gatepower4.py pooled [ids...]  # R1
+    uv run python -I research/lib/p8audit.py research/lib/gatepower4.py report <day>
 
 Cached inputs are untrusted downloads: run with `python -I`, under the P8 open-audit hook.
 """
@@ -1184,7 +1185,8 @@ def pooled_report(gates: Sequence[Mapping[str, Any]]) -> dict[str, Any]:  # prag
         recd = [rec[gid]["bar_family"][2], rec[gid]["bar_family"][4]]
         fig.update({"years": float(z["years"]), "n_draws": int(z["n"]), "syn": syn,
                     "repro": rep, "recorded": recd,
-                    "repro_ok": all(abs(a - b) <= 0.001 for a, b in zip(rep, recd, strict=True)),
+                    "repro_ok": all(round(a * 1000) == round(b * 1000)  # exact count
+                                    for a, b in zip(rep, recd, strict=True)),
                     "M": rec[gid]["M"], "rows": rec[gid]["n"]})  # fmt: skip
         rows[gid] = fig
     ok = [v for v in rows.values() if v["repro_ok"]]

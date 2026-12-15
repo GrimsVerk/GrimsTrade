@@ -1,0 +1,453 @@
+{
+ "W102": {
+  "gate": "W102",
+  "investment": {
+   "bea": "nipa-3.9.5-q line 3",
+   "bea_decimals": [
+    1
+   ],
+   "best_line": {
+    "compared": 139,
+    "equal": 1,
+    "line": "3",
+    "within_half_unit": 139
+   },
+   "beyond_by_decade": {},
+   "beyond_half_unit": 0,
+   "compared": 139,
+   "copy_above": 64,
+   "copy_decimals": [
+    3
+   ],
+   "copy_rounded_equals_bea": 139,
+   "copy_span": [
+    "1947-01-01",
+    "2026-07-01",
+    319
+   ],
+   "diagnosis": "rounding",
+   "differ": 138,
+   "differ_by_decade": {
+    "1950s": 9,
+    "1960s": 20,
+    "1970s": 20,
+    "1980s": 20,
+    "1990s": 19,
+    "2000s": 20,
+    "2010s": 20,
+    "2020s": 10
+   },
+   "equal": 1,
+   "first_beyond": null,
+   "first_differ": "1955-10-01",
+   "label": "Gross investment<sup>2</sup>",
+   "last_beyond": null,
+   "last_differ": "2024-10-01",
+   "max_abs_diff": 0.05,
+   "max_rel_diff": 0.0014,
+   "missing": 0,
+   "ratio_max": 1.0,
+   "ratio_median": 1.0,
+   "ratio_min": 0.999,
+   "scale": 1.0,
+   "whole_overlap": {
+    "bea_decimals": [
+     1
+    ],
+    "beyond_by_decade": {},
+    "beyond_half_unit": 0,
+    "compared": 319,
+    "copy_above": 158,
+    "copy_decimals": [
+     3
+    ],
+    "copy_rounded_equals_bea": 318,
+    "differ": 318,
+    "differ_by_decade": {
+     "1940s": 12,
+     "1950s": 40,
+     "1960s": 40,
+     "1970s": 40,
+     "1980s": 40,
+     "1990s": 39,
+     "2000s": 40,
+     "2010s": 40,
+     "2020s": 27
+    },
+    "equal": 1,
+    "first_beyond": null,
+    "first_differ": "1947-01-01",
+    "last_beyond": null,
+    "last_differ": "2026-07-01",
+    "max_abs_diff": 0.05,
+    "max_rel_diff": 0.00959,
+    "missing": 0,
+    "ratio_max": 1.01,
+    "ratio_median": 1.0,
+    "ratio_min": 0.995
+   }
+  },
+  "quarters": [
+   "1955-10-01",
+   "2024-10-01",
+   139
+  ],
+  "stock": {
+   "bea": "fa-7.1-a line 1",
+   "bea_decimals": [
+    1
+   ],
+   "best_line": {
+    "compared": 70,
+    "equal": 0,
+    "line": "1",
+    "within_half_unit": 67
+   },
+   "beyond_by_decade": {
+    "2020s": 3
+   },
+   "beyond_half_unit": 3,
+   "compared": 70,
+   "copy_above": 35,
+   "copy_decimals": [
+    0
+   ],
+   "copy_rounded_equals_bea": 67,
+   "copy_span": [
+    "1925-01-01",
+    "2024-01-01",
+    100
+   ],
+   "diagnosis": "beyond rounding",
+   "differ": 70,
+   "differ_by_decade": {
+    "1950s": 6,
+    "1960s": 10,
+    "1970s": 10,
+    "1980s": 10,
+    "1990s": 10,
+    "2000s": 10,
+    "2010s": 10,
+    "2020s": 4
+   },
+   "equal": 0,
+   "first_beyond": "2021-01-01",
+   "first_differ": "1954-01-01",
+   "label": "Government fixed assets <sup>1</sup>",
+   "last_beyond": "2023-01-01",
+   "last_differ": "2023-01-01",
+   "max_abs_diff": 319000.0,
+   "max_rel_diff": 0.0157,
+   "missing": 0,
+   "ratio_max": 1.0,
+   "ratio_median": 1.0,
+   "ratio_min": 0.984,
+   "scale": 1000.0,
+   "whole_overlap": {
+    "bea_decimals": [
+     1
+    ],
+    "beyond_by_decade": {
+     "2020s": 4
+    },
+    "beyond_half_unit": 4,
+    "compared": 100,
+    "copy_above": 55,
+    "copy_decimals": [
+     0
+    ],
+    "copy_rounded_equals_bea": 96,
+    "differ": 99,
+    "differ_by_decade": {
+     "1920s": 4,
+     "1930s": 10,
+     "1940s": 10,
+     "1950s": 10,
+     "1960s": 10,
+     "1970s": 10,
+     "1980s": 10,
+     "1990s": 10,
+     "2000s": 10,
+     "2010s": 10,
+     "2020s": 5
+    },
+    "equal": 1,
+    "first_beyond": "2021-01-01",
+    "first_differ": "1925-01-01",
+    "last_beyond": "2024-01-01",
+    "last_differ": "2024-01-01",
+    "max_abs_diff": 319000.0,
+    "max_rel_diff": 0.0157,
+    "missing": 0,
+    "ratio_max": 1.0,
+    "ratio_median": 1.0,
+    "ratio_min": 0.984
+   }
+  },
+  "stock_years": [
+   1954,
+   2023,
+   70
+  ]
+ },
+ "W97": {
+  "gate": "W97",
+  "housing": {
+   "bea": "nipa-2.4.5-a line 50",
+   "bea_decimals": [
+    1
+   ],
+   "best_line_2.4.5_annual": {
+    "compared": 80,
+    "equal": 0,
+    "line": "50",
+    "within_half_unit": 80
+   },
+   "beyond_by_decade": {},
+   "beyond_half_unit": 0,
+   "compared": 80,
+   "copy_above": 41,
+   "copy_decimals": [
+    3
+   ],
+   "copy_rounded_equals_bea": 80,
+   "copy_span": [
+    1929,
+    2025,
+    97
+   ],
+   "diagnosis": "rounding",
+   "differ": 80,
+   "differ_by_decade": {
+    "1940s": 5,
+    "1950s": 10,
+    "1960s": 10,
+    "1970s": 10,
+    "1980s": 10,
+    "1990s": 10,
+    "2000s": 10,
+    "2010s": 10,
+    "2020s": 5
+   },
+   "equal": 0,
+   "first_beyond": null,
+   "first_differ": "1945-01-01",
+   "label": "Housing",
+   "last_beyond": null,
+   "last_differ": "2024-01-01",
+   "max_abs_diff": 0.05,
+   "max_rel_diff": 0.00314,
+   "missing": 0,
+   "ratio_max": 1.0,
+   "ratio_median": 1.0,
+   "ratio_min": 0.997,
+   "vs_quarterly_mean": {
+    "bea_decimals": [
+     1
+    ],
+    "beyond_by_decade": {},
+    "beyond_half_unit": 0,
+    "compared": 66,
+    "copy_above": 36,
+    "copy_decimals": [
+     3
+    ],
+    "copy_rounded_equals_bea": 15,
+    "differ": 64,
+    "differ_by_decade": {
+     "1950s": 1,
+     "1960s": 10,
+     "1970s": 9,
+     "1980s": 10,
+     "1990s": 10,
+     "2000s": 10,
+     "2010s": 9,
+     "2020s": 5
+    },
+    "equal": 2,
+    "first_beyond": null,
+    "first_differ": "1959-01-01",
+    "last_beyond": null,
+    "last_differ": "2024-01-01",
+    "max_abs_diff": 0.032,
+    "max_rel_diff": 0.000478,
+    "missing": 0,
+    "ratio_max": 1.0,
+    "ratio_median": 1.0,
+    "ratio_min": 1.0
+   },
+   "whole_overlap": {
+    "bea_decimals": [
+     1
+    ],
+    "beyond_by_decade": {},
+    "beyond_half_unit": 0,
+    "compared": 97,
+    "copy_above": 54,
+    "copy_decimals": [
+     3
+    ],
+    "copy_rounded_equals_bea": 97,
+    "differ": 97,
+    "differ_by_decade": {
+     "1920s": 1,
+     "1930s": 10,
+     "1940s": 10,
+     "1950s": 10,
+     "1960s": 10,
+     "1970s": 10,
+     "1980s": 10,
+     "1990s": 10,
+     "2000s": 10,
+     "2010s": 10,
+     "2020s": 6
+    },
+    "equal": 0,
+    "first_beyond": null,
+    "first_differ": "1929-01-01",
+    "last_beyond": null,
+    "last_differ": "2025-01-01",
+    "max_abs_diff": 0.05,
+    "max_rel_diff": 0.00468,
+    "missing": 0,
+    "ratio_max": 1.0,
+    "ratio_median": 1.0,
+    "ratio_min": 0.995
+   }
+  },
+  "ln_share_gap": {
+   "max": 0.00315,
+   "n_above_1e-12": 80,
+   "year_of_max": 1946
+  },
+  "pce": {
+   "bea": "nipa-2.4.5-a line 1",
+   "bea_decimals": [
+    1
+   ],
+   "best_line_2.4.5_annual": {
+    "compared": 80,
+    "equal": 0,
+    "line": "1",
+    "within_half_unit": 80
+   },
+   "beyond_by_decade": {},
+   "beyond_half_unit": 0,
+   "compared": 80,
+   "copy_above": 36,
+   "copy_decimals": [
+    3
+   ],
+   "copy_rounded_equals_bea": 80,
+   "copy_span": [
+    1929,
+    2025,
+    97
+   ],
+   "diagnosis": "rounding",
+   "differ": 80,
+   "differ_by_decade": {
+    "1940s": 5,
+    "1950s": 10,
+    "1960s": 10,
+    "1970s": 10,
+    "1980s": 10,
+    "1990s": 10,
+    "2000s": 10,
+    "2010s": 10,
+    "2020s": 5
+   },
+   "equal": 0,
+   "first_beyond": null,
+   "first_differ": "1945-01-01",
+   "label": "Personal consumption expenditures",
+   "last_beyond": null,
+   "last_differ": "2024-01-01",
+   "max_abs_diff": 0.05,
+   "max_rel_diff": 0.000296,
+   "missing": 0,
+   "ratio_max": 1.0,
+   "ratio_median": 1.0,
+   "ratio_min": 1.0,
+   "vs_quarterly_mean": {
+    "bea_decimals": [
+     1
+    ],
+    "beyond_by_decade": {},
+    "beyond_half_unit": 0,
+    "compared": 78,
+    "copy_above": 42,
+    "copy_decimals": [
+     3
+    ],
+    "copy_rounded_equals_bea": 12,
+    "differ": 75,
+    "differ_by_decade": {
+     "1940s": 3,
+     "1950s": 10,
+     "1960s": 9,
+     "1970s": 8,
+     "1980s": 10,
+     "1990s": 10,
+     "2000s": 10,
+     "2010s": 10,
+     "2020s": 5
+    },
+    "equal": 3,
+    "first_beyond": null,
+    "first_differ": "1947-01-01",
+    "last_beyond": null,
+    "last_differ": "2024-01-01",
+    "max_abs_diff": 0.033,
+    "max_rel_diff": 0.000185,
+    "missing": 0,
+    "ratio_max": 1.0,
+    "ratio_median": 1.0,
+    "ratio_min": 1.0
+   },
+   "whole_overlap": {
+    "bea_decimals": [
+     1
+    ],
+    "beyond_by_decade": {},
+    "beyond_half_unit": 0,
+    "compared": 97,
+    "copy_above": 45,
+    "copy_decimals": [
+     3
+    ],
+    "copy_rounded_equals_bea": 97,
+    "differ": 97,
+    "differ_by_decade": {
+     "1920s": 1,
+     "1930s": 10,
+     "1940s": 10,
+     "1950s": 10,
+     "1960s": 10,
+     "1970s": 10,
+     "1980s": 10,
+     "1990s": 10,
+     "2000s": 10,
+     "2010s": 10,
+     "2020s": 6
+    },
+    "equal": 0,
+    "first_beyond": null,
+    "first_differ": "1929-01-01",
+    "last_beyond": null,
+    "last_differ": "2025-01-01",
+    "max_abs_diff": 0.05,
+    "max_rel_diff": 0.00098,
+    "missing": 0,
+    "ratio_max": 1.0,
+    "ratio_median": 1.0,
+    "ratio_min": 0.999
+   }
+  },
+  "years": [
+   1945,
+   2024,
+   80
+  ]
+ }
+}

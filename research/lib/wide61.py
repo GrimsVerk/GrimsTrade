@@ -13,7 +13,10 @@ W102 (predicted b > 0): s(q) = gross government investment (P8 BEA A782RC quarte
 net
 stock of year(q) - 1 (BEA government net capital stock annual); q usable at m if its last month <=
 m-1 and m >= October of
-year(q); D(m) = ln s(latest usable q). Rows 1956-05 .. 2025-08.
+year(q); D(m) = ln s(latest usable q). Rows 1956-05 .. 2025-08. The gate read P8 copies; since
+held-rows-cure-4 W102's investment and stock come from BEA's release-archive files (NIPA section
+3, 2026-11-25; Fixed Assets section 7, 2025-09-26; millions; same rows, same t), their P8 copies
+are read only by flagged reproductions; `main` still reads P8 copies for W101's cells.
 
     DRY=1 uv run python -I research/lib/wide61.py   # dose heads, rho_k, regime lines, screens
     uv run python -I research/lib/wide61.py         # the one real run -> results/
@@ -224,10 +227,13 @@ def main() -> None:  # pragma: no cover - needs the cache
     ]
 
     # ---- W102
-    gi, kg = (
-        to_q(p8("BEA A782RC quarterly")),
-        {d.year: v for d, v in p8("BEA government net capital stock annual").items()},
-    )
+    # held-rows-cure-4: W102's investment and stock from BEA's release-archive files (NIPA
+    # 2026-11-25, Fixed Assets 2025-09-26, to the million; same rows, same t)
+    # needs openpyxl, not a project dependency: run with `uv run --with openpyxl`
+    from heldcure4 import archive_series
+
+    gi_s, kg_s = archive_series("W102")
+    gi, kg = to_q(gi_s), {d.year: v for d, v in kg_s.items()}
     s102 = rate_over_stock(gi, kg)
     d102 = quarter_dose(s102, stock=True)
     spec102 = Spec(h=1, lags=2, ctrl=("c12", "c1", "rv"), first=ROWS102[0], last=ROWS102[1])

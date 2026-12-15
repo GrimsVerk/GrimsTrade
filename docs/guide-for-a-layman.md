@@ -2,7 +2,7 @@
 
 Who this is for: someone who has never read this repo and wants to know what it does, how it
 decides whether an idea works, what it has found so far, and what the words in the records mean.
-Every claim below points to the file it comes from; numbers are the ones on `main` on 2026-12-08.
+Every claim below points to the file it comes from; numbers are the ones on `main` on 2026-12-15.
 When a number here and the file disagree, the file wins: counts move fast, so count on `main`
 before quoting (`research/SUMMARY.md`, "Lessons").
 
@@ -79,11 +79,11 @@ runs"). So every result is judged against how many ideas were tried, not on its 
 The project keeps two counts, each giving a bar:
 
 - **The family bar, per mechanism.** On `main` there are **150 mechanisms, 30 of them tested by a
-  full strategy, none passed** (`research/gate-null.md`, "Count after summary-33"). The next
+  full strategy, none passed** (`research/gate-null.md`, "Count after W133"). The next
   strategy test must reach p < 0.10 / 150 = **0.00067** (same section; the rule's origin:
   `research/wide-6.md`, "Family count").
 - **The pick bar, per try.** The register collects every try from every pushed branch: about
-  **5,900 distinct tries** (the exact, current count is in `research/register/BAR.md`, "Counts"),
+  **6,000 distinct tries** (the exact, current count is in `research/register/BAR.md`, "Counts"),
   of which the ones that could have been picked, plus search rows at their
   stated size, plus **12 live strategies**, give **N = 1,761** for a new pick
   (`research/register/BAR.md`, "Counts"). Tries are correlated (average correlation 0.55), so
@@ -107,22 +107,94 @@ check for a step in the input around 2009 that lines up with the outcome's own p
 ## 4. What the record shows so far
 
 **Nothing has passed.** In plain numbers on `main` (`research/gate-null.md`, "Count after
-summary-33"; `research/SUMMARY.md`, "Verdicts of 2026-12-09"):
+W133", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/15" and the four
+"Verdicts of 2026-12-15" sections):
 
 - 150 mechanisms written down, 30 tested by a full strategy, none passed.
-- 132 gates run. Ten passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117, W123),
+- 134 gates run. Ten passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117, W123),
   and **all ten were killed by their replications** (R32, R36, R45, R53, R73, R99, R111, R114,
   R117, R123). W114 and W117 were one survey-confidence signal.
 - The first seven passes, at a rank p near 0.024 each, are "about what chance gives"
   (`research/SUMMARY.md`, "Lessons").
-- Most gates could see only large effects (`research/gate-power-2.md`, `research/gate-power-3.md`):
-  "nothing passed" is good evidence against large effects and weak evidence against small ones
-  (a post hoc reading; after gate-power-custody took out the rows built from P8-origin reads, the
-  kept rows say the same: median power 46% at a partial R^2 of 1% over gate-power-2's 65 kept
-  rows, 41.5% over all 84 kept rows).
+- **The past gates had almost no chance to find an effect of realistic size**
+  (`research/power-floor-1.md`, "Verdict, plainly"; post hoc, nothing re-scored). "Power" is the
+  chance that a test detects an effect that is really there. Measured on the scale the project
+  now uses for it (the yearly Sharpe of the position a gate implies; `docs/DECISIONS.md`,
+  2026-12-09, CoS ruling R1), the 75 past gates that can be put on that scale had a median power
+  of about **2%** to detect an effect as large as published papers report (a yearly Sharpe of
+  0.30), and under 1% for a realistic live one (0.15). None reached 50%. If every one of them had
+  carried an effect of paper size, only about 4 to 5 would have been expected to show it (figures of
+  2026-12-15 with two repaired gates added, gate-power-5; were 73 gates and about 4).
+- **So "nothing passed" says little about whether the ideas were wrong.** The record still
+  rules out large effects, but it is nearly silent on effects of the size papers report. It does
+  not show that any idea works either: a test too weak to see an effect is no evidence for one
+  (`research/SUMMARY.md`, "What we know now", the power bullet).
+- **What follows** (same bullet): fewer tests, each with its power shown on the card before any
+  result, since every test raises the bar for the next; long data, because on this scale a test
+  needs about 155 years to reach the required 70% power at a paper-sized effect, and only years
+  no earlier study used count; and the daily forward record, which nobody can have fitted but
+  which grows only a year per year (section 5).
 - A dead idea may be tested again only with a design that has real power, shown before any
-  result (`docs/DECISIONS.md`, 2026-12-09). The first two such re-tests (W125, W126) both failed, and so did the two new ideas
-  tested after them (W127 share turnover, W128 top income share).
+  result (`docs/DECISIONS.md`, 2026-12-09). The first two such re-tests (W125, W126) both failed,
+  and so did the two new ideas tested after them (W127 share turnover, W128 top income share).
+  After the power scale was corrected, no gate ran for a while: every new candidate, including four
+  re-tests on UK data back to the 1700s, stopped before any result was read, on power or on a
+  missing as-known route (`research/xtsmom-uk-long-1.md`, `research/short-rate-uk-long-1.md`,
+  `research/drought-uk-long-1.md`, `research/cabinet-uk-long-1.md`,
+  `research/longpanel-data-2.md`). The first gates after that pause, W132 and W133 on 2026-12-15, are
+  in the next bullets.
+- **Even the longest unseen data found does not rescue designs that hold a position for months,
+  as the power rule is read today** (`research/SUMMARY.md`, "What we know now", the power bullet,
+  point 2). The first two UK re-tests (shares and consols; the short rate) stopped because the
+  years no earlier study had seen were too few. The next two had about 200 unseen years each, the
+  longest found and more than the 155 the rule asks for. They had enough power when the noise in
+  returns was assumed independent from month to month, but only 38.5% and 46.8% (70% is needed)
+  when a fifth of the noise was assumed slow (a case the cards fix in advance): a position held
+  for several months then gains or loses with that slow drift, and the yearly Sharpe the rule
+  reads overstates what the test can see. Whether the rule should be read that way is an open
+  question, put to the Chief of Staff (2026-12-15); a change would apply to future tests only.
+- **On the same years, designs that hold a position for about a month do have enough power, as
+  the rule is read today** (2026-12-15; `research/longdata-shorthold-1.md`; planning only, no result read).
+  For example, one month's rainfall held for one month reaches about 80% where the six-month
+  version reached 38.5%. The lead picked one such design per idea before any result was read. Each
+  one that is run counts as a new test, whatever it finds. Enough power says nothing about whether
+  the effect is there; for the designs that hold a position in only a few months (one month a year,
+  or 42 months in 216 years) the effect would have to be large in those months, which is the
+  long shot.
+- **The first of them ran and failed** (2026-12-15; `research/drought-uk-short-1.md`, section
+  "Step 2"; gate W132). W32's rainfall idea, one month's rain held one month, on UK government
+  bonds 1767-1961 (2,336 months nobody had tested it on): the test statistic was -0.35, far from
+  the -3.31 it needed to pass. "W32 stays dead." This is the first test on long data that had enough power as the
+  rule is read today: an 80% chance to show an edge of the size papers report (a yearly Sharpe of
+  0.30). So an edge that large in this design is unlikely. A smaller one is not ruled out, and
+  one failed design is not proof that the idea has no edge at all.
+- **The second ran and failed too** (2026-12-15; `research/cabinet-uk-short-1.md`, section
+  "Step 2"; gate W133). W41's idea, UK shares in the month held after a change of Prime Minister
+  outside an election, on 1721-1920 plus 1960-1975 (years nobody had tested it on): the test
+  statistic was +2.2, on the predicted side, but below the 3.6 it needed. "W41 stays dead." The
+  design had a 73.5% chance to show an edge of paper size, so an effect of that size would likely
+  have been detected; a smaller effect is not ruled out. Under the old rule (a test statistic of
+  at least 2 plus the placebo check) the same numbers would have read as a first, kill-only pass;
+  the bar set before the run turned that into a fail. That is the stricter bar working as
+  designed. It is not evidence of an edge. Both ideas' short-hold routes are now used (one design
+  per idea).
+- **A check on the test itself flagged no recorded pass, but did not check five** (`research/r1-persistence-map-1.md`, section 4; `research/gate-size-persist-1.md`;
+  as of 2026-12-15). When part of the noise is slow and the input persistent, the gates' own test
+  raises false alarms more often than it should (13% instead of 5% in one simulated case with a very persistent input).
+  The check of the past gates used a deliberately harsh noise case (a stress case, slower than
+  real returns usually are). There, the simplest part of the gates' test (a test statistic of at
+  least 2) raised false alarms more than twice as often as it should in 54 of 60 gates with a
+  persistent input. Every gate also had to beat its own placebo checks on the real data, which
+  help only in part. Of the ten past passes the check could simulate six (W32, W36, W45, W111,
+  W114, W117); the three most exposed by that measure among them (W32, W36, W111) had already
+  been killed by their replications. Four (W53, W73, W99, W123) were not simulated, and all ten
+  were killed by their replications anyway. No recorded pass is flagged; five pass rows of other kinds were not checked
+  (they are listed in `research/SUMMARY.md`, "Still open"). No past result has been changed.
+- **So, as of 2026-12-15, the project has no near-term way to confirm or refute a modest edge.**
+  The past tests were too weak, long data at the lengths found is closed for designs that hold
+  for months under today's reading (open only for short-hold designs, one per idea; the two run
+  so far, each with at least 73.5% power at a paper-sized effect, both failed), and
+  the daily forward record would need decades (section 5).
 
 **Why that is still useful:**
 
@@ -174,7 +246,16 @@ can have looked at (`docs/forward-registry.md`, "Why").
   significant given the number of strategies tried, before real money is even discussed
   (`docs/DESIGN.md`, "Graduation bar"). How long a record must be: even five years of weekly
   returns would need an annual Sharpe of about 2.15 against zero at the current count
-  (`research/register/BAR.md`, "The bar per record length").
+  (`research/register/BAR.md`, "The bar per record length"). Put the other way round, a book
+  with an edge of the size papers report (a yearly Sharpe of 0.30) needs about 30 years of record
+  for an even chance of showing it at the usual 5% level, and over a century at the project's
+  own bar; the books move together, so pooling them hardly helps; each has about a month
+  (`research/forward-record-power-1.md`, "Plainly").
+- **A stop rule can catch only large failures.** A rule for stopping a live book has been
+  designed but not yet applied (`research/killswitch-card-1.md`): it would stop a broken book
+  (one losing heavily every month) within a year almost always, and a healthy book by mistake
+  about 4% of the time in ten years, but a book with no edge at all only about 14% of the time
+  in ten years. Faster checks that a book runs as written are the daily reconcile's job.
 - **Not real fills.** Costs are modelled (fees, a spread, a rebalance band), not real trades
   (`docs/DESIGN.md`, "Costs").
 - **Not every live book is its final rule yet.** For example, `own_vol_70` holds a fixed 70%
@@ -205,7 +286,7 @@ data that arrives after the freeze (`docs/forward-registry.md`; `docs/DECISIONS.
   (`research/cards/inputs-map-1.md`, rules; `research/SUMMARY.md`, "Data and rule changes of the
   run"; an example: `research/fed-text-1.md`).
 
-## 7. Glossary (30 terms)
+## 7. Glossary (33 terms)
 
 Each term in one or two sentences, with the file that defines it.
 
@@ -238,7 +319,7 @@ Each term in one or two sentences, with the file that defines it.
     test one mechanism, and the count sets the family bar. `research/wide-1.md`,
     `research/gate-null.md` ("Current counts").
 12. **Family bar.** The p-value the next strategy test must beat: 0.10 divided by the number of
-    mechanisms (0.10 / 150 = 0.00067). `research/gate-null.md` ("Count after summary-33"),
+    mechanisms (0.10 / 150 = 0.00067). `research/gate-null.md` ("Count after W133"),
     `research/wide-6.md` ("Family count").
 13. **Register and N.** The register collects every try from every pushed branch; N for a new
     pick is the selectable tries plus search rows at their stated size plus live strategies
@@ -294,3 +375,18 @@ Each term in one or two sentences, with the file that defines it.
 30. **Post hoc.** A finding made after seeing the data, outside the card; reported as such and
     never a verdict, at most a hypothesis for a new card. `research/protocol.md` (opening lines),
     `research/wide-1.md` (the month-end bond pattern, "a hypothesis for a new card, not a result").
+31. **Power (pooled IR scale).** The chance a test detects an effect that is really there.
+    Since 2026-12-09 it is stated for the yearly Sharpe of the position the test implies, pooled
+    over its markets (the "pooled IR"; 0.30 is paper size, 0.15 realistic live), simulated on the
+    test's own design. `docs/DECISIONS.md` (2026-12-09, CoS ruling R1), `research/power-calib-1.md`,
+    `research/power-floor-1.md`.
+32. **Slow (persistent) noise.** Random movement in returns that drifts over months instead of
+    changing independently from one month to the next. Power checks simulate it as one of their
+    noise cases (a fifth of the variance); under it a test of a position held for months has far
+    less power on the direct-Sharpe reading the rule uses, and loses little on the mean-t reading
+    (`research/drought-uk-long-1.md`: 77.2% against 80.2%). `research/short-rate-uk-long-1.md`, `research/drought-uk-long-1.md`,
+    `research/cabinet-uk-long-1.md`.
+33. **Size (false-alarm rate).** How often a test passes when there is nothing there. A test set
+    at 5% should pass about 5% of the time on pure noise; one that passes more often
+    "over-rejects", and its passes are weaker evidence than they look. `research/r1-persistence-map-1.md`
+    (section 4).

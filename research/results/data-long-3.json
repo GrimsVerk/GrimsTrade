@@ -294,125 +294,125 @@
  "carry_sources": {
   "AU": [
    [
-    "IR3TIB01AUM156N",
+    "publisher A MEI IR3TIB01 AU 3-month interbank rate (P8 copy)",
     "1968-01-01",
     "2025-09-01"
    ]
   ],
   "CA": [
    [
-    "INTGSTCAM193N",
+    "publisher B IFS FITB_PA CA Treasury bill rate (P8 copy)",
     "1950-01-01",
     "1955-12-01"
    ],
    [
-    "IR3TIB01CAM156N",
+    "publisher A MEI IR3TIB01 CA 3-month interbank rate (P8 copy)",
     "1956-01-01",
     "2025-09-01"
    ]
   ],
   "CH": [
    [
-    "IRSTCI01CHM156N",
+    "publisher A MEI IRSTCI01 CH call money rate (P8 copy)",
     "1972-01-01",
     "1999-06-01"
    ],
    [
-    "IR3TIB01CHM156N",
+    "publisher A MEI IR3TIB01 CH 3-month interbank rate (P8 copy)",
     "1999-07-01",
     "2025-09-01"
    ]
   ],
   "DE": [
    [
-    "INTDSRDEM193N",
+    "publisher B IFS FID_PA DE discount rate (P8 copy)",
     "1950-01-01",
     "1959-12-01"
    ],
    [
-    "IR3TIB01DEM156N",
+    "publisher A MEI IR3TIB01 DE 3-month interbank rate (P8 copy)",
     "1960-01-01",
     "2025-09-01"
    ]
   ],
   "EZ": [
    [
-    "IR3TIB01EZM156N",
+    "publisher A MEI IR3TIB01 EZ 3-month interbank rate (P8 copy)",
     "1994-01-01",
     "2025-09-01"
    ]
   ],
   "GB": [
    [
-    "INTDSRGBM193N",
+    "publisher B IFS FID_PA GB discount rate (P8 copy)",
     "1959-01-01",
     "1963-12-01"
    ],
    [
-    "INTGSTGBM193N",
+    "publisher B IFS FITB_PA GB Treasury bill rate (P8 copy)",
     "1964-01-01",
     "1977-12-01"
    ],
    [
-    "IRSTCI01GBM156N",
+    "publisher A MEI IRSTCI01 GB call money rate (P8 copy)",
     "1978-01-01",
     "1985-12-01"
    ],
    [
-    "IR3TIB01GBM156N",
+    "publisher A MEI IR3TIB01 GB 3-month interbank rate (P8 copy)",
     "1986-01-01",
     "2025-09-01"
    ]
   ],
   "JP": [
    [
-    "INTDSRJPM193N",
+    "publisher B IFS FID_PA JP discount rate (P8 copy)",
     "1953-01-01",
     "1955-03-01"
    ],
    [
-    "INTGSTJPM193N",
+    "publisher B IFS FITB_PA JP Treasury bill rate (P8 copy)",
     "1955-04-01",
     "1985-05-01"
    ],
    [
-    "INTDSRJPM193N",
+    "publisher B IFS FID_PA JP discount rate (P8 copy)",
     "1985-06-01",
     "1985-06-01"
    ],
    [
-    "IRSTCI01JPM156N",
+    "publisher A MEI IRSTCI01 JP call money rate (P8 copy)",
     "1985-07-01",
     "2002-03-01"
    ],
    [
-    "IR3TIB01JPM156N",
+    "publisher A MEI IR3TIB01 JP 3-month interbank rate (P8 copy)",
     "2002-04-01",
     "2025-09-01"
    ]
   ],
   "NO": [
    [
-    "IR3TIB01NOM156N",
+    "publisher A MEI IR3TIB01 NO 3-month interbank rate (P8 copy)",
     "1979-01-01",
     "2025-09-01"
    ]
   ],
   "NZ": [
    [
-    "IR3TIB01NZM156N",
+    "publisher A MEI IR3TIB01 NZ 3-month interbank rate (P8 copy)",
     "1973-12-01",
     "2025-09-01"
    ]
   ],
   "SE": [
    [
-    "IRSTCI01SEM156N",
+    "publisher A MEI IRSTCI01 SE call money rate (P8 copy)",
     "1955-01-01",
     "1981-12-01"
    ],
    [
-    "IR3TIB01SEM156N",
+    "publisher A MEI IR3TIB01 SE 3-month interbank rate (P8 copy)",
     "1982-01-01",
     "2025-09-01"
    ]
@@ -675,295 +675,295 @@
   },
   {
    "first": "1969-07-01",
-   "id": "INTDSRAUM193N",
+   "id": "publisher B IFS FID_PA AU discount rate (P8 copy)",
    "last": "2013-04-01",
    "obs": 526
   },
   {
    "first": "1992-12-01",
-   "id": "INTDSRCAM193N",
+   "id": "publisher B IFS FID_PA CA discount rate (P8 copy)",
    "last": "2013-01-01",
    "obs": 242
   },
   {
    "first": "1950-01-01",
-   "id": "INTDSRDEM193N",
+   "id": "publisher B IFS FID_PA DE discount rate (P8 copy)",
    "last": "1998-12-01",
    "obs": 588
   },
   {
    "first": "1959-01-01",
-   "id": "INTDSRGBM193N",
+   "id": "publisher B IFS FID_PA GB discount rate (P8 copy)",
    "last": "2013-03-01",
    "obs": 651
   },
   {
    "first": "1953-01-01",
-   "id": "INTDSRJPM193N",
+   "id": "publisher B IFS FID_PA JP discount rate (P8 copy)",
    "last": "2017-04-01",
    "obs": 772
   },
   {
    "first": "1950-01-01",
-   "id": "INTDSRUSM193N",
+   "id": "publisher B IFS FID_PA US discount rate (P8 copy)",
    "last": "2021-08-01",
    "obs": 860
   },
   {
    "first": "1995-01-01",
-   "id": "INTGSTAUM193N",
+   "id": "publisher B IFS FITB_PA AU Treasury bill rate (P8 copy)",
    "last": "2013-05-01",
    "obs": 141
   },
   {
    "first": "1950-01-01",
-   "id": "INTGSTCAM193N",
+   "id": "publisher B IFS FITB_PA CA Treasury bill rate (P8 copy)",
    "last": "2017-04-01",
    "obs": 808
   },
   {
    "first": "1975-07-01",
-   "id": "INTGSTDEM193N",
+   "id": "publisher B IFS FITB_PA DE Treasury bill rate (P8 copy)",
    "last": "2007-08-01",
    "obs": 386
   },
   {
    "first": "1964-01-01",
-   "id": "INTGSTGBM193N",
+   "id": "publisher B IFS FITB_PA GB Treasury bill rate (P8 copy)",
    "last": "2016-08-01",
    "obs": 632
   },
   {
    "first": "1955-04-01",
-   "id": "INTGSTJPM193N",
+   "id": "publisher B IFS FITB_PA JP Treasury bill rate (P8 copy)",
    "last": "2017-06-01",
    "obs": 745
   },
   {
    "first": "1950-01-01",
-   "id": "INTGSTUSM193N",
+   "id": "publisher B IFS FITB_PA US Treasury bill rate (P8 copy)",
    "last": "2021-08-01",
    "obs": 860
   },
   {
    "first": "1968-01-01",
-   "id": "IR3TIB01AUM156N",
+   "id": "publisher A MEI IR3TIB01 AU 3-month interbank rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 693
   },
   {
    "first": "1956-01-01",
-   "id": "IR3TIB01CAM156N",
+   "id": "publisher A MEI IR3TIB01 CA 3-month interbank rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 837
   },
   {
    "first": "1999-07-01",
-   "id": "IR3TIB01CHM156N",
+   "id": "publisher A MEI IR3TIB01 CH 3-month interbank rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 315
   },
   {
    "first": "1960-01-01",
-   "id": "IR3TIB01DEM156N",
+   "id": "publisher A MEI IR3TIB01 DE 3-month interbank rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 789
   },
   {
    "first": "1994-01-01",
-   "id": "IR3TIB01EZM156N",
+   "id": "publisher A MEI IR3TIB01 EZ 3-month interbank rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 381
   },
   {
    "first": "1986-01-01",
-   "id": "IR3TIB01GBM156N",
+   "id": "publisher A MEI IR3TIB01 GB 3-month interbank rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 477
   },
   {
    "first": "2002-04-01",
-   "id": "IR3TIB01JPM156N",
+   "id": "publisher A MEI IR3TIB01 JP 3-month interbank rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 282
   },
   {
    "first": "1979-01-01",
-   "id": "IR3TIB01NOM156N",
+   "id": "publisher A MEI IR3TIB01 NO 3-month interbank rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 561
   },
   {
    "first": "1973-12-01",
-   "id": "IR3TIB01NZM156N",
+   "id": "publisher A MEI IR3TIB01 NZ 3-month interbank rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 622
   },
   {
    "first": "1982-01-01",
-   "id": "IR3TIB01SEM156N",
+   "id": "publisher A MEI IR3TIB01 SE 3-month interbank rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 525
   },
   {
    "first": "1964-06-01",
-   "id": "IR3TIB01USM156N",
+   "id": "publisher A MEI IR3TIB01 US 3-month interbank rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 735
   },
   {
    "first": "1969-07-01",
-   "id": "IRLTLT01AUM156N",
+   "id": "publisher A MEI IRLTLT01 AU 10-year government bond yield (P8 copy)",
    "last": "2025-09-01",
    "obs": 675
   },
   {
    "first": "1955-01-01",
-   "id": "IRLTLT01CAM156N",
+   "id": "publisher A MEI IRLTLT01 CA 10-year government bond yield (P8 copy)",
    "last": "2025-09-01",
    "obs": 849
   },
   {
    "first": "1955-01-01",
-   "id": "IRLTLT01CHM156N",
+   "id": "publisher A MEI IRLTLT01 CH 10-year government bond yield (P8 copy)",
    "last": "2025-08-01",
    "obs": 848
   },
   {
    "first": "1956-05-01",
-   "id": "IRLTLT01DEM156N",
+   "id": "publisher A MEI IRLTLT01 DE 10-year government bond yield (P8 copy)",
    "last": "2025-09-01",
    "obs": 833
   },
   {
    "first": "1970-01-01",
-   "id": "IRLTLT01EZM156N",
+   "id": "publisher A MEI IRLTLT01 EZ 10-year government bond yield (P8 copy)",
    "last": "2025-09-01",
    "obs": 669
   },
   {
    "first": "1960-01-01",
-   "id": "IRLTLT01GBM156N",
+   "id": "publisher A MEI IRLTLT01 GB 10-year government bond yield (P8 copy)",
    "last": "2025-09-01",
    "obs": 789
   },
   {
    "first": "1989-01-01",
-   "id": "IRLTLT01JPM156N",
+   "id": "publisher A MEI IRLTLT01 JP 10-year government bond yield (P8 copy)",
    "last": "2025-09-01",
    "obs": 441
   },
   {
    "first": "1985-01-01",
-   "id": "IRLTLT01NOM156N",
+   "id": "publisher A MEI IRLTLT01 NO 10-year government bond yield (P8 copy)",
    "last": "2025-09-01",
    "obs": 489
   },
   {
    "first": "1970-01-01",
-   "id": "IRLTLT01NZM156N",
+   "id": "publisher A MEI IRLTLT01 NZ 10-year government bond yield (P8 copy)",
    "last": "2025-09-01",
    "obs": 668
   },
   {
    "first": "1986-12-01",
-   "id": "IRLTLT01SEM156N",
+   "id": "publisher A MEI IRLTLT01 SE 10-year government bond yield (P8 copy)",
    "last": "2025-09-01",
    "obs": 466
   },
   {
    "first": "1953-04-01",
-   "id": "IRLTLT01USM156N",
+   "id": "publisher A MEI IRLTLT01 US 10-year government bond yield (P8 copy)",
    "last": "2025-09-01",
    "obs": 870
   },
   {
    "first": "1990-08-01",
-   "id": "IRSTCI01AUM156N",
+   "id": "publisher A MEI IRSTCI01 AU call money rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 422
   },
   {
    "first": "1975-01-01",
-   "id": "IRSTCI01CAM156N",
+   "id": "publisher A MEI IRSTCI01 CA call money rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 609
   },
   {
    "first": "1972-01-01",
-   "id": "IRSTCI01CHM156N",
+   "id": "publisher A MEI IRSTCI01 CH call money rate (P8 copy)",
    "last": "2024-03-01",
    "obs": 627
   },
   {
    "first": "1960-01-01",
-   "id": "IRSTCI01DEM156N",
+   "id": "publisher A MEI IRSTCI01 DE call money rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 789
   },
   {
    "first": "1994-01-01",
-   "id": "IRSTCI01EZM156N",
+   "id": "publisher A MEI IRSTCI01 EZ call money rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 381
   },
   {
    "first": "1978-01-01",
-   "id": "IRSTCI01GBM156N",
+   "id": "publisher A MEI IRSTCI01 GB call money rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 573
   },
   {
    "first": "1985-07-01",
-   "id": "IRSTCI01JPM156N",
+   "id": "publisher A MEI IRSTCI01 JP call money rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 483
   },
   {
    "first": "1982-01-01",
-   "id": "IRSTCI01NOM156N",
+   "id": "publisher A MEI IRSTCI01 NO call money rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 525
   },
   {
    "first": "1985-01-01",
-   "id": "IRSTCI01NZM156N",
+   "id": "publisher A MEI IRSTCI01 NZ call money rate (P8 copy)",
    "last": "2024-12-01",
    "obs": 480
   },
   {
    "first": "1955-01-01",
-   "id": "IRSTCI01SEM156N",
+   "id": "publisher A MEI IRSTCI01 SE call money rate (P8 copy)",
    "last": "2020-10-01",
    "obs": 790
   },
   {
    "first": "1954-07-01",
-   "id": "IRSTCI01USM156N",
+   "id": "publisher A MEI IRSTCI01 US call money rate (P8 copy)",
    "last": "2025-09-01",
    "obs": 855
   },
   {
    "first": "1990-01-01",
-   "id": "PCOPPUSDM",
+   "id": "publisher B PCPS PCOPP copper price, US dollars (P8 copy)",
    "last": "2025-06-01",
    "obs": 426
   },
   {
    "first": "1990-01-01",
-   "id": "PMAIZMTUSDM",
+   "id": "publisher B PCPS PMAIZMT maize price, US dollars (P8 copy)",
    "last": "2025-06-01",
    "obs": 426
   },
   {
    "first": "1991-01-01",
-   "id": "PNGASUSUSDM",
+   "id": "publisher B PCPS PNGASUS US natural gas price, US dollars (P8 copy)",
    "last": "2025-06-01",
    "obs": 414
   },
   {
    "first": "1990-01-01",
-   "id": "POILWTIUSDM",
+   "id": "publisher B PCPS POILWTI WTI crude oil price, US dollars (P8 copy)",
    "last": "2025-06-01",
    "obs": 426
   },
@@ -975,7 +975,7 @@
   },
   {
    "first": "1990-01-01",
-   "id": "PWHEAMTUSDM",
+   "id": "publisher B PCPS PWHEAMT wheat price, US dollars (P8 copy)",
    "last": "2025-06-01",
    "obs": 426
   },
@@ -1391,7 +1391,7 @@
    "mean_pa": 0.005299347395377868,
    "months": 674,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "P8 vintage IRLTLT01AUM156N (publisher A, average)",
+   "source": "P8 vintage publisher A MEI IRLTLT01 AU 10-year government bond yield (P8 copy) (publisher A, average)",
    "timing": "puba-monthly",
    "vol_pa": 0.06704029429654083
   },
@@ -1407,7 +1407,7 @@
    "mean_pa": 0.007962664397288162,
    "months": 848,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "P8 vintage IRLTLT01CAM156N (publisher A, average)",
+   "source": "P8 vintage publisher A MEI IRLTLT01 CA 10-year government bond yield (P8 copy) (publisher A, average)",
    "timing": "puba-monthly",
    "vol_pa": 0.05840266625002292
   },
@@ -1423,7 +1423,7 @@
    "mean_pa": 0.019970376218304404,
    "months": 643,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "P8 vintage IRLTLT01CHM156N (publisher A, average)",
+   "source": "P8 vintage publisher A MEI IRLTLT01 CH 10-year government bond yield (P8 copy) (publisher A, average)",
    "timing": "puba-monthly",
    "vol_pa": 0.05076756482275644
   },
@@ -1439,7 +1439,7 @@
    "mean_pa": 0.015667685893038838,
    "months": 832,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "P8 vintage IRLTLT01DEM156N (publisher A, average)",
+   "source": "P8 vintage publisher A MEI IRLTLT01 DE 10-year government bond yield (P8 copy) (publisher A, average)",
    "timing": "puba-monthly",
    "vol_pa": 0.04936698083853585
   },
@@ -1455,7 +1455,7 @@
    "mean_pa": 0.008907371020520107,
    "months": 788,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "P8 vintage IRLTLT01GBM156N (publisher A, average)",
+   "source": "P8 vintage publisher A MEI IRLTLT01 GB 10-year government bond yield (P8 copy) (publisher A, average)",
    "timing": "puba-monthly",
    "vol_pa": 0.06930602815356142
   },
@@ -1471,7 +1471,7 @@
    "mean_pa": 0.015586621347736938,
    "months": 440,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "P8 vintage IRLTLT01JPM156N (publisher A, average)",
+   "source": "P8 vintage publisher A MEI IRLTLT01 JP 10-year government bond yield (P8 copy) (publisher A, average)",
    "timing": "puba-monthly",
    "vol_pa": 0.045651663715016874
   },
@@ -1487,7 +1487,7 @@
    "mean_pa": 0.01669903611189507,
    "months": 488,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "P8 vintage IRLTLT01NOM156N (publisher A, average)",
+   "source": "P8 vintage publisher A MEI IRLTLT01 NO 10-year government bond yield (P8 copy) (publisher A, average)",
    "timing": "puba-monthly",
    "vol_pa": 0.05316568295231524
   },
@@ -1503,7 +1503,7 @@
    "mean_pa": 0.010808916721522906,
    "months": 551,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "P8 vintage IRLTLT01NZM156N (publisher A, average)",
+   "source": "P8 vintage publisher A MEI IRLTLT01 NZ 10-year government bond yield (P8 copy) (publisher A, average)",
    "timing": "puba-monthly",
    "vol_pa": 0.08385668100929222
   },
@@ -1519,7 +1519,7 @@
    "mean_pa": 0.025877265089457445,
    "months": 465,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "P8 vintage IRLTLT01SEM156N (publisher A, average)",
+   "source": "P8 vintage publisher A MEI IRLTLT01 SE 10-year government bond yield (P8 copy) (publisher A, average)",
    "timing": "puba-monthly",
    "vol_pa": 0.06069650060764997
   },

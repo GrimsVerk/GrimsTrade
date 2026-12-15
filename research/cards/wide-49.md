@@ -57,7 +57,7 @@ for; the survivors of the filters are few, as the table shows.
   1961; Lee, Padmanabhan and Whang 1997 `[memory]`). Claim: when new orders run ahead of
   shipments, the supply chain is in its amplifying phase and firms are building at a low cost
   of capital, so returns are lower after. Dose: growth of manufacturers' new orders minus
-  growth of shipments (Census M3; P8 `AMTMNO`, `AMTMVS`). Outcome: French Mkt-RF.
+  growth of shipments (Census M3; P8 Census M3 total manufacturing new orders, Census M3 total manufacturing shipments (P8 copy)). Outcome: French Mkt-RF.
 - **M4 `policy-gain`** (control engineering: loop gain; the Taylor principle, Clarida, Gali and
   Gertler 2000 `[memory]`). Claim: when the central bank's response to inflation has a gain
   under one, inflation is unanchored and nominal bonds carry a higher premium. Dose: a rolling
@@ -138,11 +138,11 @@ P8 answer `curl` with its default User-Agent only (the repo's standing fallback,
   1926-12); the vintages of 1927-12, 1935-12, 1950-12 and 1975-12 each hold 1919-01 up to the
   month before. A request for ten vintages at once that included 1926-12-31 answered 404
   (no vintage that early). Gateable: about 1,010 rows.
-- **M6**: P8 `G.17 CAPUTL.B50001.S` 1967-01 .. 2026-10; one industry series (`CAPUTLG3311A2S`) from 1972.
+- **M6**: P8 `G.17 CAPUTL.B50001.S` 1967-01 .. 2026-10; one industry series (G.17 CAPUTL.G3311A2.S (P8 copy)) from 1972.
   Gateable, not picked.
 - **M2**: P8 ids `CUSR0000SETE` and `CUUR0000SETE` answer 404; the BLS API is **blocked in the
   cloud: `api.bls.gov`** (proxy 403). Parked.
-- **M3**: P8 `AMTMNO` from 1992-02, `AMTMVS` from 1992-01 (the older SIC series were not
+- **M3**: P8 Census M3 total manufacturing new orders from 1992-02, Census M3 total manufacturing shipments (P8 copy) from 1992-01 (the older SIC series were not
   looked for). Gateable on a short sample, not picked.
 - **M8**: the Livingston files (`medians.xlsx`, `individualdata.xlsx`) are linked from the
   Philadelphia Fed's page (200); not downloaded. Gateable on about 146 surveys, not picked.
