@@ -81,3 +81,55 @@ Run guard figure: **73.7%**; every seed at least 70%: **yes**.
 - Twice the earlier best (power-floor-1: W41 10.5%, W41n 2.7%): 21.0%. Shown, never deciding: twice #607's step-1 figure = 93.6%.
 - Own simulated null critical value for step 2 (largest over cells, seeds and both runs): **3.608**.
 - **GO (every seed at least 0.70 in both runs): step 2 may run after a fresh review of the card**. No outcome read.
+
+## Amendment A: step 1 re-run with the placebo rank modelled (binding)
+
+Pass rule simulated: t >= the own null critical value AND rank <= 2 of 41 among the 40 earlier-dose calendars D(t-2-k), k = 25, 27, ..., 103 (`powercalib1.calendars_bt`, the same noise draw in every calendar; ties and undefined calendars in the true calendar's favour). Same plants, probes, cells, seeds, 2,000 power and 100,000 null draws as step 1, in the same random order: the 'crit only' columns reproduce step 1's figures.
+
+| Seed | Cell | Own crit | Size of the joint rule at IR 0 | Run | IR 0.30 crit only (i) / (ii) | **IR 0.30 with rank (i)** | **IR 0.30 with rank (ii)** | IR 0.15 / 0.50 with rank (i) |
+|---:|---|---:|---:|---:|---|---:|---:|---|
+| 1313 | Gaussian | 3.456 | 0.100% | 500 | 78.7 / 95.2 | 78.7 | 95.2 | 13.2 / 100.0 |
+| 1313 | Gaussian | 3.456 | 0.100% | 50,000 | 78.8 / 95.7 | 78.8 | 95.7 | 13.2 / 100.0 |
+| 1313 | t(4) | 3.378 | 0.000% | 500 | 77.4 / 95.0 | 77.4 | 95.0 | 15.4 / 99.2 |
+| 1313 | t(4) | 3.378 | 0.000% | 50,000 | 77.3 / 94.3 | 77.3 | 94.3 | 15.4 / 99.2 |
+| 1313 | slow20 | 3.504 | 0.200% | 500 | 74.2 / 95.2 | 74.2 | 95.2 | 11.9 / 100.0 |
+| 1313 | slow20 | 3.504 | 0.200% | 50,000 | 75.5 / 94.8 | 75.5 | 94.8 | 12.2 / 100.0 |
+| 1313 | stale | 3.508 | 0.050% | 500 | 76.8 / 96.9 | 76.8 | 96.9 | 11.2 / 100.0 |
+| 1313 | stale | 3.508 | 0.050% | 50,000 | 77.9 / 96.5 | 77.9 | 96.5 | 11.5 / 100.0 |
+| 9071 | Gaussian | 3.487 | 0.050% | 500 | 78.6 / 95.3 | 78.6 | 95.3 | 12.0 / 100.0 |
+| 9071 | Gaussian | 3.487 | 0.050% | 50,000 | 78.3 / 95.9 | 78.3 | 95.9 | 12.0 / 100.0 |
+| 9071 | t(4) | 3.448 | 0.000% | 500 | 76.2 / 93.7 | 76.2 | 93.7 | 13.0 / 99.5 |
+| 9071 | t(4) | 3.448 | 0.000% | 50,000 | 76.8 / 94.8 | 76.8 | 94.8 | 13.2 / 99.5 |
+| 9071 | slow20 | 3.471 | 0.200% | 500 | 78.0 / 95.1 | 78.0 | 95.1 | 12.6 / 100.0 |
+| 9071 | slow20 | 3.471 | 0.200% | 50,000 | 77.8 / 96.0 | 77.8 | 96.0 | 12.5 / 100.0 |
+| 9071 | stale | 3.497 | 0.050% | 500 | 78.0 / 95.7 | 78.0 | 95.7 | 10.4 / 100.0 |
+| 9071 | stale | 3.497 | 0.050% | 50,000 | 78.8 / 95.7 | 78.8 | 95.7 | 10.9 / 100.0 |
+| 5557 | Gaussian | 3.497 | 0.050% | 500 | 77.6 / 96.0 | 77.6 | 96.0 | 11.5 / 100.0 |
+| 5557 | Gaussian | 3.497 | 0.050% | 50,000 | 78.8 / 95.6 | 78.8 | 95.6 | 12.0 / 100.0 |
+| 5557 | t(4) | 3.410 | 0.150% | 500 | 79.9 / 95.3 | 79.9 | 95.3 | 13.2 / 99.6 |
+| 5557 | t(4) | 3.410 | 0.150% | 50,000 | 78.8 / 94.6 | 78.8 | 94.6 | 12.3 / 99.6 |
+| 5557 | slow20 | 3.591 | 0.100% | 500 | 73.5 / 93.8 | 73.5 | 93.8 | 9.3 / 99.8 |
+| 5557 | slow20 | 3.591 | 0.100% | 50,000 | 73.7 / 93.9 | 73.7 | 93.9 | 9.3 / 99.8 |
+| 5557 | stale | 3.473 | 0.200% | 500 | 80.1 / 96.3 | 80.1 | 96.3 | 12.0 / 100.0 |
+| 5557 | stale | 3.473 | 0.200% | 50,000 | 79.3 / 96.1 | 79.3 | 96.1 | 11.4 / 100.0 |
+| 2468 | Gaussian | 3.555 | 0.200% | 500 | 77.9 / 95.5 | 77.9 | 95.5 | 11.4 / 100.0 |
+| 2468 | Gaussian | 3.555 | 0.200% | 50,000 | 76.8 / 95.3 | 76.8 | 95.3 | 11.0 / 100.0 |
+| 2468 | t(4) | 3.430 | 0.050% | 500 | 79.1 / 95.1 | 79.1 | 95.1 | 13.9 / 99.5 |
+| 2468 | t(4) | 3.430 | 0.050% | 50,000 | 77.8 / 94.7 | 77.8 | 94.7 | 13.2 / 99.5 |
+| 2468 | slow20 | 3.608 | 0.050% | 500 | 75.3 / 94.0 | 75.3 | 94.0 | 10.4 / 100.0 |
+| 2468 | slow20 | 3.608 | 0.050% | 50,000 | 76.2 / 94.7 | 76.2 | 94.7 | 10.7 / 100.0 |
+| 2468 | stale | 3.526 | 0.050% | 500 | 75.5 / 95.0 | 75.5 | 95.0 | 12.2 / 100.0 |
+| 2468 | stale | 3.526 | 0.050% | 50,000 | 75.3 / 95.0 | 75.3 | 95.0 | 12.1 / 100.0 |
+
+Lower reading per seed (rank modelled; lowest at pooled IR 0.30 over the four cells and both readings):
+
+| Seed | Run (A) 500 draws | Run (B) 50,000 draws | Lower | Step 1 without the rank (lower; shown) |
+|---:|---|---|---:|---:|
+| 1313 | 74.2 (slow20, mean-t) | 75.5 (slow20, mean-t) | **74.2** | 74.2 |
+| 9071 | 76.2 (t(4), mean-t) | 76.8 (t(4), mean-t) | **76.2** | 76.2 |
+| 5557 | 73.5 (slow20, mean-t) | 73.7 (slow20, mean-t) | **73.5** | 73.5 |
+| 2468 | 75.3 (slow20, mean-t) | 75.3 (stale, mean-t) | **75.3** | 75.3 |
+
+- Guard figure with the rank (lowest over seeds and both runs): **73.5%**; every seed at least 70% in both runs: **yes**; twice the earlier best 21.0%.
+- Own simulated null critical value (unchanged): **3.608**.
+- **GO (amendment A): step 2 may run after a fresh review of the card**. No outcome read.
