@@ -7,7 +7,7 @@ the documentation was re-read and before any number was computed. The labels wer
 Code: `lib/jstautocorr2.py`; tests: `tests/test_jstautocorr2.py`. Statistics only. JST R6 is
 CC BY-NC-SA 4.0 (Jorda, Schularick and Taylor 2017; Jorda, Knoll, Kuvshinov, Schularick and
 Taylor 2019). The Bank of England's "A millennium of macroeconomic data" v3.1 monthly sheet
-(OGL v3, datahub mirror, 6 MB) is read locally and not committed.
+(datahub mirror, 6 MB; not OGL; free to download; the Bank's website terms allow personal or internal non-commercial use; no series republished) is read locally and not committed.
 
 ## The answer on one screen
 

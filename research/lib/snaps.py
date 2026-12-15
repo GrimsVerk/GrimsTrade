@@ -91,12 +91,29 @@ _P8_DERIVED = re.compile(
 #   draws (2026-12-07, before #406) pass; gate-power-2's W74 draws were captured on 2026-12-08 by
 #   running affine-tp-1's code, which then loaded the P8 bond yields (`inflmemxc1.load`) after
 #   p8-exit-1, so they are refused as W56's are.
+# - gate-power-cure-1 (after gate-power-custody #550; lead's rulings 2026-12-09): gate-power-2's
+#   draws and designs (files under `gate-power-2/` named after the gate; `gatepower2.load` checks
+#   `gate-power-2/<gid>` before the cache) are refused for
+#   - GP2_UNTOUCHED_P8_RUN: rows untouched by the audit (their own inputs hold no P8 value), whose
+#     capture run also read P8 copies (W58, W108 after the row's fits; W91, W95, W98, W99, W100,
+#     W101 before them: an earlier gate's inputs, W96's or W102's BEA series, the H.8 as-known
+#     vintages of a shown cell). Their recorded power figures stand; only the cached draws are
+#     refused. W59 added by p8-gap-3 (hook-replay-1's finding): wide-34's run read W55's P8
+#     vintages for a shown correlation before W59's fits; W59 rebuilt alone with every P8 open
+#     blocked reproduces its true-fit t (research/p8-gap-3.md).
+#   - GP2_HELD: every row gate-power-custody holds (P8 on the row's own path; W63, W66, W78 are
+#     refused everywhere already as bond gates). W82 among them: its open copy does not reproduce
+#     its t (gate-power-cure-1).
+#   Their other caches (tally lanes, panel-power-1, ...) pass.
+GP2_UNTOUCHED_P8_RUN = ("W58", "W59", "W91", "W95", "W98", "W99", "W100", "W101", "W108")
+GP2_HELD = ("W48", "W51", "W73", "R73", "W82", "W83", "W90", "W96", "W97", "W102", "R99")
 _P8_BUILT_FILE: dict[str, re.Pattern[str] | None] = {
     "W56": re.compile(r"^(?:A-W56\.|W56-J)"),
     "W74": None,
+    **dict.fromkeys((*GP2_UNTOUCHED_P8_RUN, *GP2_HELD)),
 }
-_P8_BUILT_DIRS = {"W56": ("gate-power-2",), "W74": ("gate-power-2",)}
-_P8_BUILT_GATE = re.compile(r"^(?:A-)?(W56|W74)(?:[-_.]|$)")
+_P8_BUILT_DIRS = {g: ("gate-power-2",) for g in _P8_BUILT_FILE}
+_P8_BUILT_GATE = re.compile(r"^(?:A-)?(" + "|".join(_P8_BUILT_FILE) + r")(?:[-_.]|$)")
 # Readers of raw P8 copies that serve more than one gate, or none (p8-slip-3: closes the gap where
 # such a reader passed on ANY gate id, e.g. W99). Each reader names the gates whose recorded
 # inputs it serves; `p8_guard(path, reader=...)` passes only when the flag names one of them. The
@@ -118,7 +135,9 @@ P8_READERS: dict[str, frozenset[str]] = {
     "wide45": frozenset(("W73", "R73")),
     "wide51": frozenset(("W82", "W83")),
     "wide53": frozenset(("R87",)),  # the R87 replication's ten-year yield (W86, W87 read none)
-    "wide58": frozenset(("W96",)),  # W96's wages and PCE (W95 reads none)
+    # W96's wages and PCE (W95 reads none); since held-rows-rebuild-3 wide58 reads BEA's tables and
+    # only that lane's flagged reproduction (heldrebuild3.p8_design) reads the P8 copies
+    "wide58": frozenset(("W96",)),
     "wide60": frozenset(("W99", "W100")),
     "wide61": frozenset(("W101", "W102")),
     # serve no gate: data-long-4 checks, a replication outside the gates, backtests, descriptive
@@ -220,6 +239,79 @@ def p8_guard(path: str | Path, gate: str | None = None, reader: str | None = Non
     )
 
 
+# ------------------------------------------------ P0 reproduction flag (restricted-audit-2)
+# P0 (CoS ruling 2026-12-08 17:02 UTC; research/p0-held-copy-1.md): the old price host's bars and
+# every raw response ever fetched from it are held, frozen and REPRODUCTION ONLY (re-run and
+# verify past gates; never a new test, gate, feature or re-score). The open audit
+# (research/lib/p8audit.py) refuses every open or listing of a P0 path unless `P0_REPRODUCE_ENV`
+# names a record allowed to re-run on it (`p0_allowed`).
+P0_REPRODUCE_ENV = "GRIMSTRADE_P0_REPRODUCE"
+# The records that may re-run on the held copy: every gate and replication RUN before the ruling
+# (main at commit d25102a9, 2026-12-08 17:02 UTC; derivation in research/restricted-audit-2.md,
+# "Who may name what"): W1-W111 without the unused ids W42, W52, W67, W92 and W94, and the ten
+# replications that ran (R32 ... R111; R44, R46-R51, R54-R63, R65, R66, R68, R69, R71, R72, R86-R90
+# and R93 never ran). The hook cannot tell which of them read P0 (no gate -> file map): a gate whose
+# driver reads no P0 bar simply never opens one. Frozen: a gate numbered later may not read P0.
+P0_UNUSED = frozenset(("W42", "W52", "W67", "W92", "W94"))
+P0_RECORDS = frozenset(
+    {f"W{i}" for i in range(1, 112)} - P0_UNUSED
+    | {"R32", "R36", "R45", "R53", "R64", "R73", "R76", "R99", "R106", "R111"}
+)
+# Lanes whose train tries read the held versions without a gate id (p0-held-copy-1, "Which past
+# gates used which version"): ideas-1 (version B), the eu-* lanes, diversifier-1, breadth-book-1.
+# Pre-ruling train lanes that read version A through the harness are not listed: their tries are
+# not gates, so re-running them is no reproduction of a recorded gate number.
+P0_LANES = frozenset(
+    ("ideas-1", "diversifier-1", "breadth-book-1", *(f"eu-{i}" for i in range(1, 9)))
+)
+# Runner-written P0 copies (CoS ruling 2026-12-09 23:25 UTC: ETF and index bars written by the
+# daily runner or copied from paper-trail; the runner only ever ran on the old price host): only
+# replaying or reconciling a recorded run to check its recorded output may read them, and the flag
+# names the lane or test doing that. These are the lanes that made the copies on disk.
+P0_RUNNER_RECORDS = frozenset(("reconcile-reuse-1", "runner-faults-2", "review-444", "data-exit-2"))
+P0_KINDS = ("held", "runner")
+
+
+def p0_allowed(name: str, kind: str = "held") -> bool:
+    """Whether the reproduction flag may name `name` to read a P0 path of `kind`: "held" (the held
+    copy, the in-place folders, old lane copies) opens for `P0_RECORDS` and `P0_LANES`; "runner"
+    (runner-written copies: bars, rates and revisions of a trail copy, the ETF hours and their
+    archives) opens for `P0_RUNNER_RECORDS` only. A name opens every path of its kind: the flag is
+    not bound to one gate's files or one held version (the records give no gate -> file map)."""
+    if kind == "runner":
+        return name in P0_RUNNER_RECORDS
+    return name in P0_RECORDS or name in P0_LANES
+
+
+def p0_reproduce() -> frozenset[str]:
+    """The records named in `GRIMSTRADE_P0_REPRODUCE` (empty when unset)."""
+    raw = os.environ.get(P0_REPRODUCE_ENV, "")
+    return frozenset(t for t in re.split(r"[,\s]+", raw.strip()) if t)
+
+
+# ----------------------------------------------- P10 reproduction flag (restricted-audit-2)
+# P10 (CoS ruling 2026-12-09 23:20 UTC): held, frozen, REPRODUCTION ONLY, as P0: its files and
+# anything built from them may be read only to re-run a recorded gate or lane and check its recorded
+# number; no new test, feature or reading; never re-fetched. The open audit refuses every open or
+# listing of a P10 path unless `P10_REPRODUCE_ENV` names one of `P10_RECORDS`: the gates and lanes
+# whose code read P10 files before the ruling (derivation in research/restricted-audit-2.md).
+P10_REPRODUCE_ENV = "GRIMSTRADE_P10_REPRODUCE"
+P10_RECORDS = frozenset(
+    (
+        *("W86", "W87", "W88", "W93"),  # wide-53, wide-54, wide-57
+        *("info-1", "micro-1-screen", "slow-1-screen", "volume-1-screen", "usd-1"),
+        *("insure-3", "insure-4", "calm-drag-1", "gap-2002-1", "asset-ledger-1"),
+        *("iv-call-1", "step-dose-1", "survey-6", "smooth-screen-1"),
+    )
+)
+
+
+def p10_allowed(name: str) -> bool:
+    """Whether the reproduction flag may name `name` to read a P10 path (any of them: not bound to
+    one record's files)."""
+    return name in P10_RECORDS
+
+
 DATED = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 # Pinned snapshots, relative to the cache root. Lanes whose records cite a fixed fetch read these
@@ -231,6 +323,9 @@ FRENCH_WIDE49_PIN = "french/2026-12-07"  # factor files fetched by wide-49, read
 SHILLER_PIN = "shiller/2026-11-12"  # Shiller's ie_data.xls
 FEAR_GREED_PIN = "fear-greed/2026-11-12"  # fear and greed index history
 PHILLY_RTDSM_PIN = "philly-rtdsm/2026-11-12"  # Philadelphia Fed real-time data set
+# gate-power-cure-1: RTDS unemployment-rate vintages (rucQvMd.xlsx, quarterly vintages); the
+# 2026-11-12 folder's ruc_qvmd.xlsx is a 404 page
+GPCURE1_RTDS_UR_PIN = "gate-power-cure-1/phil/2026-12-09"
 # data-wide-3 (research/data-wide-3.md): keyless academic data libraries, fetched 2026-12-08
 DW3_OSAP_PIN = "data-wide-3/osap/2026-12-08"  # Open Source Asset Pricing, release 2026.10
 DW3_JKP_PIN = "data-wide-3/jkp/2026-12-08"  # Jensen-Kelly-Pedersen global factor returns
@@ -415,6 +510,37 @@ def new_variant(var: str) -> str:
     for new, old in _variant_tokens(("P8",)).items():
         var = var.replace(old, new)
     return var
+
+
+# names-ids-5: input names labels-2 renamed from P10's index names (a = the implied-volatility
+# index, b = its volatility index), public token -> P10 letter. A cache saved before the rename
+# (slow-1's screen) spells these inputs with P10's names in lower case.
+P10_INPUT_TOKENS = {"iv": "a", "volvol": "b"}
+P10_INPUTS = ("iv", "iv_term", "iv_term6", "volvol_iv")
+
+
+def _p10_inputs() -> dict[str, str]:
+    """Public input name -> its spelling before labels-2 (tokens joined by `_`; P10's names from
+    the private registry, `[P10] names`). No registry gives an empty map."""
+    try:
+        names = privdata.value("P10", "names")
+    except privdata.PrivateDataError:
+        return {}
+    tok = {k: str(names[v]).lower() for k, v in P10_INPUT_TOKENS.items()}
+    return {n: "_".join(tok.get(t, t) for t in n.split("_")) for n in P10_INPUTS}
+
+
+def new_input(name: str) -> str:
+    """The public name of an input read back from a cache saved before labels-2 (slow-1's
+    screen), matched as a whole name; any other name, and every name without the private
+    registry, comes back unchanged."""
+    return {old: new for new, old in _p10_inputs().items()}.get(name, name)
+
+
+def old_input(name: str) -> str:
+    """The reverse of `new_input`: the saved spelling of a public input name (keys of slow-1's
+    saved rotations); whole names only."""
+    return _p10_inputs().get(name, name)
 
 
 def p10_index(name: str) -> str:

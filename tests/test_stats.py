@@ -239,6 +239,69 @@ def test_the_test_memo_of_the_research_tally_reads_every_change(tmp_path: Path) 
     assert visible(tmp_path) == real(tmp_path)
 
 
+def test_the_test_memo_parses_the_research_tally_once_with_the_same_result(tmp_path: Path) -> None:
+    """ci-speed-3: `parse_once` (tests/conftest.py, used by `research_memo`) parses each distinct
+    line and applies each distinct row once. Its tally must equal the real one key for key, Sharpe
+    for Sharpe and in the same order, on texts built to break it: repeated rows on several
+    branches, a key logged first without a Sharpe and later with one, the same line under two
+    different headers, a row split by a literal bar, a video link, the register and ideas.md.
+    Afterwards `ledger`'s own functions are back."""
+    from conftest import parse_once
+
+    head = "| UTC time | Idea | Variant | Kind | Period | From | To | Sharpe | Return | DD | T |\n"
+    head += "|---|---|---|---|---|---|---|---:|---:|---:|---:|\n"
+
+    def row(idea: str, variant: str, sharpe: str, kind: str = "variant") -> str:
+        return f"| 2026-11-14 01:00 | {idea} | {variant} | {kind} | train | 2020 | 2023 | {sharpe} | 1% | 2% | 3 |\n"  # noqa: E501
+
+    other_head = "| Idea | Sharpe | Variant |\n|---|---|---|\n"  # same line, other cells
+    shared = row("a", "v1", "n/a") + row("b", "v2", "0.4") + row("a", "v1", "n/a")
+    video = row("c", "see https://youtu.be/xyz", "0.2")
+    split = "| 2026-11-14 01:00 | d | x | y | variant | train | 2020 | 2023 | 0.3 | 1% | 2% | 3 |\n"
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "start")
+    _branch_with_tries(tmp_path, "lane-1", head + shared + video)
+    _branch_with_tries(tmp_path, "lane-2", head + shared + row("a", "v1", "0.9") + split)
+    _branch_with_tries(
+        tmp_path, "lane-3", other_head + "| a | 0.5 | v1 |\n" + row("q", "v", "0.8") + head + shared
+    )
+    _branch_with_tries(tmp_path, "lane-7", head + row("q", "v", "0.8"))
+    _branch_with_tries(tmp_path, "lane-4", head + row("b", "v2", "0.4", "baseline") + shared)
+    register = [
+        {"idea": "a", "variant": "v1", "sharpe": 0.6, "line": row("a", "v1", "0.6")},
+        {"idea": "e", "variant": "w", "sharpe": None, "line": row("e", "w", "")},
+        {"idea": "e", "variant": "w", "sharpe": 0.1, "line": row("e", "w", "0.1")},
+        {"idea": "d", "variant": "x", "sharpe": 0.3, "line": split},
+    ]
+    _branch_with_tries(
+        tmp_path, "lane-5", "".join(json.dumps(r) + "\n" for r in register),
+        "research/register/tries.jsonl",
+    )  # fmt: skip
+    ideas = "| Idea | Status |\n|---|---|\n| a | tested |\n| f | new |\n| g | dead |\n"
+    _branch_with_tries(tmp_path, "lane-6", ideas, "research/ideas.md")
+    (tmp_path / "research").mkdir()
+    (tmp_path / "research" / "tries.md").write_text(head + row("z", "tree", "0.1") + shared)
+
+    real = ledger._visible_research(tmp_path)
+    all_rows = ledger._variant_rows(tmp_path)
+    functions = (ledger._cells, ledger._is_separator, ledger.opaque_variant, ledger._variant_rows)
+    with parse_once():
+        fast = ledger._visible_research(tmp_path)
+        assert len(ledger._variant_rows(tmp_path)) < len(all_rows)  # repeats were dropped
+    assert list(fast.items()) == list(real.items())
+    assert (ledger._cells, ledger._is_separator, ledger.opaque_variant, ledger._variant_rows) == (
+        functions
+    )
+    # The cases are really there: a key logged without a Sharpe and elsewhere with one, one line
+    # read under two headers, the split row keyed by its whole line, a video id, ideas.
+    assert real[("a", "v1")] is not None and real[("b", "v2")] == 0.4 and ("z", "tree") in real
+    assert real[("q", "v")] == 0.8  # and under the 3-cell header, a row keyed by its whole line:
+    assert real[("2026-11-14 01:00", row("q", "v", "0.8").strip().lower())] is None
+    assert ("d", split.strip().lower()) in real
+    assert any(k[1] and k[1].startswith(ledger.OPAQUE_PREFIX) for k in real)
+    assert ("g", None) in real and ("f", None) not in real and real[("e", "w")] == 0.1
+
+
 def test_the_test_memo_of_the_backtest_reuses_only_decisions_that_cannot_differ() -> None:
     """ci-speed-2: `backtest_memo` (tests/conftest.py) reuses earlier decisions of a strategy only
     for days whose visible bars are the same bar for bar; every answer equals a fresh

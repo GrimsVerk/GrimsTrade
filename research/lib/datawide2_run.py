@@ -28,8 +28,8 @@ from grimstrade import privdata  # noqa: E402
 OUT = dw.ROOT / "research" / "results"
 
 # Documented data errors left out of the counts (the cached source is not changed).
-# BoE $/£ (M15) 1857-10 reads 8.924 between 4.876 (1857-09) and 4.843 (1857-11): a one-month
-# spike found in the fx-peg-1 review (gold par is about 4.87; a rate 83% above par is impossible
+# BoE $/£ (M15) 1857-10 is almost twice its neighbours 1857-09 and 1857-11: a one-month
+# spike found in the fx-peg-1 review (both sit near gold par; a rate 83% above par is impossible
 # under convertibility, even in the 1857 panic). With it, the counts held a 48% "fall"
 # 1857-10..1861-01. The report header states each exclusion, built from this list.
 BOE_USD_BAD = [dw.ym(1857, 10)]
@@ -45,7 +45,8 @@ def exclusion_notes(boe_text: str) -> list[str]:
         if a is None or x is None or b is None:
             raise ValueError(f"BoE $/£ {dw.ym_str(m)} or a neighbour is missing")
         out.append(
-            f"BoE $/£ {dw.ym_str(m)} ({x:.3f} between {a:.3f} and {b:.3f}, a one-month data error)"
+            f"BoE $/£ {dw.ym_str(m)} ({x / a:.2f} times the month before, {x / b:.2f} times the"
+            " month after, a one-month data error)"
             " is left out (`BOE_USD_BAD`)."
         )
     return out

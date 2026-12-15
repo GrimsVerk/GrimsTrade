@@ -7,7 +7,10 @@ D(m) = ln(H(m-3) / H(m-15)), H = world official gold holdings in fine troy ounce
 
 W96: French Mkt-RF of month m+2 (row m enters at the end of m+1, wide-28's timing) on
 D(m) = ln s(m-1) minus the mean of ln s over m-120 .. m-1, s = wage and salary disbursements
-(P8 BEA A576RC) over BEA DPCERC monthly; controls c12, c1, rv; NW 2. Predicted b > 0.
+(BEA A576RC) over BEA DPCERC monthly; controls c12, c1, rv; NW 2. Predicted b > 0. The gate read
+P8 copies; since held-rows-rebuild-3 W96's wages and PCE come from BEA's own NIPA table 2.6
+(same rows, same t), and their P8 copies are read only by that lane's flagged reproduction.
+`main` still reads one P8 copy: the BLS labour share for shown cell 4 (via `p8sub`).
 
 Gate machinery (ranks, nulls, dry-run head) comes from `wide55.py`; the fit from `wide28.fit`.
 
@@ -36,7 +39,6 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 import p8sub  # noqa: E402
 from snaps import (  # noqa: E402
     FRENCH_PIN,
-    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
     p8path,
 )
 from wide27 import parse_factors  # noqa: E402
@@ -179,8 +181,13 @@ def main() -> None:  # pragma: no cover - needs the cache
     ]
 
     # ---- W96
-    wages = monthly(parse_p8_csv(p8_guard(root / P8_WAGES, reader="wide58").read_text()))
-    pce = monthly(parse_p8_csv(p8_guard(root / P8_PCE, reader="wide58").read_text()))
+    # open copy since held-rows-rebuild-3 (cured: same rows, t equal): BEA NIPA table 2.6 lines 3
+    # and 29 from bea-fetch-1's cache; the P8 copy (P8_WAGES, P8_PCE) is read only by that lane's
+    # flagged reproduction (heldrebuild3.p8_design)
+    from heldrebuild3 import w96_open
+
+    wages_d, pce_d = w96_open()
+    wages, pce = monthly(wages_d), monthly(pce_d)
     share = {k: wages[k] / pce[k] for k in wages if k in pce}
     d96 = wage_dose(share)
     with zipfile.ZipFile(root / FACTORS) as z:
@@ -192,7 +199,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     g96 = Gate("W96", "wage-cover", rows96, d96, SEED96, SHIFTS, spec96, 1, m_label,
                lambda m: m_end(m + 1))  # fmt: skip
     head96 = [
-        f"P8 BEA A576RC / BEA DPCERC monthly months {m_label(min(share))} .. {m_label(max(share))} "
+        f"BEA NIPA 2.6 wages / PCE monthly months {m_label(min(share))} .. {m_label(max(share))} "
         f"({len(share)}); French Mkt-RF to {m_label(max(mkt))}",
         *dose_head(g96, (date(2001, 8, 1), date(2009, 1, 1)), ("c12", "rv")),
     ]

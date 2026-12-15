@@ -7,12 +7,17 @@ extra symbols in the in-process `grimstrade.data.UNIVERSE` when imported, and wi
 below that registration leaked into every later test module, so the runner tests fetched 33
 symbols instead of six (main red since 2026-11-26).
 
-Every session also runs under the P8 open audit (research/lib/p8audit.py, p8-audit-ci): a test
-that opens or lists a P8-origin path without GRIMSTRADE_P8_REPRODUCE naming a gate allowed for it
-fails, even when the code swallows the error. CI included (it has no P8 copies: the hook then
-watches only the `<P8` placeholder paths and the roots a test adds).
+Every session also runs under the open audit for restricted sources (research/lib/p8audit.py;
+p8-audit-ci, widened by restricted-audit-2): a test that opens or lists a P8-origin path without
+GRIMSTRADE_P8_REPRODUCE naming a gate allowed for it, a P0 or P10 path without
+GRIMSTRADE_P0_REPRODUCE or GRIMSTRADE_P10_REPRODUCE naming a record allowed for it, or any P2 row
+file or key file (no flag opens those) fails, even when the code swallows the error. CI
+included (it has no cache: the hook then watches only the `<P8` placeholder paths and the roots
+a test adds).
 """
 
+import contextlib
+import functools
 import hashlib
 import importlib.util
 import os
@@ -55,16 +60,16 @@ P8AUDIT.install()
 
 @pytest.fixture(autouse=True)
 def p8_open_audit() -> Iterator[None]:
-    """Fail the test if the open-audit hook refused a P8-origin path during it, even if the code
-    under test caught the error (p8-audit-ci)."""
+    """Fail the test if the open-audit hook refused a restricted path during it, even if the code
+    under test caught the error (p8-audit-ci, restricted-audit-2)."""
     n = len(P8AUDIT.refused)
     yield
     new = list(P8AUDIT.refused[n:])
     if new:
         del P8AUDIT.refused[n:]
         pytest.fail(
-            "opened P8-origin paths without GRIMSTRADE_P8_REPRODUCE (p8-audit-ci): "
-            + "; ".join(new),
+            "opened restricted paths (P8, P0, P10, P2 or key files) without a reproduction flag "
+            "that allows them (p8-audit-ci, restricted-audit-2): " + "; ".join(new),
             pytrace=False,
         )
 
@@ -79,8 +84,8 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
 def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
     if P8AUDIT.refused:
         terminalreporter.write_line(
-            "p8-audit-ci: P8-origin paths opened outside any test (collection or a module or "
-            "session fixture), without GRIMSTRADE_P8_REPRODUCE: " + "; ".join(P8AUDIT.refused),
+            "open audit: restricted paths opened outside any test (collection or a module or "
+            "session fixture), without a flag that allows them: " + "; ".join(P8AUDIT.refused),
             red=True,
         )
 
@@ -180,18 +185,70 @@ def _research_state(repo: Path) -> tuple[str, str]:
     return str(repo.resolve()), h.hexdigest()
 
 
+@contextlib.contextmanager
+def parse_once() -> Iterator[None]:
+    """While the block runs, `ledger._visible_research` parses each distinct line and applies each
+    distinct row once (ci-speed-3). One reading of this checkout parses about 565 versions of
+    `research/tries.md` (3.3 million table lines, almost all repeats of a few thousand) and spent
+    most of its 24 s there, not in git. Same result, by construction:
+
+    - `_cells` and `_is_separator` are pure functions of their argument: each line's cells are
+      split once and shared (`_table_rows`, their only caller, never changes them).
+    - `opaque_variant` is a pure function of (variant, stage): computed once per pair.
+    - `_variant_rows`'s rows go to `_visible_research`, which sets `out[key]` from a row only while
+      it is None. A later row equal in every cell to an earlier one has the same key and Sharpe,
+      and its key is already placed: it changes nothing, so it is dropped. Order is kept (first
+      occurrence), so the keys come out in the same order.
+    Everything else, every git read and every text, is `ledger`'s own code."""
+    cells: dict[str, list[str]] = {}
+    separator: dict[tuple[str, ...], bool] = {}
+    real_cells, real_sep, real_rows = ledger._cells, ledger._is_separator, ledger._variant_rows
+
+    def split(line: str) -> list[str]:
+        got = cells.get(line)
+        if got is None:
+            got = cells[line] = real_cells(line)
+        return got
+
+    def is_separator(c: list[str]) -> bool:
+        key = tuple(c)
+        got = separator.get(key)
+        if got is None:
+            got = separator[key] = real_sep(c)
+        return got
+
+    def rows(repo: Path) -> list[dict[str, str]]:
+        seen: set[tuple[tuple[str, str], ...]] = set()
+        out = []
+        for r in real_rows(repo):
+            key = tuple(r.items())
+            if key not in seen:
+                seen.add(key)
+                out.append(r)
+        return out
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(ledger, "_cells", split)
+        mp.setattr(ledger, "_is_separator", is_separator)
+        mp.setattr(ledger, "opaque_variant", functools.cache(ledger.opaque_variant))
+        mp.setattr(ledger, "_variant_rows", rows)
+        yield
+
+
 def memo_research(
     real: Callable[[Path], dict[ledger.Key, float | None]],
 ) -> Callable[[Path], dict[ledger.Key, float | None]]:
     """`real` (`ledger._visible_research`), computed once per distinct input state
     (`_research_state`) and handed out as a fresh copy each time. A daily run asks for it nine
-    times (record, scoreboard, backtest, weekly) on the same, unchanged repo (ci-speed-1)."""
+    times (record, scoreboard, backtest, weekly) on the same, unchanged repo (ci-speed-1). The one
+    reading runs under `parse_once` (ci-speed-3)."""
     seen: dict[tuple[str, str], dict[ledger.Key, float | None]] = {}
 
     def visible(repo: Path) -> dict[ledger.Key, float | None]:
         state = _research_state(repo)
         if state not in seen:
-            seen[state] = real(repo)
+            with parse_once():
+                seen[state] = real(repo)
         return dict(seen[state])
 
     return visible

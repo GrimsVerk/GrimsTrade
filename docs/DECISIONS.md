@@ -2,6 +2,43 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (CoS ruling on the lead's call after power-calib-1 and its adversarial review, CoS R1, PR #575): **power guards are stated on the pooled portfolio IR, by simulation of the card's own design, against the design's own null critical value.** (a) Power guards, the re-test guard included, are stated on the POOLED per-period portfolio IR (the Sharpe of the gate's whole pooled position, tally-4's yardstick: the scale the 0.15 "realistic live" and 0.30 "paper size" anchors mean), computed by simulating the card's own design (`research/lib/powercalib1.design_power`: the card's dose only, synthetic noise, never an outcome), with the analytic figure and the per-market equivalent shown beside it; both sides of a guard (the new design and the best earlier gate) on the same scale and the same method. (b) Every card reports its design's own simulated null critical value at the bar (at least 100,000 null draws for a guard); it is required whenever the panel has fewer than about 50 periods. A gate is judged against the LARGER of that synthetic value (a floor: synthetic noise is tamer than real outcomes) and the real-null critical value at gate time. (c) Past guards passed on the per-row scale (W125, W126 and the step-1 guards since) get dated re-read notes; their results and the counts stand. (d) A short-panel DK t over-rejects (about 1% of null draws past 3.2 on about 22 periods, against 0.067% nominal), so past kill-only passes on short annual panels were likelier noise than stated; no count change. Why: power-calib-1 found the analytic per-row formula conservative at its own IR but quoted on a scale where IR 0.30 is a pooled Sharpe of several units, so it said nothing about effects of paper size; on the pooled scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs about 155 years before the small-sample correction. Record `research/power-calib-1.md`.
+  - Dated note under R1, 2026-12-09 (lead's clarification from the review of #562, tax-wedge-xc-1; lead's call, CoS confirmed 2026-12-09 (message labelled 23:20 UTC); recorded by `power-scale-recompute-1`, PR #578): **Pooled IR in R1 means the PER-YEAR (annualised) Sharpe of the tradable portfolio the card's statistic implies (equal weight per period), as power-calib-1 computes it**, whatever the sampling frequency: a literal per-month or per-event IR of 0.30 would be a far larger effect, so power is about Phi(IR_annual x sqrt(years) - c). Where the design's period sizes are very uneven, mean t / sqrt(T) and that direct Sharpe differ (tax-wedge-xc-1: direct IR saturates near 1.4): a card simulates both, plants the effect on the direct-Sharpe scale, and the guard uses the LOWER of the two powers. power-scale-recompute-1 applies it to gate-power-2 / -3's 67 rebuilt rows (card amendment; `research/power-scale-recompute-1.md`).
+- 2026-12-09 (decided by the agents, lane `p8-gap-3`, PR #580; custody fix after hook-replay-1
+  #572; slip classification by CoS ruling 23:36 UTC; record `research/p8-gap-3.md`): **W59 joins
+  `snaps.GP2_UNTOUCHED_P8_RUN`; h8-cell-1's P8 read is guarded (W100); every kept power row has
+  had a run-time audit; h8-cell-1's re-run on P8 was a minor slip.** `h8cell1.p8_vintages` calls
+  `p8_guard(..., "W100")` (replay: refused unflagged; byte-identical with the flag). h8-cell-1
+  (2026-12-08) read P8 after #406 for its card's comparisons (allowed re-source use) and also
+  re-ran cells 2 and 2c on the P8 vintages: **minor slip, no new value** (CoS ruling 23:36 UTC:
+  outside the card and the rule, digits equal the recorded ones, nothing moves; one slip
+  sentence in the record, no private note; the guard to W100 stays). W59's capture run (wide-34)
+  read W55's P8 vintages for a shown correlation before its fits; rebuilt alone with every P8
+  open blocked it reproduces its true-fit t, so its power figures stay in the aggregates (65 rows
+  46.3%, 84 rows 41.5%, expected passes 38.6: unchanged) and only its cached gate-power-2 draws
+  are refused. The 62 kept rows no earlier audit covered touched no P8-origin path. W33 stays
+  untouched (its as-run capture read no P8 file); today's stop was a labels-3 key mismatch in
+  `parkedgates1._read`, fixed. **Why:** a read the hook refuses must be refused by its own
+  reader first (p8-slip-2's rule); gate-power-cure-1's class ruling covers a capture run that read
+  P8 copies off the row's path (figures stand, draws refused); a reproduction on P8 before the
+  2026-12-09 08:55 line was outside p8-exit-1 ("no ... re-run on them"), as p8-slip-2 treated
+  tally-joint-2's.
+- 2026-12-09 (lane `restricted-audit-2`, PR #558; CoS rulings 23:20 and 23:25 UTC): **the
+  open-audit hook enforces every restricted source whose rule code can check, from one table, by
+  the code that wrote each file.** `research/lib/p8audit.py` (`SOURCES`) now also refuses P0 paths
+  (held copy `p0-held/`, the manifest's in-place folders, old `research/data/{bars,adj}`) unless
+  `GRIMSTRADE_P0_REPRODUCE` names a gate or replication run before the P0 ruling
+  (`snaps.P0_RECORDS`, a frozen set) or a lane that read the held versions (`snaps.P0_LANES`); what
+  the daily runner wrote (trail-copy ETF and index bars, rates and revisions, the intraday ETF hours
+  and their archives) only for a replay or reconciliation of that run (`snaps.P0_RUNNER_RECORDS`);
+  P10 (held, frozen, reproduction only) unless `GRIMSTRADE_P10_REPRODUCE` names a record that read
+  it before its ruling (`snaps.P10_RECORDS`); and always refuses P2 rows, the private ledger, the
+  desktop's hourly store, the table built from P2 rows, copies whose writer is not established, and
+  the key and salt files: no flag opens those. Coin bars beside a runner copy stay open. A flag
+  value opens every path of its source and kind (not bound per gate or held version).
+  Why: the P0, P2 and P10 rules were written but checked by nobody; the hook makes every test
+  session and lane run its own proof, as for P8. Record `research/restricted-audit-2.md`.
+- 2026-12-09 (decided by the agents, lane `bis-vintage-1`, PR #555): **open BIS vintages are our own dated snapshots of the BIS bulk files, read through an as-of reader that never falls back silently.** `research/lib/bisvintage.py snapshot` keeps total credit, property prices, long CPI, policy rates, debt service and credit gaps under `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest, robots and terms re-read and saved each run); `bisvintage.file_for(as_of, flow)` gives the newest complete snapshot on or before `as_of` and raises when there is none, it is incomplete or a hash fails. A snapshot's date is our fetch day, so values are stale by at most the snapshot gap, never early; a rule deciding at the open of day D reads as-of D - 1. Why: the BIS bulk file holds only current values (p8-resource-2), so W53-W55 stay reproduction-only and only snapshots taken from now on give later gates open as-known BIS inputs. First vintage 2026-12-09 (byte-identical to the held copies). Cadence (monthly desktop timer or manual habit; not a GitHub workflow, owner data rule 2) is open for the CoS: `research/bis-vintage-1.md` section 6.
 - 2026-12-09 (decided by the agents, lane `visible-speed-1`): **`gym.backtest` finds each day's
   visible bars by a bisect on close time** (`data.VisibleHistory`): close times are computed once
   per symbol and, where they are in order (always, for stored bars), each day's visible bars are
@@ -20,6 +57,15 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   under it: `uv run python -I research/lib/p8audit.py <script> [args]`. The daily runner never
   loads it (no research import under `src/`; tested). Why: a static list of readers missed some
   (p8-slip-2, p8-slip-3); the hook makes every run its own proof. Record `research/p8-audit-ci.md`.
+- 2026-12-09 (CoS "prefer cure to withdrawal", lane `gate-power-cure-1`): **a held power row is
+  cured only when its open copy reproduces the recorded t (gap < 1e-10 on the same rows); W82
+  does not.** The Philadelphia Fed RTDS unemployment vintages are quarterly (the monthly file is
+  not served): W82's t +0.515 on 105 rows against +0.425 on 176. W82 stays held; the aggregates
+  of gate-power-custody stand as #550 holds them. A rebuilt row on a different open dose is a
+  new computation, not a cure: W82 and W90 stay held (lead's ruling). gate-power-2's cached
+  draws and designs of every held row, and of the untouched rows whose capture runs read P8
+  copies (W58, W91, W95, W98-W101, W108; their recorded figures stay in the aggregates),
+  are refused by `snaps.p8_guard` like W56's and W74's (`research/gate-power-cure-1.md`).
 - 2026-12-09 (CoS plan 14:25 UTC, lane `gate-power-custody`): **power rows built from P8-origin
   reads after #406 are cured, held or withdrawn, and the aggregates are recomputed once over the
   rest.** A run-time audit (each capture re-run from the code as it ran, every P8-origin open

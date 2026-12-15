@@ -98,3 +98,35 @@ def test_parse_p8_monthly_keys_by_month_and_cuts() -> None:
         2025 * 12 + 8: 100.0,
         2025 * 12 + 9: 101.0,
     }
+
+
+def test_read_finds_the_resourced_copy_when_the_registry_renames_files(monkeypatch: Any) -> None:
+    """p8-gap-3: with the private registry, `p8path` names a copy by its own id, while
+    `p8sub.COPY_LAST` is keyed by public key; `_read` maps back, so the four re-sourced series come
+    from their publishers and never reach the P8 guard (made-up ids; no data read)."""
+    sys.path.insert(0, str(LIB))
+    try:
+        pg = importlib.import_module("parkedgates1")
+    finally:
+        sys.path.remove(str(LIB))
+    keys = (pg.RECV, pg.MV, pg.UST10Y, pg.FOOD)
+    own = {k: f"OWN{i}" for i, k in enumerate(keys)}
+
+    def p8path(s: str) -> str:
+        for k, v in own.items():
+            s = s.replace(f"{k}.csv", f"{v}.csv")
+        return s.replace("<P8>", "PRIVDIR")
+
+    def p8_key(i: str) -> str:
+        return next((k for k, v in own.items() if v == i), i)
+
+    def refuse(*_a: Any, **_k: Any) -> Any:
+        raise AssertionError("reached the P8 guard")
+
+    monkeypatch.setattr(pg, "p8path", p8path)
+    monkeypatch.setattr(pg, "p8_key", p8_key)
+    monkeypatch.setattr(pg, "p8_guard", refuse)
+    monkeypatch.setattr(pg.p8sub, "copy_text", lambda lane, sid, root: f"{lane}:{sid}")
+    monkeypatch.setattr(pg.dw, "cache_root", lambda: Path("/nonexistent"))
+    for k in keys:
+        assert pg._read(p8path(f"<P8>/{pg.SNAP}/{k}.csv")) == f"parked-gates-1:{k}"

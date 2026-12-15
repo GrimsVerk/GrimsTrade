@@ -82,8 +82,8 @@ def load_shiller(root: Path) -> dict[str, np.ndarray]:
 
     book = xlrd.open_workbook(str(_latest(root / "shiller") / "ie_data.xls"))
     sh = book.sheet_by_name("Data")
-    out = {k: _grid() for k in ("P", "E", "CPI", "GS10", "realtr")}
-    cols = {"P": 1, "E": 3, "CPI": 4, "GS10": 6, "realtr": 9}
+    out = {k: _grid() for k in ("P", "E", "CPI", "ust10y", "realtr")}
+    cols = {"P": 1, "E": 3, "CPI": 4, "ust10y": 6, "realtr": 9}
     for r in range(8, sh.nrows):
         row = sh.row_values(r)
         if not isinstance(row[0], float):
@@ -190,7 +190,7 @@ def load() -> Raw:
     CPI = sh["CPI"].copy()
     k47 = mi(1947, 1)
     CPI[k47:] = month_mean(_p8(root, "BLS CUSR0000SA0"))[k47:]
-    y = sh["GS10"] / 100
+    y = sh["ust10y"] / 100
     k62 = mi(1962, 1)
     y[k62:] = month_last(_p8(root, "H.15 RIFLGFCY10_N.B"))[k62:] / 100
     realtr = sh["realtr"].copy()

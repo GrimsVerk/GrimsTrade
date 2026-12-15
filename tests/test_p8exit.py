@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research" / "lib"))
 
 import corpcredit1  # type: ignore[import-not-found]  # noqa: E402
+import heldrebuild1_fetch  # type: ignore[import-not-found]  # noqa: E402
+import heldrebuild2_fetch  # type: ignore[import-not-found]  # noqa: E402
 import hhcredit1  # type: ignore[import-not-found]  # noqa: E402
 import houseprice1  # type: ignore[import-not-found]  # noqa: E402
 import irishdose1  # type: ignore[import-not-found]  # noqa: E402
@@ -108,6 +110,8 @@ FETCHERS: list[tuple[str, Callable[[], Any]]] = [
             Path("/nonexistent/x.csv"),
         ),
     ),
+    ("heldrebuild1_fetch._curl", lambda: heldrebuild1_fetch._curl(p8exit.url("x"))),
+    ("heldrebuild2_fetch.get", lambda: heldrebuild2_fetch.get(p8exit.url("x"))),
 ]
 
 

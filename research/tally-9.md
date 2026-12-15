@@ -214,3 +214,11 @@ readings), not counted as a try of a strategy or gate. No gate row.
 ## Note 2026-12-09 (p8-slip-2): P8-origin inputs read after p8-exit-1
 
 After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC; the rule: no lane reads a P8-origin file) this lane read P8-origin files: it rebuilt the W50 and W53-W55 designs for check E (through `panelcycle1.load_gates` and `patentgate1.load_counts`). Every check-E cell pairing a gate with W50, W53, W54 or W55 is withdrawn (P8-origin, p8-exit-1) and kept only in a private note; those pairs stay as used in the readings (independent; their basis is withdrawn). The W56 cells stand (W56's dose is the open IHPD series; `research/p8-slip-2.md`), so W121-W56 stays bound. The headline readings were computed before 08:55 UTC 2026-12-09 from cached null draws that include W50 and W53-W55's: they stay as recorded, marked provisional (CoS ruling 2026-12-09 13:27 UTC); nothing new may build on them and no decision may cite them; the bond readings are provisional too (W63, re-sourcing pending).
+
+## Correction 2026-12-09 (tally-12-joint, #553): W121-W56 binding
+
+Check E here keyed W56's markets by two-letter codes, of which only US and JP were mapped to ISO3,
+and W121 has no US market, so W121-W56 (+0.22 on 143 cells) was measured on Japan cells only. With every market keyed
+by ISO3 it is **+0.030 on 2,406 cells** and does not bind (`research/tally-12-joint.md`). The
+p8-slip-2 note above ("W121-W56 stays bound") rests on the subset. The readings above stay as
+recorded (provisional, as noted).

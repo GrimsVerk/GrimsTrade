@@ -31,7 +31,7 @@ import numpy as np
 import rl2_data
 import rl3_plant
 import rl_env
-from snaps import new_variant, old_variant
+from snaps import new_input, new_variant, old_input, old_variant
 
 HORIZONS = (4, 13)
 N_ROT = 1000
@@ -52,11 +52,12 @@ IDEA = "slow-1-screen"
 
 def saved() -> dict[Any, Any]:
     """The saved screen (`slow1.json`) with input names in today's spelling: a screen saved
-    before names-ids-4 holds the old ones (`snaps.new_variant`). The rotations in `nulls.npz`
-    stay keyed by the saved spelling (`snaps.old_variant`)."""
+    before names-ids-4 holds the old ones (`snaps.new_variant`), and before labels-2 the inputs
+    named after P10's indices (`snaps.new_input`, whole names; names-ids-5). The rotations in
+    `nulls.npz` stay keyed by the saved spelling (`snaps.old_variant`, `snaps.old_input`)."""
     res = json.loads((out_dir() / "slow1.json").read_text())
     for r in res["recs"]:
-        r["name"] = new_variant(r["name"])
+        r["name"] = new_input(new_variant(r["name"]))
     return dict(res)
 
 
@@ -790,7 +791,7 @@ def posthoc(closest: str = "usd_13w") -> str:
     for r in res["recs"]:
         for mdl in ("per", "pool"):
             if "ic" in r and np.isfinite(r[f"z_{mdl}"]):
-                v = nulls[f"{old_variant(r['name'])}|{r['h']}|{mdl}"]
+                v = nulls[f"{old_variant(old_input(r['name']))}|{r['h']}|{mdl}"]
                 fam.append((r, mdl, (v - r[f"mean_{mdl}"]) / r[f"sd_{mdl}"]))
     zmax = np.nanmax(np.column_stack([f[2] for f in fam]), axis=1)
     out = [

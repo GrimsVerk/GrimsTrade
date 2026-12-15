@@ -114,3 +114,17 @@ mechanisms, 30 tested by a strategy, 130 gates** (W125 and W126 since summary-31
 2. Under W106's mapping (triage-3's alternative) the guard would have failed (R106 0.89).
 3. Do not redo with another threshold, the last-change dose, local-currency returns, other
    country sets or horizons. `fed-hiking`'s mechanism has now had its best-powered test.
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; post hoc, nothing re-scored)
+
+The guard's 0.759 was read on the **per-row** scale: the analytic formula with N_eff 197
+unit-years treats the IR as per market-year. On the **pooled per-period portfolio scale** of the
+CoS ruling of 2026-12-09 (power-calib-1, #575), the same analytic form gives P = Phi(0.30 x
+sqrt(29.75 years) - 3.209) = **0.058** at IR 0.30 (0.008 at IR 0.15), before any small-sample
+correction of the DK t; on that scale the guard would not have passed. **The result stands and
+counts as it was counted** (W126, +1 gate, failed); no count changes.
+R1 (`docs/DECISIONS.md`, #575) would state this guard by simulating the card's design
+(`powercalib1.design_power`, at least 100,000 null draws for the critical value, a floor under the
+real-null value); not done here, and the analytic figure above is before that correction, so if
+anything high. Lead's ruling (2026-12-09, review of #578): this dated re-read note only, no re-statement of the
+guard; results and counts stand. Details: `research/power-scale-recompute-1.md`.

@@ -2336,3 +2336,51 @@ calendar rank 24 of 41, #284 percentile 54.8). This section only states that cou
 
 **150 mechanisms, 30 tested by a strategy, none passed; 132 gates; ten kill-only passes**
 (unchanged list); family bar p < 0.10 / 150 = 0.00067 (0.000667; mechanism-bar z 3.209).
+
+## Count after summary-33 (2026-12-09; on `main` 24681687 after #523, #524, #525, #527, #528, #530, #531, #532, #534, #535, #536, #537, #507, #502, #533, #543, #546, #541, #542, #544, #545, #547, #548, #551, #550, #549, #554, #555, #556; reconciliation only, no new gate or try)
+
+Recounted with `research/lib/ledgerconsistency1.py` (#466, #506) on this branch: **150
+mechanisms, 30 tested by a strategy, 132 gates, ten kill-only passes**; difference recount -
+stated (0, 0, 0) against "Count after W128". The script lists no gate with a `tries.md` row but
+no `gate-null.md` entry, and the same one unparsed gate-like row as before (W117's frozen "EI1 (W
+number by the lead; ..." row, unparsed on purpose). Two gates landed since summary-32, each with
+its one-row table and a count note appended at review: W127 `turnover-xc` (#534) and W128
+`top-share-xc` (#535); this section confirms both counts. Classifications are the lead's calls as
+written in each PR's record (Desktop lead 2026-12-07). Anchor: "Count after summary-32" (148
+mechanisms, 30 tested by a strategy, 130 gates, ten kill-only passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #526 (summary-32) | after W125 and W126; count after summary-32 | 148 | 30 | 130 |
+| W127 | #534 (turnover-xc-2) | new mechanism (market-wide liquidity premium; step 1 #523); fails (DK t -1.40, calendar rank 4 of 21, #284 percentile 19.4) | 149 | 30 | 131 |
+| W128 | #535 (top-share-xc-2) | new mechanism (wealth-share heterogeneity premium; step 1 #532); fails (b > 0, DK t +0.19, calendar rank 24 of 41, #284 percentile 54.8) | 150 | 30 | 132 |
+| others | #502 (with #467, #483, #499), #507, #523, #524, #525, #527, #528, #530, #531, #532, #533, #536, #537, #541-#551, #554, #555, #556 | counts unchanged (#523, #524, #532 step 1 with no outcome statistic; #531, #536, #556 reading lanes, no card; #527 results withdrawn under p8-exit-1; #528, #545, #546 post hoc tally lanes, no gate; #541, #544, #555 open copies and snapshots of earlier gates' inputs, no new gate; #542, #547, #549, #550, #554 custody: power-table rows held or withdrawn, no gate verdict changed; #502, #507, #525, #530, #533, #537, #543, #548, #551 engineering) | 150 | 30 | 132 |
+
+**150 mechanisms, 30 tested by a strategy, none passed; 132 gates; ten kill-only passes (W32,
+W36, W45, W53, W73, W99, W111, W114, W117, W123), all ten killed by their replications (R32,
+R36, R45, R53, R73, R99, R111, R114, R117, R123); family bar p < 0.10 / 150 = 0.00067
+(0.000667; mechanism-bar z 3.21, 3.209).** Gate ids W42, W52, W67, W92 and W94 are unused;
+W119 is held for fraud-revelation-1 (#477, open, not on `main`). The P8 custody lanes (p8-slip-2,
+p8-slip-3, gate-power-custody) withdrew or held figures built from P8-origin reads (tally
+readings, power-table rows); every gate's recorded verdict stands and is counted as before.
+
+Mechanism list: +2 since summary-32 (W127 market-wide liquidity premium, W128 wealth-share
+heterogeneity premium; both new by the lead's calls, both dead).
+
+N for a new pick: `BAR.md` regenerated on this branch (`grimstrade.register`, `register2.py
+estimate`, then the register again) after `git fetch origin` with every remote branch (no branch
+excluded: register-redact-2, #507, is merged, so its redacted rows now check under `main`'s
+list). **N 1,761** (1,195 selectable rows, 9 search rows at their stated N 554, 12 live), N_eff
+798 at measured rho 0.55, **pick-bar z 4.84**, unchanged (5,913 distinct tries; the rows added
+since summary-32 are gate and `note` rows, none selectable).
+
+## Verdict table rows after summary-33 (W127 and W128)
+
+Appended to "Verdict table after summary-30" and its rows after summary-31 and summary-32 (those
+tables and the one-row tables above stay as written); with them the verdict tables list all 132
+gates. A row says **pass (kill-only)** only for a kill-only pass.
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W127 `turnover-xc` (turnover-xc-2, `cards/turnover-xc-2.md`, card label W-new, number given by the lead, gate TX1; count note "Count after W127" at review, count section by summary-33; lead's rulings: NEW mechanism, market-wide liquidity premium (Amihud-Mendelson 1986, Jones 2002), not W9's order-imbalance reversal and not W114's survey sentiment, +1 mechanism, +1 gate whatever it finds; assumed N_eff 169, power 0.080 / 0.656 / 0.998 at IR 0.15 / 0.30 / 0.50 stated before any outcome (under-powered at IR 0.15; 141 and 0.536 at IR 0.30 measured on the card's exact rows); World Bank WDI turnover ratio of domestic shares (WFE data, CC BY 4.0) as first published in the year-end archive vintages, ln TR minus its own trailing 5-year mean inside one vintage, minus the as-known same-year cross-market mean, dose years >= 1996, entering from the year after first publication; outcome the JKP USD market `ret` (over the US bill) summed over that return year, R <= 2024; controls own excess return of t and t-1, ln realised variance of t; country and year effects, DK t by year 2 lags; no count section) | 20 earlier-dose calendars k = 6..25 years (shifted dose also first published before R; gating, rank 1 of 21 needed); 1,000 shared-phase joint surrogates (#284, seed 2302, gating); rule (b) out of scope (annual panel) | not used (earlier only) | b -1.72 % a year per dose SD (predicted < 0), DK t -1.40, calendar rank 4 of 21 (calendar median +0.24, extremes -2.63/+1.98); shared-phase null median +0.08, SD 1.47, 5% -2.22, 95% abs t 2.60, percentile 19.4; 1,170 rows, 84 markets, return years 1999-2022 | no: misses t, calendar rank and the #284 condition; shown cells mixed (today's revised values t +0.49, developed +0.60, return years >= 2010 -0.09; level form -2.02, emerging -1.53); dead, no re-run |
+| W128 `top-share-xc` (top-share-xc-2, `cards/top-share-xc-2.md`, card label W-new, number given by the lead, gate TS1; NEW mechanism "wealth-share heterogeneity premium", lead's ruling on #532: +1 mechanism, +1 gate whatever it finds; Toda, Walsh and Van Nieuwerburgh RFS 2020; WID top 1% income share (fiscal, or pre-tax with quality >= 4, data points only) of year T-3 minus its trailing 10 kept years, on country-years the 2017 working paper's 29-country panel did not use (JST 16 before each span; JKP markets outside the 29 and the 29 outside their span); outcome the log equity excess return of year T (JKP part in USD); controls own past returns per part, eq_dp (JST); country and year effects, DK t by year 2 lags; analytic power 0.826 at IR 0.30 on the card, assumed N_eff 223; count note "Count after W128" at review, count section by summary-33) | earlier-dose calendars k = 5..44 years (gating); 1,000 shared-phase joint surrogates (#284, seed 9121, gating); rule (b) out of scope (annual panel with year effects) | not used (earlier only) | b +0.00119 per pp (+0.0023 per SD 1.92 pp; predicted < 0), DK t +0.19, calendar rank 24 of 41 (calendar median -0.23, 5/95% -1.47/+1.92); shared-phase null median +0.02, SD 1.54, 5% -2.43, 95% abs t 2.88, percentile 54.8; 801 rows, outcome years 1882-2025 (109 distinct) | no: wrong sign; the JST part leans the paper's way (t -1.21) but the JKP part does not (t +0.77); the paper's own specification on these rows (country effects and a trend) is t +0.90; dead, no re-run |
