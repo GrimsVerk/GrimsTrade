@@ -359,9 +359,11 @@ def value_type(placebos: str) -> str:
 
     s = placebos.lower()
     out = ["P: t >= 2"]
-    if "calendar" in s or re.search(r"\bk = |\bs = |shift", s):
+    if re.search(r"calendar(?!-year permutation)|\bk = |\bs = |shift", s):
         out.append("R: calendars")
-    if re.search(r"(iaaft|(?<!shared-)phase)[^;|]*gating", s):
+    clauses = re.split(r"[;|]|\bplus\b", s)
+    sur = [c for c in clauses if re.search(r"iaaft|(?<!shared-)phase", c)]
+    if any("gating" in c or ("shown" not in c and "descriptive" not in c) for c in sur):
         out.append("R: dose surrogates")
     if re.search(r"(#284|shared-phase)[^;|]*(gating|kill)", s):
         out.append("R: #284 joint null")
@@ -373,6 +375,8 @@ def value_type(placebos: str) -> str:
 
 
 def placebo_cells() -> dict[str, str]:
+    import re
+
     import ledgerconsistency1 as lc
 
     text = (HERE.parent / "gate-null.md").read_text()
@@ -380,6 +384,10 @@ def placebo_cells() -> dict[str, str]:
     for g in lc.gates(text):
         cells = [c.strip() for c in g.text.split("|")]
         out[g.key] = cells[1] if len(cells) > 1 else ""
+    for k, v in out.items():  # "as W22": the earlier gate's placebo family
+        m = re.fullmatch(r"as (W\d+)", v.strip())
+        if m and m.group(1) in out:
+            out[k] = out[m.group(1)]
     return out
 
 
@@ -422,8 +430,22 @@ def collect() -> dict[str, Any]:  # pragma: no cover - needs the cache
         "reproduce_fail": sorted(g for g in sized if not rows[g]["reproduces_c_syn"]),
         "kill_only_flagged": sorted(
             g for g in sized if rows[g]["flag_t2"] and rows[g]["kill_only_pass"]
-        ),  # fmt: skip
+        ),
+        "slow_vs_gauss_t2_gt2": sorted(
+            g
+            for g in sized
+            if max(rows[g]["size"][c]["t2"] for c in SLOW_CELLS)
+            > FLAG_RATIO * rows[g]["size"]["Gaussian"]["t2"]
+        ),
+        "ruleb_run": sorted(g for g in sized if "Gaussian" in rows[g].get("ruleb", {})),
     }
+    rb = {g: rows[g]["ruleb"] for g in agg["ruleb_run"]}
+    agg["ruleb_slow_gt2_gauss"] = sorted(
+        g for g, v in rb.items() if v["slow20"]["rule_b"] > FLAG_RATIO * v["Gaussian"]["rule_b"]
+    )
+    agg["ruleb_slow_gt_rank"] = sorted(
+        g for g, v in rb.items() if v["slow20"]["rule_b"] > v["need"] / (v["shifts"] + 1)
+    )
     for c in ("Gaussian", "slow20", "stale"):
         for k in VALUES:
             v = [rows[g]["size"][c][k] for g in sized]
@@ -488,6 +510,14 @@ def table_md(res: Mapping[str, Any]) -> str:
         f"- Flagged at t >= 2 (slow20 or stale above 2 x nominal): {len(a['flag_t2'])} rows; "
         f"kill-only passes among them: {', '.join(a['kill_only_flagged']) or 'none'}.",
         f"- Flagged at the bar: {len(a['flag_bar'])} rows.",
+        "- slow20 or stale above 2 x the row's own Gaussian size at t >= 2 (the slow part "
+        f"alone, the short-sample excess set aside): {len(a['slow_vs_gauss_t2_gt2'])} rows.",
+        f"- Rule (b) run on {len(a['ruleb_run'])} rows (the others have fewer than 20 recovered "
+        "shifts, or, W121 and W126, are two-way panels too large for 20,000 draws here); slow20 "
+        f"above 2 x its Gaussian rule (b) size: {len(a['ruleb_slow_gt2_gauss'])} rows "
+        f"({', '.join(a['ruleb_slow_gt2_gauss']) or 'none'}); slow20 above the rank "
+        f"condition's own level need / (1 + K): {len(a['ruleb_slow_gt_rank'])} rows "
+        f"({', '.join(a['ruleb_slow_gt_rank']) or 'none'}).",
     ]
     for c in ("Gaussian", "slow20", "stale"):
         L.append(

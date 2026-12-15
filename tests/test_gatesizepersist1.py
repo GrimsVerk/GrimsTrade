@@ -103,3 +103,14 @@ def test_value_type_reads_the_placebo_cell() -> None:
     assert v == "P: t >= 2; R: calendars; R: dose surrogates"
     v = gs.value_type("earlier-dose calendars (gating); IAAFT and phase surrogates shown")
     assert v == "P: t >= 2; R: calendars"
+
+
+def test_value_type_permutations_and_plain_surrogates() -> None:
+    v = gs.value_type(
+        "1,000 calendar-year permutations (gating) plus a tercile book with a circular block "
+        "bootstrap (gating)"
+    )
+    assert v == "P: t >= 2; R: permutations; R: block bootstrap"
+    assert gs.value_type("40 IAAFT surrogates per country") == "P: t >= 2; R: dose surrogates"
+    v = gs.value_type("k = 13..52 quarters; 40 IAAFT surrogates shown only (acf1 0.69)")
+    assert v == "P: t >= 2; R: calendars"
