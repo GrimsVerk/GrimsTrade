@@ -1082,6 +1082,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   **Results withdrawn under p8-exit-1** (p8-slip-2, 2026-12-09): its readings rested on W50 / W53-W56 designs rebuilt from
   P8-origin files after the rule; the record is a stub, figures only in a private note.
   - Follow-ups: none from its results; a per-market reading only on gates not resting on P8-origin files, under a new card.
+- DONE (code; HELD STEP OPEN) register-redact-3 (PR #538; `research/register-redact-3.md`): stage 3, the last, of
+  the hash-listed research keys (77 keys, one idea as `idea-` + 12 hex) and the one-off clean-up of the 141 old
+  rows of `research/tries.md` (pinned before/after). Offline chain: 63, then 77 + 8 idea lines, then 0 replaced;
+  research N, scoreboard N, Sharpes, register N 1,761, N_eff 798, z 4.84, BAR.md unchanged; old code refuses the
+  migrated record (fix forward only). NEXT (whoever merges): after a finished daily run with none queued, do the
+  held commit (`register --clean-log`, steps in the record), three-state replay, merge before the next run;
+  then check the run's corrections line (count 77, ideas 8). Follow-ups: register2's moments.jsonl and returns
+  store (one plain-text variant each); drop `LOG_CHECKED_FROM` and names-ids-4's `existing` entries for the two
+  logs after the stage-3 run; merge the key test with #533's matcher (whichever lands second).
 - [folded: summary-33] DONE ideas-hunt-6 (branch ideas-hunt-6; `research/ideas-hunt-6.md`): daily and event-level doses. On the annual-IR yardstick a daily
   dose's N_eff counts unit-years, not days: power at IR 0.15 needs a country-dated dose across many markets (N_eff about 530 for 50%).
   Lead's ruling 2026-12-09: `fsr-tone-xc` counts under W105 (re-test rule); PARKED until a separate data lane (30-35 central-bank
@@ -3747,6 +3756,28 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - IN PROGRESS 2026-12-15 drought-uk-long-1: step 1 only of a `drought-inflation` (W32) re-test on England-Wales monthly rainfall and UK consol excess returns 1767-1961 (card, dose-only power, R1 lower reading on the untouched leg; no outcome); branch drought-uk-long-1
 - DONE 2026-12-15 drought-uk-long-1 (PR #604; card `research/cards/drought-uk-long-1.md` pushed before any number, record `research/drought-uk-long-1.md`; step 1 only: no outcome read, no gate, no gate id, counts unchanged): re-test of `drought-inflation` (W32) on England-Wales monthly rainfall (Met Office HadUKP, OGL, one named file, robots and terms re-read) and UK consol excess returns, untouched leg 1767-1961. Sign fixed WET (English agrarian history: excess summer rain, not drought, hurt the wheat harvest). R1 lower reading at pooled IR 0.30 on the untouched leg (194.7 years, 2,336 rows): 80% on independent noise, **38.5%** in the slow20 cell (direct-Sharpe reading): **STOP** (needs 70%).
   - LEAD: counting call if ever re-opened (wet sign = W32's channel or a new claim); the slow-cell annualisation question shared with #586 decides whether any long monthly design with a persistent dose can pass.
+- BLOCKED 2026-12-15 runner-slot-1 (#538 held step; branch register-redact-3): after main 88607ba2 was merged in,
+  `python -m grimstrade.register --clean-log` did what the record says (141 rows of `research/tries.md`; register 77 rows
+  changed, same ids in order, +79 new lane rows; `BAR.md` byte for byte main's code's regeneration on the same refs:
+  N 1,761, N_eff 798, z 4.84; the five named tests pass with the guard running). But the full suite fails
+  `tests/test_ledgerconsistency1.py::test_every_parsed_id_is_a_gate_and_every_gate_has_a_row` (passes without the
+  held commit): the clean-up replaces whole Variant cells, so 27 rows lose their gate id and 24 gates (R36, W48, W50,
+  W51, W53-W55, W61, W73, W80-W83, W86, W88, W90, W93, W96-W98, W100-W102, W106) have no row carrying it; the tally and
+  gate-null scripts in `research/lib` find rows by that id. The held commit was NOT pushed (kept as a patch in the
+  lead's scratch). Next: a fix on this branch first (e.g. a public opaque-id-to-gate-id table that `row_gate_id` reads,
+  or keep the gate id in the cleaned cell; the pinned after-hashes then change), a fresh review, then redo the held step
+  after a finished daily run.
+- DONE 2026-12-15 register-redact-3-fix (branch register-redact-3, PR #538; record `research/register-redact-3.md`,
+  "Fix: the clean-up keeps the gate id"): lead's call, the cleaned Variant keeps its gate id: `W48 src-...` on the 27
+  rows (27 stage-2 keys, `redactions.LOG_GATE_IDS`; no gate's gate-null entry, card or record hits the private matcher),
+  their after-hashes re-pinned; `ledger.opaque_variant` keys that exact cell as the listed id (from stage 3), so keys,
+  register rows and counts are unchanged. New test runs test_ledgerconsistency1's gate-row invariant on the cleaned real
+  log. Held step NOT pushed: redo it after a finished daily run, with a fresh review first.
+- DONE 2026-12-15 register-redact-3-fix, review round (PR #538): the inverting review found NO-BREAK but 25 gates'
+  rows lost their pass/fail; lead's call: the cleaned cell also keeps the verdict word. Now 32 rows keep a public head
+  (`redactions.LOG_HEADS`: gate id, PASS or FAIL, or `wide-<n> candidate`), 0 private-matcher hits; the real-log test
+  asserts `ledgerconsistency1.audit` is identical before and after. Hazard if main's old code saw the held commit: up
+  to 109 keys (77 + 32). Held step still NOT pushed.
 
 ## Lane queue (each from `main`)
 
