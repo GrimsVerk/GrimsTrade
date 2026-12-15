@@ -3658,6 +3658,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   untouched leg 1675-1799 0.46; 1850-2025 commodities 0.55-0.59; sovereign 0.50 (0.25 outside P1's years). Lead 3's ruling recorded:
   proposal 1 (commodity trend 1675-1876) = re-test of time-series momentum, PARKED (untouched leg 1675-1799 only); proposal 2 PARKED;
   sovereign panel for cross-check cells only. No step-2 card queued from this lane.
+- STOPPED 2026-12-09 xtsmom-uk-long-1 at step 1 (PR #585; card `research/cards/xtsmom-uk-long-1.md` with amendment 2, record `research/xtsmom-uk-long-1.md`; no outcome read, no gate, W130 released, counts unchanged): re-test of `xtsmom` on UK shares and consols, monthly 1755-2017 (Bank of England millennium workbook). Dose-only power at pooled IR 0.30 = 0.926 on the full span against the earlier best 0.268, but the CoS rule (a gate runs only if the guard holds on the untouched leg alone; Geczy and Samonov's 1800-2014 sample counts as seen) leaves 1755-1799, power 0.06: lead stopped the lane.
+  - Licence wording (CoS ruling): the workbook is NOT OGL v3; it is free to download; the publisher's website terms allow personal or internal non-commercial use; reuse or republication needs permission; third-party series inside it (the share index from 1962-05) remain their owners'. Open in our sense; own statistics only in public.
+  - WIDER (low): a naming pass on earlier records that call this workbook "OGL v3" (data-wide-2, insure-1709-1, ideas-hunt-9 and others): taken up by #587 boe-workbook-sweep-1 (draft).
 
 ## Lane queue (each from `main`)
 
