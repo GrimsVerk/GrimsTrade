@@ -1,4 +1,4 @@
-# pass-size-check-1 (methods; no count change, no verdict change): the five recorded PASS rows #618 left NOT CHECKED, sized on synthetic null worlds shaped by their own designs.: all three simulated rows are flagged by the card's rule (breadth-1 and p1-bonds-1 on the stale cell, reentry-lean-1 already under Gaussian noise and hugely on stale); p1-joint-null-1 and p1-railway-issuer-1 not simulated (time). Every condition simulated is one part of a rule that needed more, and stale is far more persistent at short lags than these markets' returns, so this is a finding for the CoS, not a re-judgement
+# pass-size-check-1 (methods; no count change, no verdict change): the five recorded PASS rows #618 left NOT CHECKED, sized on synthetic null worlds shaped by their own designs: all three simulated rows are flagged by the card's rule, each on the stale cell (breadth-1, p1-bonds-1 as a point estimate, reentry-lean-1 at 89%; reentry-lean-1's Gaussian size is also about twice nominal, at the flag line); p1-joint-null-1 and p1-railway-issuer-1 not simulated (time). Every condition simulated is one part of a rule that needed more, and stale is far more persistent at short lags than these markets' returns, so the sizes are upper bounds on the full rules, not measurements; by the CoS ruling of 2026-12-15 (docs/DECISIONS.md) a size check flags only and changes no verdict, and a flagged PASS needs a replication before anyone leans on it
 
 Methods lane `pass-size-check-1`, 2026-12-15 (UTC), lead 4 (follow-up of gate-size-persist-1,
 #618, section 5), PR #625. Simulation only; **no data file loaded** (no outcome, no dose panel,
@@ -34,7 +34,7 @@ Size in %, binomial Monte Carlo SE in brackets. Table from `passsizecheck1.py re
 | breadth t3 | signal acf 0.98 | 0.135 | 0.13 (0.03) | 0.12 (0.02) | 10.67 (0.21) | 15.83 (0.25) | 0.9 / 80.0 / 118.7 | yes |
 | breadth t2 | signal acf 0.98 | 2.275 | 2.21 (0.10) | 2.06 (0.10) | 17.04 (0.26) | 20.97 (0.28) | 0.9 / 7.7 / 9.5 | yes |
 | reentry |  | 5.000 | 10.62 (0.67) | 9.90 (0.65) | 89.43 (0.67) | 0.00 (0.02) | 0.9 / 8.4 / 0.0 | yes |
-| p1bonds |  | 5.000 | 7.78 (2.82) | 5.56 (2.41) | 14.44 (3.71) | 100.00 (0.56) | 0.7 / 1.9 / 12.9 | yes |
+| p1bonds |  | 5.000 | 7.78 (2.82) | 5.56 (2.41) | 14.44 (3.71) | 100.00 (0.56, SE floor 0.25/n) | 0.7 / 1.9 / 12.9 | yes |
 
 - **breadth-1** (IC condition: mean rank IC t >= 3.0 and the same sign in both halves; 89 coins,
   345 weekly dates; 21,000 worlds per cell and signal bracket). Gaussian and t(4) hold the
@@ -45,19 +45,22 @@ Size in %, binomial Monte Carlo SE in brackets. Table from `passsizecheck1.py re
   oversized. **Reading:** the stale cell at a weekly step means a weekly-return lag-1
   autocorrelation of 0.51, far above what the record found for this panel (0.2% zero-return days,
   "not stale prices"); a slow20-size slow part is the more plausible threat for coin returns. The
-  pass also needed condition 2 (`TOP-TS` against `TS`, 20-day block bootstrap, p < 0.10) and a
-  random-score placebo run through the same test; neither is simulated here, so the IC
+  pass also needed condition 2 (`TOP-TS` against `TS`, 20-day block bootstrap, p < 0.10),
+  condition 3 (`TOP-TS` ahead in a majority of eras), condition 4 (`TOP` beats `EW`), condition 5
+  (drawdown no more than 5 points worse) and a random-score placebo run through the same test;
+  none is simulated here, so the IC
   condition's size bounds the pass rule's size from above, it does not measure it. breadth-1's
   result already did not survive dsr-1's project-wide correction (INDEX).
 - **reentry-lean-1** (test A: D / SE >= 1.645, SE from the joint circular 12-month block
-  bootstrap; 25 monthly series on the recorded spans; 2,100 worlds per cell). **Flagged by the
-  card's rule, already under Gaussian noise: 10.6%** (2.1 x the 5% nominal; t(4) 9.9%), so by
-  #618's attribution this is the test's construction on this design, not a slow part. A guess,
-  not tested here: the block bootstrap resamples months with their phase flags fixed, so it does
-  not carry the selection of which months fall in a phase (whether a re-entry run stays invested
-  depends on its first months' returns), and D's spread is understated. The 11 daily-step series
-  were simulated monthly, which may also move this. In
-  **stale 89.4%** (8.4 x its Gaussian size): short-memory momentum makes the months after a
+  bootstrap; 25 monthly series on the recorded spans; 2,100 worlds per cell). **Gaussian size
+  about twice nominal, at the flag line:** 10.6% (SE 0.7) here (t(4) 9.9%); the review of #625
+  reran the same test with the record's own code (`reentrylean1` `run_stats`, its calendar and
+  blocks) at 9.1% (SE 1.0), 10.5% (SE 1.5, 2,000 bootstrap draws) and 8.3%, and this lane's code
+  on a fresh seed at 7.7%; pooled with the record's code about 9.6% (SE 0.85), at or just under
+  2 x nominal. By #618's attribution that part is the test's construction, not a slow part: the
+  bootstrap SE is about right (z sd about 1.0 in the review's runs), and the null D is centred
+  above zero (z mean about +0.3). **The flag rests on stale: 89.4%** (review, record's code:
+  86.0%; 8.4 x its Gaussian size) (8.4 x its Gaussian size): short-memory momentum makes the months after a
   re-entry pay more by construction, and test A has no null for that; stale's monthly lag-1
   autocorrelation of 0.30 is far above real bond, currency or index returns, so this is an upper
   reach, not an estimate. In **slow20 0.0%** (stress note: the slow part works against the rule:
@@ -90,6 +93,8 @@ Size in %, binomial Monte Carlo SE in brackets. Table from `passsizecheck1.py re
   0.025 (card: 0.04) so a world has about 42 falls at 20%, near the record's 41; chosen from fall
   counts only, before any size was computed. 90 outer worlds per cell and 100 null worlds per
   null (card: 200 and 200), 50 rotations per gap: time.
+- Worlds: 21,000 per cell and bracket for breadth-1 and 2,100 per cell for reentry-lean-1 (card:
+  20,000 and 2,000), to split evenly over 3 workers.
 - breadth-1: the common part is one series per batch of worlds; it is equal across a date's
   coins and so leaves every rank, and the IC, unchanged.
 - Every condition simulated is one part of a pass rule that needed more conditions, so each size
@@ -101,9 +106,11 @@ Size in %, binomial Monte Carlo SE in brackets. Table from `passsizecheck1.py re
   cells are much more persistent than the real returns of these markets are known to be at short
   lags, and every pass needed further conditions. It says the plain or short-memory parts of
   these rules do not by themselves hold their size if the outcome carries memory of this kind.
-- No verdict, count or SUMMARY figure changes. Whether the CoS asks for a recheck of any of these
-  rows on its real data (an outcome-memory check, or a long-block or AR-of-the-right-order null)
-  is a ruling, not this lane's.
+- No verdict, count or SUMMARY figure changes. CoS ruling of 2026-12-15 (docs/DECISIONS.md):
+  gate-size-persist-1 and its follow-ups flag only and change no verdict; a flagged PASS needs a
+  replication before anyone leans on it. That applies to the three flags here (breadth-1,
+  reentry-lean-1, p1-bonds-1); a replication could use an outcome-memory check or a long-block or
+  AR-of-the-right-order null.
 
 ## Follow-ups
 
@@ -111,6 +118,6 @@ Size in %, binomial Monte Carlo SE in brackets. Table from `passsizecheck1.py re
   segment count and span; the joint nulls need `p1jointnull1`'s panel); reentry-lean-1 test B
   (the lean book against its own-vol twin); breadth-1 on its real dose grid (the coin panel's
   turnover signal, design only) instead of the AR(1) bracket, with condition 2 joined.
-- reentry-lean-1 test A: a bootstrap that redraws the phase flags (rerun the rule on each
-  resampled path) would size correctly under Gaussian noise; worth a card if test A's reading is
-  used again.
+- reentry-lean-1 test A: its null D is centred above zero under Gaussian noise (z mean about
+  +0.3, review of #625); why is not tested here. Worth a card (a null that reruns the rule on
+  synthetic paths, for instance) if test A's reading is used again.
