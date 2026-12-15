@@ -37,7 +37,7 @@
   a new try, **not a cure** of a held row.
 - No gate, no outcome read, no statistic of any gate computed. Counts unchanged.
 
-Data lane `bea-histdatacore-1`, 2026-12-15 (UTC, about 14:55-15:20). Brief: lead 4 (WIDER, data),
+Data lane `bea-histdatacore-1`, 2026-12-15 (UTC, about 14:45-15:15; requests 14:58-14:59). Brief: lead 4 (WIDER, data),
 from bea-fetch-1's and held-rows-rebuild-3's follow-ups. Code: `research/lib/beahist1.py` (a
 robots-checked fetcher for named URLs). Tests: `tests/test_beahist1.py` (offline). No card: this
 lane computes no test number, only HTTP statuses, byte counts and quotes.
