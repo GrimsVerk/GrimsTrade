@@ -486,17 +486,17 @@ REDACTED_IDEAS: tuple[IdeaRedaction, ...] = tuple(
 _LISTED_IDEAS = {r.key: r for r in REDACTED_IDEAS}
 STAGES = tuple(sorted({0} | {r.stage for r in REDACTED_KEYS} | {r.stage for r in REDACTED_IDEAS}))
 
-# --- the gate id a cleaned `research/tries.md` row keeps (register-redact-3 fix, 2026-12-15) ---
+# --- the public head a cleaned `research/tries.md` row keeps (register-redact-3 fix) ---
 # The one-off clean-up (`register.clean_line`) sets a listed row's Variant cell to the key's
-# opaque id; a Variant that started with a gate id (`redactions.LOG_GATE_IDS`: public, the
-# research tables find a gate's rows by it) keeps it in front: `W48 src-...`. That cell is keyed
-# as the listed key's id (`opaque_variant`), so the clean-up changes no key, from the clean-up's
-# stage on. Listed keys only, by the SHA-256 of the exact cleaned text: no pattern, no guess.
+# opaque id; a key in `redactions.LOG_HEADS` keeps a short public head in front (its gate id and
+# verdict word, e.g. `W48 FAIL src-...`), so the research tables read the row as before. That cell
+# is keyed as the listed key's id (`opaque_variant`), so the clean-up changes no key, from the
+# clean-up's stage on. Listed keys only, by the SHA-256 of the exact cleaned text: no pattern.
 LOG_STAGE = 3
-LOG_GATE_IDS = {key: gate for gate, key in redactions.LOG_GATE_IDS}
+LOG_HEADS = {key: head for head, key in redactions.LOG_HEADS}
 _CLEANED_KEYS = {
-    hashlib.sha256(f"{gate} {OPAQUE_PREFIX}{key[:12]}".lower().encode()).hexdigest(): key
-    for key, gate in LOG_GATE_IDS.items()
+    hashlib.sha256(f"{head} {OPAQUE_PREFIX}{key[:12]}".lower().encode()).hexdigest(): key
+    for key, head in LOG_HEADS.items()
 }
 
 
@@ -521,7 +521,7 @@ def register_key_variant(line: str, variant: str) -> str:
 def opaque_variant(variant: str | None, stage: int | None = None) -> str | None:
     """`variant` as the record keeps it: an opaque id if it holds a video link or its SHA-256 is
     listed in `REDACTED_KEYS` (at `stage` or earlier; None: every stage), the listed key's id if
-    it is a cleaned row's `<gate id> <opaque id>` (`_CLEANED_KEYS`, from `LOG_STAGE` on), else
+    it is a cleaned row's `<head> <opaque id>` (`_CLEANED_KEYS`, from `LOG_STAGE` on), else
     unchanged."""
     if not isinstance(variant, str):
         return variant

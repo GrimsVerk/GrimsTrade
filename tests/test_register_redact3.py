@@ -101,10 +101,11 @@ def test_log_rows_are_pinned_in_order() -> None:
     assert [n for n, _, _ in rows] == sorted({n for n, _, _ in rows})
     assert all(len(b) == len(a) == 64 and b != a for _, b, a in rows)
     assert len(register.LOG_ALIASES) == len({a for _, _, a in rows})
-    gates = redactions.LOG_GATE_IDS
-    assert len(gates) == len(ledger.LOG_GATE_IDS) == len(ledger._CLEANED_KEYS) == 27
-    assert all(re.fullmatch(r"[WR]\d+", g) and k in ledger._LISTED for g, k in gates)
-    assert set(ledger._CLEANED_KEYS.values()) == set(ledger.LOG_GATE_IDS)
+    heads = redactions.LOG_HEADS
+    assert len(heads) == len(ledger.LOG_HEADS) == len(ledger._CLEANED_KEYS) == 32
+    head = re.compile(r"(?:[WR]\d+(?: PASS| FAIL)?|PASS|FAIL|wide-\d+ candidate)")
+    assert all(head.fullmatch(h) and k in ledger._LISTED for h, k in heads)
+    assert set(ledger._CLEANED_KEYS.values()) == set(ledger.LOG_HEADS)
 
 
 def test_tries_md_rows_are_all_old_or_all_cleaned_and_agree_with_the_register() -> None:
@@ -229,33 +230,34 @@ def test_clean_log_keeps_ids_keys_and_counts(tmp_path: Path, use, monkeypatch) -
         register.clean_log(tmp_path)
 
 
-GATE = "| 2026-11-22 09:00 | screen-9 | W7, qqq lead leg h=4w (ic 0.2) | screen | train | - | - | - | - | - | - |"  # noqa: E501
+GATE = "| 2026-11-22 09:00 | screen-9 | W7, qqq lead leg h=4w (ic 0.2) **fails** | screen | train | - | - | - | - | - | - |"  # noqa: E501
 
 
-def gated(use, monkeypatch: pytest.MonkeyPatch, gate: str = "W7") -> ledger.Redaction:  # type: ignore[no-untyped-def]
-    """GATE listed at stage 2, its key pinned with `gate` as the gate id its cleaned row keeps."""
+def gated(use, monkeypatch: pytest.MonkeyPatch, head: str = "W7 FAIL") -> ledger.Redaction:  # type: ignore[no-untyped-def]
+    """GATE listed at stage 2, its key pinned with `head` as the head its cleaned row keeps."""
     listed = entry(GATE, 2)
     use([listed], [])
-    cleaned = sha(f"{gate} {listed.id}".lower())
-    monkeypatch.setattr(ledger, "LOG_GATE_IDS", {listed.key: gate})
+    cleaned = sha(f"{head} {listed.id}".lower())
+    monkeypatch.setattr(ledger, "LOG_HEADS", {listed.key: head})
     monkeypatch.setattr(ledger, "_CLEANED_KEYS", {cleaned: listed.key})
     return listed
 
 
-def test_clean_line_keeps_the_gate_id_and_the_key(tmp_path: Path, use, monkeypatch) -> None:  # type: ignore[no-untyped-def]
-    """runner-slot-1 (2026-12-15): a cleaned row keeps the gate id its Variant started with, so
-    the research tables still find the gate's rows; the record and the register key the cleaned
-    cell as the listed key's id, so the clean-up changes no key and no register row."""
+def test_clean_line_keeps_the_gate_id_verdict_and_key(tmp_path: Path, use, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    """runner-slot-1 and the review of 2026-12-15: a cleaned row keeps the gate id its Variant
+    started with and its verdict word, so the research tables still find the gate's rows and
+    read its outcome; the record and the register key the cleaned cell as the listed key's id,
+    so the clean-up changes no key and no register row."""
     listed = gated(use, monkeypatch)
     new = register.clean_line(GATE)
-    assert new.split("|")[3] == f" W7 {listed.id} " and "qqq" not in new
+    assert new.split("|")[3] == f" W7 FAIL {listed.id} " and "qqq" not in new
     assert [x for i, x in enumerate(new.split("|")) if i != 3] == [
         x for i, x in enumerate(GATE.split("|")) if i != 3
     ]
-    cell = f"w7 {listed.id}"
+    cell = f"w7 fail {listed.id}"
     assert ledger.opaque_variant(cell) == ledger.opaque_variant(cell, 3) == listed.id
     assert ledger.opaque_variant(cell, 2) == cell  # from the clean-up's stage on only
-    assert ledger.opaque_variant(f"w8 {listed.id}") == f"w8 {listed.id}"  # exact text only
+    assert ledger.opaque_variant(f"w7 pass {listed.id}") == f"w7 pass {listed.id}"  # exact only
     old = register.parse(GATE, 1)
     t = register.parse(new, 1)
     assert old is not None and t is not None
@@ -271,7 +273,7 @@ def test_clean_line_keeps_the_gate_id_and_the_key(tmp_path: Path, use, monkeypat
 
 
 def test_clean_line_refuses_a_gate_id_the_row_does_not_start_with(use, monkeypatch) -> None:  # type: ignore[no-untyped-def]
-    gated(use, monkeypatch, gate="W70")  # "W7," does not start with "W70"
+    gated(use, monkeypatch, head="W70 FAIL")  # "W7," does not start with "W70"
     with pytest.raises(register.RegisterError):
         register.clean_line(GATE)
 
@@ -282,26 +284,42 @@ def test_clean_log_on_the_real_log_keeps_every_gate_row_and_every_key(
     """The clean-up applied to a copy of the real `research/tries.md` (141 rows in the held
     state, none once the held commit has landed): test_ledgerconsistency1's invariant (every
     parsed id is a gate, every gate has a row) holds after it, each pinned row parses to the same
-    gate id before and after (27 of them carry one), and the file's research keys are unchanged.
-    runner-slot-1 (2026-12-15) found the first clean-up dropped 27 rows' gate ids (24 gates
-    without a row)."""
+    gate id and verdict before and after (27 carry a gate id), `ledgerconsistency1.audit` reads
+    every gate the same (its rows, their verdicts, its name rows), and the file's research keys
+    are unchanged. runner-slot-1 (2026-12-15) found the first clean-up dropped 27 rows' gate ids
+    (24 gates without a row); the review of the fix found 25 gates' rows lost their verdict."""
     import test_ledgerconsistency1 as tlc
 
+    lc = tlc.lc
     real = (ROOT / register.TRIES_MD).read_text()
+    research = tmp_path / "research"
+    research.mkdir()
+    for entry_ in (ROOT / "research").iterdir():  # the audit reads gate-null.md, cards, records
+        if entry_.name != "tries.md":
+            (research / entry_.name).symlink_to(entry_)
     copy = tmp_path / register.TRIES_MD
-    copy.parent.mkdir(parents=True)
     copy.write_text(real)
+
+    def audit() -> dict[str, object]:
+        a = lc.audit(research)
+        a["dup_rows"] = sorted(where for _, where in a["dup_rows"])  # line numbers, not texts
+        return dict(a)
+
     keys = ledger.tree_research_keys(tmp_path)
+    before = audit()
     register.clean_log(tmp_path)
+    assert audit() == before
     old, new = real.split("\n"), copy.read_text().split("\n")
     assert len(new) == len(old)
     gates = 0
     for n, _, after in redactions.LOG_ROWS:
         assert sha(new[n - 1].strip()) == after
-        gate = tlc.lc.row_gate_id(register.cells(new[n - 1])[2])
-        assert gate == tlc.lc.row_gate_id(register.cells(old[n - 1])[2])
+        gate = lc.row_gate_id(register.cells(new[n - 1])[2])
+        assert gate == lc.row_gate_id(register.cells(old[n - 1])[2])
+        if gate is not None:
+            assert lc.tries_verdict(new[n - 1]) == lc.tries_verdict(old[n - 1])
         gates += gate is not None
-    assert gates == len(redactions.LOG_GATE_IDS) == 27
+    assert gates == 27
     assert ledger.tree_research_keys(tmp_path) == keys
     monkeypatch.setattr(tlc, "TRIES", copy)
     tlc.test_every_parsed_id_is_a_gate_and_every_gate_has_a_row()
