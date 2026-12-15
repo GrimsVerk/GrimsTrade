@@ -583,7 +583,7 @@ Count after this run: 119 mechanisms, 29 tested by a strategy, 52 gates (W54 new
 
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
-| corp-credit | Corporate finance / credit cycles (Greenwood and Hanson 2013; Baron and Xiong 2017: credit booms mark low expected returns) | dead (gate W54, corp-credit-1) | [card](cards/corp-credit-1.md) | 21 markets' French USD return minus peers over 12 months on the three-year change of BIS credit to non-financial corporations/GDP (P8 BIS non-financial corporate credit to GDP, as-known from 2016Q2), demeaned by quarter, DK: b -0.048% per pp, t -1.20, rank 21/41 shifted (null median -1.21) and 7/41 IAAFT; with W53's household dose as a control t +0.10. R54 (JST `tbus`) not run. Covers the business side of survey-8's parked `credit-boom-leverage`. Do not redo. |
+| corp-credit | Corporate finance / credit cycles (Greenwood and Hanson 2013; Baron and Xiong 2017: credit booms mark low expected returns) | dead (gate W54, corp-credit-1) | [card](cards/corp-credit-1.md) | 21 markets' French USD return minus peers over 12 months on the three-year change of BIS credit to non-financial corporations/GDP (P8 BIS non-financial corporate credit to GDP, BIS key Q.<cc>.N.A.M.770.A, as-known from 2016Q2), demeaned by quarter, DK: b -0.048% per pp, t -1.20, rank 21/41 shifted (null median -1.21) and 7/41 IAAFT; with W53's household dose as a control t +0.10. R54 (JST `tbus`) not run. Covers the business side of survey-8's parked `credit-boom-leverage`. Do not redo. |
 
 ## house-price-1: real house prices across countries (`house-price-1.md`, card `cards/house-price-1.md`)
 

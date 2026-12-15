@@ -17,7 +17,7 @@ itself. **Does Ireland's band share go when the ratio's denominator has no jump?
 
 ## Outside fact, checked from data (not assumed)
 
-Data read before this card (no fit, no outcome): P8 Eurostat Ireland quarterly nominal GDP (Ireland's GDP at
+Data read before this card (no fit, no outcome): P8 Eurostat Ireland quarterly nominal GDP, namq_10_gdp Q.CP_MEUR.NSA.B1GQ.IE (Ireland's GDP at
 current prices, not seasonally adjusted, EUR million, Eurostat) and CSO PxStat table NA001
 (modified GNI, GNI*), both keyless (robots.txt read: <P8V>/<P8> allow with crawl delay 2 s /
 1 s; data.cso.ie allows all; ws.cso.ie has no robots.txt). In the latest vintage, GDP grows
@@ -30,9 +30,9 @@ vintage, and same-date GDP vintages track what the ratio's denominator held.
 
 ## Fixed here before any number
 
-- **Gates**: W53 exactly as hh-credit-1 (`gatenull5.load_real` logic: BIS household credit to GDP (P8 copy) P8 vintage
+- **Gates**: W53 exactly as hh-credit-1 (`gatenull5.load_real` logic: BIS household credit to GDP, BIS key Q.<cc>.H.A.M.770.A (P8 copy) P8 vintage
   vintages, as-known from 2016Q2, first vintage at L = d - 3 before) and W54 exactly as
-  corp-credit-1 (`w54lomo1.load_x`: BIS non-financial corporate credit to GDP (P8 copy)). Reproduction checks: W53 t -2.71, median
+  corp-credit-1 (`w54lomo1.load_x`: BIS non-financial corporate credit to GDP, BIS key Q.<cc>.N.A.M.770.A (P8 copy)). Reproduction checks: W53 t -2.71, median
   -0.91, SD 1.20, rank 1, 3,114 rows; W54 t -1.20, median -1.21, SD 1.34, rank 21, 3,077 rows.
   If one does not reproduce, that gate stops and the lane says so.
 - **Bands** (as on the records): W53 k 27-33, W54 k 24-37.

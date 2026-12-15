@@ -24,7 +24,7 @@ the PRs land in. W42, W52 and W67 are unused.
   the other markets); the absolute USD excess over the US bill entered W53's shown cell "USD
   excess over US bill (not relative)" (on a household-credit dose). No unemployment dose has been
   set against this panel.
-- **The dose data, presence only.** P8 copy of the publisher A harmonised unemployment rate
+- **The dose data, presence only.** P8 copy of the publisher A harmonised unemployment rate (MEI LRHUTTTT)
   (all persons, monthly, seasonally adjusted): first and last month and the observation count per
   economy, no value (one stray value was printed by a probe: the US rate of 1955-01, a month
   outside every window here). Monthly series: US, CA, JP from 1955-01; AU 1978-02; BE, DK, FR, GB,
@@ -32,7 +32,7 @@ the PRs land in. W42, W52 and W67 are unused.
   and CH have only quarterly series (1986, 1999); HK and SG have none. **P8 vintages exist from
   2013-06-03 for all 17 monthly economies (no earlier vintage: 404 on 2013-06-02);** in that first
   vintage the last month is 2013-03 or 2013-04 for 15 of them and 2013-01 for GB and NO. For R73,
-  presence only: publisher A registered-unemployment rates (P8 copy) start AT, GB 1955-01; DE
+  presence only: publisher A registered-unemployment rates (MEI LMUNRRTT; P8 copy) start AT, GB 1955-01; DE
   1969-01; CH, DK 1970-01; BE 1979-01 (NL 1988, NO 1995); HUR for US, CA, JP, AU as above.
 - **From general knowledge, before any number (an expectation, not a reading):** the share of
   economies with rising unemployment should spike in 1990-93, 2001-03, 2008-09 and 2020, and in
@@ -96,7 +96,7 @@ wrong-sign t passes nothing.
 
 ## Data (keyless; P8 graph CSVs, robots.txt read, 2.5 s apart; train only)
 
-- **Unemployment:** publisher A harmonised unemployment rate (P8 copy) for the **17 dose economies** AT, AU, BE, CA, DE, DK, ES,
+- **Unemployment:** publisher A harmonised unemployment rate (MEI LRHUTTTT; P8 copy) for the **17 dose economies** AT, AU, BE, CA, DE, DK, ES,
   FI, FR, GB, IE, IT, JP, NL, NO, SE, US (every economy of the panel with a monthly publisher A
   harmonised series; NZ and CH have only quarterly series, HK and SG none: they stay in the
   outcome panel but not in the dose). P8 vintages: the first (2013-06-03), every month-end

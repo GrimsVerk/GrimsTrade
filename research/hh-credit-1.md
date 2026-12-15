@@ -26,7 +26,7 @@ Card [`cards/hh-credit-1.md`](cards/hh-credit-1.md), pushed before any credit va
 [`results/hh-credit-r53.md`](results/hh-credit-r53.md).
 
 - **Dose.** x(i, d) = HH(i, L) - HH(i, L - 12 quarters), HH = BIS total credit to households and
-  NPISHs, adjusted for breaks, % of GDP (P8 BIS household credit to GDP), both from the vintage known at
+  NPISHs, adjusted for breaks, % of GDP (P8 BIS household credit to GDP, BIS key Q.<cc>.H.A.M.770.A), both from the vintage known at
   the end of decision quarter d. From 2016Q2 the P8 vintage of that day (L = its last
   quarter); before, the first vintage (2016-06-06) with L = d - 3. D = x minus the mean over the
   markets at d.

@@ -3255,7 +3255,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   ivcall1 and e4indep1 re-run byte-identical, smoothscreen1_run identical to main's re-run after
   relabelling; daily dry run main vs branch identical. One `note` row in `tries.md`.
   - FOLLOW-UP: open publishers' series under P8 mnemonics (H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B, H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B, BLS LNS14000000, BLS CES0000000001,
-    spliced monthly WTI spot price (P8 copy), G.5 monthly German mark rate (P8 copy), NY Fed overnight reverse repo total (P8 copy), BEA ids such as BEA A576RC and BEA DPCERC quarterly, BIS ids such as BIS household credit to GDP (P8 copy)) still
+    spliced monthly WTI spot price (P8 copy), G.5 monthly German mark rate (P8 copy), NY Fed overnight reverse repo total (P8 copy), BEA ids such as BEA A576RC and BEA DPCERC quarterly, BIS ids such as BIS household credit to GDP, BIS key Q.<cc>.H.A.M.770.A (P8 copy)) still
     carry P8's ids; relabel them with their publishers' own names if the CoS wants that too
     (cache file names are P8 ids, so code needs registry lookups like `p8_copy`).
   - FOLLOW-UP: smooth-screen-1's committed results predate p8-resource-1: a re-run (main or this
@@ -3705,6 +3705,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-15 power-floor-1 (PR #591; record `research/power-floor-1.md`, card first; post hoc, no count change): R1's synthetic floor (c_syn, 100,000 draws) for 66 of power-scale-recompute-1's rows and W96's open copy; R1 column over 73 kept rows (lower reading, max(c_own, c_syn)): median power at pooled IR 0.30 2.0% (0.15: 0.6%), no row at 50%, 4.2 passes expected (0.7); floor binds in 28 rows, all 7 below-bar real-null values move above the bar. Finer r grid W41 / W40 / W18 / W126: 10.5 / 1.8 / 1.7 / 4.7% at IR 0.30 (coarse 38.6 / 7.5 / 6.7 / 26.4%; W126 on the lead's call after review). gatepower4 nits done (pooled usage line, exact reproduction count). W59 out (its design refused since p8-gap-3).
   - For the lead: W59 in #578's 67-row figures was rebuilt before p8-gap-3 refused its design (custody call; moves nothing here).
 - IN PROGRESS 2026-12-15 names-pass-p8codes-1: P8-form series codes in current public text and code -> plain-words labels (mechanical, no number changes); branch names-pass-p8codes-1
+- DONE 2026-12-15 names-pass-p8codes-1 (PR #595; record `research/names-pass-p8codes-1.md`; mechanical, counts unchanged): P8-form series codes replaced by plain-words labels citing the publisher's own code (BIS keys, publisher A MEI subjects, publisher B PCPS codes, Eurostat keys, labels-3 forms) in 42 Markdown files (121 occurrences: W53-W56, W73, irish-dose-1, jst-credit-smooth-1, panel-episodes-1, data-long-1/3/4, bond-resource-1, r99-1, wide-lane cards, p8-exit-1, gate-null, ideas) and in the W53/W54/W55/W73 readers (new `snaps.p8_series`: P8 ids from the private registry's `[P8.series]`; behaviour checked equal with the proposed registry lines).
+  - LEAD: add the proposed private-registry lines (guard words for the cleaned families, `[P8.series]`) in the step this PR lands; reproductions of W53-W55/W73 need `[P8.series]`.
+  - DEEPER (follow-up lane): the long-run macro builders (`long_x_*`, `long_macro_*`, `bondres1*`, `r99*`, `smoothscreen1_run`, `inflmemxc1`, `xs_century_run`) and their generated results still key publisher A/B series by P8's ids (~250 places); needs a key map and byte-equal re-runs (record section 2).
+  - Append-only: seven `tries.md` rows carry codes of this pass (lead's list); for the CoS's combined redaction slot.
 
 ## Lane queue (each from `main`)
 
@@ -4019,8 +4023,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    carriers of W54 (IE), W55 (NZ), W66 (DE) and W41 (JPN + NZL).
    (j4) WIDER, the same matched null for W41 (its random event-month surrogates) and W41n
    (shifts only), skipped by lomo-null-1's card.
-   Data notes: P8 vintage has BIS credit vintages (BIS household credit to GDP (P8 copy), BIS non-financial corporate credit to GDP (P8 copy)) from
-   2016-06-06 and real property-price vintages (BIS real residential property prices (P8 copy)) from 2014-06-08, whose first
+   Data notes: P8 vintage has BIS credit vintages (BIS household credit to GDP, BIS key Q.<cc>.H.A.M.770.A (P8 copy), BIS non-financial corporate credit to GDP, BIS key Q.<cc>.N.A.M.770.A (P8 copy)) from
+   2016-06-06 and real property-price vintages (BIS real residential property prices, BIS key Q.<cc>.R.628 (P8 copy)) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
    777 of 798 market-quarters. The IHPD archive (releases hp1102-hp2504, dated by file) is keyless
    and vintaged; no publisher A price-to-rent series was found on P8. Re-gating W55's

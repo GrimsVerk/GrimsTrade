@@ -26,9 +26,9 @@ re-based at merge (hh-credit-1, #255, adds W53 and R53 under W51's mechanism).
 - P8's robots.txt (crawl delay 1 s; P8's graph CSV, `/series/` allowed) and
   P8's robots.txt (crawl delay 2 s; P8's vintage CSV, `/series` allowed),
   read 2026-12-02 13:37 UTC.
-- P8 series page BIS non-financial corporate credit to GDP (P8 copy): "Total Credit to Non-Financial Corporations, Adjusted for
+- P8 series page BIS non-financial corporate credit to GDP, BIS key Q.<cc>.N.A.M.770.A (P8 copy): "Total Credit to Non-Financial Corporations, Adjusted for
   Breaks, for United States", BIS, percentage of GDP, quarterly.
-- P8 graph CSVs of BIS non-financial corporate credit to GDP for the 22 markets, curl's default UA, 1.5 s apart: **only
+- P8 graph CSVs of BIS non-financial corporate credit to GDP, BIS key Q.<cc>.N.A.M.770.A for the 22 markets, curl's default UA, 1.5 s apart: **only
   first and last observation dates and the row count were printed, no value.** First quarter: US
   1947Q4, IT 1960Q4, JP 1964Q4, CA 1969Q1, FI and DE 1970Q4, NO 1975Q1, GB 1976Q1, AU and FR
   1977Q4, BE, ES and SE 1980Q4, HK and NL 1990Q4, SG 1991Q1, DK 1994Q4, AT 1995Q4, NZ 1998Q2,
@@ -62,7 +62,7 @@ carries the country's own past 12- and 36-month relative returns and country dum
 As W53's card, with the series id changed:
 
 - **Credit**: BIS total credit to non-financial corporations, adjusted for breaks, % of GDP,
-  P8 BIS non-financial corporate credit to GDP (bank loans, bonds and cross-border credit). C(i, q) = value for
+  P8 BIS non-financial corporate credit to GDP, BIS key Q.<cc>.N.A.M.770.A (bank loans, bonds and cross-border credit). C(i, q) = value for
   quarter q.
 - **Decision dates**: the last day of each calendar quarter d.
 - **As-known from 2016Q2**: for d = 2016Q2 .. 2025Q3 the P8 vintage known on the last day of

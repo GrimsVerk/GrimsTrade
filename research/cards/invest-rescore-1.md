@@ -59,7 +59,7 @@ against (a), it shows how much of any change is the shorter window and how much 
 is Shiller's 10-year yield of the **January of t's year** (known at the end of January, the decision of
 that month on: signals update once a year). From 1953-04 on, `y` is unchanged. Bond returns:
 no cached monthly US long-bond series before 1953 is free of the interpolation (checked:
-P8 `H.15 RIFLGFCY10_N.M` and publisher A 10-year government bond yield (P8 copy) start 1953-04, publisher B Treasury bill rate (P8 copy) only from 1950-01 and at a
+P8 `H.15 RIFLGFCY10_N.M` and publisher A 10-year government bond yield (MEI IRLTLT01; P8 copy) start 1953-04, publisher B Treasury bill rate (P8 copy) only from 1950-01 and at a
 much lower level (1.09% in 1950-01, so not a 10-year yield); publisher D US long-term government bond yield (P15 m) was never cached and publisher D's data host forbids scripts; JST and
 Damodaran are annual, and spreading an annual return over months is interpolation again). So
 **bonds are excluded before 1953**: for return months through 1953-04 the bond sleeve earns the

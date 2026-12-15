@@ -365,7 +365,8 @@ def gate_report(
 ) -> list[str]:  # pragma: no cover - needs the cache
     vint = load_ratio_vintages(g)
     base_x = x_of(vint)
-    out = [f"## {g.name} (band k {g.band[0]}-{g.band[-1]}, Ireland's series {g.series})", ""]
+    ie = g.series.replace("<cc>", "IE")
+    out = [f"## {g.name} (band k {g.band[0]}-{g.band[-1]}, Ireland's series {ie})", ""]
     res: dict[str, tuple] = {}
     xs: dict[str, dict[str, dict[int, float]]] = {}
     for v in VARIANTS:

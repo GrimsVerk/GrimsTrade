@@ -58,7 +58,7 @@ economic statistics, dataflow DSD_STES@DF_FINMARK), OECD Data Explorer, accessed
 
 All seven gates call `inflmemxc1.load()`, which returns CPI (BIS long CPI via
 `long_macro_build.cpi`: not P8), the local ten-year bond excess (publisher A ten-year yield
-publisher A 10-year government bond yield (P8 copy) less the lagged local short rate), the yield, and the short rate
+publisher A 10-year government bond yield (MEI IRLTLT01; P8 copy) less the lagged local short rate), the yield, and the short rate
 (`long_x_build.short_rate`: publisher A three-month interbank, then call money, then publisher B
 bill and discount rates; US: publisher A three-month, then H.15, which p8-resource-1 re-sourced).
 

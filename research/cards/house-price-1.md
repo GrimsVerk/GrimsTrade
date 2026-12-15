@@ -35,9 +35,9 @@ UTC); corp-credit-1 (#258) proposed this lane. Count: one more mechanism and one
 - P8's robots.txt (crawl delay 1 s; `/series`, P8's graph CSV allowed) and
   P8's robots.txt (crawl delay 2 s; `/series`, P8's vintage CSV allowed),
   read 2026-12-02 14:08 UTC.
-- P8 series page BIS real residential property prices (P8 copy): "Real Residential Property Prices for United States", BIS,
+- P8 series page BIS real residential property prices, BIS key Q.<cc>.R.628 (P8 copy): "Real Residential Property Prices for United States", BIS,
   Index 2010=100, quarterly, not seasonally adjusted (BIS deflates its nominal series by CPI).
-- P8 graph CSVs of BIS real residential property prices for the 22 markets, curl's default UA, 1.5 s apart: **only
+- P8 graph CSVs of BIS real residential property prices, BIS key Q.<cc>.R.628 for the 22 markets, curl's default UA, 1.5 s apart: **only
   first and last observation dates and the row count were printed, no value.** First quarter:
   IT 1947Q1, JP 1955Q1, NZ 1962Q2, GB 1968Q2; AU, BE, CA, CH, DE, DK, FI, FR, IE, NL, NO, SE, US
   1970Q1; ES 1971Q1; HK 1979Q4; AT 1986Q3; MY 1988Q1; SG 1998Q1. Last 2026Q2 for all but JP
@@ -69,7 +69,7 @@ the same domestic boom as equity prices; the gate carries the country's own past
 ## Data (keyless) and dating
 
 - **House prices**: BIS residential property prices, real (CPI-deflated), Index 2010=100,
-  P8 BIS real residential property prices. P(i, q) = value for quarter q.
+  P8 BIS real residential property prices, BIS key Q.<cc>.R.628. P(i, q) = value for quarter q.
 - **Decision dates**: the last day of each calendar quarter d.
 - **As-known from 2014Q2**: for d = 2014Q2 .. 2025Q3 the P8 vintage known on the last day
   of d (P8's vintage CSV, at most 12 vintage dates per request, 2.5 s apart; vintage dates:

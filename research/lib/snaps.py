@@ -63,20 +63,22 @@ def p8_id(key: str) -> str:
 
 # Public keys of open publishers' per-country series held as P8 copies (`p8_series`; P8's own
 # ids in the private registry, `[P8.series]`).
-BIS_HH_CREDIT = "BIS credit to households and NPISHs, % of GDP, break-adjusted (P8 copy)"
-BIS_CORP_CREDIT = "BIS credit to non-financial corporations, % of GDP, break-adjusted (P8 copy)"
-BIS_REAL_PROPERTY = "BIS real residential property prices, 2010 = 100 (P8 copy)"
-UNEMP_HARMONISED = "publisher A harmonised unemployment rate, monthly, SA (P8 copy)"
-UNEMP_REGISTERED = "publisher A registered unemployment rate, monthly, SA (P8 copy)"
-IE_GDP = "Eurostat Ireland quarterly GDP, current prices, NSA, EUR million (P8 copy)"
+# Each key names the publisher's own series code (<cc> = the country) and plain words.
+BIS_HH_CREDIT = "BIS Q.<cc>.H.A.M.770.A household credit to GDP (P8 copy)"
+BIS_CORP_CREDIT = "BIS Q.<cc>.N.A.M.770.A non-financial corporate credit to GDP (P8 copy)"
+BIS_REAL_PROPERTY = "BIS Q.<cc>.R.628 real residential property prices (P8 copy)"
+UNEMP_HARMONISED = "publisher A MEI LRHUTTTT harmonised unemployment rate, monthly (P8 copy)"
+UNEMP_REGISTERED = "publisher A MEI LMUNRRTT registered unemployment rate, monthly (P8 copy)"
+IE_GDP = "Eurostat namq_10_gdp Q.CP_MEUR.NSA.B1GQ.IE Ireland GDP (P8 copy)"
 
 
 def p8_series(key: str, c: str = "") -> str:
-    """P8's own id of the per-country series with plain-words public key `key` (e.g. 'BIS
-    household credit to GDP (P8 copy)') for two-letter country code `c`, from the private
-    registry (`[P8.series]`, a template with a `{c}` field): the file names and column headers
-    of the retired P8 copies (names-pass-p8codes-1; P8's own series codes count as names, so
-    public text and code use the key). Without a private registry (CI, another machine) the key
+    """P8's own id of the per-country series with public key `key` (the publisher's own code
+    and plain words, e.g. 'BIS Q.<cc>.H.A.M.770.A household credit to GDP (P8 copy)') for
+    two-letter country code `c`, from the private registry (`[P8.series]`, a template with a
+    `{c}` field): the file names and column headers of the retired P8 copies
+    (names-pass-p8codes-1; P8's own series codes count as names, so public text and code use
+    the key). Without a private registry (CI, another machine) the key
     and country come back as `'<key> <c>'`, so code that never touches the cache still runs; a
     registry without the key raises, so a reproduction never reads the wrong files."""
     try:

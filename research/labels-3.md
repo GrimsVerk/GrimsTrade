@@ -101,7 +101,7 @@ passing meanwhile).
 
 ## 5. Not done here (follow-ups)
 
-- BIS and Eurostat series still carry P8's ids (BIS household credit to GDP (P8 copy), BIS non-financial corporate credit to GDP (P8 copy), BIS real residential property prices (P8 copy);
+- BIS and Eurostat series still carry P8's ids (BIS household credit to GDP, BIS key Q.<cc>.H.A.M.770.A (P8 copy), BIS non-financial corporate credit to GDP, BIS key Q.<cc>.N.A.M.770.A (P8 copy), BIS real residential property prices, BIS key Q.<cc>.R.628 (P8 copy);
   Ireland's GDP id) in hh-credit-1, corp-credit-1, house-price-1, irish-dose-1, gate-null-5,
   jst-credit-smooth-1, panel-episodes-1, w54-lomo-1: their code builds P8 file names and parses
   P8 vintage headers from the id, so it needs a template map (`Q.<cc>.H.A.M.770.A` etc.).

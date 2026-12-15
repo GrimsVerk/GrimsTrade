@@ -52,7 +52,7 @@ at its native frequency, by source period where a record names one:
    countries (publisher A monthly averages); FX of 9 currencies (month-end H.10 spot; EUR before 1999 =
    monthly-average mark); 12 BLS PPI indices (mid-month point prices); WTI monthly average and
    daily WTI.
-10. **data-long-4**: publisher A share price indices (P8 copy; monthly averages);
+10. **data-long-4**: publisher A share price indices (MEI SPASTT01; P8 copy; monthly averages);
     French international country market returns (month-end), 21 countries.
 11. **Ken French US**: monthly market (Mkt-RF + RF) 1926-07..; monthly 10/30/49 industries;
     daily 10 industries and 30 industries; daily market.
