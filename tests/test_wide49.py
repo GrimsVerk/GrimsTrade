@@ -6,6 +6,8 @@ import math
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
 import wide49 as w  # type: ignore[import-not-found]  # noqa: E402
@@ -90,3 +92,16 @@ def test_vintage_dates_and_batches() -> None:
 def test_parse_p8() -> None:
     text = "observation_date,G.17 IP.B50001.S\n1919-01-01,4.8\n1919-02-01,.\n1919-03-01,4.5\n"
     assert w.parse_p8(text) == {w.mi(1919, 1): 4.8, w.mi(1919, 3): 4.5}
+
+
+def test_credit_dir_fails_clearly_without_the_private_registry(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # no registry (or no id for the series): p8_id hands back the public key unchanged
+    monkeypatch.setattr(wf, "p8_id", lambda key: key)
+    with pytest.raises(SystemExit, match="private registry"):
+        wf.credit_dir()
+    # with an id: the folder is built from it, lower case, no space
+    monkeypatch.setattr(wf, "p8_id", lambda key: "ABC123")
+    monkeypatch.setattr(wf, "p8path", lambda rel: rel.replace("<P8V>", "vint"))
+    assert wf.credit_dir() == f"wide-49/vint-abc123/{wf.SNAP}"

@@ -56,7 +56,7 @@ Unfiltered book by the same rules (description): Too few falls (at the claimed s
 
 ## Data note
 
-- BoE M15 ($/GBP) has a one-month spike: 4.876 (1857-09), 8.924 (1857-10), 4.843 (1857-11), i.e. monthly log changes +0.604 and -0.611. It sets the GBP-in-USD lag-1 acf in the before-scoring table at -0.092 (2158 pairs); without those two changes it is +0.321 (2155 pairs). It also makes the spurious 48% fall 1857-10..1861-01 of the unfiltered and peg-only books (it starts at the spike). The filtered (primary) book never scores 1857, so no verdict changes. The card's data rules are unchanged (the spike is below the ln 10 break rule).
+- BoE M15 ($/GBP) has a one-month spike in 1857-10 (levels not quoted: no workbook series is republished), i.e. monthly log changes +0.604 and -0.611. It sets the GBP-in-USD lag-1 acf in the before-scoring table at -0.092 (2158 pairs); without those two changes it is +0.321 (2155 pairs). It also makes the spurious 48% fall 1857-10..1861-01 of the unfiltered and peg-only books (it starts at the spike). The filtered (primary) book never scores 1857, so no verdict changes. The card's data rules are unchanged (the spike is below the ln 10 break rule).
 
 ## Post hoc (not on the card; description)
 

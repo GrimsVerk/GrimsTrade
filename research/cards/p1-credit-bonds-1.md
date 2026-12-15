@@ -13,8 +13,8 @@ its location is read from the private registry (`datasets.toml`, `[P1] bonds_zip
 under the owner's ruling of 2026-12-07; the raw file is never committed or redistributed; agents
 see statistics only (LICENSED DATA RULE). Only code, this card, the record and derived statistics
 (counts, shares, p-values, per-fall dates and depths of country indices) are committed. Check 1's
-short rate: Bank of England, "A millennium of macroeconomic data" v3.1 (Open Government Licence
-v3.0), jst-autocorr-2's cache, as in p1-bonds-1.
+short rate: Bank of England, "A millennium of macroeconomic data" v3.1 (not OGL; free to download; the Bank's website terms allow personal or internal non-commercial use; no series republished),
+jst-autocorr-2's cache, as in p1-bonds-1.
 
 ## Question
 

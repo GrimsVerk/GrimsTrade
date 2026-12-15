@@ -35,6 +35,8 @@ P8_SLIP3 = ("W50", "W53", "W54", "W55")  # withdrawn by p8-slip-3 (#547)
 # confirmed rows (the audit, research/gate-power-custody.md): open route, copy not on disk
 # (review of #550: W95, W99, W100 and W101 are untouched, their run's P8 open fed other gates'
 # inputs; each rebuilt alone with every P8 open blocked reproduces its true-fit t)
+# W96 was cured later (held-rows-rebuild-3): its open-copy row and the aggregates with it are in
+# results/held-rows-rebuild-3-power.json; re-running this script alone would drop W96 again.
 HELD = ("W48", "W51", "W73", "R73", "W82", "W83", "W90", "W96", "W97", "W102", "R99", "W63",
         "W66", "W78")  # fmt: skip
 WITHDRAWN = ("R36",)  # confirmed, no open route (publisher D via P8)

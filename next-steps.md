@@ -144,7 +144,10 @@ inputs); "compliance" = re-sourcing inputs of existing records.
    "Download" CSV. Tables: NIPA 2.4.5 (monthly and annual), 2.6 (monthly), 1.1.5, 1.1.6, 5.3.5,
    5.3.6, 5.7.5 and Fixed Assets 4.1; read BEA's terms page first (public domain, cite BEA). If a
    download goes through a disallowed path or a bot check, stop and note it. Ids and records:
-   `research/p8-resource-1.md` section 2. Status: **open**, not tried.
+   `research/p8-resource-1.md` section 2. Status: **DONE 2026-12-09 by lane bea-fetch-1** (CoS ruling of
+   23:03-23:10 UTC, relayed 23:12: the lane fetched it itself through the interactive tables' own requests; corrections:
+   Fixed Assets 7.1, Underlying 2.4.5U, 1BU and 1AU2 instead of 5.7.5); files under
+   `<cache_root>/bea-fetch-1/2026-12-09/tables/`, record `research/bea-fetch-1.md`.
 4. `waldenstrom-se/` **Swedish stock and bond returns (Waldenström)** [old 16] (data-wide-4;
    class D, monthly Swedish legs before 1926 inside JST's years; low-medium). **Browser agent,
    named files** (tier 2: Dropbox's robots.txt disallows `/s/`, `/sh/` and `/scl/` for
@@ -874,6 +877,31 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Lead's rulings at review: W125 / W126 re-read notes only (no re-statement), CX1 does NOT run (pooled bar not
   met), the 10 code-gate-refused rows stay out until a held-rows rebuild gives an open dose. Follow-ups: finer r grid for W41 / W40 / W18; R1's synthetic floor
   (`powercalib1.design_power`, on main) beside c_own. The R1 note (per-year Sharpe, uneven designs) is CoS-confirmed (message labelled 23:20 UTC).
+- DONE review-nits-1 (PR #581; housekeeping, counts unchanged): cyclefxmodern1 sha256-checks both BIS files
+  (result byte-identical); dated notes in bis-vintage-1 (six files in the 2026-12-09 snapshot, seven in FLOWS) and
+  cycle-fx-modern-1 ('this dose', not 'any design'); wide-49's credit folder is `credit_dir()` and raises without the
+  private registry; the private-name guard (`tests/test_no_downloaded_data.py`) now FAILS without the registry
+  outside CI (skips only when `CI` is set). Dropped: combinexc1's thread variables (fixed by its own lane, #566).
+- DONE 2026-12-09 bea-fetch-1 (data fetch, no gate, no count change; record research/bea-fetch-1.md): fetch-list item 3's BEA tables (with the CoS corrections: Fixed Assets 7.1, Underlying 2.4.5U, 1BU, 1AU2) are in the local cache under bea-fetch-1/2026-12-09/, fetched by `research/lib/beafetch1.py tables` through the interactive tables' own requests; they cover W48, W96, W97 and W102 as today's-vintage doses, none as known (one vintage each); A782RC = NIPA 3.9.5 line 3.
+  - WIDER (rebuild lane): W48-rb, W96-rb, W97-rb, W102-rb on these tables with held-rows-rebuild-1's method; W48's splice of 1AU2 and 1BU goes on the card first.
+  - WIDER (fetch lane): BEA's release archive apps.bea.gov/histdatacore/ (robots allows it): read its pages and terms, check for past vintages of 2.6, 2.4.5, 3.9.5 and the inventory tables (the only BEA route to as-known doses).
+  - DEEPER (only if needed): NIPA 1.1.3 and 5.3.3 quantity indexes for W101's real-investment cell before 2007.
+- DONE 2026-12-09 longpanel-data-2 (PR #584; record `research/longpanel-data-2.md`; no card, no outcome statistic): structure, coverage and pooled-IR power of the three long panels ruled open (ids P20-P22 retired, sources named). Power at pooled IR 0.30, own null crit: four-century commodities 1674-2005 0.98, before 1877 0.77; 1850-2025 commodities 0.65; sovereign bonds 1822-1980 0.68, outside P1's source years 0.33 (no prices after 1980). Proposals: (1) commodity trend on the four-century panel 1675-1876 (one-year skip dose), card only after the lead's go and three checks (paper's data appendix on early-year construction, averages or year-end, count ruling); (2) five-year reversal, 0.78, likely fails the re-test guard under bsv-bar-1. Sovereign: cross-check cells only.
+  - DEEPER: read the four-century paper's data appendix (CoS browser item if the journal page needs it). WIDER: an open monthly commodity source before 1877.
+- STOPPED 2026-12-09 short-rate-uk-long-1 at step 1 (PR #586; card `research/cards/short-rate-uk-long-1.md` with
+  amendments A and B, record `research/short-rate-uk-long-1.md`; dose only, no share or excess return read; no gate,
+  **W131 released**, counts unchanged): re-test of `fed-hiking` on the UK relative short rate 1781-2005 (Bank of England
+  millennium workbook, sheet M9). As-known dose: 2,426 rows, 202 years (usury rule 211, splice dummies 47). Dose-only
+  power at pooled IR 0.30 (per year; lower of mean-t and direct-Sharpe readings, own null critical value, 100,000 draws):
+  full span **40.4%** (slow-noise cell; 80.5-84.4% on independent noise); untouched leg alone (dose months 1781-1875 and
+  1914-1951, 111.5 years; CoS rule: a gate on long data needs the guard met there) **14.3%**. Both short of 70%; the
+  lead stopped the lane (no replication run).
+  - Licence wording (CoS ruling): the workbook is NOT OGL v3; free to download; the publisher's website terms allow
+    personal or internal non-commercial use; reuse or republication needs permission; the share index from 1962-05 is
+    third party. Open in our sense; own statistics only in public. Older records' "OGL v3" label: #587 (draft).
+  - DEEPER (low): R1 counts the lower reading; whether the direct-Sharpe reading's sqrt(12) annualisation is the right
+    yardstick when the implied position's monthly returns are autocorrelated (the readings part by about 0.77 here) is
+    an open methods question for a later lane; it changes no verdict here (the untouched leg fails on every cell).
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
@@ -957,6 +985,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER: the same robust filter on p1-bonds-1's sovereign pool and p1-credit-bonds-1's corporate pool (card first).
   - DEEPER: a skip-a-month signal on the robust index (#415 check 7 form) to remove carry-over by design.
   - Own-vol on P1: not recommended (too smooth for a sigma-sized rule, low power); left unspent.
+- DONE restricted-audit-2 (PR #558; `research/restricted-audit-2.md`): the open-audit hook `research/lib/p8audit.py`
+  now also refuses held P0 paths (unless `GRIMSTRADE_P0_REPRODUCE` names one of the 116 gates and replications run before
+  the ruling, `snaps.P0_RECORDS`, or a held-version lane), runner-written P0 copies (only a replay of that run,
+  `P0_RUNNER_RECORDS`), P10 (`GRIMSTRADE_P10_REPRODUCE`, `P10_RECORDS`; CoS ruling 2026-12-09 23:20 UTC), and P2 rows,
+  the private ledger, the desktop hourly store, the P2-built table, copies of unknown writer and key files (no flag).
+  Classified by writer (CoS 23:25 UTC); coin bars stay open. Full suite, real cache root, flags unset: 0 refusals.
+  - Open: two data-exit-1 dry-run copies are P2 until their writer is established (private custody note
+    `restricted-audit-2-unknown-writers.md`). Lane-common wording: record, last section.
 - [folded: summary-33] DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
   `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest; robots and terms re-read and saved each run; idempotent);
@@ -1130,6 +1166,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   only) lets runs on main finish and raises the timeout to 45 min.
   - Follow-ups: WIDER speed up the five `test_audit_data.py` tests (~13 of ~17 min locally); DEEPER test PRs against
     current main (merge queue or required up-to-date pytest check: admin settings, owner's list) or enforce the lane rule.
+- DONE log-guard-1 (PR #522, branch log-guard-1; `research/log-guard-1.md`): P9's name in the 4-7 Dec logs came
+  from its own parser and label, gone since #395. New test `tests/test_log_names.py` (offline, private registry names;
+  skips on CI). One live leak fixed (bill-rate parsers quoted unreadable answers; `rates.py` only). Runner change:
+  merge after a daily run with a fresh review. Its three P2 cases are expected-to-fail until #502 merges (switch off
+  by themselves). Follow-up (optional): quote only status codes for open hosts' error text too.
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
@@ -3622,6 +3663,35 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CLOSED. Lead 2026-12-09: no-go on the G.19 archive fetch; W51 stays held with no open route (the Board publishes no vintage file; a chained dose would miss unprinted back revisions).
   - W73 / R73: only publisher A's revisions database is left (fetch-list item 5, owner by hand).
 
+- DONE 2026-12-09 p1-default-split-1 (PR #582; record `research/p1-default-split-1.md`; step A only, no card, no return read): P1's cleaned bond file carries no dated default or arrears notes (no note or payment column; keyword hits only in loan names, which date settlements, not defaults; the printed-yield flag is missing on the whole pool through 1869-1879, where the 1875-77 cluster sits). Lane stopped as the brief says. Counts unchanged.
+  - CoS browser item: P1's original section file for government loans (same host and way as the three section files of 2026-12-07; page in the lead's hand-back). The cached railway, bank and miscellaneous sections carry a source-note column and month-dated last-payment fields: if the government section does too, it gives a hindsight-free arrears clock.
+  - DEEPER (after the file lands): step A again on it (columns, fill, payment-date shape, match to the cleaned loans), then a split card on #399's plain index; at most one of the two groups can reach #399's 8-cluster line (13 clusters in all).
+- DONE 2026-12-09 p8-gap-3 (record `research/p8-gap-3.md`; custody fix, no card by the brief, method pushed before the audit): h8cell1's P8 vintage read is guarded (W100; replay refused unflagged, byte-identical with the flag); h8-cell-1's post-rule P8 reads: comparisons allowed; its re-run of cells 2 and 2c on P8 a minor slip, no new value (CoS ruling 23:36 UTC; slip sentence in the record, no private note). W59 untouched (rebuilt alone reproduces with no P8 open), joins GP2_UNTOUCHED_P8_RUN (draws refused), aggregates unchanged. Run-time audit of the 62 kept power rows no audit had covered: none touched P8. W33 untouched; parkedgates1 labels-3 key mismatch fixed.
+  - Done here: the three hook-replay-1 corrections are a dated note in `research/hook-replay-1.md` (#572 merged meanwhile).
+
+## Lead 4 2026-12-15
+
+- DONE 2026-12-15 longpanel-data-2-finish (PR #584, branch longpanel-data-2; record `research/longpanel-data-2.md`, sections "R1 check" and "Lead 3's ruling"; counts unchanged):
+  power code imports the merged powercalib1 (was a scratch copy of the same bytes). The power figures were already on R1's pooled per-year scale;
+  the direct-Sharpe reading is added and the guard reads the lower: at pooled IR 0.30 four-century 1674-2005 0.94, 1674-1876 0.71-0.77,
+  untouched leg 1675-1799 0.46; 1850-2025 commodities 0.55-0.59; sovereign 0.50 (0.25 outside P1's years). Lead 3's ruling recorded:
+  proposal 1 (commodity trend 1675-1876) = re-test of time-series momentum, PARKED (untouched leg 1675-1799 only); proposal 2 PARKED;
+  sovereign panel for cross-check cells only. No step-2 card queued from this lane.
+- STOPPED 2026-12-09 xtsmom-uk-long-1 at step 1 (PR #585; card `research/cards/xtsmom-uk-long-1.md` with amendment 2, record `research/xtsmom-uk-long-1.md`; no outcome read, no gate, W130 released, counts unchanged): re-test of `xtsmom` on UK shares and consols, monthly 1755-2017 (Bank of England millennium workbook). Dose-only power at pooled IR 0.30 = 0.926 on the full span against the earlier best 0.268, but the CoS rule (a gate runs only if the guard holds on the untouched leg alone; Geczy and Samonov's 1800-2014 sample counts as seen) leaves 1755-1799, power 0.06: lead stopped the lane.
+  - Licence wording (CoS ruling): the workbook is NOT OGL v3; it is free to download; the publisher's website terms allow personal or internal non-commercial use; reuse or republication needs permission; third-party series inside it (the share index from 1962-05) remain their owners'. Open in our sense; own statistics only in public.
+  - WIDER (low): a naming pass on earlier records that call this workbook "OGL v3" (data-wide-2, insure-1709-1, ideas-hunt-9 and others): taken up by #587 boe-workbook-sweep-1 (draft).
+- DONE 2026-12-15 held-rows-rebuild-3 (PR #589; record `research/held-rows-rebuild-3.md`; card first): cure check of the held BEA rows on BEA's own tables. **W96 cured** (same 577 rows, t equal, gap 0.0; its power row re-drawn on the open copy equals the recorded one); `wide58` reads BEA NIPA 2.6; W96 is back in the gate-power aggregates (gate-power-2 66 rows, median at r 1% 46.3%; all kept rows 85, 42.2%). **W97, W102 not cured** (t gaps 4.3e-4 and 0.013; the P8 copies carried other numbers than BEA's table of the same vintage). **W48 not cured** under the fixed 1e-10 bar: the 1997-01 ratio-link gives the same rows and t gap 1.28e-10 (dose differs by at most 8.6e-10, the P8 copy's rounding). Mechanisms, gates and bar unchanged.
+  - LEAD RULING (was left to the lead): Lead 4, 2026-12-15: W48 stays NOT cured. The cure bar (t gap < 1e-10) was fixed on the card before any number; the 1.28e-10 miss is at rounding level but loosening the bar after seeing the result would be post hoc. A future change to the cure bar must be made prospectively in DECISIONS and apply only to rebuilds carded after it.
+  - Summary lanes: gate-power aggregates with W96 back in (record, section 3).
+  - WIDER (optional): rebuilt rows W97-rb, W102-rb on BEA's tables, outside every aggregate.
+- IN PROGRESS 2026-12-15 boe-workbook-sweep-1: licence-label and series sweep for the long-run macro workbook (compliance, no statistic); branch boe-workbook-sweep-1
+- DONE 2026-12-15 boe-workbook-sweep-1 (PR #587; compliance only, no statistic, counts unchanged): the BoE millennium workbook's "OGL v3" / "Open Government Licence" label is taken off 22 places in current text (17 in 14 records and cards, 5 in code docstrings or comments; data-long-1, data-wide-2 x3, fx-peg-1, ideas-hunt-9 x3, ideas.md, insure-1709-1 + card, insure-bonds-1, jst-autocorr-2, p1-bonds-1, p1-credit-bonds-1 + card, p1-stocks-1; fxpeg1, insure1709, insurebonds1, jstautocorr2, p1bonds1) with the CoS line: not OGL; free to download; the Bank's website terms allow personal or internal non-commercial use; no series republished. Mentions that quote the label as wrong (#585, #586, next-steps) are left. No tries.md row carries the wrong label, so no correction row.
+  - Series count: no committed file republishes a workbook series (no data file; result tables hold our own statistics: fall dates, depths, acf, counts, splice spans). The only raw values were three adjacent monthly $/GBP levels around the 1857-10 spike (fx-peg-1 and data-wide-2 records and results, fxpeg1.py, datawide2_run.py, a test fixture): replaced by ratios or wording, fixture made synthetic. They remain in append-only tries.md row 2026-11-25 23:27 (fx-peg-1), its register/tries.jsonl mirror and paper-trail's research_tries.jsonl, pending a CoS ruling (separate lane); history keeps them too (not rewritten).
+- DONE slot-522-prep (PR #522, branch log-guard-1): merged main of 2026-12-15; `tests/test_log_names.py` now uses the
+  tree guard's own matcher (the guard's API changed), 11 of 11 pass with #502 in; delta check and dry run in
+  `research/log-guard-1.md` section 6 (only the two bill-rate problem lines differ). Runner change: the lead merges
+  after a daily run, with a fresh review of the delta.
+- DONE 2026-12-15 review-nits-2 (PR #590; text and comments only, no statistic re-run, counts unchanged): optional nits of the fresh reviews of #584, #585, #586, #589. `longpanel-data-2.md`: 1675-1799 lower at 0.15 = 0.06 (was 0.05; JSON 0.0561); Geczy and Samonov's 1800-2014 commodity sample (`survey-9` row 5) named as what saw 1800-1876; 20,000-draw note for the monthly designs; generic wording for the paid index in the sovereign file's name (code comment on the deposit's own names). `tries.md`: one correction note row for #585's stop row stamp, amendment 2's clock label and 0.0555 (0.06 rounded). `short-rate-uk-long-1`: CPU time (about 4 minutes in a re-run); dated card note that amendment A was committed with the power results (b605d17d). `held-rows-rebuild-3`: lead's W48 ruling recorded (stays not cured); `gpcustody_recompute.HELD` comment on W96; `wide58` docstring names the P8 labour-share read of shown cell 4.
 - DONE 2026-12-09 p1-railway-issuer-1 (PR #577; record `research/p1-railway-issuer-1.md`; card first): #565's follow-up, an issuer-level pool of P1's railway debentures (equity-section Railways file, carded keyword classifier, 98.9% of matched rows typed corporate bond; 311 segments of 223 issuers 1870-1926, 1908-1914 prices included). Card verdict and joint null agree: **Holds, timing beyond autocorrelation**, wording outcome (B): 120 falls at 20% in 10 linked clusters, rule lost less in 95 falls and 9 of 10 clusters, G +0.127 (per-segment p 0.000, joint p_J 0.002), G_cl +0.123 (p_J 0.085, cluster bootstrap 0.022); handed back in the rebound; cheaper than holding less. Fragility flag check 2 (price only: chained into 5 clusters at 5%, G +0.024, G_cl -0.056); checks 4 (spike rule off) and 6 (d 25%) and both eras alone are "Too few falls" by the cluster count. 7 of 10 clusters overlap the sovereign calendar. No gate, no count change.
   - DEEPER: the same pool with a dated default flag (no coupon in default), the open fragility (check 2), shared with p1-bonds-1's follow-up 3.
   - DEEPER (lower): a non-chaining cluster rule, carded before any count; the Misc file's tramway and utility debentures as a second issuer pool.
@@ -4153,3 +4223,34 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    cached copy. publisher D's data host's robots.txt disallows every agent (not only in the cloud): publisher D
    files stay manual downloads (queue 1, 3(c); since 2026-12-07 fetched by the CoS browser agent);
    BLS keeps queue 4's contact-e-mail caveat (resolved 2026-12-07: the project contact, queue 4).
+
+## Hand-over lead 3 (usage run 2026-12-07..10 ended 2026-12-10 09:00 UTC)
+- No daily run on 2026-12-10 before 09:00 UTC (last: 2026-12-09 06:55 UTC, success). None was dispatched by hand.
+- Runner slots: none was used in this run. Order, one change per slot, each after a finished daily run with none queued:
+  (1) #538 register-redact-3 held step (plan in the CoS's notes); (2) #522 log-guard-1; (3) #552 visible-speed-1
+  (re-run its two-state replay on the latest run first). OWNER of all three slots: the next GrimsTrade lead the CoS
+  starts. Until then nobody merges a runner PR.
+- Open PRs:
+  - #583 bea-fetch-1: its review was cut off; review again.
+  - #584 longpanel-data-2: review cut off. Known fix: import the merged powercalib1 instead of the scratch blob.
+    Lead's ruling: proposal 1 (commodity trend 1675-1876) counts as a re-test of time-series momentum and is parked,
+    because its untouched leg is only 1675-1799. Proposal 2 is parked too. The sovereign panel is for cross-check
+    cells only.
+  - #585 xtsmom-uk-long-1: STOPPED at step 1 (untouched leg 1755-1799 has power 0.06; W130 released). Text only.
+    Its review was cut off.
+  - #586 short-rate-uk-long-1: STOPPED at step 1. Full-span power is 40.4%; the untouched leg alone is 14.3%;
+    both are short of 70%. W131 is released. Its own next-steps entry predates the 14.3% figure.
+  - #587 boe-workbook-sweep-1 (draft, unfinished): take "OGL v3" off the BoE millennium workbook in older records
+    (correct line: free to download; website terms allow personal or internal non-commercial use; no series
+    public) and count any public series.
+  - #577 p1-railway-issuer-1 and #570 gate-power-4: drafts, unfinished.
+  - #477: owner item.
+- Follow-ups:
+  - Origin-table fix for intraday-desktop/ (CoS 2026-12-10). The collector's coin rows are open. The first-run seed
+    of ETF hours is P0-origin. Files written with the private feed's key are P2.
+  - held-rows-rebuild-3 on the BEA tables: W96, W97 and W102 (today's vintage, open). W48 also needs a splice rule
+    on its card.
+  - Read the terms of the BEA histdatacore archive. It is the only route to as-known doses.
+  - Run #456's joint-draw null on the stale-filtered P1 index (DEEPER).
+  - Add parse_once to ledger (a runner change, so it needs a slot).
+  - P1 government-loan section file: a CoS browser item, after Christmas.

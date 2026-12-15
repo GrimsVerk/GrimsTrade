@@ -4,7 +4,8 @@
     uv run python -I research/lib/insure1709.py run [--log]
 
 Card: research/cards/insure-1709-1.md. Data: the Bank of England's "A millennium of
-macroeconomic data" v3.1 (OGL v3), the monthly long CSV cached by jst-autocorr-2
+macroeconomic data" v3.1 (not OGL: personal or internal non-commercial use, no series
+republished), the monthly long CSV cached by jst-autocorr-2
 (`<cache_root>/jst-autocorr-2/boe/monthly.csv`) and, for the splice month and the other indices
 of check 4, the workbook's M13 sheet (`<cache_root>/insure-1709-1/boe/millennium.xlsx`, read with
 a small stdlib reader: no formula or macro is evaluated). Nothing after 1866-12 is parsed.

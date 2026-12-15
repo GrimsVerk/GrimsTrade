@@ -7,8 +7,8 @@ Card: research/cards/p1-bonds-1.md. Data: private dataset P1's sovereign bond fi
 London quotes; academic, non-commercial research use, never committed or redistributed; only
 statistics leave the cache). Its location is read from the private registry: `datasets.toml`
 under `private_dir` of the gitignored `local.toml`, paths relative to the cache root. Short rate
-for check 1: Bank of England, "A millennium of macroeconomic data" v3.1 (OGL v3), jst-autocorr-2's
-cached long CSV.
+for check 1: Bank of England, "A millennium of macroeconomic data" v3.1 (not OGL: personal or
+internal non-commercial use, no series republished), jst-autocorr-2's cached long CSV.
 
 Country indices: chained medians of sterling government-bond total returns (price plus one month
 of the nominal coupon). The rule, episodes, scores, tests, fixed/rotation controls and the AR(1) /
