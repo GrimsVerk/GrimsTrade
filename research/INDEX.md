@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's, 443 after summary-35's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's, 443 after summary-35's, 448 after summary-36's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,7 +24,7 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 149 data, 148 fail, 86 tool, 32 killed, 12 pass, 10 open, 6 parked.
+Counts in this index: 153 data, 148 fail, 87 tool, 32 killed, 12 pass, 10 open, 6 parked.
 
 ## Themes
 
@@ -32,9 +32,9 @@ Counts in this index: 149 data, 148 fail, 86 tool, 32 killed, 12 pass, 10 open, 
 - [Cross-section premia](#cross-section-premia) (15)
 - [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (113)
 - [Text and news](#text-and-news) (8)
-- [Old and historical markets](#old-and-historical-markets) (32)
+- [Old and historical markets](#old-and-historical-markets) (33)
 - [Data surveys](#data-surveys) (41)
-- [Engineering and rules](#engineering-and-rules) (136)
+- [Engineering and rules](#engineering-and-rules) (140)
 
 ## Trend and timing
 
@@ -336,6 +336,7 @@ Pre-1950 and pre-1900 markets, and the checks on old data.
 | [short-rate-uk-long-1](short-rate-uk-long-1.md) | 2026-12-09 | Can `fed-hiking` be re-tested on the UK short rate and UK shares, as known at the time? | Stopped at step 1, no outcome read: the guard fails on the full span (40.4% at pooled IR 0.30, slow-noise cell, direct-Sharpe reading) and on the untouched leg alone (14.3%); no gate, W131 released. | data | - | #586 |
 | [drought-uk-long-1](drought-uk-long-1.md) | 2026-12-15 | Can `drought-inflation` be re-tested on English rainfall (wet sign) and UK consols, monthly, on the untouched 1767-1961? | Stopped at step 1, no outcome read: 80% power at pooled IR 0.30 on independent noise, but 38.5% in the slow-noise cell on the direct-Sharpe reading (dose acf1 0.94), against 70% needed; no gate. | data | - | #604 |
 | [cabinet-uk-long-1](cabinet-uk-long-1.md) | 2026-12-15 | Can `cabinet-collapse` be re-tested on UK shares after changes of Prime Minister outside an election, untouched 1721-1920 plus 1960-1975? | Stopped at step 1, no outcome read: 42 events; 78.7-88.3% at pooled IR 0.30 on independent noise, 46.8% in the slow-noise cell on the direct-Sharpe reading (position acf1 0.83); an event dose did not escape the slow-cell collapse; no gate. | data | - | #607 |
+| [longdata-shorthold-1](longdata-shorthold-1.md) | 2026-12-15 | Which long-data designs with a short-hold dose (position held about a month) clear R1's step-1 guard on an untouched leg? | Under R1 as read today, three do on about 200 untouched years (dose-only power, no outcome read): B1 one month's rainfall held one month (W32) 80.7%, B2 summer rainfall held in October 75.9%, A1 a ministry-change month held one month (W41) 74.2%, only with the stale 1721-1825 index in (from 1825 20.5%); C1 only on a stand-in dose. Lead's pick before any outcome: B1 for W32, A1 for W41 (waits for a seed-stable probe); one design per mechanism. | data | - | #612 |
 
 ## Data surveys
 
@@ -527,3 +528,7 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [names-pass-p8codes-2](names-pass-p8codes-2.md) | 2026-12-15 | Can the long-run macro builders drop P8's series codes too? | Yes: 275 occurrences in 20 files relabelled; bond-resource-1 re-run byte-identical, three other results identical in a synthetic-read check; no number changed. | tool | - | #605 |
 | [register-redact-3](register-redact-3.md) | 2026-12-09 | Can the last stage of the research-key redaction run, with the old log rows cleaned once? | Yes: 77 keys and an idea-level id; 141 old `tries.md` rows cleaned to their ids (32 keep a short public head: gate id, verdict or one of 4 `wide-<n> candidate` notes); N, N_eff and the bar unchanged. Merged 2026-12-15 after a finished daily run. | tool | - | #538 |
 | [p8-treasury-prefix-1](p8-treasury-prefix-1.md) | 2026-12-15 | Can the long-run builders' last P8-prefix Treasury reads move to the open source? | Yes: the seven daily Treasury yields are read by their public Board H.15 keys from the open file (input series identical), and smooth-screen-1's daily rows take their kind from a declared table; no committed number changed. | tool | - | #609 |
+| [p8-treasury-prefix-2](p8-treasury-prefix-2.md) | 2026-12-15 | Can the long-run coverage check and the US long-rate check read open re-sources before P8 copies? | Partly: of the P8 vintage folder's 91 series (now a fixed list, no listing), 39 are read from open re-sources and 52 stay on P8; the US ten-year rate check stays on P8 (no open copy on disk); smooth-screen-1's three Board daily rows regrouped; no verdict changed. | tool | - | #611 |
+| [held-rows-cure-4](held-rows-cure-4.md) | 2026-12-15 | Do W97 and W102 reproduce on three BEA release-archive files at million precision? | Yes: both cured (W97 944 rows, W102 832 rows, t gap 0.0; both power rows equal the recorded ones); the builders now read the archive files for these inputs; gate-power-2 68 rows, 47.55% at r 1%; all kept rows 87, 42.3%. No P8 copy read. | data | - | #613 |
+| [r1-persistence-map-1](r1-persistence-map-1.md) | 2026-12-15 | How do R1's two readings move with dose persistence and years, and is each test's size right (the CoS's Q3)? | Slow-noise cell, 200 years: the direct-Sharpe reading falls through 0.70 at dose acf1 0.45, the mean-t at 0.79; with independent noise they agree. The gate's own DK t over-rejects under slow noise with a persistent dose (13.0% at nominal 5%, acf1 0.97); which past gates are exposed is gate-size-persist-1's question. 50,000-draw probe: #586, #604, #607 stay under 70%. No reading recommended. | data | - | #614 |
+| [gate-power-5](gate-power-5.md) | 2026-12-15 | What power did the kept gates have on R1's scale with the cured rows W97 and W102 added? | 75 rows: median 2.2% at pooled IR 0.30 (0.7% at 0.15), about 4.8 passes expected (with W97 and W102 at 0: 1.9%, about 4.2); still no row at 50%; W97 31.6% and W102 24.2% on the mean-t reading alone. Per-row line 93 rows, 43.1% at r 1%. | data | - | #615 |
