@@ -2,13 +2,20 @@
 
 from __future__ import annotations
 
+import importlib
 import sys
 from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
-from heldp8look1 import classify, compare, decimals, parse_csv_text  # noqa: E402
+hp = importlib.import_module("heldp8look1")
+classify, compare, decimals, parse_csv_text = (
+    hp.classify,
+    hp.compare,
+    hp.decimals,
+    hp.parse_csv_text,
+)
 
 
 def test_decimals_reads_the_written_places() -> None:
