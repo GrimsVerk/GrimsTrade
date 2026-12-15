@@ -366,43 +366,52 @@ LOG_HEADS: tuple[tuple[str, str], ...] = (
 )
 # fmt: on
 
-# append-redact-4 (2026-12-15), stage 4: one documented one-off (CoS ruling 2026-12-15 15:10, Q1).
-# A data-error note row (2026-11-25 23:27, fx-peg-1) quoted three monthly levels of a series of
-# the BoE millennium workbook, whose terms let no series be republished. Its key is listed like
-# the stages above (one key on one register row, already in `paper-trail`'s research record); the
-# record and the register keep its opaque id. Ordered by register line.
-# fmt: off
-STAGE_4: tuple[tuple[str, str, str], ...] = (
-    ("ec78ea4987b8d9717473330874edeb18c8adffb8ec81ca39f2af28c8dae66403", "af4030954eef0ea0-1", "07ef72669daa939f35629593ab7bcdbbfa300d0f56bc72849c6d34a0969f5586"),
-)
-# fmt: on
+# append-redact-4 (2026-12-15), stage 4: one documented one-off (CoS rulings 2026-12-15 15:10, Q1,
+# and later the same day: no hash of the removed values anywhere public). A data-error note row
+# (2026-11-25 23:27, fx-peg-1) quoted three monthly levels of a series of the BoE millennium
+# workbook, whose terms let no series be republished. Everything below is keyed on the CLEANED
+# form, never on the old text: a hash of three short numbers is as good as the numbers.
 
-# The marker that stands for each value removed from a stage-4 row of `research/tries.md`.
+# The marker that stands for each value removed from a stage-4 row.
 VALUE_REMOVED = "[value removed: BoE terms, no series republished]"
 
-# append-redact-4: the Variant cell a stage-4 row of `research/tries.md` keeps after the clean-up
-# (`register.clean_line`): the old note with each removed value replaced by `VALUE_REMOVED`, so the
-# row still reads as a data-error note (CoS 15:10). `register.clean_line` checks that the old cell
-# is this text with a number where each marker stands, nothing else changed. (key, text): public
-# text only; `ledger.opaque_variant` keys this exact cell (lower case) as the listed key's id.
+# The Variant cell a stage-4 row keeps after the clean-up: the old note with each removed value
+# replaced by `VALUE_REMOVED`, and how many values it removed. A cell is this row's (old or
+# cleaned) cell exactly when it is this text, or this text with that many numbers where the
+# markers stand and every other character the same (`ledger.stage4_text`). Plain literals only.
 # fmt: off
-LOG_TEXTS: tuple[tuple[str, str], ...] = (
-    ("ec78ea4987b8d9717473330874edeb18c8adffb8ec81ca39f2af28c8dae66403",
-     "correction (review of #222), description: the 23:03 note row's '23 FX markets' is 18 markets"
-     " in 23 market-source rows; the post-hoc split is 0.931 (not 0.930) before 1946;"
-     " unfinished-falls S median is 0.87 (not 0.88, read from rounded values); BoE M15 has a"
-     f" one-month spike 1857-10 ({VALUE_REMOVED}, {VALUE_REMOVED}, {VALUE_REMOVED} $/GBP):"
-     " GBP-in-USD lag-1 acf -0.092 with it, +0.321 without the two changes, and a spurious 48%"
-     " fall 1857-10..1861-01 in the unfiltered and peg-only books; the primary book never scores"
-     " 1857, no verdict changes"),
+STAGE_4_TEXTS: tuple[tuple[str, int], ...] = (
+    (
+        "correction (review of #222), description: the 23:03 note row's '23 FX markets' is 18"
+        " markets in 23 market-source rows; the post-hoc split is 0.931 (not 0.930) before"
+        " 1946; unfinished-falls S median is 0.87 (not 0.88, read from rounded values); BoE M15"
+        " has a one-month spike 1857-10 ([value removed: BoE terms, no series republished],"
+        " [value removed: BoE terms, no series republished], [value removed: BoE terms, no"
+        " series republished] $/GBP): GBP-in-USD lag-1 acf -0.092 with it, +0.321 without the"
+        " two changes, and a spurious 48% fall 1857-10..1861-01 in the unfiltered and peg-only"
+        " books; the primary book never scores 1857, no verdict changes"
+        ,
+        3,
+    ),
 )
 # fmt: on
 
-# append-redact-4: the stage-4 rows of the one-off clean-up of `research/tries.md`, pinned like
-# `LOG_ROWS` (line number, SHA-256 of the stripped line before and after). Kept apart from
-# `LOG_ROWS` (stage 3, already applied on main) because this clean-up lands in its own held commit.
+# Stage 4 of `ledger.REDACTED_KEYS`, the same shape as the stages above: (key, row, redacted), but
+# `key` is the SHA-256 of the CLEANED Variant as the record keys it (lower case), so the opaque id
+# (`src-` + its first 12 hex) comes from public text; `row` is the register id of the cleaned line
+# (its own line hash: the old line's hash is not used); `redacted` the SHA-256 of the register line
+# after the redaction.
 # fmt: off
-LOG_ROWS_4: tuple[tuple[int, str, str], ...] = (
-    (4464, "af4030954eef0ea04254d67fa5f0a780aff5440a7044d0a454338b17fbb33e67", "2428ca75e5ae1d29a8336a9bf33bdd25fd5f1a312568f9ef86b687896e3e7d91"),
+STAGE_4: tuple[tuple[str, str, str], ...] = (
+    ("2de5878ff68ff3a4f3d894b456f8cb90e72b07a1d5d4dfe2fe9be88823e92312", "2428ca75e5ae1d29-1", "d6568a3d67110687162cd19a05bc566e4a8c42def2016484caf06ea9db3f7a5f"),
+)
+# fmt: on
+
+# The stage-4 rows of the one-off clean-up of `research/tries.md`: line number and the SHA-256 of
+# the cleaned stripped line (the cleaned line is public; no hash of the old line is kept). The
+# clean-up replaces the line only if cleaning it (`register.clean4_line`) gives exactly this hash.
+# fmt: off
+LOG_ROWS_4: tuple[tuple[int, str], ...] = (
+    (4464, "2428ca75e5ae1d29a8336a9bf33bdd25fd5f1a312568f9ef86b687896e3e7d91"),
 )
 # fmt: on

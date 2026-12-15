@@ -455,6 +455,7 @@ REDACTED_KEYS: tuple[Redaction, ...] = (
     *(Redaction(key, row, redacted, 3) for key, row, redacted in redactions.STAGE_3),
     # append-redact-4: one documented one-off, a data-error note that quoted values of a series
     # whose terms let no series be republished (CoS 2026-12-15); one key on one register row.
+    # Keyed on the CLEANED text (`stage4_text`): no hash of the old text is listed anywhere.
     *(Redaction(key, row, redacted, 4) for key, row, redacted in redactions.STAGE_4),
 )
 _LISTED = {r.key: r for r in REDACTED_KEYS}
@@ -495,22 +496,63 @@ STAGES = tuple(sorted({0} | {r.stage for r in REDACTED_KEYS} | {r.stage for r in
 # verdict word, e.g. `W48 FAIL src-...`), so the research tables read the row as before. That cell
 # is keyed as the listed key's id (`opaque_variant`), so the clean-up changes no key, from the
 # clean-up's stage on. Listed keys only, by the SHA-256 of the exact cleaned text: no pattern.
-# A key in `redactions.LOG_TEXTS` (append-redact-4) keeps a whole public text instead: the old
-# note with each removed value replaced by a marker; that exact cell is keyed the same way (it
-# maps to a stage-4 key, so only from stage 4 on).
 LOG_STAGE = 3
 LOG_HEADS = {key: head for head, key in redactions.LOG_HEADS}
-LOG_TEXTS = dict(redactions.LOG_TEXTS)
 _CLEANED_KEYS = {
-    **{
-        hashlib.sha256(f"{head} {OPAQUE_PREFIX}{key[:12]}".lower().encode()).hexdigest(): key
-        for key, head in LOG_HEADS.items()
-    },
-    **{
-        hashlib.sha256(text.strip().lower().encode()).hexdigest(): key
-        for key, text in LOG_TEXTS.items()
-    },
+    hashlib.sha256(f"{head} {OPAQUE_PREFIX}{key[:12]}".lower().encode()).hexdigest(): key
+    for key, head in LOG_HEADS.items()
 }
+
+# --- stage 4 (append-redact-4): keyed on the cleaned text, never on the old one ---
+# A stage-4 key is the SHA-256 of a public cleaned text (`redactions.STAGE_4_TEXTS`: the old note
+# with each removed value replaced by `redactions.VALUE_REMOVED`, and how many). A cell stands for
+# that key if it is the text itself or the text with exactly that many numbers where the markers
+# stand, every other character the same (`values_only_removed`). So nothing public is derived from
+# the removed values: not the listed key, not the opaque id, not the register row's id.
+_NUMBER = r"[0-9]+(?:\.[0-9]+)?"
+
+
+def values_only_removed(old: str, new: str, marker: str, count: int) -> bool:
+    """True if `new` is `old` with exactly `count` numbers each replaced by `marker` and every
+    other character kept (append-redact-4)."""
+    parts = new.split(marker)
+    if count < 1 or len(parts) != count + 1:
+        return False
+    if not (old.startswith(parts[0]) and old.endswith(parts[-1])):  # cheap first test
+        return False
+    return re.fullmatch(_NUMBER.join(re.escape(p) for p in parts), old) is not None
+
+
+# (text as the record keys it, marker as the record keys it, count) for each stage-4 key
+STAGE_4_KEYS = {
+    hashlib.sha256(text.lower().encode()).hexdigest(): (
+        text.lower(),
+        redactions.VALUE_REMOVED.lower(),
+        count,
+    )
+    for text, count in redactions.STAGE_4_TEXTS
+}
+
+
+def stage4_text(variant: str) -> str | None:
+    """The listed stage-4 cleaned text (as the record keys it, lower case) that `variant` (as the
+    record keys it) stands for, or None."""
+    for text, marker, count in STAGE_4_KEYS.values():
+        if variant == text or values_only_removed(variant, text, marker, count):
+            return text
+    return None
+
+
+def listed_key(variant: str) -> str:
+    """The listed key (SHA-256) `variant` (as the record keys it) stands for: its own hash, a
+    cleaned head row's key (`_CLEANED_KEYS`) or a stage-4 text's key; else its own hash."""
+    digest = hashlib.sha256(variant.encode()).hexdigest()
+    if digest in _LISTED:
+        return digest
+    if digest in _CLEANED_KEYS:
+        return _CLEANED_KEYS[digest]
+    text = stage4_text(variant) if STAGE_4_KEYS else None
+    return hashlib.sha256(text.encode()).hexdigest() if text is not None else digest
 
 
 def opaque_idea(idea: str, stage: int | None = None) -> str:
@@ -534,15 +576,16 @@ def register_key_variant(line: str, variant: str) -> str:
 def opaque_variant(variant: str | None, stage: int | None = None) -> str | None:
     """`variant` as the record keeps it: an opaque id if it holds a video link or its SHA-256 is
     listed in `REDACTED_KEYS` (at `stage` or earlier; None: every stage), the listed key's id if
-    it is a cleaned row's `<head> <opaque id>` or listed text (`_CLEANED_KEYS`, from `LOG_STAGE`
-    on, and not before the listed key's own stage), else
-    unchanged."""
+    it is a cleaned row's `<head> <opaque id>` (`_CLEANED_KEYS`, from `LOG_STAGE` on) or stands
+    for a stage-4 text (`stage4_text`, from stage 4 on), else unchanged."""
     if not isinstance(variant, str):
         return variant
     digest = hashlib.sha256(variant.encode()).hexdigest()
     listed = _LISTED.get(digest)
     if listed is None and digest in _CLEANED_KEYS and (stage is None or stage >= LOG_STAGE):
         listed = _LISTED.get(_CLEANED_KEYS[digest])
+    if listed is None and STAGE_4_KEYS and (text := stage4_text(variant)) is not None:
+        listed = _LISTED.get(hashlib.sha256(text.encode()).hexdigest())
     if listed is not None and (stage is None or listed.stage <= stage):
         return listed.id
     if VIDEO_LINK.search(variant):

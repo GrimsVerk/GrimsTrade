@@ -100,15 +100,12 @@ def test_log_rows_are_pinned_in_order() -> None:
     assert len(rows) == 141
     assert [n for n, _, _ in rows] == sorted({n for n, _, _ in rows})
     assert all(len(b) == len(a) == 64 and b != a for _, b, a in rows)
-    # append-redact-4's stage-4 rows (`redactions.LOG_ROWS_4`) are aliased the same way
-    assert len(register.LOG_ALIASES) == len({a for _, _, a in (*rows, *redactions.LOG_ROWS_4)})
+    assert len(register.LOG_ALIASES) == len({a for _, _, a in rows})
     heads = redactions.LOG_HEADS
-    assert len(heads) == len(ledger.LOG_HEADS) == 32
+    assert len(heads) == len(ledger.LOG_HEADS) == len(ledger._CLEANED_KEYS) == 32
     head = re.compile(r"(?:[WR]\d+(?: PASS| FAIL)?|PASS|FAIL|wide-\d+ candidate)")
     assert all(head.fullmatch(h) and k in ledger._LISTED for h, k in heads)
-    # append-redact-4 adds its listed texts (stage 4) to the same keyed cells
-    assert len(ledger._CLEANED_KEYS) == 32 + len(ledger.LOG_TEXTS)
-    assert set(ledger._CLEANED_KEYS.values()) == set(ledger.LOG_HEADS) | set(ledger.LOG_TEXTS)
+    assert set(ledger._CLEANED_KEYS.values()) == set(ledger.LOG_HEADS)
 
 
 def test_tries_md_rows_are_all_old_or_all_cleaned_and_agree_with_the_register() -> None:
