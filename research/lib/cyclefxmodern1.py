@@ -1,7 +1,8 @@
 """Lane cycle-fx-modern-1, step 1: the as-known relative output gap of 21 currencies against the
 dollar (card pushed before any number: research/cards/cycle-fx-modern-1.md). Dose only: coverage,
 autocorrelation, cross-currency correlation, N_eff and analytic power. No return is computed:
-the exchange-rate and policy-rate files are read for **presence** of a value only.
+the exchange-rate and policy-rate files are read for **presence** of a value only, after their
+sha256 is checked (data-wide-4's manifest; the bis-vintage snapshot's complete.json).
 
 Source of the dose: Real-Time Historical Database for the OECD, Federal Reserve Bank of Dallas
 (Fernandez, Koenig and Nikolsko-Rzhevskyy 2011); underlying data OECD Main Economic Indicators.
@@ -15,7 +16,9 @@ of BIS US-dollar exchange rates (data-wide-4's copy) and BIS policy rates (bis-v
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
+import json
 import math
 import sys
 import zipfile
@@ -29,11 +32,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from moneyasknown1 import Levels, Vintages, mi  # noqa: E402
+from moneyasknown1 import Levels, Vintages, check_manifest, mi  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DALLAS = "inputs-wide-1/2026-12-08"
-XRU_FILE = "data-wide-4/2026-12-08/files/bis-xru/WS_XRU_csv_flat.zip"
+XRU_BASE = "data-wide-4/2026-12-08"  # folder of data-wide-4's manifest.jsonl
+XRU_FILE = f"{XRU_BASE}/files/bis-xru/WS_XRU_csv_flat.zip"
 CBPOL_FILE = "bis-vintage/2026-12-09/WS_CBPOL_csv_flat.zip"
 # ISO3 -> (Dallas Fed folder, BIS area code); Luxembourg out (franc at par with Belgium's)
 COUNTRIES = {
@@ -286,6 +290,21 @@ def primary_months(
 # ---------------------------------------------------------------- run
 
 
+def check_snapshot_file(path: Path) -> None:
+    """sha256 of a bis-vintage bulk file against its own snapshot's complete.json."""
+    done = json.loads((path.parent / "complete.json").read_text())
+    want = done["files"].get(path.name)
+    if want is None or hashlib.sha256(path.read_bytes()).hexdigest() != want:
+        raise SystemExit(f"sha256 mismatch or not in complete.json: {path.name}")
+
+
+def check_bis(root: Path) -> None:
+    """Both BIS files checked before they are read: exchange rates against data-wide-4's
+    manifest, policy rates against the bis-vintage snapshot's complete.json."""
+    check_manifest(root / XRU_BASE, [root / XRU_FILE])
+    check_snapshot_file(root / CBPOL_FILE)
+
+
 def _zip_lines(path: Path) -> Iterable[str]:  # pragma: no cover - needs the cache
     with zipfile.ZipFile(path) as zf, zf.open(zf.namelist()[0]) as f:
         yield from io.TextIOWrapper(f, "utf-8")
@@ -311,6 +330,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     us = issue_gaps(load_vint(base, US[0]))
     gaps = {c: issue_gaps(load_vint(base, f)) for c, (f, _) in COUNTRIES.items()}
     x = relative_dose(gaps, us, months)
+    check_bis(root)
     spot = present_months(_zip_lines(root / XRU_FILE), {"FREQ": "M", "COLLECTION": "E"})
     rate = present_months(_zip_lines(root / CBPOL_FILE), {"FREQ": "M"})
     keep = {c: primary_months(code, spot, rate, months) for c, (_, code) in COUNTRIES.items()}
