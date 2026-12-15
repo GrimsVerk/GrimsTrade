@@ -209,7 +209,9 @@ three cards), `top-share-xc-2.md`, `trilemma-shock-xc-1.md`, `top-share-xc-1-ste
 - For the lead / CoS: the direct-Sharpe reading moves the sparse-event and weekly single-series
   rows most; which of the two scales a guard should plant on for such doses (the note plants on
   the direct one) is now in DECISIONS as the lead's call.
-- DEEPER: a finer r grid (r 0.01-0.1%) for the sparse event rows W41, W40, W18.
+- DEEPER: a finer r grid (r 0.01-0.1%) for the sparse event rows W41, W40, W18. Done 2026-12-15 by power-floor-1 (#591):
+  against R1's value at IR 0.30, 10.5 / 1.8 / 1.7% (coarse 38.6 / 7.5 / 6.7%); R1's synthetic floor for these rows is there too.
+  Note (power-floor-1): W59's design is refused since p8-gap-3 (33b1bfa0), after this lane's draws; its figures here stand.
 - WIDER: pooled figures for the 10 refused rows (W56, W74 and the eight of
   `snaps.GP2_UNTOUCHED_P8_RUN`) once a held-rows rebuild gives each an open dose (lead's ruling:
   they stay out until then).
