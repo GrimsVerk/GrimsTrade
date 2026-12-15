@@ -3650,6 +3650,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-09 p8-gap-3 (record `research/p8-gap-3.md`; custody fix, no card by the brief, method pushed before the audit): h8cell1's P8 vintage read is guarded (W100; replay refused unflagged, byte-identical with the flag); h8-cell-1's post-rule P8 reads: comparisons allowed; its re-run of cells 2 and 2c on P8 a minor slip, no new value (CoS ruling 23:36 UTC; slip sentence in the record, no private note). W59 untouched (rebuilt alone reproduces with no P8 open), joins GP2_UNTOUCHED_P8_RUN (draws refused), aggregates unchanged. Run-time audit of the 62 kept power rows no audit had covered: none touched P8. W33 untouched; parkedgates1 labels-3 key mismatch fixed.
   - Done here: the three hook-replay-1 corrections are a dated note in `research/hook-replay-1.md` (#572 merged meanwhile).
 
+## Lead 4 2026-12-15
+
+- BLOCKED 2026-12-15 runner-slot-1 (#538 held step; branch register-redact-3): after main 88607ba2 was merged in,
+  `python -m grimstrade.register --clean-log` did what the record says (141 rows of `research/tries.md`; register 77 rows
+  changed, same ids in order, +79 new lane rows; `BAR.md` byte for byte main's code's regeneration on the same refs:
+  N 1,761, N_eff 798, z 4.84; the five named tests pass with the guard running). But the full suite fails
+  `tests/test_ledgerconsistency1.py::test_every_parsed_id_is_a_gate_and_every_gate_has_a_row` (passes without the
+  held commit): the clean-up replaces whole Variant cells, so 27 rows lose their gate id and 24 gates (R36, W48, W50,
+  W51, W53-W55, W61, W73, W80-W83, W86, W88, W90, W93, W96-W98, W100-W102, W106) have no row carrying it; the tally and
+  gate-null scripts in `research/lib` find rows by that id. The held commit was NOT pushed (kept as a patch in the
+  lead's scratch). Next: a fix on this branch first (e.g. a public opaque-id-to-gate-id table that `row_gate_id` reads,
+  or keep the gate id in the cleaned cell; the pinned after-hashes then change), a fresh review, then redo the held step
+  after a finished daily run.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
