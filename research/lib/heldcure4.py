@@ -143,7 +143,10 @@ def checked_file(n: int) -> Path:  # pragma: no cover - needs the files
 
 
 def archive_series(gid: str) -> list[dict[date, float]]:  # pragma: no cover - needs the files
-    """The gate's two inputs from the archive files, dated and in the P8 copies' units."""
+    """The gate's two inputs from the archive files, dated and in the P8 copies' units.
+
+    Needs openpyxl, which is not a project dependency (pyproject / uv.lock feed the runner):
+    callers (this script, `wide59.main`, `wide61.main`) run with `uv run --with openpyxl`."""
     import openpyxl
 
     out = []

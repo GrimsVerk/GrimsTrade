@@ -208,6 +208,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     # ---- W97
     # held-rows-cure-4: W97's housing and total PCE from BEA's release-archive file (NIPA
     # 2026-11-25, to the million; same rows, same t); the other BEA series still read P8 copies
+    # needs openpyxl, not a project dependency: run with `uv run --with openpyxl`
     from heldcure4 import archive_series
 
     hous_s, pce_s = archive_series("W97")

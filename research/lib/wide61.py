@@ -229,6 +229,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     # ---- W102
     # held-rows-cure-4: W102's investment and stock from BEA's release-archive files (NIPA
     # 2026-11-25, Fixed Assets 2025-09-26, to the million; same rows, same t)
+    # needs openpyxl, not a project dependency: run with `uv run --with openpyxl`
     from heldcure4 import archive_series
 
     gi_s, kg_s = archive_series("W102")

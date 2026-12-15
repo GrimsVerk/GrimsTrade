@@ -15,7 +15,9 @@
 - **Power rows.** Re-captured and re-drawn on the open copies with gate-power-2's method
   unchanged, both rows equal the recorded rows in every figure (section 2). They return to the
   gate-power aggregates with W96: gate-power-2's rows **66 to 68**, median power at r 1%
-  **46.3% to 47.55%**; all kept rows **85 to 87**, **42.2% to 42.3%** (section 3).
+  **46.3% to 47.55%**; all kept rows **85 to 87**, **42.2% to 42.3%** (section 3). These are
+  #589's per-row aggregates only: the R1-scale figures (power-floor-1's synthetic floor over 73
+  kept rows, gate-power-4's per-row aggregate) still leave W97 and W102 out (follow-up).
 - **Counts.** Mechanisms, gates and the bar do not change (no gate, no re-score). Only the
   gate-power aggregates change. SUMMARY and BAR are not edited.
 
@@ -101,7 +103,9 @@ without W97 and W102.
 ## 4. Loader switch (card step 2)
 
 `wide59.main` reads W97's housing and total PCE, and `wide61.main` W102's investment and stock,
-through `heldcure4.archive_series` (needs `openpyxl`: `uv run --with openpyxl`). The P8 copies of
+through `heldcure4.archive_series`. `openpyxl` is not a project dependency (adding one would
+change `pyproject.toml` and `uv.lock`, which the runner uses), so `main` of either file, like
+`heldcure4.py`, must be run with `uv run --with openpyxl`; without it the import fails. The P8 copies of
 these four inputs are read only by flagged reproductions (`heldrebuild3.p8_design`). The gates'
 other cells still read P8 copies (W97's shown cells 4 and 6: housing and utilities, quarterly
 PCE; W101's inputs), so `main` of either file still needs the flag to run whole; the reader
