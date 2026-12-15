@@ -260,6 +260,54 @@ def direct_sharpe(
     return float(np.concatenate(out).mean())
 
 
+# The HAC Sharpe reading (CoS ruling 2026-12-15 (c), docs/DECISIONS.md; new cards only). Lag rule
+# from research/r1-persistence-map-1.md section 7, option "(iv) replaces (ii)" (line 230): "Sharpe
+# with a 12-lag long-run variance (Lo 2002)", defined in section 1 (line 72) as "monthly mean x 12 /
+# sqrt(12 x 12-lag Bartlett long-run variance of p)" and computed as r1persist1.sharpe(..., "iv"):
+# Newey-West Bartlett weights 1 - l / 13, l = 1..12, on the demeaned p, normalised by T. #614
+# mapped monthly designs only, so the reading is defined for ppy = 12 only.
+HAC_LAGS = 12
+HAC_PPY = 12
+SECOND_READINGS = ("direct", "hac")
+
+
+def hac_sharpe(
+    dose: np.ndarray, ppy: int, effects: str, per_market_ir: float, draws: int, seed: int,
+    eg: float = 0.40, df: float | None = None, w_slow: float = 0.0, phi_slow: float = 0.5,
+    batch: int = 100,
+) -> float:  # fmt: skip
+    """As `direct_sharpe` (the same draws for the same seed), but each draw's implied portfolio p is
+    annualised by its HAC long-run variance: mean(p) / sqrt(LRV_12(p)) x sqrt(12), LRV_12 the
+    Newey-West Bartlett long-run variance with HAC_LAGS lags (r1persist1.bartlett_lrv)."""
+    import r1persist1 as rp
+
+    if ppy != HAC_PPY:
+        raise ValueError(
+            f"the HAC reading is defined for monthly designs only (ppy {HAC_PPY}, {HAC_LAGS} lags, "
+            f"r1-persistence-map-1 section 7); ppy {ppy} needs a ruling first"
+        )
+    x = np.asarray(dose, dtype=float)
+    mask = np.isfinite(x)
+    tt, mm = x.shape
+    rng = np.random.default_rng([seed, tt, mm, 7])
+    cell = pc.Cell("helper", eg, 0.0, df, w_slow, phi_slow)
+    sig = pc.noise_sd(pc.synth_noise(rng, tt, mm, 100, cell, ppy), mask, effects)
+    beta = per_market_ir / math.sqrt(ppy) * sig
+    d0 = pc.within(np.where(mask, x, 0.0)[:, :, None], mask, effects)
+    d0 = d0 / np.sqrt((d0 * d0).sum() / mask.sum())
+    rows = mask.any(axis=1)
+    out = []
+    for start in range(0, draws, batch):
+        s = min(batch, draws - start)
+        e = pc.synth_noise(rng, tt, mm, s, cell, ppy)
+        y = beta * d0 + np.where(mask[:, :, None], e, 0.0)
+        p = (d0 * y).sum(axis=1)[rows]  # (T_rows, s)
+        pc_ = p - p.mean(axis=0)
+        lrv = rp.bartlett_lrv(pc_, pc_, HAC_LAGS)
+        out.append(p.mean(axis=0) / np.sqrt(lrv) * math.sqrt(ppy))
+    return float(np.concatenate(out).mean())
+
+
 def _cell_kw(ppy: int, lags: int, effects: str, cell: Mapping[str, Any]) -> dict[str, Any]:
     return {"ppy": ppy, "lags": lags, "effects": effects, "eg": cell.get("eg", 0.40),
             "df": cell.get("df"), "w_slow": cell.get("w_slow", 0.0),
@@ -268,21 +316,27 @@ def _cell_kw(ppy: int, lags: int, effects: str, cell: Mapping[str, Any]) -> dict
 
 def probe_ratios(
     dose: np.ndarray, ppy: int, lags: int, effects: str, cell: Mapping[str, Any],
-    probe_draws: int = 500, probe_seed: int = SEED,
+    probe_draws: int = 500, probe_seed: int = SEED, second: str = "direct",
 ) -> tuple[float, float]:  # fmt: skip
     """guard_power's two plant ratios at per-market IR 0.30: (i) mean-t yardstick / 0.30 and
-    (ii) direct Sharpe / 0.30, from `probe_draws` draws seeded by probe_seed + 1 and + 2."""
+    the second reading / 0.30, from `probe_draws` draws seeded by probe_seed + 1 and + 2. second
+    "direct" (default, every recorded run): reading (ii), the direct Sharpe; "hac": the HAC Sharpe
+    reading of the 2026-12-15 ruling (c) on the same draws (`hac_sharpe`)."""
+    if second not in SECOND_READINGS:
+        raise ValueError(f"second reading {second!r} not in {SECOND_READINGS}")
     kw = _cell_kw(ppy, lags, effects, cell)
     probe = pc.design_power(dose, irs=(0.0, 0.30), draws=probe_draws, seed=probe_seed + 1, **kw)
     ratio_t = probe["rows"][1]["yardstick_ir"] / 0.30
-    ratio_s = direct_sharpe(dose, ppy, effects, 0.30, probe_draws, probe_seed + 2, eg=kw["eg"], df=kw["df"],
-                            w_slow=kw["w_slow"], phi_slow=kw["phi_slow"]) / 0.30  # fmt: skip
+    sharpe_fn = direct_sharpe if second == "direct" else hac_sharpe
+    ratio_s = sharpe_fn(dose, ppy, effects, 0.30, probe_draws, probe_seed + 2, eg=kw["eg"], df=kw["df"],
+                        w_slow=kw["w_slow"], phi_slow=kw["phi_slow"]) / 0.30  # fmt: skip
     return float(ratio_t), float(ratio_s)
 
 
 def guard_power(
     dose: np.ndarray, ppy: int, effects: str, lags: int, null_draws: int, cell: Mapping[str, Any],
     draws: int = DRAWS, seed: int = SEED, probe_draws: int = 500, probe_seed: int | None = None,
+    second_reading: str = "direct", bar: float | None = None,
 ) -> dict[str, Any]:  # fmt: skip
     """Power at pooled (per-year) IRs 0.15 / 0.30 / 0.50 by both readings, against the design's
     own simulated null critical value at 0.10 / MECHANISMS. Reading (i): the per-market IR whose
@@ -290,7 +344,29 @@ def guard_power(
     IR whose implied portfolio's direct annualised Sharpe is the pooled IR. The two ratios come
     from a probe of `probe_draws` draws seeded by `probe_seed` (None: `seed`); the defaults are
     the recorded runs' (500, seed). Options added by r1-persistence-map-1 (#614), which tests
-    a 50,000-draw probe against the 500-draw one (review-607: slow-noise mean-t seed-sensitive)."""
+    a 50,000-draw probe against the 500-draw one (review-607: slow-noise mean-t seed-sensitive).
+
+    second_reading (r1-hac-reading-1, 2026-12-15): "direct" (the default) is the old guard, exactly
+    as every recorded run computed it; `bar` must then be None. "hac" (rulings (b) and (c) of
+    2026-12-15, new cards only) swaps reading (ii) for the HAC Sharpe reading and needs `bar`, the
+    size-corrected bar (`r1guard2.size_corrected_bar`); power is then taken against that bar, never
+    against this cell's own value alone, and the result has other keys (`r1guard2.guard_cell`).
+    New cards call `r1guard2.guard_power_v2`, which builds the bar from every cell first."""
+    if second_reading not in SECOND_READINGS:
+        raise ValueError(f"second_reading {second_reading!r} not in {SECOND_READINGS}")
+    if second_reading == "hac":
+        if bar is None:
+            raise ValueError(
+                "the HAC reading is taken against the size-corrected bar only: pass bar, or call "
+                "r1guard2.guard_power_v2"
+            )
+        import r1guard2
+
+        draws_ = r1guard2.cell_draws(dose, ppy, effects, lags, null_draws, cell, draws=draws,
+                                     seed=seed, probe_draws=probe_draws, probe_seed=probe_seed)  # fmt: skip
+        return r1guard2.power_at_bar(draws_, bar)
+    if bar is not None:
+        raise ValueError("bar is used by the HAC reading only; the direct reading keeps R1's own values")
     kw = _cell_kw(ppy, lags, effects, cell)
     ratio_t, ratio_s = probe_ratios(dose, ppy, lags, effects, cell, probe_draws,
                                     seed if probe_seed is None else probe_seed)  # fmt: skip
