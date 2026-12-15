@@ -30,6 +30,7 @@ import bondres1 as br  # noqa: E402
 import inflmemxc1 as ix  # noqa: E402
 import long_x as lx  # noqa: E402
 import long_x_build as lxb  # noqa: E402
+from snaps import PUBB_DISCOUNT, PUBB_TBILL, p8_label_country  # noqa: E402
 from wide30 import detrend  # noqa: E402
 
 RESULTS = HERE.parent / "results"
@@ -84,15 +85,20 @@ def source(p8v: Callable[[str], lx.Series]) -> Iterator[None]:
 
 
 def family_ids() -> list[str]:
-    return [br.p8_id(p, c) for p in br.MEASURES for c in br.BOND_FAMILY]
+    return [br.label(k, c) for k in br.MEASURES for c in br.BOND_FAMILY]
 
 
-PUB_B = ("INTGST", "INTDSR")  # publisher B (P13) bill and discount rates, short_rate's fallbacks
+# publisher B (P13) bill and discount rates, short_rate's fallbacks
+PUB_B = (PUBB_TBILL, PUBB_DISCOUNT)
+
+
+def is_pub_b(sid: str) -> bool:
+    return any(p8_label_country(k, sid) is not None for k in PUB_B)
 
 
 def drop_b(sid: str) -> lx.Series:
     """p8v without publisher B: its bill and discount rates read as empty."""
-    return [] if sid.startswith(PUB_B) else ORIG_P8V(sid)
+    return [] if is_pub_b(sid) else ORIG_P8V(sid)
 
 
 def open_swap(root: Path) -> Callable[[str], lx.Series]:
@@ -102,7 +108,7 @@ def open_swap(root: Path) -> Callable[[str], lx.Series]:
     opened = br.load_open(root)
 
     def p8v(sid: str) -> lx.Series:
-        if sid.startswith(PUB_B):
+        if is_pub_b(sid):
             return []
         if sid in br._KEY.values() and ORIG_HAS(sid):
             if sid not in opened:

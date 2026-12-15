@@ -34,10 +34,14 @@ from snaps import (  # noqa: E402
     FRENCH_GSY_PIN,
     FRENCH_PIN,
     INSURE2_RAW_PIN,
+    PUBA_SHARES,
     SHILLER_PIN,
     YAHOO_1D_PIN,
     p1_file,
     p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8_key,
+    p8_label_country,
+    p8_series,
     p10_label,
     p15_file,
 )
@@ -572,8 +576,10 @@ def load_puba_shares(root: Path) -> list[Item]:
 
     out = []
     folder = p8_guard(root / DATA_LONG4_P8V_PIN, reader="smoothscreen1_run")
-    for f in sorted(folder.glob("SPASTT01*M661N.csv")):
-        cc = f.stem[8:10]
+    for f in sorted(folder.glob(p8_series(PUBA_SHARES, "*") + ".csv")):
+        cc = p8_label_country(PUBA_SHARES, p8_key(f.stem))
+        if cc is None:
+            raise ValueError(f"not a share index copy: {f.name}")
         s = lx.parse_p8v(f.read_text())
         lev = {ym(d.year, d.month): v for d, v in s}
         out.append(

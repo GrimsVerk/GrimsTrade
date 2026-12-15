@@ -32,6 +32,8 @@ def p8path(rel: str) -> str:
     ids, keys = _p8_ids()
     if keys is not None:
         rel = keys.sub(lambda m: ids[m.group(0)], rel)
+    for pat, template in _p8_labels():
+        rel = pat.sub(lambda m, t=template: t.format(c=m.group("c") or ""), rel)
     return rel.replace("<P8V>", vdir).replace("<P8>", ldir)
 
 
@@ -47,18 +49,34 @@ def _p8_ids() -> tuple[dict[str, str], re.Pattern[str] | None]:
 
 def p8_key(p8id: str) -> str:
     """The public key of the series whose P8 copy is named `p8id` (the reverse of `p8_id`), for
-    lists built from the copies' file names. Other names, and every name without the registry,
-    come back unchanged."""
+    lists built from the copies' file names; a per-country P8 id gives its `p8_label` through
+    `[P8.series]` (names-pass-p8codes-2). Other names, and every name without the registry, come
+    back unchanged."""
     ids = _p8_ids()[0]
-    return next((k for k, v in ids.items() if v == p8id), p8id)
+    key = next((k for k, v in ids.items() if v == p8id), None)
+    if key is not None:
+        return key
+    for (label, c), rev in _p8_ids_back().items():
+        m = rev.fullmatch(p8id)
+        if m:
+            return label.replace(c, m.group("c")) if c else label
+    return p8id
 
 
 def p8_id(key: str) -> str:
     """P8's own id of the series with public key `key` (the publisher named and its own code,
     e.g. 'H.15 RIFLGFCY10_N.B', 'BLS CUSR0000SA0'), from the private registry (`[P8.ids]`): the
-    file names, folder names and column headers of the retired P8 copies (labels-3). A key
+    file names, folder names and column headers of the retired P8 copies (labels-3). A
+    per-country label (`p8_label`) resolves through `[P8.series]` (names-pass-p8codes-2). A key
     without an entry, and every key without the registry, comes back unchanged."""
-    return _p8_ids()[0].get(key, key)
+    ids = _p8_ids()[0]
+    if key in ids:
+        return ids[key]
+    for pat, template in _p8_labels():
+        m = pat.fullmatch(key)
+        if m:
+            return template.format(c=m.group("c") or "")
+    return key
 
 
 # Public keys of open publishers' per-country series held as P8 copies (`p8_series`; P8's own
@@ -70,6 +88,85 @@ BIS_REAL_PROPERTY = "BIS Q.<cc>.R.628 real residential property prices (P8 copy)
 UNEMP_HARMONISED = "publisher A MEI LRHUTTTT harmonised unemployment rate, monthly (P8 copy)"
 UNEMP_REGISTERED = "publisher A MEI LMUNRRTT registered unemployment rate, monthly (P8 copy)"
 IE_GDP = "Eurostat namq_10_gdp Q.CP_MNAC.NSA.B1GQ.IE Ireland GDP (P8 copy)"
+# names-pass-p8codes-2: the long-run macro builders' publisher A (MEI subject codes; <cc> = the
+# two-letter country, <ccc> = the three-letter one) and publisher B (legacy IFS indicator codes,
+# PCPS commodity codes) series held as P8 copies (data-long-3, data-long-4, bond-resource-1).
+PUBA_LONG = "publisher A MEI IRLTLT01 <cc> 10-year government bond yield (P8 copy)"
+PUBA_3M = "publisher A MEI IR3TIB01 <cc> 3-month interbank rate (P8 copy)"
+PUBA_CALL = "publisher A MEI IRSTCI01 <cc> call money rate (P8 copy)"
+PUBA_SHARES = "publisher A MEI SPASTT01 <cc> share price index (P8 copy)"
+PUBA_CPI_M = "publisher A MEI CPALTT01 <ccc> CPI all items, monthly (P8 copy)"
+PUBA_CPI_Q = "publisher A MEI CPALTT01 <ccc> CPI all items, quarterly (P8 copy)"
+PUBB_DISCOUNT = "publisher B IFS FID_PA <cc> discount rate (P8 copy)"
+PUBB_TBILL = "publisher B IFS FITB_PA <cc> Treasury bill rate (P8 copy)"
+PUBB_OIL = "publisher B PCPS POILWTI WTI crude oil price, US dollars (P8 copy)"
+PUBB_COPPER = "publisher B PCPS PCOPP copper price, US dollars (P8 copy)"
+PUBB_WHEAT = "publisher B PCPS PWHEAMT wheat price, US dollars (P8 copy)"
+PUBB_MAIZE = "publisher B PCPS PMAIZMT maize price, US dollars (P8 copy)"
+PUBB_NATGAS = "publisher B PCPS PNGASUS US natural gas price, US dollars (P8 copy)"
+_PLACES = {"<ccc>": "[A-Z]{3}", "<cc>": "[A-Z]{2}"}
+
+
+def p8_label(key: str, c: str = "") -> str:
+    """The public label of the series with key `key` for country `c`: the key with its country
+    placeholder (`<cc>` or `<ccc>`) filled in, e.g. 'publisher A MEI IR3TIB01 JP 3-month interbank
+    rate (P8 copy)'. Pure (no registry): code and results carry the label; `p8_id`, `p8path` and
+    `p8_key` map it to and from P8's own id through `[P8.series]`."""
+    for ph in _PLACES:
+        if ph in key:
+            return key.replace(ph, c)
+    return key
+
+
+def p8_label_country(key: str, label: str) -> str | None:
+    """The country code that `p8_label(key, c)` filled in to give `label`, or None if `label` is
+    not one of the key's labels."""
+    for ph, rx in _PLACES.items():
+        if ph in key:
+            a, b = key.split(ph, 1)
+            m = re.fullmatch(re.escape(a) + f"({rx})" + re.escape(b), label)
+            return m.group(1) if m else None
+    return "" if label == key else None
+
+
+@functools.cache
+def _p8_labels() -> tuple[tuple[re.Pattern[str], str], ...]:
+    """(label pattern, P8 id template) for every `[P8.series]` key whose country placeholder
+    matches its template's `{c}` (keys without either too); empty without the registry."""
+    try:
+        series = _p8_series()
+    except privdata.PrivateDataError:
+        return ()
+    out = []
+    for key, template in series.items():
+        ph = next((p for p in _PLACES if p in key), None)
+        if (ph is None) != ("{c}" not in template):
+            continue
+        if ph is None:
+            out.append((re.compile(re.escape(key) + "(?P<c>)"), template))
+        else:
+            a, b = key.split(ph, 1)
+            rx = re.escape(a) + f"(?P<c>{_PLACES[ph]})" + re.escape(b)
+            out.append((re.compile(rx), template))
+    return tuple(out)
+
+
+@functools.cache
+def _p8_ids_back() -> dict[tuple[str, str], re.Pattern[str]]:
+    """(key, its placeholder or "") -> the pattern of P8's ids of that key, for `p8_key`."""
+    try:
+        series = _p8_series()
+    except privdata.PrivateDataError:
+        return {}
+    out = {}
+    for key, template in series.items():
+        ph = next((p for p in _PLACES if p in key), "")
+        if (ph == "") != ("{c}" not in template):
+            continue
+        a, _, b = template.partition("{c}")
+        rx = re.escape(a) + (f"(?P<c>{_PLACES[ph]})" if ph else "(?P<c>)") + re.escape(b)
+        out[(key, ph)] = re.compile(rx)
+    return out
 
 
 def p8_series(key: str, c: str = "") -> str:
