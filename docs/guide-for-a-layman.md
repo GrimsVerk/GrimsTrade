@@ -107,8 +107,8 @@ check for a step in the input around 2009 that lines up with the outcome's own p
 ## 4. What the record shows so far
 
 **Nothing has passed.** In plain numbers on `main` (`research/gate-null.md`, "Count after
-summary-33", recounted unchanged twice on 2026-12-15; `research/SUMMARY.md`, "Verdicts of
-2026-12-09/15" and "Verdicts of 2026-12-15"):
+summary-33", recounted unchanged three times on 2026-12-15; `research/SUMMARY.md`, "Verdicts of
+2026-12-09/15" and both "Verdicts of 2026-12-15" sections):
 
 - 150 mechanisms written down, 30 tested by a full strategy, none passed.
 - 132 gates run. Ten passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117, W123),
@@ -153,7 +153,7 @@ summary-33", recounted unchanged twice on 2026-12-15; `research/SUMMARY.md`, "Ve
   reads overstates what the test can see. Whether the rule should be read that way is an open
   question, put to the Chief of Staff (2026-12-15); a change would apply to future tests only.
 - **On the same years, designs that hold a position for about a month do have enough power, as
-  the rule is read today** (`research/longdata-shorthold-1.md`; planning only, no result read).
+  the rule is read today** (2026-12-15; `research/longdata-shorthold-1.md`; planning only, no result read).
   For example, one month's rainfall held for one month reaches about 81% where the six-month
   version reached 38.5%. The lead picked one such design per idea before any result was read; the
   first (W32's rainfall design) is written up and in review, and none has been run. Each one that
