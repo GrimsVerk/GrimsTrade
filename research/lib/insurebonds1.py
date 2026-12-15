@@ -8,7 +8,8 @@ Card: research/cards/insure-bonds-1.md. Data (read locally, nothing raw committe
   Klovland 2004): `bond_yields.xlsx` sheet A4 (most actively traded long government bonds,
   1822-) and A1 (GOV, 1820-1920), cached by data-wide-2; `shortterm_ir.xlsx` sheet 1A1 (Norges
   Bank discount rate, end of month; Eitrheim and Klovland 2007), fetched by this lane.
-- Bank of England, "A millennium of macroeconomic data" v3.1 (OGL v3): the spliced consol yield
+- Bank of England, "A millennium of macroeconomic data" v3.1 (not OGL: personal or
+  internal non-commercial use, no series republished): the spliced consol yield
   and the discount rate from the monthly long CSV (jst-autocorr-2's cache) and the M10 sheet of
   the workbook (insure-1709-1's cache) for the splice check.
 

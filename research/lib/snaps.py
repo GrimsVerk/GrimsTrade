@@ -135,7 +135,9 @@ P8_READERS: dict[str, frozenset[str]] = {
     "wide45": frozenset(("W73", "R73")),
     "wide51": frozenset(("W82", "W83")),
     "wide53": frozenset(("R87",)),  # the R87 replication's ten-year yield (W86, W87 read none)
-    "wide58": frozenset(("W96",)),  # W96's wages and PCE (W95 reads none)
+    # W96's wages and PCE (W95 reads none); since held-rows-rebuild-3 wide58 reads BEA's tables and
+    # only that lane's flagged reproduction (heldrebuild3.p8_design) reads the P8 copies
+    "wide58": frozenset(("W96",)),
     "wide60": frozenset(("W99", "W100")),
     "wide61": frozenset(("W101", "W102")),
     # serve no gate: data-long-4 checks, a replication outside the gates, backtests, descriptive

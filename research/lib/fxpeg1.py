@@ -4,7 +4,8 @@
     uv run python -I research/lib/fxpeg1.py run [--log] [--worlds N]
 
 Card: research/cards/fx-peg-1.md. Data (read locally, never committed):
-- Bank of England, "A millennium of macroeconomic data" v3.1 (OGL v3), sheet M15 ($ per GBP,
+- Bank of England, "A millennium of macroeconomic data" v3.1 (not OGL: personal or
+  internal non-commercial use, no series republished), sheet M15 ($ per GBP,
   1791-), the workbook cached by insure-1709-1 (`<cache_root>/insure-1709-1/boe/millennium.xlsx`);
 - Norges Bank Historical Monetary Statistics, exchange rates (Klovland 2004), Tables A1 (end of
   month, 1819-1914) and A2 (monthly averages, 1914-), cached by data-wide-2
@@ -957,7 +958,7 @@ def open_rows(ev: Eval) -> list[str]:
     return out
 
 
-SPIKE = (ym(1857, 10), ym(1857, 11))  # BoE M15: 4.876, 8.924, 4.843 $/GBP in 1857-09..11
+SPIKE = (ym(1857, 10), ym(1857, 11))  # BoE M15 $/GBP: 1857-10 about twice 1857-09 and 1857-11
 
 
 def all_pairs(d: Data, split: int | None = None) -> dict[str, list[tuple[str, str]]]:
@@ -988,8 +989,9 @@ def spike_rows(d: Data) -> list[str]:
     x[i] = np.nan
     a1, n1 = acf1(x)
     return [
-        f"- BoE M15 ($/GBP) has a one-month spike: 4.876 (1857-09), 8.924 (1857-10), 4.843 "
-        f"(1857-11), i.e. monthly log changes {mk.x[i[0]]:+.3f} and {mk.x[i[1]]:+.3f}. It "
+        f"- BoE M15 ($/GBP) has a one-month spike in 1857-10 (levels not quoted: no workbook "
+        f"series is republished), i.e. monthly log changes {mk.x[i[0]]:+.3f} and "
+        f"{mk.x[i[1]]:+.3f}. It "
         f"sets the GBP-in-USD lag-1 acf in the before-scoring table at {a0:+.3f} ({n0} pairs); "
         f"without those two changes it is {a1:+.3f} ({n1} pairs). It also makes the spurious "
         "48% fall 1857-10..1861-01 of the unfiltered and peg-only books (it starts at the "
