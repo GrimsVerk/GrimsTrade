@@ -3799,6 +3799,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-15 held-rows-cure-4 (PR #613; record `research/held-rows-cure-4.md`, card first; post hoc, no gate, counts unchanged): cure check of W97 and W102 on the CoS's three BEA release-archive files (to the million; NIPA 2026-11-25 sections 2 and 3, Fixed Assets 2025-09-26 section 7). **W97 cured** (944 rows, t gap 0.0) and **W102 cured** (832 rows, t gap 0.0); both power rows re-drawn on the open copies equal the recorded rows; `wide59` / `wide61` read the archive files for these inputs. Gate-power aggregates with W96, W97, W102 in: gate-power-2 68 rows, median at r 1% 47.55%; all kept rows 87, 42.3%. No P8 copy read.
   - Summary lanes: the aggregates above (record section 3).
   - WIDER (small): R1-scale columns with W97 and W102 in (power-floor-1's c_syn for the two open-copy designs; gate-power-4's per-row aggregate).
+- IN PROGRESS 2026-12-15 gate-power-5: R1-scale columns with cured W97 and W102 in (power-floor-1 synthetic floor and R1 column, gate-power-4 per-row aggregate); branch gate-power-5
 
 ## Lane queue (each from `main`)
 
