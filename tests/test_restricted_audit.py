@@ -310,13 +310,14 @@ def test_coin_bars_and_metadata_beside_runner_copies_stay_open(
     [
         "research-data-held/s/data-exit-1-dry/private/data/bars/SPY.csv",
         "research-data-held/s/data-exit-1-rev/private/data/revisions.jsonl",
-        "intraday-desktop/crypto-1h/BTC-USD.csv",
+        "intraday-desktop/keyed/SPY.csv",  # outside the store's origin table (intraday-origin-1)
     ],
 )
 def test_unknown_writer_and_desktop_store_are_p2(
     rel: str, tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """A copy whose writer is not established, and the desktop's hourly store: P2, no flag."""
+    """A copy whose writer is not established, and a desktop-store file of no known writer: P2,
+    no flag."""
     f = _write(tmp_path / rel)
     monkeypatch.setenv(P0, "W27 runner-faults-2 reconcile-reuse-1 data-exit-2")
     monkeypatch.setenv(P10, "W93")
