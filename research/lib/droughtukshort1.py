@@ -109,8 +109,8 @@ def report_md(o: Mapping[str, Any], op: Mapping[str, Any] | None = None) -> str:
         "",
         *_run_md(
             op,
-            "# Amendment A (c): the same step 1 with the 50,000-draw seed-stable probe (binding)",
-        )[1:],
+            "## Amendment A (c): the same step 1 with the 50,000-draw seed-stable probe (binding)",
+        ),
     ]
     L += ["", "## Binding result (amendment A)", "",
           f"- Binding guard figure (50,000-draw probe run, lowest over cells, readings and seeds): **{100 * b['guard_probe']:.1f}%**; "
