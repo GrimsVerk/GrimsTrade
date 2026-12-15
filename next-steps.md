@@ -3709,6 +3709,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER (summary lanes): `research/INDEX.md` rows for the about 30 records since summary-33 (not in this lane's brief); a "Count after summary-34" section in gate-null.md was not added (counts unchanged).
 
 - IN PROGRESS 2026-12-15 openhost-errors-1: open hosts' error paths describe the answer (kind, size, status) instead of quoting it, as #522 did for the bill-rate parsers; runner change, prepared only; branch openhost-errors-1
+- DONE 2026-12-15 openhost-errors-1 (PR #597; record `research/openhost-errors-1.md`; engineering, no statistic, counts unchanged): #522's follow-up and its review item 4. Open hosts' error fields (exchange `error`, chart `error` x2), unreadable cells (float/strptime/fromisoformat in sources, rates, intraday), H.15 member names and a damaged member, HTTP reason phrases and malformed status lines (`sources.http_get`) are described by kind, size or status, never quoted; types, raising inputs and parsed values unchanged. New `tests/test_openhost_errors.py` (13, made-up inputs, runs on CI), registry-free bill-rate check, `json_errors` case in `test_log_names`. Dry run main vs branch (refused, block page, JSON error answer, HTTP 503): refused and block page identical; the other two differ only in lines that quoted the planted text on main.
+  - LEAD: runner change: merge in a runner slot (after #538 and #552) after a daily run, with a fresh review; then check the next scheduled run.
 
 ## Lane queue (each from `main`)
 

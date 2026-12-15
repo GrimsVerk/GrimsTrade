@@ -5,11 +5,11 @@ commits to the record. Until 2026-12-07 the fallback ETF price source (private i
 its name there whenever it answered with a web page. This test runs the daily job's entry point
 (`run_daily.main`, which sets up the log streams as the job does) offline, with fake answers:
 good ones, refused requests whose error text carries the URL asked for or the host's
-certificate name, web pages that are full of private names, and JSON answers in the open hosts'
-error shapes whose fields and cells are those names (openhost-errors-1). It then checks that no private
-name or host appears on stdout or stderr or in any file of the record, in public mode and in
-private mode with dummy keys (the private feed's real host from the registry, so a URL echoed
-from its config would show).
+certificate name, web pages that are full of private names, and JSON answers in the open
+hosts' error shapes whose fields and cells are those names (openhost-errors-1). It then checks
+that no private name or host appears on stdout or stderr or in any file of the record, in
+public mode and in private mode with dummy keys (the private feed's real host from the
+registry, so a URL echoed from its config would show).
 
 The names are private too, so they are not in this file: they come from the private registry's
 `[guard]` table and its URL hosts, read through the tree guard's own loader

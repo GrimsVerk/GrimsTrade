@@ -67,7 +67,7 @@ good answers give the same values (existing tests in `test_billrate`, `test_fedh
   path with a planted text that must not appear in the error's `str` or `repr`, the exception
   type, and the values of a good answer; `fetch_from`'s stderr; the intraday step's report; the
   HTTP cases through the real `http_get` (urlopen replaced). 13 tests. On main's `src/` 13 of 13
-  fail; on this branch all pass.
+  fail (two of them only because the helpers are new); on this branch all pass.
 - `tests/test_billrate.py` (review nit a): `b"<html>maintenance</html>"` gives "web page of 24
   bytes" and no "maintenance", for both bill-rate parsers, without the private registry.
 - `tests/test_log_names.py`: a fifth public case, `json_errors`: every request answers one JSON
