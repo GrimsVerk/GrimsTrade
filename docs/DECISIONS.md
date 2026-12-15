@@ -16,7 +16,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   (4) the 0.70 power floor and the IR 0.30 target do not move. This settles the open question in the
   Q3 entry below.
   - Code, 2026-12-15 (lane `r1-hac-reading-1`, PR #627; with ruling (b) below; no number changes):
-    new cards call `research/lib/r1guard2.guard_power_v2`, the only way to the new reading (mean-t
+    new cards call `research/lib/r1guard2.guard_power_v2`, the only public route to the new reading (mean-t
     and HAC Sharpe, 12 Bartlett lags as #614 section 7, monthly designs only; seed-stable
     50,000-draw probe by default). It builds the size-corrected bar (`size_corrected_bar`) from every
     cell's own null and takes every cell's power against that bar. The 0.5 threshold is a constant

@@ -13,8 +13,10 @@ The rulings (docs/DECISIONS.md, the two newest 2026-12-15 entries; record #614
   within-transformed dose; with two-way effects the two can differ, and the raw one is the rule.
 - (c)(1) power under the new reading is computed against that bar, never against an
   independent-noise bar: `guard_power_v2` builds the bar from every cell's null first, then takes
-  every cell's power against it, and returns the bar it used. This module is the ONLY way to the
-  new reading; `shortrateuklong1.guard_power` is the old guard, unchanged.
+  every cell's power against it, and returns the bar it used. `guard_power_v2` is the only public
+  route to the new reading; `shortrateuklong1.guard_power` is the old guard, unchanged. The
+  helpers `_cell_draws`, `_check_bar`, `_power_at_bar` and `_guard_cell` are private: calling
+  these directly bypasses the ruling; cards call guard_power_v2 only.
 - Lead choice (review-627, for consistency with W132 / W133, whose carded c was the largest over
   cells): the own value is the largest over ALL cells, slow or not. It is never below ruling (b)'s
   value; for a dose with acf1 below 0.5 it also judges each cell against the largest over cells
@@ -61,6 +63,12 @@ import powercalib1 as pc  # noqa: E402
 import r1persist1 as rp  # noqa: E402
 import shortrateuklong1 as sr  # noqa: E402
 
+__all__ = [
+    "GUARD_IR", "HAC_LAGS", "HAC_PPY", "IRS_POOLED", "PERSISTENT_ACF1", "PROBE_DRAWS", "READINGS",
+    "dose_acf1", "guard_power_v2", "hac_sharpe", "is_slow", "lowest", "probe_ratios",
+    "size_corrected_bar",
+]  # fmt: skip
+ACF1_TOL = 1e-12  # a bar dict's dose_acf1 must be this dose's to within this
 PERSISTENT_ACF1 = 0.5  # ruling (b): fixed 2026-12-15, "not tuned later"; deliberately no argument
 PROBE_DRAWS = 50_000  # #614's seed-stable ratio probe (moves the guard by at most 0.4 pp)
 IRS_POOLED = sr.IRS_POOLED  # 0.15 / 0.30 / 0.50
@@ -120,6 +128,7 @@ def size_corrected_bar(
         "terms": terms,
         "own_slow": own_slow,
         "own_other": own_other,
+        "real_null": real_null,
         "real_null_used": real_null is not None,
         "dose_acf1": float(dose_acf1),
         "persistent": bool(persistent),
@@ -180,12 +189,13 @@ def probe_ratios(
     return float(ratio_t), float(ratio_h)
 
 
-def cell_draws(
+def _cell_draws(
     dose: np.ndarray, ppy: int, effects: str, lags: int, null_draws: int, cell: Mapping[str, Any],
     draws: int = sr.DRAWS, seed: int = sr.SEED, probe_draws: int = PROBE_DRAWS,
     probe_seed: int | None = None,
 ) -> dict[str, Any]:  # fmt: skip
-    """One cell's raw material, NO power: the two plant ratios (`probe_ratios`, probe seed None:
+    """Private (calling it directly bypasses the ruling; cards call guard_power_v2 only). One
+    cell's raw material, NO power: the two plant ratios (`probe_ratios`, probe seed None:
     the run seed), the cell's own simulated null value (`null_draws` draws at 0.10 / MECHANISMS),
     the dose's acf1 and the true-calendar t draws per plant, on the old guard's streams (only the
     second plant ratio differs). The stale cell's noise switch is the caller's (`guard_power_v2`
@@ -216,12 +226,27 @@ def cell_draws(
     }
 
 
-def check_bar(cd: Mapping[str, Any], bar: Mapping[str, Any]) -> float:
-    """Validate a `size_corrected_bar` dict for one cell's draws and return the bar value. Raises
-    if the dict's persistent flag differs from dose_acf1(dose) >= PERSISTENT_ACF1, if a persistent
-    dose's bar has no slow-noise own value, or if the bar is below z or this cell's own value."""
+def _check_bar(cd: Mapping[str, Any], bar: Mapping[str, Any]) -> float:
+    """Private (calling it directly bypasses the ruling; cards call guard_power_v2 only). Validate
+    a `size_corrected_bar` dict for one cell's draws and return the bar value. Raises if the dict's
+    dose_acf1 is not this dose's, if its bar is not the max of z and its own_slow, own_other and
+    real_null fields, if its persistent flag differs from dose_acf1(dose) >= PERSISTENT_ACF1, if
+    a persistent dose's bar has no slow-noise own value, or if the bar is below z or this cell's
+    own value."""
     if not isinstance(bar, Mapping):
         raise TypeError("bar must be the dict size_corrected_bar returns, not a number")
+    acf = bar.get("dose_acf1")
+    if acf is None or not abs(float(acf) - float(cd["dose_acf1"])) <= ACF1_TOL:
+        raise ValueError(
+            f"bar's dose_acf1 {acf} is not this dose's raw-grid pooled_acf1 {cd['dose_acf1']!r}"
+        )
+    terms = [sr.Z, *(bar.get(k) for k in ("own_slow", "own_other", "real_null"))]
+    want_bar = max(float(v) for v in terms if v is not None)
+    if float(bar["bar"]) != want_bar:
+        raise ValueError(
+            f"bar {bar['bar']} is not max(z, own_slow, own_other, real_null) = {want_bar} from "
+            "the dict's own fields"
+        )
     want = cd["dose_acf1"] >= PERSISTENT_ACF1
     if bool(bar.get("persistent")) != want:
         raise ValueError(
@@ -237,10 +262,11 @@ def check_bar(cd: Mapping[str, Any], bar: Mapping[str, Any]) -> float:
     return b
 
 
-def power_at_bar(cd: Mapping[str, Any], bar: Mapping[str, Any]) -> dict[str, Any]:
-    """One cell's power by both readings at pooled IR 0.15 / 0.30 / 0.50 against the bar of a
-    `size_corrected_bar` dict, validated by `check_bar`."""
-    b = check_bar(cd, bar)
+def _power_at_bar(cd: Mapping[str, Any], bar: Mapping[str, Any]) -> dict[str, Any]:
+    """Private (calling it directly bypasses the ruling; cards call guard_power_v2 only). One
+    cell's power by both readings at pooled IR 0.15 / 0.30 / 0.50 against the bar of a
+    `size_corrected_bar` dict, validated by `_check_bar`."""
+    b = _check_bar(cd, bar)
     t = np.asarray(cd["t_draws"])
     n = len(IRS_POOLED)
     keep = ("cell", "slow", "dose_acf1", "ratio_t", "ratio_h", "null_crit", "years", "rows_n",
@@ -260,17 +286,18 @@ def power_at_bar(cd: Mapping[str, Any], bar: Mapping[str, Any]) -> dict[str, Any
     return out
 
 
-def guard_cell(
+def _guard_cell(
     dose: np.ndarray, ppy: int, effects: str, lags: int, null_draws: int, cell: Mapping[str, Any],
     bar: Mapping[str, Any], draws: int = sr.DRAWS, seed: int = sr.SEED,
     probe_draws: int = PROBE_DRAWS, probe_seed: int | None = None,
 ) -> dict[str, Any]:  # fmt: skip
-    """One cell against a bar fixed beforehand (a `size_corrected_bar` dict, e.g. rebuilt from the
-    values pinned on a card), validated against this dose by `check_bar`."""
-    cd = cell_draws(
+    """Private (calling it directly bypasses the ruling; cards call guard_power_v2 only). One
+    cell against a bar fixed beforehand (a `size_corrected_bar` dict, e.g. rebuilt from the
+    values pinned on a card), validated against this dose by `_check_bar`."""
+    cd = _cell_draws(
         dose, ppy, effects, lags, null_draws, cell, draws, seed, probe_draws, probe_seed
     )
-    return power_at_bar(cd, bar)
+    return _power_at_bar(cd, bar)
 
 
 def lowest(cells: Sequence[Mapping[str, Any]], ir: float = GUARD_IR) -> dict[str, Any]:
@@ -294,7 +321,7 @@ def _cell_job(args: tuple[Any, ...]) -> dict[str, Any]:
 
         cab.set_stale(stale_rows)
     try:
-        return cell_draws(dose, ppy, effects, lags, nd, cell, draws, seed, pdr, pse)
+        return _cell_draws(dose, ppy, effects, lags, nd, cell, draws, seed, pdr, pse)
     finally:
         if stale:
             cab.set_stale(None)
@@ -307,7 +334,7 @@ def guard_power_v2(
     probe_seed: int | None = None, stale_rows: np.ndarray | None = None, workers: int = 1,
 ) -> dict[str, Any]:  # fmt: skip
     """R1's guard for new cards: mean-t and HAC Sharpe readings, power against the size-corrected
-    bar. Simulates every cell's null and draws (`cell_draws`, in `workers` processes, set
+    bar. Simulates every cell's null and draws (`_cell_draws`, in `workers` processes, set
     explicitly), builds the bar (`size_corrected_bar`: z, the largest own value over all cells
     with the slow-noise cells' value required for a persistent dose, `real_null`), then takes
     every cell's power against that one bar. Returns the dose acf1, the bar with its terms,
@@ -335,7 +362,7 @@ def guard_power_v2(
     bar = size_corrected_bar(
         acf1, max(slow) if slow else None, max(other) if other else None, real_null
     )
-    per_cell = [power_at_bar(r, bar) for r in raw]
+    per_cell = [_power_at_bar(r, bar) for r in raw]
     return {
         "second_reading": "hac",
         "hac_lags": HAC_LAGS,

@@ -92,15 +92,15 @@ def test_hac_lag_rule_is_section_7s_and_monthly_only() -> None:
 
 def test_guard_cell_takes_a_validated_bar_dict() -> None:
     g = _grid()
-    cd = g2.cell_draws(g, 12, "market", 12, 200, sr.CELLS[2], probe_draws=200, **KW)
+    cd = g2._cell_draws(g, 12, "market", 12, 200, sr.CELLS[2], probe_draws=200, **KW)
     bar = g2.size_corrected_bar(cd["dose_acf1"], 5.0)
-    a = g2.guard_cell(g, 12, "market", 12, 200, sr.CELLS[2], bar, probe_draws=200, **KW)
-    assert a == g2.power_at_bar(cd, bar)
+    a = g2._guard_cell(g, 12, "market", 12, 200, sr.CELLS[2], bar, probe_draws=200, **KW)
+    assert a == g2._power_at_bar(cd, bar)
     assert a["second_reading"] == "hac" and a["bar"] == 5.0 and a["real_null_used"] is False
     assert set(a["readings"][0]) >= {"t_power_bar", "h_power_bar"}
     assert "s_power_crit" not in a["readings"][0]  # the old lowest() cannot read it by mistake
     with pytest.raises(TypeError):
-        g2.power_at_bar(cd, 5.0)
+        g2._power_at_bar(cd, 5.0)
 
 
 # ------------------------------------------------------------------ the threshold constant
@@ -111,9 +111,9 @@ def test_threshold_is_a_fixed_constant() -> None:
     for fn in (
         g2.size_corrected_bar,
         g2.guard_power_v2,
-        g2.cell_draws,
-        g2.power_at_bar,
-        g2.guard_cell,
+        g2._cell_draws,
+        g2._power_at_bar,
+        g2._guard_cell,
     ):
         names = set(inspect.signature(fn).parameters)
         assert not names & {"threshold", "acf1_threshold", "persistent_acf1", "persistent"}
@@ -168,7 +168,7 @@ def test_v2_takes_every_cells_power_against_the_one_corrected_bar() -> None:
     for c in r["cells"]:
         assert c["bar"] == r["bar"]["bar"]
     # recompute one cell's power from its raw draws against the bar
-    cd = g2.cell_draws(g, 12, "market", 12, 200, sr.CELLS[0], probe_draws=200, **KW)
+    cd = g2._cell_draws(g, 12, "market", 12, 200, sr.CELLS[0], probe_draws=200, **KW)
     want = float((np.asarray(cd["t_draws"])[2] >= r["bar"]["bar"]).mean())
     assert r["cells"][0]["readings"][1]["t_power_bar"] == want
     assert r["guard"]["power"] == min(
@@ -190,36 +190,64 @@ def test_v2_power_follows_the_bar_not_the_cells_own_value() -> None:
     low = g2.guard_power_v2(g, 12, "market", 12, 200, real_null=0.0, probe_draws=200, **KW)
     assert low["bar"] == base["bar"] | {
         "terms": base["bar"]["terms"] | {"real_null": 0.0},
+        "real_null": 0.0,
         "real_null_used": True,
     }
     assert low["guard"] == base["guard"]
 
 
 def test_power_at_bar_refuses_a_bar_below_the_cells_floor() -> None:
-    cd = g2.cell_draws(_grid(), 12, "market", 12, 200, sr.CELLS[2], probe_draws=200, **KW)
-    low = g2.size_corrected_bar(cd["dose_acf1"], cd["null_crit"]) | {"bar": cd["null_crit"] - 0.01}
+    cd = g2._cell_draws(_grid(), 12, "market", 12, 200, sr.CELLS[2], probe_draws=200, **KW)
+    assert cd["null_crit"] > 3.3 > sr.Z
+    honest_low = g2.size_corrected_bar(cd["dose_acf1"], 3.3)  # an own value below this cell's
     with pytest.raises(ValueError, match="floor"):
-        g2.power_at_bar(cd, low)
-    with pytest.raises(ValueError, match="floor"):
-        g2.power_at_bar(cd, g2.size_corrected_bar(cd["dose_acf1"], 4.0) | {"bar": sr.Z - 0.01})
+        g2._power_at_bar(cd, honest_low)
 
 
-def test_reviewer_break_case_independent_noise_bar_on_persistent_dose_raises() -> None:
-    """review-627: acf1 0.72, the Gaussian cell's own value as the bar, no slow cell."""
+def test_reviewer_break_cases_on_a_persistent_dose_all_raise() -> None:
+    """review-627 and its delta review: acf1 0.72, the Gaussian cell's own value as the bar."""
     g = _grid()
-    cd = g2.cell_draws(g, 12, "market", 12, 200, sr.CELLS[0], probe_draws=200, **KW)
-    assert cd["dose_acf1"] == pytest.approx(0.72, abs=0.01)
-    own = cd["null_crit"]
+    cd = g2._cell_draws(g, 12, "market", 12, 200, sr.CELLS[0], probe_draws=200, **KW)
+    acf, own = cd["dose_acf1"], cd["null_crit"]
+    assert acf == pytest.approx(0.72, abs=0.01)
+    gauss = max(sr.Z, own)
     with pytest.raises(ValueError, match="slow part"):  # honest dict: no slow value
-        g2.size_corrected_bar(cd["dose_acf1"], None, own)
+        g2.size_corrected_bar(acf, None, own)
     lied = g2.size_corrected_bar(0.1, None, own)  # dict built on a false acf1
-    with pytest.raises(ValueError, match="persistent flag"):
-        g2.power_at_bar(cd, lied)
-    with pytest.raises(ValueError, match="persistent flag"):
-        g2.guard_cell(g, 12, "market", 12, 200, sr.CELLS[0], lied, probe_draws=200, **KW)
-    forged = lied | {"persistent": True}  # flag set by hand, still no slow value
-    with pytest.raises(ValueError, match="slow-noise"):
-        g2.power_at_bar(cd, forged)
+    with pytest.raises(ValueError, match="dose_acf1"):
+        g2._power_at_bar(cd, lied)
+    with pytest.raises(ValueError, match="dose_acf1"):
+        g2._guard_cell(g, 12, "market", 12, 200, sr.CELLS[0], lied, probe_draws=200, **KW)
+    flag = g2.size_corrected_bar(acf, own, own) | {"persistent": False, "own_slow": None}
+    with pytest.raises(ValueError, match="persistent flag"):  # flag edited
+        g2._power_at_bar(cd, flag)
+    with pytest.raises(ValueError, match="slow-noise"):  # flag set, slow value removed
+        g2._power_at_bar(cd, flag | {"persistent": True})
+    edited = g2.size_corrected_bar(acf, 9.0, own) | {"bar": gauss}  # bar lowered by hand
+    with pytest.raises(ValueError, match="max"):
+        g2._power_at_bar(cd, edited)
+    other = np.asarray(rp.ar1(np.random.default_rng(9), 300, 1, 0.9))
+    cdo = g2._cell_draws(other, 12, "market", 12, 200, sr.CELLS[2], probe_draws=200, **KW)
+    with pytest.raises(ValueError, match="dose_acf1"):  # another dose's honest dict
+        g2._power_at_bar(cd, g2.size_corrected_bar(cdo["dose_acf1"], cdo["null_crit"]))
+    hand = {"persistent": True, "own_slow": sr.Z, "bar": gauss}  # hand-built, no acf1
+    with pytest.raises(ValueError, match="dose_acf1"):
+        g2._power_at_bar(cd, hand)
+    with pytest.raises(ValueError, match="max"):  # hand-built with this dose's acf1
+        g2._power_at_bar(cd, hand | {"dose_acf1": acf})
+    with pytest.raises(TypeError):
+        g2._power_at_bar(cd, gauss)
+
+
+def test_guard_power_v2_is_the_only_public_route() -> None:
+    """A fabricated own_slow (e.g. the Gaussian cell's value) cannot be told from a dict; the
+    helpers that take a bar are private and out of __all__, so only guard_power_v2 builds one."""
+    for name in ("cell_draws", "power_at_bar", "check_bar", "guard_cell"):
+        assert not hasattr(g2, name)
+        assert name not in g2.__all__ and f"_{name}" not in g2.__all__
+    assert "guard_power_v2" in g2.__all__
+    assert all(hasattr(g2, n) for n in g2.__all__)
+    assert "cards call guard_power_v2 only" in (g2.__doc__ or "")
 
 
 def test_a_slow_cell_needs_a_positive_phi() -> None:
@@ -252,7 +280,7 @@ def test_v2_stale_cell_needs_its_rows() -> None:
 def test_v2_defaults_to_the_seed_stable_probe() -> None:
     assert g2.PROBE_DRAWS == 50_000
     assert inspect.signature(g2.probe_ratios).parameters["probe_draws"].default == 50_000
-    for fn in (g2.guard_power_v2, g2.cell_draws, g2.guard_cell):
+    for fn in (g2.guard_power_v2, g2._cell_draws, g2._guard_cell):
         ps = inspect.signature(fn).parameters
         assert ps["probe_draws"].default == 50_000
         assert ps["probe_seed"].default is None  # None: the run seed
