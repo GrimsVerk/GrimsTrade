@@ -3679,7 +3679,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - LEAD RULING (was left to the lead): Lead 4, 2026-12-15: W48 stays NOT cured. The cure bar (t gap < 1e-10) was fixed on the card before any number; the 1.28e-10 miss is at rounding level but loosening the bar after seeing the result would be post hoc. A future change to the cure bar must be made prospectively in DECISIONS and apply only to rebuilds carded after it.
   - Summary lanes: gate-power aggregates with W96 back in (record, section 3).
   - WIDER (optional): rebuilt rows W97-rb, W102-rb on BEA's tables, outside every aggregate.
-- IN PROGRESS 2026-12-15 review-nits-2: optional review nits of #584, #585, #586, #589 (text and comments only; W48 ruling recorded); branch review-nits-2
+- DONE 2026-12-15 review-nits-2 (PR #590; text and comments only, no statistic re-run, counts unchanged): optional nits of the fresh reviews of #584, #585, #586, #589. `longpanel-data-2.md`: 1675-1799 lower at 0.15 = 0.06 (was 0.05; JSON 0.0561); Geczy and Samonov's 1800-2014 commodity sample (`survey-9` row 5) named as what saw 1800-1876; 20,000-draw note for the monthly designs; generic wording for the paid index in the sovereign file's name (code comment on the deposit's own names). `tries.md`: one correction note row for #585's stop row stamp, amendment 2's clock label and 0.0555 (0.06 rounded). `short-rate-uk-long-1`: CPU time (about 4 minutes in a re-run); dated card note that amendment A was committed with the power results (b605d17d). `held-rows-rebuild-3`: lead's W48 ruling recorded (stays not cured); `gpcustody_recompute.HELD` comment on W96; `wide58` docstring names the P8 labour-share read of shown cell 4.
 
 ## Lane queue (each from `main`)
 
