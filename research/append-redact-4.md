@@ -1,9 +1,12 @@
 # append-redact-4: stage 4, one documented one-off redaction of the append-only logs (2026-12-15)
 
 Engineering change (runner redaction lists, register tooling, tests) under the CoS ruling of
-2026-12-15 15:10 UTC (Q1 (a) and Q2). Same method as #507 (register-redact-2) and #538
-(register-redact-3): hashes only in code, the daily run's privacy migration for the record, a held
-`--clean-log` commit for `research/tries.md` and the register. No strategy or gate tested; no row
+2026-12-15 15:10 UTC (Q1 (a) and Q2) and the CoS's later ruling the same day (after review-608):
+no hash of the removed values may appear in the public tree, in `paper-trail` or in the
+corrections line, since a hash of three short numbers is as good as the numbers. Same method as #507
+(register-redact-2) and #538 (register-redact-3) otherwise: the daily run's privacy migration for
+the record, a held `--clean-log` commit for `research/tries.md` and the register. Stage 4 is keyed on
+the CLEANED form only (section "Change"). No strategy or gate tested; no row
 added to `research/tries.md`. Decision: `docs/DECISIONS.md` (2026-12-15, `append-redact-4`).
 Nothing below quotes a removed value. The old text stays in git history (ruling: history
 untouched), so no private map is needed: a reviewer reads line 4464 of `research/tries.md` at
@@ -21,8 +24,8 @@ of both trees, `data/bars/` excepted):
 | Where | Lines with the values | What changes |
 |---|---|---|
 | `research/tries.md` line 4464 (2026-11-25 23:27, fx-peg-1, a note; the values are in its Variant cell, so they are part of its research key) | 1 | held step: the Variant keeps the note, each value replaced by `[value removed: BoE terms, no series republished]` |
-| `research/register/tries.jsonl` row `af4030954eef0ea0-1` | 1 | held step: regenerated as a redacted row (Variant `src-ec78ea4987b8`, last three cells `-`), like every listed row |
-| `paper-trail` `ledger/research_tries.jsonl` line 4416 (the key, lower case) | 1 | the first daily run with this code: the key becomes `src-ec78ea4987b8`, one `privacy-ids` corrections line |
+| `research/register/tries.jsonl` (the fx-peg-1 row of 2026-11-25 23:27; its id today is its old line's own hash) | 1 | held step: regenerated as a redacted row under the cleaned line's id `2428ca75e5ae1d29-1` (Variant `src-2de5878ff68f`, last three cells `-`), like every listed row |
+| `paper-trail` `ledger/research_tries.jsonl` line 4416 (the key, lower case) | 1 | the first daily run with this code: the key becomes `src-2de5878ff68f`, one `privacy-ids` corrections line |
 | any other file of `main` or `paper-trail` | 0 | - |
 
 **Q2, P8-form series codes.** names-pass-p8codes-1 listed nine rows of `research/tries.md` (4607,
@@ -41,49 +44,59 @@ row; Q2's slot share is this check. names-pass-p8codes-2 found 0 more.
 
 ## Change
 
-- **Stage 4 of `ledger.REDACTED_KEYS`** (`redactions.STAGE_4`, hashes only): 1 key on 1 register
-  row. Same rules as stages 1-3: `src-` + 12 hex, one runner migration with one corrections line,
-  stages accepted only in full and in order (`check_append_only`'s `grew`, `STAGES` now
-  `(0, 1, 2, 3, 4)`).
-- **The row keeps its note** (CoS: "the row still reads as a data-error note"): `redactions.LOG_TEXTS`
-  holds the cleaned Variant as public text (each removed value replaced by
-  `redactions.VALUE_REMOVED`); `register.clean_line` writes it, and refuses unless the old cell is
-  exactly that text with one number where each marker stands (`register.values_only_removed`), so
-  no other character can change. The row is pinned by line number with the SHA-256 of the stripped
-  line before and after (`redactions.LOG_ROWS_4`; apart from #538's `LOG_ROWS` because it lands in
-  its own held commit). A cleaned row keeps its register id (`register.LOG_ALIASES`).
-- **No key moves**: `ledger._CLEANED_KEYS` keys the exact cleaned cell (lower case, SHA-256, no
-  pattern) as the listed key's id, and only from stage 4 on (`opaque_variant(cell, 3)` leaves it
-  as it is). So the record, the register, every branch that still shows the old row and the main
-  tree after the held step all give the same key and the same id. Why not the LOG_HEADS form
-  (`<head> <opaque id>`): the whole note is the readable part here; a head would have to be the
-  note itself.
-- **Runner** (`run_daily.privacy_migration`): unchanged. Its corrections line keeps its fixed
-  wording ("owner privacy rule"); the real reason of stage 4 (the workbook's terms) is in
-  `docs/DECISIONS.md` and here.
-- **Register** (`register.redact`): unchanged; the row is redacted to the bare id like every
-  listed row (the 32 head rows of #538 are too).
-- **Tests** (`tests/test_append_redact4.py`, made-up texts, values never printed): the shipped
-  lists (1 key, 1 text with 3 markers, 1 pinned row, ids and hashes only); exact-key coverage (the
-  cleaned cell keyed only as written and only from stage 4; one character off, a value put back,
-  other case: not keyed); `values_only_removed`; `clean_line` keeps every other cell and refuses a
-  text that changes more than values; `clean_log` pins the row and keeps its key and register id;
-  append-only: stage 4 after stage 3 or both at once pass, stage 4 before stage 3 is refused; on
-  the real tree, the row is old or cleaned and cleaned exactly when the register row is redacted;
-  the held step simulated on a copy of the real tree (clean-up and register redaction): exactly
-  line 4464 and register row `af4030954eef0ea0-1` change, the research keys are the same, neither
-  log holds the values (looked up from the old row at run time and compared only), and the guard's
-  matcher (allow list only, whole files) hits nothing in either log or in any research key.
-  `test_register_redact1/2/3` updated: `STAGES`, the stage-3 register rows now strict (landed), the
-  stage-4 row all-or-none, `LOG_ALIASES` and `_CLEANED_KEYS` with stage 4's entries.
+**Design (CoS ruling after review-608): nothing public is derived from the old values.** The first
+version listed the SHA-256 of the old cell and of the old line, and used ids that are prefixes of
+those hashes (the opaque id and the register row's id); with three short decimal slots each of them
+pinned the values to a brute force of about 1e11 tries. Now:
 
-## Dry run (offline, fixed clocks)
+- **One public text, one count** (`redactions.STAGE_4_TEXTS`): the cleaned Variant (the note with
+  each removed value replaced by `redactions.VALUE_REMOVED`) and how many values it removed (3).
+  A cell stands for this row if it is that text, or that text with exactly 3 numbers where the
+  markers stand and every other character the same (`ledger.values_only_removed`, which checks the
+  count; `ledger.stage4_text`).
+- **Stage 4 of `ledger.REDACTED_KEYS`** (`redactions.STAGE_4`, the same `(key, row, redacted)` shape
+  as the stages above): `key` is the SHA-256 of the cleaned text as the record keys it (lower case),
+  so the opaque id `src-2de5878ff68f` comes from public text; `row` is the register id of the
+  cleaned line (its own line hash, `2428ca75e5ae1d29-1`), not of the old line; `redacted` the hash
+  of the redacted register line (public too). `opaque_variant` maps both the old cell and the
+  cleaned cell to that id, from stage 4 on only (`listed_key` does the same for the register).
+- **Location pinned, old text never hashed** (`redactions.LOG_ROWS_4`): line number and the SHA-256
+  of the cleaned line. `register.clean4_line` cleans a row and accepts it only if the cleaned line
+  hashes to a pinned value, so time, idea and every other cell are pinned through the cleaned line;
+  `clean_log` also requires it at its line number. Any other numbers in the three slots would give
+  the same cleaned line: such a row would be this try (the same note), never a new one.
+- **One try, one register id**: `register.parse` gives an old-form stage-4 line the id of its
+  cleaned line, so the old row on any branch, the cleaned row on main and the register row are one
+  try. A register written before the clean-up stores the row under its old line's own hash;
+  `read_register` accepts that only for a stage-4 row whose stored id is exactly its own line's hash
+  (computed at run time, never listed) and reads it under the cleaned id. So the held step's
+  register changes this row's id (the one id change) and its line.
+- **Runner** (`run_daily.privacy_migration`): unchanged. Its corrections line has the count only
+  (no id, no hash), with its fixed wording ("owner privacy rule"); the real reason of stage 4 (the
+  workbook's terms) is in `docs/DECISIONS.md` and here.
+- **Tests** (`tests/test_append_redact4.py`; made-up texts, and every check on the real row is a
+  bool with a fixed message, so no failure prints it): the shipped lists come from the public text
+  only (key = SHA-256 of the cleaned text, id its prefix, register id the cleaned line's hash, count
+  3); `values_only_removed` checks the count and refuses a word, a sign, two numbers in a slot or
+  any other change; exact keying from stage 4 on only (one character off, other case, two values
+  and a marker: not keyed); both forms are one try with the cleaned line's id, and another time or a
+  third number is not this row; an old register row is read under the cleaned id, a hand edit under
+  the old id is refused; `clean_log` pins line and cleaned hash; append-only: stage 4 after stage 3
+  or both at once pass, stage 4 before stage 3 is refused; on the real tree, the row is old or
+  cleaned and agrees with the register, and `redactions.py` holds no hash or id prefix derived from
+  the old row; the held step on a copy of the real tree: exactly line 4464 and the one register row
+  change, research keys and register ids are the same, neither log holds the values or any hash or
+  id derived from the old row, and the guard's matcher (allow list only, whole files) hits nothing.
+  `test_register_redact1/2/3`: `STAGES`, the stage-3 register rows strict (landed), the stage-4 row
+  all-or-none.
+
+## Dry run (offline, fixed clocks; redesigned code)
 
 Fresh copies of `paper-trail` at a92e72ff (the run of 2026-12-15 16:11Z; stages 0-2 applied,
-stage 3 not yet), one frozen snapshot of the 609 remote refs, main e0bdd3b6, this branch 522142a3
-(main merged in), every run inside `unshare -rn` (every request refused locally), clocks
-2026-12-16/17/18 04:00Z, each day committed as the runner would; nothing pushed. The held commit
-(below) made in scratch on the same refs; days 2-3 see it as main (merged), except the two
+stage 3 not yet), one frozen snapshot of the 614 remote refs, main 0372c15d, this branch fdcecbea
+(main merged in; the redesign), every run inside `unshare -rn` (every request refused locally),
+clocks 2026-12-16/17/18 04:00Z, each day committed as the runner would; nothing pushed. The held
+commit (below) made in scratch on the same refs; days 2-3 see it as main (merged), except the
 control runs named.
 
 | Count | Before (a92e72ff) | Day 1 main code | Day 1 this code | Day 2 this code (held commit) | Day 2 main code, no held commit | Day 3 this code |
@@ -93,30 +106,35 @@ control runs named.
 | Record lines with the three values | 1 | 1 | 0 | 0 | 1 | 0 |
 | `privacy-ids` line (count, ideas) | - | (77, 8) | (78, 8) | (1) | none | none |
 
-- **Day 1, main code vs this code on the same input** (the order where this PR merges before the next
-  run applies stage 3; works, but not the supported order, see the held step): every file of the two trails is the same except two:
-  `ledger/research_tries.jsonl` differs in exactly one line (4416: the key's text in main's, the
-  id `src-ec78ea4987b8` in this code's) and `ledger/corrections.jsonl` in its new line's `count`
-  (77 vs 78; `ideas` 8 both); stdout differs only in that migration line (`77 keys` vs `78 keys
-  replaced by opaque ids, 8 idea names`); stderr (21 lines, all refused fetches), problems,
-  scoreboard, backtest and weekly reports are byte for byte the same. The +1 against the
-  baseline is a new lane row (on the refs; same for both codes).
-- **Chain** (the case after the next run has applied stage 3 with main's code): day 1 main code
-  (77 + 8 idea lines); held commit; day 2 this code: `1 keys replaced by opaque ids`, one
-  corrections line (count 1, no `ideas`), the record otherwise byte for byte the same and equal to
+- **Day 1, main code vs this code on the same input** (the order where this PR merges before the
+  next run applies stage 3; works, but not the supported order, see the held step): every file of
+  the two trails is the same except two: `ledger/research_tries.jsonl` differs in exactly one line
+  (4416: the key's old text in main's, `src-2de5878ff68f` in this code's) and
+  `ledger/corrections.jsonl` in its new line's `count` (77 vs 78; `ideas` 8 both); stdout differs
+  only in that migration line; stderr (all refused fetches), problems, scoreboard, backtest and
+  weekly reports are byte for byte the same. The +1 against the baseline is a new lane row on the
+  refs (same for both codes).
+- **Chain** (the supported order: the next run applies stage 3 with main's code first): day 1 main
+  code (77 + 8 idea lines); held commit; day 2 this code: `1 keys replaced by opaque ids`, one
+  corrections line (count 1, no `ideas`), the record otherwise unchanged and byte for byte equal to
   day 1 of this code (stages 3 and 4 at once); day 3: nothing replaced, no new corrections line,
   record unchanged. Main's code on day 2 without the held commit: nothing replaced, same counts.
-  Stdout of day 2 this code vs that control differs only in the migration line.
+- **Nothing derived from the old values** (probes, compared only, never printed: the three values
+  as quoted, the SHA-256 of the old cell, of the old line and the old line's register hash, each
+  in full and as 12- and 16-hex prefixes): 0 hits in this code's source, in the held commit's
+  `research/tries.md`, register and `BAR.md`, and in the record and corrections file of every day
+  run with this code (days 1-3 and the hazard's next day). Controls: main's day-1 record holds the
+  old key (1 hit); main's committed register holds the old row and its old id (6 hits).
 - **Old code refuses the migrated record**: main's code on the day-3 record raises `earlier lines
   were changed or removed` (`check_append_only`); this code passes (15 commits). Fix forward only.
 - **Held-commit hazard, measured** (forbidden order: main's old code sees the held commit): it
   appends 2 keys (the cleaned note text and the register's bare id, both new texts to it) and
-  publishes strategies tried 6,101 instead of 6,099 for that day. This code, run on that record
-  the next day, replaces 2 lines (the key's old text and the appended cleaned text; the bare id is
-  already one) and is back at 6,099; what stays for good is one wrong day of published counts and
-  2 duplicate record lines (6,280 lines). Hence the held commit.
-- Driver and scripts: lead 4 scratch `append-redact-4-dry/` (run.sh, held.sh, driver.py copied
-  from slot-522-prep).
+  publishes strategies tried 6,101 instead of 6,099 for that day. This code, run on that record the
+  next day, replaces 2 lines (the key's old text and the appended cleaned text; the bare id is
+  already one) and is back at 6,099; what stays for good is one wrong day of published counts and 2
+  duplicate record lines (6,280 lines). Hence the held commit.
+- Driver and scripts: lead 4 scratch `append-redact-4-dry2/` (run.sh, held.sh, driver.py copied
+  from slot-522-prep); the first version's run is in `append-redact-4-dry/`.
 
 ## Held step: the cleaned `research/tries.md` row and the regenerated register are NOT committed
 
@@ -126,38 +144,37 @@ the row's id would make main's next run append them as new keys (2, measured abo
 branch carries code, tests and record only; the clean-up and the regeneration are one commit made
 after a finished daily run, and the PR merges before the next run starts (#507/#538 rule).
 
-Measured in scratch (not pushed; branch 522142a3 on the 609 refs above; held commit 1c29eb9c):
-`--clean-log` printed `research/tries.md: 1 listed rows cleaned` and `research/register/tries.jsonl:
-6,009 tries (1,195 selectable, 9 search rows at N 554, 12 live; 42 exact duplicates ignored); N for
-a new pick 1,761`; `git diff --numstat`: `research/tries.md` 1/1 (line 4464, after-hash 2428ca75...),
-the register 2/1 (row `af4030954eef0ea0-1` redacted in place, same ids in the same order, plus 1 row
-new from a lane branch), `BAR.md` 4/4 and byte for byte main's code's regeneration on the same refs
-(sha256 7494a8b62160c3d4...; the 4 lines move only with the new lane row). Neither log holds the
-values after it (0 lines each).
+Measured in scratch (not pushed; branch fdcecbea on the 614 refs above): `--clean-log` printed
+`research/tries.md: 1 listed rows cleaned` and `research/register/tries.jsonl: 6,009 tries (1,195
+selectable, 9 search rows at N 554, 12 live; 42 exact duplicates ignored); N for a new pick 1,761`;
+`git diff --numstat`: `research/tries.md` 1/1 (line 4464, cleaned-line hash `2428ca75...`), the
+register 1/1 (the one row: its id becomes `2428ca75e5ae1d29-1`, at the same place, and its line the
+redacted line; every other id the same in the same order; no new lane rows on these refs), `BAR.md`
+1/1 against the committed one and byte for byte main's code's regeneration on the same refs (sha256
+76a14431c1e12156...; the line moves with the refs, not with this change).
 
 Exact post-run steps (whoever merges; nothing else may be in that commit):
 
 1. Wait until the next scheduled daily run after #538's merge (the one that applies stage 3 with
    main's code: `77 keys replaced by opaque ids, 8 idea names`) has FINISHED, with none queued:
    `gh run list --workflow daily.yml --limit 2` (RUNNER MERGE RULE). Only then do the counts below
-   and the replay parameters (1/1/0, RM 77/8) apply. The other order (held step and merge before
-   that run, so this code applies stages 3 and 4 at once: `78 keys ..., 8 idea names`) works in
-   the dry runs but is NOT supported here: no replay parameters are written for it (review-608
-   N1).
+   and the replay parameters apply. The other order (held step and merge before that run, so this
+   code applies stages 3 and 4 at once: `78 keys ..., 8 idea names`) works in the dry runs but is
+   NOT supported here: no replay parameters are written for it (review-608 N1).
 2. In the worktree of this branch: `git fetch origin && git merge origin/main` (append-only files:
    main's rows first; no rebase, no force-push), then `uv run python -m grimstrade.register
    --clean-log` (offline is fine after the fetch). Expected: `research/tries.md: 1 listed rows
    cleaned` (the 141 rows of #538 are already clean and are skipped) and the register summary.
 3. Check before committing: `git diff --stat` shows only `research/tries.md`,
    `research/register/tries.jsonl` and `research/register/BAR.md`; `research/tries.md` differs in
-   exactly 1 line (4464, its after-hash `2428ca75e5ae1d29...`); the register changes exactly row
-   `af4030954eef0ea0-1` (Variant `src-ec78ea4987b8`, same id, same place) plus any rows new from
-   lane branches; `BAR.md` equals main's code's regeneration on the same refs byte for byte (N,
-   N_eff, pick bar unchanged; 2026-12-15 refs: N 1,761); `uv run pytest tests/test_append_redact4.py
-   tests/test_register_redact1.py tests/test_register_redact2.py tests/test_register_redact3.py
-   tests/test_tries_rows.py tests/test_no_downloaded_data.py tests/test_ledgerconsistency1.py
-   tests/test_log_names.py` passes with the private registry (guard running, not skipped), then the
-   full suite in one process.
+   exactly 1 line (4464, cleaned-line hash `2428ca75e5ae1d29...`); the register changes exactly one
+   row (the fx-peg-1 row of 2026-11-25 23:27: id `2428ca75e5ae1d29-1`, Variant `src-2de5878ff68f`,
+   same place) plus any rows new from lane branches; `BAR.md` equals main's code's regeneration on
+   the same refs byte for byte (N, N_eff, pick bar unchanged; 2026-12-15 refs: N 1,761); `uv run
+   pytest tests/test_append_redact4.py tests/test_register_redact1.py tests/test_register_redact2.py
+   tests/test_register_redact3.py tests/test_tries_rows.py tests/test_no_downloaded_data.py
+   tests/test_ledgerconsistency1.py tests/test_log_names.py` passes with the private registry
+   (guard running, not skipped), then the full suite in one process.
 4. Commit ("append-redact-4: held step: one note row cleaned and register regenerated"), push, run
    the three-state replay (below), merge before the next daily run. If a run is about to start
    first: `git revert` the held commit on the branch (no force-push) and redo it after.
@@ -174,33 +191,41 @@ commit>` (S3 = main + this branch; #502 is in main, so S2 = S1) and:
 
     EXPECT_KEYS=1 EXPECT_ROWS=1 EXPECT_IDEAS=0
 
-- R2 (S3 vs S2): exactly one record line differs (the key -> `src-ec78ea4987b8`), no idea line;
-  corrections: S3's privacy line has count +1 against S2's (or S3 adds one line with count 1 when
-  S2 replaces nothing). R3: register rows changed 1 (`af4030954eef0ea0-1`), same ids in order,
-  `BAR.md` identical.
-- RM (the real run vs its parent): `EXPECT_RUN_KEYS=77 EXPECT_RUN_IDEAS=8` if the replayed run is the
-  one that applied stage 3 (the first run after #538's merge); `EXPECT_RUN_KEYS=0
-  EXPECT_RUN_IDEAS=0` for any later run.
-- These parameters hold only in the supported order (held step step 1: the stage-3 run has
-  finished first). Replaying a run from before stage 3 would need other parameters (78 keys, 8
-  ideas, more register rows); that order is not supported.
-- **The replay script needs one change**: its R2 and RM tables read `STAGE_2 | STAGE_3` (and
-  `IDEAS_STAGE_3`); add `STAGE_4` to both (`keys3`, `keys1`), or R2 counts the stage-4 line as
-  "a line with any other change". Its migration-line pattern already accepts both line forms.
+- RM (the real run vs its parent): `EXPECT_RUN_KEYS=77 EXPECT_RUN_IDEAS=8` if the replayed run is
+  the one that applied stage 3 (the first run after #538's merge); `EXPECT_RUN_KEYS=0
+  EXPECT_RUN_IDEAS=0` for any later run. Supported order only (held step, step 1).
+- **Two changes to the replay script** (the stage-4 key is no longer the hash of the old text):
+  1. R2 (`migration()`): do NOT add `STAGE_4` to `keys3`/`keys1` (its key is the hash of the
+     cleaned text, so the script's `sha256(old) in keys` test can never hold). Instead read
+     `table(code-S3, "STAGE_4_TEXTS")` (the cleaned texts; `table()` parses it as is) and accept a
+     variant change x -> y when y == `"src-" + sha256(t.lower())[:12]` for such a text t and x
+     fullmatches `t.lower()` with each marker `[value removed: boe terms, no series republished]`
+     replaced by `[0-9]+(\.[0-9]+)?` (exactly 3 slots). Expected: 1 such line.
+  2. R3: one register id changes. S2R's code keeps the row under its old line's hash, S3's under
+     `2428ca75e5ae1d29-1`, at the same place; so `ida == idb` must allow exactly that one
+     position (and `nd == 1` for the same row). `BAR.md` identical.
+- Corrections: S3's privacy line has count +1 against S2's (or S3 adds one line with count 1 when
+  S2 replaces nothing). The migration-line pattern already accepts both line forms.
 
 ## Caveats
 
 - **Fix forward only.** After a run has applied stage 4, only code with stage 4 accepts the record
-  (old code: `earlier lines were changed or removed`). Never revert `STAGE_4`, `LOG_TEXTS`,
-  `LOG_ROWS_4` or `_CLEANED_KEYS`.
-- **Full hashes of the old text are public** (corrected after review-608 N2): the STAGE_4 key is
-  the full SHA-256 of the old Variant and the LOG_ROWS_4 "before" hash that of the whole old line,
-  next to the cleaned text in the same file. With three short decimal slots, a brute force of about
-  1e11 candidates with an exact check recovers the three values. This is moot only because the
-  ruling leaves git history untouched (the old text is in it): the redaction removes the values
-  from the current files and the record, not from history.
+  (old code: `earlier lines were changed or removed`). Never revert `STAGE_4`, `STAGE_4_TEXTS`,
+  `LOG_ROWS_4`, `ledger.stage4_text` / `listed_key` or `register.clean4_line`.
+- **No brute-force route outside git history.** Nothing in this change, the held commit, the
+  record's migrated line or the corrections line is derived from the removed values: every hash
+  and id is of the cleaned (public) text or line. The first version of this PR listed the full
+  SHA-256 of the old cell and line and ids derived from them (about 1e11 tries would have
+  recovered the values); those commits stay in this branch's history, like the old text itself
+  stays in `research/tries.md`'s history (the ruling leaves git history untouched).
+- **Any numbers in the three slots match.** A row that is this note with other numbers in the three
+  slots (and every other character the same) is read as this same try, by design: matching cannot
+  bind the old numbers without hashing them. It cannot add a try or change a count.
+- **Old code and a held register**: main's code cannot read a register in the held state (the row's
+  id is not its line's hash and its id is not listed there): a lane merges main first, as for
+  stage 3.
 - **Other branches** still carry old copies of `research/tries.md` and the register; they map to
-  the same id (no new key) and age out as branches are merged or left.
+  the same try and id (no new key, no new register row) and age out as branches are merged or left.
 - **Branch tips from before #587 still show the values in other files** (review-608, counted on
   356 to 361 remote tips): the fx-peg-1 and data-wide-2 records and results, their research
   library scripts and a test of data-wide-2. #587 cleaned them on main only; branches are not
