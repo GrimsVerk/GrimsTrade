@@ -120,10 +120,11 @@ summary-33", recounted unchanged twice on 2026-12-15; `research/SUMMARY.md`, "Ve
   (`research/power-floor-1.md`, "Verdict, plainly"; post hoc, nothing re-scored). "Power" is the
   chance that a test detects an effect that is really there. Measured on the scale the project
   now uses for it (the yearly Sharpe of the position a gate implies; `docs/DECISIONS.md`,
-  2026-12-09, CoS ruling R1), the 73 past gates that can be put on that scale had a median power
+  2026-12-09, CoS ruling R1), the 75 past gates that can be put on that scale had a median power
   of about **2%** to detect an effect as large as published papers report (a yearly Sharpe of
   0.30), and under 1% for a realistic live one (0.15). None reached 50%. If every one of them had
-  carried an effect of paper size, only about 4 would have been expected to show it.
+  carried an effect of paper size, only about 5 would have been expected to show it (figures of
+  2026-12-15 with two repaired gates added, gate-power-5; were 73 gates and about 4).
 - **So "nothing passed" says little about whether the ideas were wrong.** The record still
   rules out large effects, but it is nearly silent on effects of the size papers report. It does
   not show that any idea works either: a test too weak to see an effect is no evidence for one
