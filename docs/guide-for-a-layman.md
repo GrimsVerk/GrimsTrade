@@ -145,7 +145,7 @@ summary-33", recounted unchanged twice on 2026-12-15; `research/SUMMARY.md`, "Ve
   today** (`research/SUMMARY.md`, "What we know now", the power bullet, point 2). Three of those
   UK re-tests had about 200 years each, more than the 155 the rule asks for. They had enough power
   when the noise in returns was assumed independent from month to month, but only 38-47% (70% is
-  needed) when part of the noise was assumed slow, the way real market noise often is: a position
+  needed) when a fifth of the noise was assumed slow (a case the cards fix in advance): a position
   held for several months then gains or loses with that slow drift, and the yearly Sharpe the rule
   reads overstates what the test can see. Whether the rule should be read that way is an open
   question for the Chief of Staff or the owner; a change would apply to future tests only.
