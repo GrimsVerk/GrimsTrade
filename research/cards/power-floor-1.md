@@ -78,6 +78,9 @@ copy, with no pooled draws. This lane fills both gaps.
    draws' counts exactly. **Where this runs and reproduces, the fine-grid figures are the
    deciding ones for these three rows** in the aggregate; the coarse-grid aggregate is shown
    beside it. If not run, the coarse figures stand and the record says so.
+   *Dated note 2026-12-15 (lead's call after the review of #591, after the first numbers):* W126
+   (gate-power-4's row, first coarse step at mean-t IR 1.07 with 93.7% power) gets the same fine
+   grid on gate-power-4's draws; the reproduction compares the t's directly; the fine figure decides.
 5. **CPU**: 3 worker processes, set explicitly, one BLAS thread each; no GPU. Checkpoint: one
    cache file per design and job (`<cache>/power-floor-1/`), so a cut-off loses at most one design.
 

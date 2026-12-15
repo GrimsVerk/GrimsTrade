@@ -6,14 +6,14 @@ Lane `power-floor-1` (card `research/cards/power-floor-1.md`). Post hoc; no coun
 
 | set | rows | IR | (a) bar | (b) c_own | (c) R1 value |
 |---|---:|---:|---|---|---|
-| **all kept rows (deciding)** | 73 | 0.15 | 73 / 0 / 4.0 / 4.1 | 73 / 0 / 0.7 / 1.2 | 73 / 0 / 0.6 / 0.8 |
-| **all kept rows (deciding)** | 73 | 0.30 | 73 / 2 / 13.2 / 11.3 | 73 / 1 / 3.0 / 5.9 | 73 / 0 / 2.0 / 4.4 |
+| **all kept rows (deciding)** | 73 | 0.15 | 73 / 0 / 3.9 / 3.9 | 73 / 0 / 0.7 / 1.1 | 73 / 0 / 0.6 / 0.7 |
+| **all kept rows (deciding)** | 73 | 0.30 | 73 / 2 / 12.9 / 11.2 | 73 / 1 / 3.0 / 5.7 | 73 / 0 / 2.0 / 4.2 |
 | all kept rows, coarse grid only | 73 | 0.15 | 73 / 0 / 4.2 / 4.3 | 73 / 0 / 0.8 / 1.5 | 73 / 0 / 0.7 / 1.1 |
 | all kept rows, coarse grid only | 73 | 0.30 | 73 / 2 / 13.2 / 11.6 | 73 / 1 / 3.0 / 6.2 | 73 / 0 / 2.2 / 4.8 |
 | power-scale-recompute-1's rows | 66 | 0.15 | 66 / 0 / 3.9 / 3.3 | 66 / 0 / 0.7 / 0.9 | 66 / 0 / 0.6 / 0.6 |
 | power-scale-recompute-1's rows | 66 | 0.30 | 66 / 0 / 12.5 / 9.4 | 66 / 1 / 2.5 / 4.8 | 66 / 0 / 1.8 / 3.4 |
-| gate-power-4's six | 6 | 0.15 | 6 / 0 / 10.3 / 0.7 | 6 / 0 / 2.7 / 0.3 | 6 / 0 / 2.5 / 0.2 |
-| gate-power-4's six | 6 | 0.30 | 6 / 2 / 20.9 / 1.7 | 6 / 0 / 15.1 / 0.9 | 6 / 0 / 14.9 / 0.9 |
+| gate-power-4's six | 6 | 0.15 | 6 / 0 / 5.5 / 0.5 | 6 / 0 / 1.9 / 0.1 | 6 / 0 / 1.1 / 0.1 |
+| gate-power-4's six | 6 | 0.30 | 6 / 2 / 13.7 / 1.6 | 6 / 0 / 4.3 / 0.7 | 6 / 0 / 4.1 / 0.7 |
 
 Classes on rule (c), all rows: realistic 0, moderate 0, large only 73. Rows >= 70% at IR 0.30: (a) 0, (b) 0, (c) 0.
 
@@ -47,7 +47,7 @@ Floor binds (c_syn > c_own) in 28 of 73 rows: R32, R53, R64, W103, W104, W106, W
 | W121 | gp4 | 47.0 | two-way | 9225 / 9225 | 3.40 | 3.54 | 3.54 | 2.7 / 5.3 | 2.0 / 3.8 | **1.5 / 3.0** | coarse |
 | W122 | psr1 | 43.9 | market | 527 / 527 | 5.52 | 3.68 | 5.52 | 4.0 / 7.3 | 0.2 / 0.4 | **0.2 / 0.4** | coarse |
 | W125 | gp4 | 141.0 | two-way | 1585 / 1585 | 4.51 | 3.50 | 4.51 | 18.1 / 58.3 | 3.5 / 27.6 | **3.5 / 27.6** | coarse |
-| W126 | gp4 | 29.8 | two-way | 17445 / 17445 | 3.67 | 3.68 | 3.68 | 13.8 / 27.4 | 13.2 / 26.4 | **13.2 / 26.4** | coarse |
+| W126 | gp4 | 29.8 | two-way | 17445 / 17445 | 3.67 | 3.68 | 3.68 | 2.0 / 9.8 | 0.7 / 4.7 | **0.7 / 4.7** | fine |
 | W127 | gp4 | 24.0 | two-way | 1170 / 1170 | 4.34 | 5.04 | 5.04 | 6.8 / 12.9 | 1.9 / 3.7 | **0.7 / 1.4** | coarse |
 | W128 | gp4 | 144.0 | two-way | 801 / 801 | 4.74 | 4.15 | 4.74 | 21.2 / 56.3 | 4.2 / 26.3 | **4.2 / 26.3** | coarse |
 | W18 | psr1 | 19.8 | market | 122576 / 122576 | 3.22 | 3.67 | 3.67 | 0.7 / 4.2 | 0.7 / 4.1 | **0.2 / 1.7** | fine |
@@ -97,17 +97,21 @@ Floor binds (c_syn > c_own) in 28 of 73 rows: R32, R53, R64, W103, W104, W106, W
 | W93 | psr1 | 31.7 | market | 1652 / 1652 | 4.28 | 3.30 | 4.28 | 4.9 / 8.9 | 0.9 / 1.7 | **0.9 / 1.7** | coarse |
 | W96 | w96 | 48.1 | market | 577 / 577 | 3.22 | 3.37 | 3.37 | 3.7 / 18.5 | 3.6 / 18.3 | **2.7 / 15.2** | coarse |
 
-## Finer r grid (W41, W40, W18)
+## Finer r grid (W41, W40, W18; W126 on the lead's call)
 
 | Gate | reproduces | (c) coarse 0.15 / 0.30 | (c) fine 0.15 / 0.30 | mean-t (c) fine | direct (c) fine | mean-t IR at r 1e-5 / 1e-4 / 1e-3 | direct IR same |
 |---|---|---|---|---|---|---|---|
 | W41 | yes | 19.3 / 38.6 | 1.3 / 10.5 | 1.3 / 10.5 | 2.6 / 25.8 | 0.04 / 0.14 / 0.43 | 0.03 / 0.11 / 0.34 |
 | W40 | yes | 3.7 / 7.5 | 0.2 / 1.8 | 0.2 / 1.8 | 88.7 / 99.9 | 0.25 / 0.81 / 2.55 | 0.03 / 0.09 / 0.25 |
 | W18 | yes | 3.4 / 6.7 | 0.2 / 1.7 | 0.2 / 1.7 | 21.1 / 85.0 | 0.28 / 0.89 / 2.83 | 0.07 / 0.22 / 0.65 |
+| W126 | yes | 13.2 / 26.4 | 0.7 / 4.7 | 0.7 / 4.7 | 1.3 / 10.4 | 0.07 / 0.21 / 0.67 | 0.05 / 0.17 / 0.52 |
 
 ## Checks
 
 - power-scale-recompute-1's recorded (a) / (b) lower figures and c_own recomputed from its cached draws: equal in 66 rows, differ in 0 (none).
 - gate-power-4's recorded figures recomputed: equal in 6, differ in 0 (none).
 - Reproduction (draws with t >= 3.19 among the first 1,000 at r 1% and 4%, exact count): failed none.
-- Missing c_syn or draws: W59.
+- Missing c_syn or draws: none.
+- Refused before a load (code gate): W59.
+- Fine grid: t's at r 0.25-4% equal the coarse draws' t's (largest relative gap W41 0.0e+00; W40 0.0e+00; W18 0.0e+00; W126 0.0e+00).
+- Coarse-grid rows whose IR 0.30 lies inside the first grid step (either reading; power against R1's value at that step): R111 6.9%, W121 6.2%, W127 1.6%, W22 2.7%, W25 3.6%, W26 1.2%, W28 1.7%, W30 1.5%, W86 1.7%, W88 1.4%, W93 1.9%.

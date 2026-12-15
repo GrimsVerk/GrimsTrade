@@ -179,6 +179,12 @@ Power in %, lower of the two readings. Both readings per row and the aggregates 
   the earlier numbers.
 - The guards of W125, W126 and W128 are not re-stated (R1 (c): dated notes only, already written
   by power-scale-recompute-1). Results and counts stand.
+- Dated note 2026-12-15 (power-floor-1, #591, after its review): **W126's 26.4% at IR 0.30 (13.2% at
+  0.15) is a coarse-grid upper bound.** Its first coarse step (r 0.25%) is at mean-t IR 1.07 with
+  93.7% power, and the figure is a linear chord across that step. On a fine r grid (16 points down
+  to r 1e-6, the same 20,000 draws, t's equal to the cached ones) W126 has **4.7%** against R1's
+  value at IR 0.30 (0.7% at 0.15; lower of mean-t 4.7% and direct 10.4%). The six rows' R1 median
+  at IR 0.30 is then 4.1% (was 14.9%). The other five rows are unaffected.
 
 ## Rule (d) for W123 / R123 against DECISIONS as merged (2026-12-15)
 
