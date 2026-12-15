@@ -52,7 +52,7 @@ q-theory, investment rate, capex.
 **Timing and disclosure.** This table was drafted before the cards and pushed with them
 (the commit time is in git). Before the table: robots.txt of P8's host,
 P8's host, www.eia.gov (read), gis.cdc.gov and api.fdic.gov (404), census.gov
-(200, not read further: not used) and bls.gov (403); P8 `ISRATIO` header and first two
+(200, not read further: not used) and bls.gov (403); P8 Census total business inventories-to-sales ratio header and first two
 rows; the coverage of `BEA real manufacturing and trade inventories (P8 copy)` and of the FDIC institutions file (see the cards). No
 return, dose or statistic was computed.
 

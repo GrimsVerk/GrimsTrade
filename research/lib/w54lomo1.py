@@ -29,8 +29,10 @@ import hhcredit1 as hc  # noqa: E402
 import panelepisodes1 as pe  # noqa: E402
 import panelnull as pn  # noqa: E402
 from snaps import (
+    BIS_CORP_CREDIT,  # noqa: E402
     CORP_CREDIT_P8V_PIN,  # noqa: E402
     p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8_series,  # noqa: E402
 )
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -151,7 +153,7 @@ def load_x() -> dict[str, dict[int, float]]:  # pragma: no cover - needs the cac
     x = {}
     for c in hc.MARKETS:
         v: dict[str, hc.Series] = {}
-        for f in sorted(folder.glob(f"Q{c}NAM770A_*.csv")):
+        for f in sorted(folder.glob(f"{p8_series(BIS_CORP_CREDIT, c)}_*.csv")):
             v.update(hc.parse_vintages(f.read_text()))
         x[c] = hc.dose_asknown(v, v.get(hc.FIRST_VINTAGE, {}), 0, hc.LAST_D)
     return x

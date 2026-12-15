@@ -33,7 +33,7 @@ are on the card.
 |---|---|---|---|---|
 | S1 | `shelter-share` (Piazzesi, Schneider and Tuzel 2007) | P8 annual PCE housing / PCE 1929-2025 (no monthly housing-only series) | revised NIPA, today's vintage | **W97** |
 | S2 | `starts-gap` (housing cycle, output-gap premium) | Philadelphia Fed RTDSM vintages 1968-, real time from 1973 | **as known** | **W98** |
-| S3 | durables share (Yogo 2006) | P8 PCEDG 1959- | revised NIPA | not gated (S1's composition class; follow-up dropped after review) |
+| S3 | durables share (Yogo 2006) | P8 BEA PCE durable goods, monthly 1959- | revised NIPA | not gated (S1's composition class; follow-up dropped after review) |
 | S4 | world trade volume (CPB) | monthly from 1991 | heavy revisions | not gated: short; W36's channel |
 | S5 | freight (Cass 1990-, Baltic not keyless) | short | - | parked duplicate of W36 (wide-22 T1) |
 | S6 | SLOOS | quarterly 1990- | low | parked (wide-32, wide-44) |

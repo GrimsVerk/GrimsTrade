@@ -12,11 +12,11 @@ What had been read before this card (coverage only; dates, counts and file sizes
   except graph images, the graph landing page, search and widgets; crawl delay 1 s kept), probes
   to the lead's scratch dir (prefixed `wide-60`): `H.8 B1002NCBAM` (securities in bank credit), `H.8 B1003NCBAM`
   (Treasury and agency securities), `H.8 B1020NCBAM` (loans and leases in bank credit), the C&I loans series of
-  bank credit (P8's own id), all commercial banks, monthly 1947-01 .. 2026-10 (958 months each); `TOTBKCR` (weekly,
+  bank credit (P8's own id), all commercial banks, monthly 1947-01 .. 2026-10 (958 months each); H.8 bank credit, all commercial banks, weekly (P8 copy) (weekly,
   1973-); `H.8 B1072NCBAM` (large time deposits), `H.8 B1058NCBAM` (deposits),
-  `H.8 B3094NCBAM` (borrowings), `CASACBM027SBOG` (cash assets), monthly 1973-01 .. 2026-10 (646
-  each); `COMPAPER` (commercial paper, weekly 2001-01 ..); Z.1 `BOGZ1FL664090005Q`,
-  `BOGZ1FL664190005Q` (security brokers and dealers, quarterly 1945Q4 .. 2026Q2). Two P8 series
+  `H.8 B3094NCBAM` (borrowings), H.8 cash assets, all commercial banks, monthly (P8 copy) (cash assets), monthly 1973-01 .. 2026-10 (646
+  each); Board commercial paper outstanding, weekly (P8 copy) (commercial paper, weekly 2001-01 ..); Z.1 FL664090005.Q (P8 copy),
+  Z.1 FL664190005.Q (P8 copy) (security brokers and dealers, quarterly 1945Q4 .. 2026Q2). Two P8 series
   pages read for their titles only.
 - **P8 vintage** (P8's robots.txt read: as P8, crawl delay 2 s kept): vintages of
   `H.8 B1002NCBAM`, `H.8 B1020NCBAM` at 1985-01-31, 1995-01-31 (empty: no vintage yet), 2000-01-31 (history
@@ -54,7 +54,7 @@ survey (parked by wide-32 and wide-44), Treasury settlement fails (W58). Nobody 
 |---|---|---|---|---|
 | S1 | `bank-safe-share`: Treasury and agency securities over bank credit, against its own past ten years (banks' flight to safe assets) | P8 H.8 monthly 1947-01 .. (958 months) | revised (benchmarks, break adjustment); P8 vintages from 2000-01, so as known 2000- only; month m out in the H.8 release in the second week of m+1 `[memory]`, inside the vintage dated the end of m+1 (checked, dates only) | **W99** |
 | S2 | `noncore-funding`: large time deposits plus borrowings over deposits plus borrowings, against its own past ten years (Hahm, Shin and Shin's noncore liabilities) | P8 H.8 monthly 1973-01 .. (646 months) | as S1 | **W100** |
-| S3 | commercial paper volume / the financing mix (Kashyap, Stein and Wilcox 1993 `[memory]`) | P8 `COMPAPER` weekly from 2001 only | low | not gated: short (< 25 years) |
+| S3 | commercial paper volume / the financing mix (Kashyap, Stein and Wilcox 1993 `[memory]`) | P8 Board commercial paper outstanding, weekly from 2001 only | low | not gated: short (< 25 years) |
 | S4 | broker-dealer asset growth (Adrian, Moench and Shin 2010 `[memory]`) | Z.1 quarterly 1945Q4 .. | revised Z.1, today's vintage | not gated: quarterly (the brief asks for a monthly state); follow-up, and S1's mechanism |
 | S5 | Treasury auction tails | fiscaldata 1979-; a tail needs the when-issued yield, not keyless | - | not gated: data; bid-to-cover killed in other words (W9, W88) |
 | S6 | excess bond premium (Gilchrist and Zakrajsek 2012 `[memory]`) | Fed CSV monthly 1973- `[memory]`, not probed | **look-ahead**: the premium is a residual re-estimated on the full sample at each release `[memory]` | not gated: look-ahead; a credit-spread price, not a balance-sheet quantity |
