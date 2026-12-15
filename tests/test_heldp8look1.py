@@ -57,3 +57,11 @@ def test_constant_ratio_is_scale_and_equal_is_identical() -> None:
     copy = {k: (v * 1000.0, 0) for k, (v, _) in bea.items()}
     assert classify(compare(copy, bea, sorted(bea))) == "scale"
     assert classify(compare(bea, bea, sorted(bea))) == "identical"
+
+
+def test_sig3_rounds_every_float_and_keeps_counts_and_text() -> None:
+    res = {"max_abs_diff": 319069.0, "r": [0.9843335591955378, 1.0000002779666084],
+           "n": 70, "first": "2021-01-01", "none": None, "zero": 0.0}  # fmt: skip
+    got = hp.sig3(res)
+    assert got == {"max_abs_diff": 319000.0, "r": [0.984, 1.0], "n": 70,
+                   "first": "2021-01-01", "none": None, "zero": 0.0}  # fmt: skip

@@ -8,7 +8,7 @@
   (1929-2025), the copy rounded to one decimal **equals** BEA's value. Every point differs, every
   difference is at most half of BEA's 0.1 unit (largest 0.05 billion). The largest gap in the ln
   housing share, 0.0031 (year 1946, where housing is small), is the largest dose gap
-  held-rows-rebuild-3 found (0.0031). Ratio copy / BEA has median 1.000 and no constant offset:
+  held-rows-rebuild-3 found (0.0031). Ratio copy / BEA has median 1.00 and no constant offset:
   no scale or aggregation. The 2026 annual update revised recent years by far more than 0.05
   billion `[memory]`, so a pre-update copy would not round to today's table: the copy is the
   gate's own vintage, the 2026-11-25 release, at finer precision.
@@ -28,7 +28,7 @@
     found (0.016), so the stale stock carries W102's largest gaps; rounding of both inputs
     carries the rest (the dose differs on every row).
   - Not aggregation, not scale: the copy matches line 1 of each table better than any other line
-    (best-line check), and the copy / BEA ratio of the stock has median 1.000 once BEA's billions
+    (best-line check), and the copy / BEA ratio of the stock has median 1.00 once BEA's billions
     are x 1,000 (the unit change held-rows-rebuild-3 already applied).
 - **Is a cure lane now possible?** Only with BEA values **to the million**. The interactive tables
   round to 0.1 billion, so no copy on disk can reach the 1e-10 bar (W48's rounding-level miss,
@@ -48,13 +48,17 @@ sections 5-6). Card [`cards/held-rows-p8look-1.md`](cards/held-rows-p8look-1.md)
 any P8 value was read (f206c43c). Code: `research/lib/heldp8look1.py`; offline tests
 `tests/test_heldp8look1.py` (made-up numbers). Statistics: `results/held-rows-p8look-1.json`.
 
-**P8 rule.** Two runs under `research/lib/p8audit.py`, one gate per run, the flag naming that
-gate only: `GRIMSTRADE_P8_REPRODUCE=W97` (copies read with wide-59's reader, `p8sub.read_copy`)
-and `GRIMSTRADE_P8_REPRODUCE=W102` (copies read with wide-61's path, `p8_guard(reader="wide61")`).
-Exit 0 both times, no refusal. The copies are the P8 graph CSVs wide-59 and wide-61 fetched on
+**P8 rule.** Three flagged runs under `research/lib/p8audit.py`, each naming only its own gate:
+W97 twice with `GRIMSTRADE_P8_REPRODUCE=W97` (the second after a code edit that added the
+"rounds to BEA" count; copies read with wide-59's reader, `p8sub.read_copy`) and W102 once with
+`GRIMSTRADE_P8_REPRODUCE=W102` (copies read with wide-61's path, `p8_guard(reader="wide61")`).
+Exit 0 each time, no refusal. The copies are the P8 graph CSVs wide-59 and wide-61 fetched on
 2026-12-07. Only summary statistics left the script (counts, largest differences, ratio median
-and extremes, decimal places, first and last differing dates, counts by decade). No P8 value was
-printed, stored or committed.
+and extremes, decimal places, first and last differing dates, counts by decade), and every stored
+float is rounded to 3 significant figures in the script's output step (`sig3`; lead's call on
+#603), so no single P8 point can be rebuilt from a stored extreme. The stored results were
+re-rendered through that step without reading any P8 copy (`heldp8look1.py render`, flag unset);
+no diagnosis changed. No P8 value was printed, stored or committed.
 
 **Data.** No download. BEA side: bea-fetch-1's cache (NIPA tables revised 2026-11-25, Fixed
 Assets 2026-09-30), read with `beafetch1` as in held-rows-rebuild-3. Cite: U.S. Bureau of
@@ -71,10 +75,10 @@ rows, lag month 6; W102: quarter q* of each of the 832 rows and the stock of yea
 
 | Gate | Input (BEA line) | Sample | Copy / BEA decimals | Differ | Rounds to BEA | Beyond half a BEA unit | Largest relative diff | Ratio copy / BEA, median | Diagnosis |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
-| W97 | PCE housing, annual (2.4.5 line 50) | 1945-2024, 80 years | 3 / 1 (billions) | 80 | 80 | 0 | 0.31% | 1.000002 | rounding (BEA unit 0.1 billion) |
-| W97 | PCE total, annual (2.4.5 line 1) | 1945-2024, 80 years | 3 / 1 | 80 | 80 | 0 | 0.03% | 0.999998 | rounding (0.1 billion) |
-| W102 | government gross investment, quarterly (3.9.5 line 3) | 1955Q4-2024Q4, 139 quarters | 3 / 1 | 138 | 139 | 0 | 0.14% | 0.999995 | rounding (0.1 billion) |
-| W102 | government net capital stock, yearend (FA 7.1 line 1) | 1954-2023, 70 years | 0 (millions) / 1 (billions, x 1,000) | 70 | 67 | **3 (2021, 2022, 2023)** | **1.57%** | 1.000000 | **stale** in 2021-2023 (2024 too, outside the sample); rounding before |
+| W97 | PCE housing, annual (2.4.5 line 50) | 1945-2024, 80 years | 3 / 1 (billions) | 80 | 80 | 0 | 0.31% | 1.00 | rounding (BEA unit 0.1 billion) |
+| W97 | PCE total, annual (2.4.5 line 1) | 1945-2024, 80 years | 3 / 1 | 80 | 80 | 0 | 0.0296% | 1.00 | rounding (0.1 billion) |
+| W102 | government gross investment, quarterly (3.9.5 line 3) | 1955Q4-2024Q4, 139 quarters | 3 / 1 | 138 | 139 | 0 | 0.14% | 1.00 | rounding (0.1 billion) |
+| W102 | government net capital stock, yearend (FA 7.1 line 1) | 1954-2023, 70 years | 0 (millions) / 1 (billions, x 1,000) | 70 | 67 | **3 (2021, 2022, 2023)** | **1.57%** | 1.00 | **stale** in 2021-2023 (2024 too, outside the sample); rounding before |
 
 Over the whole copies (outside the sample as well): W97 housing and total 97 of 97 years round to
 BEA (1929-2025); W102 investment 318 of 319 quarters (1947Q1-2026Q3; the other is a 0.05 tie);
@@ -93,7 +97,7 @@ in the stock.
   values (2.4.5 quarterly, 1959 on): also within rounding (housing 66 years, total 78), as it must
   be when the annual figure is the mean of the quarters; the annual line itself matches as well,
   so nothing points to another aggregation.
-- **Scale.** No constant ratio: the median ratio is 1.000 in every series (the stock after the x
+- **Scale.** No constant ratio: the median ratio is 1.00 in every series (the stock after the x
   1,000 unit change), and the spread is the rounding spread (largest 0.31% in the 1940s housing
   values, where 0.05 billion is a larger share).
 

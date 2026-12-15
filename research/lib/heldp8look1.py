@@ -276,16 +276,40 @@ def w102() -> dict[str, Any]:  # pragma: no cover - P8, flagged
     return out
 
 
-def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache and the flag
-    gid = argv[0] if argv else ""
-    if gid not in ("W97", "W102"):
-        raise SystemExit("usage: heldp8look1.py W97 | W102")
-    res = w97() if gid == "W97" else w102()
+def sig3(x: Any) -> Any:
+    """Every float in a result rounded to 3 significant figures (lead's call on #603: no single
+    P8 point can be rebuilt from a stored extreme, ratio or difference); ints, strings and None
+    unchanged."""
+    if isinstance(x, dict):
+        return {k: sig3(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [sig3(v) for v in x]
+    if isinstance(x, float) and math.isfinite(x) and x != 0.0:
+        return float(f"{x:.3g}")
+    return x
+
+
+def write(gid: str, res: Mapping[str, Any]) -> None:  # pragma: no cover - writes results
+    """The output step: the gate's statistics, rounded by `sig3`, into the results file."""
     p = RESULTS / f"{LANE}.json"
     allr = json.loads(p.read_text()) if p.exists() else {}
-    allr[gid] = res
+    allr[gid] = sig3(dict(res))
     p.write_text(json.dumps(allr, indent=1, sort_keys=True) + "\n")
-    print(json.dumps(res, indent=1, sort_keys=True))
+
+
+def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache and the flag
+    """`W97` / `W102`: the flagged comparison (P8 read). `render`: re-write the stored results
+    through the output step (`sig3`) without reading any P8 copy."""
+    gid = argv[0] if argv else ""
+    if gid == "render":
+        p = RESULTS / f"{LANE}.json"
+        for g, res in json.loads(p.read_text()).items():
+            write(g, res)
+        return
+    if gid not in ("W97", "W102"):
+        raise SystemExit("usage: heldp8look1.py W97 | W102 | render")
+    write(gid, w97() if gid == "W97" else w102())
+    print(json.dumps(json.loads((RESULTS / f"{LANE}.json").read_text())[gid], indent=1))
 
 
 if __name__ == "__main__":  # pragma: no cover

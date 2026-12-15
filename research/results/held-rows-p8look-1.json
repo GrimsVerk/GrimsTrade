@@ -43,12 +43,12 @@
    "label": "Gross investment<sup>2</sup>",
    "last_beyond": null,
    "last_differ": "2024-10-01",
-   "max_abs_diff": 0.04999999999999716,
-   "max_rel_diff": 0.0014028776978417797,
+   "max_abs_diff": 0.05,
+   "max_rel_diff": 0.0014,
    "missing": 0,
-   "ratio_max": 1.0011174785100287,
-   "ratio_median": 0.9999946619217082,
-   "ratio_min": 0.9985971223021582,
+   "ratio_max": 1.0,
+   "ratio_median": 1.0,
+   "ratio_min": 0.999,
    "scale": 1.0,
    "whole_overlap": {
     "bea_decimals": [
@@ -79,12 +79,12 @@
     "first_differ": "1947-01-01",
     "last_beyond": null,
     "last_differ": "2026-07-01",
-    "max_abs_diff": 0.05000000000000426,
-    "max_rel_diff": 0.009591836734693817,
+    "max_abs_diff": 0.05,
+    "max_rel_diff": 0.00959,
     "missing": 0,
-    "ratio_max": 1.0095918367346939,
-    "ratio_median": 0.9999982302451111,
-    "ratio_min": 0.9953398058252427
+    "ratio_max": 1.01,
+    "ratio_median": 1.0,
+    "ratio_min": 0.995
    }
   },
   "quarters": [
@@ -136,12 +136,12 @@
    "label": "Government fixed assets <sup>1</sup>",
    "last_beyond": "2023-01-01",
    "last_differ": "2023-01-01",
-   "max_abs_diff": 319069.0,
-   "max_rel_diff": 0.01566644080446225,
+   "max_abs_diff": 319000.0,
+   "max_rel_diff": 0.0157,
    "missing": 0,
-   "ratio_max": 1.0001264488935722,
-   "ratio_median": 1.0000002779666084,
-   "ratio_min": 0.9843335591955378,
+   "ratio_max": 1.0,
+   "ratio_median": 1.0,
+   "ratio_min": 0.984,
    "scale": 1000.0,
    "whole_overlap": {
     "bea_decimals": [
@@ -176,12 +176,12 @@
     "first_differ": "1925-01-01",
     "last_beyond": "2024-01-01",
     "last_differ": "2024-01-01",
-    "max_abs_diff": 319069.0,
-    "max_rel_diff": 0.01566644080446225,
+    "max_abs_diff": 319000.0,
+    "max_rel_diff": 0.0157,
     "missing": 0,
-    "ratio_max": 1.0012680115273775,
-    "ratio_median": 1.0000014253402543,
-    "ratio_min": 0.9843335591955378
+    "ratio_max": 1.0,
+    "ratio_median": 1.0,
+    "ratio_min": 0.984
    }
   },
   "stock_years": [
@@ -235,12 +235,12 @@
    "label": "Housing",
    "last_beyond": null,
    "last_differ": "2024-01-01",
-   "max_abs_diff": 0.04999999999972715,
-   "max_rel_diff": 0.0031386861313869373,
+   "max_abs_diff": 0.05,
+   "max_rel_diff": 0.00314,
    "missing": 0,
-   "ratio_max": 1.003138686131387,
-   "ratio_median": 1.000002489260654,
-   "ratio_min": 0.9974193548387097,
+   "ratio_max": 1.0,
+   "ratio_median": 1.0,
+   "ratio_min": 0.997,
    "vs_quarterly_mean": {
     "bea_decimals": [
      1
@@ -269,12 +269,12 @@
     "first_differ": "1959-01-01",
     "last_beyond": null,
     "last_differ": "2024-01-01",
-    "max_abs_diff": 0.032000000000152795,
-    "max_rel_diff": 0.00047754405912452065,
+    "max_abs_diff": 0.032,
+    "max_rel_diff": 0.000478,
     "missing": 0,
-    "ratio_max": 1.0003801603801603,
-    "ratio_median": 1.0000019203158277,
-    "ratio_min": 0.9995224559408755
+    "ratio_max": 1.0,
+    "ratio_median": 1.0,
+    "ratio_min": 1.0
    },
    "whole_overlap": {
     "bea_decimals": [
@@ -307,16 +307,16 @@
     "first_differ": "1929-01-01",
     "last_beyond": null,
     "last_differ": "2025-01-01",
-    "max_abs_diff": 0.04999999999972715,
-    "max_rel_diff": 0.004680851063829839,
+    "max_abs_diff": 0.05,
+    "max_rel_diff": 0.00468,
     "missing": 0,
-    "ratio_max": 1.0046808510638299,
-    "ratio_median": 1.0000085766971138,
-    "ratio_min": 0.9953921568627452
+    "ratio_max": 1.0,
+    "ratio_median": 1.0,
+    "ratio_min": 0.995
    }
   },
   "ln_share_gap": {
-   "max": 0.0031476404603401065,
+   "max": 0.00315,
    "n_above_1e-12": 80,
    "year_of_max": 1946
   },
@@ -363,12 +363,12 @@
    "label": "Personal consumption expenditures",
    "last_beyond": null,
    "last_differ": "2024-01-01",
-   "max_abs_diff": 0.049999999999272404,
-   "max_rel_diff": 0.0002964793082149587,
+   "max_abs_diff": 0.05,
+   "max_rel_diff": 0.000296,
    "missing": 0,
-   "ratio_max": 1.0002291666666667,
-   "ratio_median": 0.9999983666289751,
-   "ratio_min": 0.999703520691785,
+   "ratio_max": 1.0,
+   "ratio_median": 1.0,
+   "ratio_min": 1.0,
    "vs_quarterly_mean": {
     "bea_decimals": [
      1
@@ -398,12 +398,12 @@
     "first_differ": "1947-01-01",
     "last_beyond": null,
     "last_differ": "2024-01-01",
-    "max_abs_diff": 0.03299999999998704,
-    "max_rel_diff": 0.00018508132361181738,
+    "max_abs_diff": 0.033,
+    "max_rel_diff": 0.000185,
     "missing": 0,
-    "ratio_max": 1.0001850813236117,
-    "ratio_median": 1.0000002119392146,
-    "ratio_min": 0.9998632322771825
+    "ratio_max": 1.0,
+    "ratio_median": 1.0,
+    "ratio_min": 1.0
    },
    "whole_overlap": {
     "bea_decimals": [
@@ -436,12 +436,12 @@
     "first_differ": "1929-01-01",
     "last_beyond": null,
     "last_differ": "2025-01-01",
-    "max_abs_diff": 0.049999999999272404,
-    "max_rel_diff": 0.0009803921568627824,
+    "max_abs_diff": 0.05,
+    "max_rel_diff": 0.00098,
     "missing": 0,
-    "ratio_max": 1.0009803921568627,
-    "ratio_median": 0.9999984247834077,
-    "ratio_min": 0.999242718446602
+    "ratio_max": 1.0,
+    "ratio_median": 1.0,
+    "ratio_min": 0.999
    }
   },
   "years": [
