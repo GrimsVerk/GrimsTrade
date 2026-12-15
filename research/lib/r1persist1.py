@@ -568,9 +568,9 @@ def report_map(m: Sequence[Mapping[str, Any]]) -> list[str]:
         for rho in rhos:
             e = []
             for c in cells:
-                r = by.get((c, rho, y))
+                rr = by.get((c, rho, y))
                 e.append(
-                    " / ".join(_pct(r["size"][k]) for k in ("T1", "T2", "T3", "T4")) if r else "-"
+                    " / ".join(_pct(rr["size"][k]) for k in ("T1", "T2", "T3", "T4")) if rr else "-"
                 )
             L.append(f"| {rho:g} | " + " | ".join(e) + " |")
         L.append("")

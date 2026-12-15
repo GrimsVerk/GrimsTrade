@@ -1,4 +1,4 @@
-# r1-persistence-map-1 (methods; no count change): in the slow20 noise cell at 200 years, R1's direct-Sharpe reading falls through 0.70 at AR(1) dose acf1 0.45; the mean-t, annual-sum and HAC-Sharpe readings stay at 76-83% up to acf1 0.7. With a 50,000-draw probe the three stopped guards read 41.1-41.5% (#586), 40.0-40.2% (#604) and 43.4% (#607)
+# r1-persistence-map-1 (methods; no count change): in the slow20 noise cell at 200 years, R1's direct-Sharpe reading falls through 0.70 at AR(1) dose acf1 0.45; the mean-t, annual-sum and HAC-Sharpe readings stay at 76-84% up to acf1 0.7. With a 50,000-draw probe the three stopped guards read 41.1-41.5% (#586), 40.0-40.2% (#604) and 43.4% (#607)
 
 Methods lane `r1-persistence-map-1`, 2026-12-15 (UTC), lead 4 (DEEPER), PR #614. Card
 `research/cards/r1-persistence-map-1.md`, pushed (fd91a186) before any number. Simulation only:
@@ -31,9 +31,11 @@ reading (ii) annualisation the right one?). It **does not recommend** a reading.
   at 500 draws, 68.7-69.0% at 50,000. Every guard stays below 70% under every setting.
 - **False-positive checks (size at nominal one-sided 5%).** Independent noise: every test
   4.8-5.7%. slow20 at 200 years, acf1 0.97: the gate's DK t 13.0%, the iid Sharpe t that reading
-  (ii) presumes 23.8%, the annual-sum t 12.8%, the 12-lag HAC-Sharpe t 12.5%. R1 already corrects
-  the gate's own test by the design's simulated null critical value (c_bar rises from 3.25 to
-  4.80 there), which is part of why reading (i) also falls below 0.70 past acf1 0.8.
+  (ii) presumes 23.8%, the annual-sum t 12.8%, the 12-lag HAC-Sharpe t 12.5%. The gate's own
+  DK t over-rejects under slow noise with a persistent dose: a validity question for past and
+  future gates, not only for R1's guard (section 4, last paragraph). The map's power is measured
+  against each cell's own simulated bar value (c_bar 3.25 at acf1 0, 4.80 at 0.97 in slow20),
+  which is part of why reading (i) also falls below 0.70 past acf1 0.8.
 - **The three stopped designs sit at about acf1 0.75 on the AR(1) axis** (POST HOC, section 5):
   their doses are persistent at lag 1 (0.83-0.94) but lose it within 6-12 months, so their slow20
   long-run factors equal an AR(1) dose with acf1 0.75-0.77. There the 200-year map reads (i)
@@ -149,6 +151,22 @@ reach the slow part's annual memory. Holding the size at 5% by each cell's own s
 for readings (i), (iii) and (iv) in every cell and at every acf1; reading (ii) falls to 58.3%
 (slow20, acf1 0.97) and 89.9% (stale, acf1 0.97); table in the results file.
 
+**The gate's own size (review of #614).** Under slow noise with a persistent dose the gate's own
+DK t (12 lags) over-rejects: 13.0% at nominal 5% in slow20 at acf1 0.97 (7.0% at 0.8). (a) This
+is a validity question for past and future gates with persistent doses, not only for R1's guard.
+R1 corrects it only where the critical value a gate is judged against comes from a null that
+keeps the slow part (slow20 is an assumption) or from a real null that keeps the outcome's own
+persistence; a gate judged before R1, or against an independent-noise synthetic value, is not
+covered. At the bar the gap is larger than at 5%: a normal-approximation estimate (the
+reviewer's, from the recorded null t SD: 1.47 at acf1 0.97, 1.11 at 0.8, 200 years) puts the
+share of slow20 null draws past the independent-noise bar value 3.26 at about 1.3% at acf1 0.97
+and 0.17% at 0.8, against 0.067% nominal: about 20 times and 2.5 times nominal. (b) This lane did
+not check which past gates could be affected (kept gates' dose persistence against the noise
+they were judged under); follow-up `gate-size-persist-1` in next-steps. No count change.
+(c) Under every option in section 7 the gate's test and its false-positive rate are the same (T1
+at the gate's critical value); T2, T3 and T4 test only each reading's own annualisation, not a
+gate's size. Choosing (iii) or (iv) would change the plant a guard uses, not a gate's size.
+
 ## 5. The three stopped designs on this axis (POST HOC)
 
 Not on the card: added after the map showed that AR(1) doses with the designs' lag-1
@@ -164,8 +182,8 @@ hook) and its long-run factor in slow20 / stale:
 
 The three doses are moving sums or short flags: persistent at lag 1, gone by lag 12. In slow20
 they behave like an AR(1) dose with acf1 about 0.75, where the 200-year map reads (i) 69.6-76.0%
-and (ii) 35.0-48.0% (acf1 0.7-0.8): the recorded figures (i) 66.5-77.2%, (ii) 38.5-46.8% fall
-in the same band. So the axis that orders these designs is F (how much of the dose's persistence
+and (ii) 35.0-48.0% (acf1 0.7-0.8): the recorded figures (i) 66.5-77.2%, (ii) 38.5-46.8% are
+near it (#607's 66.5% mean-t lies below the band; 68.7-69.0% with the stable probe). So the axis that orders these designs is F (how much of the dose's persistence
 overlaps the noise's), not acf1 alone. review-604's 64 / 58 / 40 / 29% at acf1 0.69 / 0.85 /
 0.94 / 0.97 were for moving sums of 1, 3, 6 and 12 months, whose F grows with the window.
 
@@ -207,15 +225,15 @@ false-positive check. Numbers: slow20, 200 years.
 | option | what "pooled IR 0.30" means | power at acf1 0 / 0.5 / 0.7 / 0.9 | own check, size at acf1 0 / 0.7 / 0.97 |
 |---|---|---|---|
 | keep R1 (lower of (i) and (ii)) | (ii) binds whenever the noise has a slow part and the dose is persistent | 83.4 / 68.2 / 48.0 / 20.1 | T2 4.9 / 10.8 / 23.8 |
-| (i) alone | the t the gate's own test gains per sqrt(year) | 83.4 / 82.0 / 76.0 / 56.9 | T1 5.0 / 6.2 / 13.0 (c_bar corrects it) |
+| (i) alone | the t the gate's own test gains per sqrt(year) | 83.4 / 82.0 / 76.0 / 56.9 | T1 5.0 / 6.2 / 13.0 |
 | (iii) replaces (ii) | Sharpe of yearly sums of the implied portfolio | 84.3 / 83.1 / 77.9 / 60.9 | T3 4.9 / 5.9 / 12.8 |
 | (iv) replaces (ii) | Sharpe with a 12-lag long-run variance (Lo 2002) | 84.1 / 83.0 / 78.2 / 62.3 | T4 5.0 / 6.0 / 12.5 |
 
 Not shown as options but bearing on all of them: (1) the slow20 and stale cells are assumptions
 about the outcome noise, not measurements; whether a real outcome has such a slow part is what
 makes the readings differ. (2) The checks T1, T3, T4 over-reject in slow20 at high acf1 because
-the noise memory exceeds 12 lags / one year; R1's simulated null critical value is the existing
-correction for T1 and is a floor (real nulls are wider). (3) The map's dose is AR(1); the three
+the noise memory exceeds 12 lags / one year (see the last paragraph of section 4: the gate's own
+size is the same under every option here). (3) The map's dose is AR(1); the three
 stopped designs' doses lose persistence by lag 12 (section 5).
 
 ## 8. Housekeeping
