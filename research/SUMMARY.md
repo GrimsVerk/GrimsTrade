@@ -689,6 +689,92 @@ listed under "Still open".
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
+## Verdicts of 2026-12-15 (lead 4, evening, #611-#615)
+
+In plain words: no gate ran. Long data is not closed for every design: the same untouched UK
+legs of about 200 years give a design whose position lasts about a month enough power under the
+guard as it is read today, while designs that hold for months stay stopped. The lead chose one
+such design for W32 and one for W41 before any outcome; W32's is carded and in review, and none
+has been run. A methods lane laid out the table the Chief of Staff asked for on how to read the
+guard, and found on the way that the gate's own test rejects too often when part of the noise is
+slow and the dose persistent; which past gates that touches is being checked, and nothing has
+been re-ruled. Two held BEA rows (W97, W102) were cured from archive files the Chief of Staff
+fetched by hand and are back in the power figures, which barely move. 39 of the long-run
+builders' P8 series now come from open publishers.
+
+Lead 4 merged 5 PRs after summary-35 (#610): #611-#615 (none closed unmerged; #477, #552, #597,
+#606, #608, #616, #617, #618 and this summary, #619, open). **Counts, recounted with
+`research/lib/ledgerconsistency1.py` on main e72787c2 (2026-12-15): 150 mechanisms, 30 tested by
+a strategy, none passed; 132 gates; ten kill-only passes, all ten killed by their replications;
+family bar p < 0.10 / 150 = 0.00067 (mechanism-bar z 3.21), unchanged since "Count after
+summary-33" (`gate-null.md`).** **Pick bar unchanged: N 1,761, N_eff 798, z 4.84** (register
+re-run by summary-36 on every remote branch: 6,014 distinct tries). No gate id was reserved.
+
+### Long data: short-hold doses (step 1 only; no outcome read, counts unchanged)
+
+- **longdata-shorthold-1 (#612), planning on dose-only power:** on the same untouched legs, with
+  the same engine and noise cells as #604 and #607, the lowest power at pooled IR 0.30 over four
+  cells and both readings is B1 (`drought-inflation`, one month's standardised rainfall held one
+  month after a one-month skip, 1767-1961, dose acf1 0.05) **80.7%**, B2 (June-August rainfall
+  held in October only) **75.9%**, A1 (`cabinet-collapse`, #607's 42 event months held one month,
+  216 years) **74.2%** (73.5% over three seeds), but only with the stale 1721-1825 index in (from
+  1825, 20.5%); C1 (`enso-commodity`, annual) 88.8-90.0% on a synthetic stand-in dose only (the
+  real reconstruction is not on disk). Persistence map on the same legs: acf1 about 0.5 67-75%,
+  0.66 71%, 0.83 47% (#607), 0.94 39% (#604). A clear is the power half only; whether an
+  effect of that size in so few position months is plausible is the long shot.
+- **Lead's decision (2026-12-15, on dose-only power, before any outcome):** W32 gets B1; B2 and B3
+  are not to be carded for W32. W41 gets A1 only, a border case that waits for the seed-stable
+  probe before any card. Only one design per mechanism may go to step 2; a re-test that runs step
+  2 counts +1 gate in N whatever it finds, a stop at step 1 counts none. W32's B1: card and step 1
+  in review (drought-uk-short-1, #616); step 2 not run.
+
+### Methods (synthetic; nothing re-scored, counts unchanged)
+
+- **r1-persistence-map-1 (#614), the table for the CoS's Q3 (how to read R1's pooled IR):** one
+  market, monthly, DK t with 12 lags, AR(1) dose, four noise cells, 100 to 400 years. In the
+  slow-noise cell at 200 years the direct-Sharpe reading falls through 0.70 at dose acf1 0.451
+  (stale cell 0.413), the mean-t reading at 0.794; in the independent-noise cells the two agree
+  within 2.5 points at every acf1. Cause: the direct Sharpe's sqrt(12) assumes the implied
+  position's monthly returns are serially uncorrelated, which a persistent dose times slow noise
+  breaks; the DK t sees it. Each option for the ruling (keep the lower reading, take the mean-t
+  alone, or replace the direct Sharpe by an annual-sum or HAC Sharpe) is laid out with its power
+  and own size; no reading is recommended. `guard_power` gained a seed-stable probe (defaults
+  unchanged): with 50,000 probe draws the stopped guards read #586 41.1-41.5%, #604 40.0-40.2%,
+  #607 43.4%, all under 70%. Post hoc, the three stopped doses sit at about acf1 0.75 on the
+  AR(1) axis (their persistence fades by lag 12).
+- **The gate's own size (review of #614):** under slow noise with a persistent dose the DK t
+  rejects 13.0% at nominal 5% (acf1 0.97; 7.0% at 0.8); at the bar about 20 and 2.5 times nominal
+  by a normal-approximation estimate. R1 corrects this only where a gate's critical value comes
+  from a null that keeps the slow part; no option of the Q3 ruling changes a gate's own size.
+  Which kept gates are exposed: gate-size-persist-1 (#618, open). No verdict is re-read here.
+- **gate-power-5 (#615):** W97 and W102 on R1's scale (open-copy designs): 31.6% and 24.2% at
+  pooled IR 0.30, both on the mean-t reading alone. The R1 column moves from 73 to 75 rows:
+  median 2.0% to 2.2% at 0.30 (0.6% to 0.7% at 0.15), expected passes about 4.2 to 4.8; no row at
+  50%; with the two rows at 0 (the low bound) 1.9% and about 4.2. The per-row line moves to 93
+  rows, 43.1% at r 1%. Already in the power bullet of "What we know now" (updated by #615).
+
+### Data custody and held rows (no verdict changes)
+
+- **held-rows-cure-4 (#613): W97 and W102 cured.** On three BEA release-archive files the CoS
+  fetched by hand (to the million), W97 gives the same 944 row months and W102 the same 832, each
+  with t equal to the recorded t (gap 0.0) and power rows equal to the recorded ones; #603's
+  diagnosis (rounding, and one stale capital stock) holds. `wide59` and `wide61` read the archive
+  files for these inputs. gate-power-2's rows 68, 47.55% at r 1%; all kept rows 87, 42.3%.
+- **p8-treasury-prefix-2 (#611):** the long-run coverage table takes a fixed list of the P8
+  vintage folder's 91 series (no listing) and reads the 39 with an open re-source from their
+  publishers; 52 stay on P8 (read only under a reproduction flag), among them publisher A's 33
+  monthly rates, whose open route is bond-resource-1's pending hand download. The US ten-year
+  rate check stays on P8 (no open copy on disk). smooth-screen-1's three Board daily rows are
+  grouped under the Board's name. No recorded verdict or SUMMARY figure changed.
+
+### Lessons
+
+- **For the long-data guard, how long a position is held mattered more than how long the data
+  is** (#604, #607, #612): on the same 200 years, a one-month hold clears and a months-long hold
+  does not, under today's reading. The clear says nothing about whether the effect is there.
+- **A power question can turn up a size question** (#614): checking how the guard reads power
+  showed that the gate's own test can over-reject in one noise case; the size check comes first.
+
 ## Verdicts of 2026-12-15 (lead 4, afternoon, #538, #592, #594-#596, #598-#605, #607, #609)
 
 In plain words: no gate ran. Two more re-tests on about 200 years of UK data (English rainfall
