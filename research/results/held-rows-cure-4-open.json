@@ -1,0 +1,53 @@
+{
+ "files": {
+  "NIPA_2026Q3_Second_November-25-2026_Section2all_xls.xlsx": "2c6816e9810aa272d81ded2291c9a0f17df23b3fd95b665fa9efb3b4067cc447",
+  "NIPA_2026Q3_Second_November-25-2026_Section3all_xls.xlsx": "86657cdb1cc48f172e910db529dade2cfa9a12bf50ac243f4d841ca573a6b46a",
+  "FA_2024_AnnualUpdate_September-26-2025_Section7all_xls.xlsx": "e67f534560f111575d5314bab8fe4d62dd696c2e49f421eaa2fa73f25dea12ae"
+ },
+ "W97": {
+  "b": -1.4195507128822638,
+  "t": -1.415555777886991,
+  "n": 944,
+  "fam": "phase",
+  "gating": true,
+  "r_shift": 41,
+  "r_surr": 4,
+  "r_oth": 8,
+  "pass": false,
+  "rows_first": "1947-01",
+  "rows_last": "2025-08",
+  "t_recorded": -1.415555777886991,
+  "n_recorded": 944,
+  "gap": 0.0,
+  "rows_equal_rebuild3_open": true,
+  "same_rows": true,
+  "cured": true,
+  "vs_rebuild3_open_dose": {
+   "dose_differ": 944,
+   "dose_max_abs_diff": 0.00315
+  }
+ },
+ "W102": {
+  "b": -0.036457609244370075,
+  "t": -0.051964389667443996,
+  "n": 832,
+  "fam": "iaaft",
+  "gating": true,
+  "r_shift": 4,
+  "r_surr": 18,
+  "r_oth": 24,
+  "pass": false,
+  "rows_first": "1956-05",
+  "rows_last": "2025-08",
+  "t_recorded": -0.051964389667443996,
+  "n_recorded": 832,
+  "gap": 0.0,
+  "rows_equal_rebuild3_open": true,
+  "same_rows": true,
+  "cured": true,
+  "vs_rebuild3_open_dose": {
+   "dose_differ": 832,
+   "dose_max_abs_diff": 0.0158
+  }
+ }
+}
