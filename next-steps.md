@@ -3809,6 +3809,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - LEAD / CoS: the Q3 ruling (keep the lower of (i) and (ii), take (i) alone, or replace (ii) by the annual-sum or HAC-Sharpe reading); record section 7 has each option's power and own size.
   - DEEPER: `gate-size-persist-1`: which kept gates have a persistent dose and were judged against a critical value whose null lacks a slow noise part (r1-persistence-map-1 did not check; record section 4, last paragraph); size check only, no count change unless a gate's verdict is re-ruled.
   - DEEPER (optional): vary the guards' main seed too (the remaining spread of about 1 pp is the main run's); a map axis on the long-run factor F rather than acf1 (section 5).
+- IN PROGRESS 2026-12-15 gate-size-persist-1: size check (simulation only, no outcome read, no gate): which kept gates have a persistent dose (acf1 >= 0.5) and were judged against a critical value whose null lacks a slow noise part, their simulated size under slow20 at that value, and whether any PASS or kill-only pass depends on it; branch gate-size-persist-1
 
 ## Lane queue (each from `main`)
 
