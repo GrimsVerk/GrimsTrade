@@ -28,7 +28,10 @@ rates and five commodity prices, all held as P8 copies and so far spelled with P
   registry's `[P8.series]` templates (the table p8codes-1 added; `snaps.p8_series` reads it),
   so file paths, fetch plans and listings resolve exactly as before. Without the registry (CI,
   another machine) a label stays as it is and a read of a P8 copy fails on the missing file.
-  `p8_label_country` gives the country back from a label.
+  `p8_label_country` gives the country back from a label. The two p8codes-1 keys for
+  publisher A's unemployment rates (MEI LRHUTTTT, LMUNRRTT) have a `{c}` template but no
+  country placeholder in the key, so the label map skips them: their readers still call
+  `snaps.p8_series(key, c)` directly, as p8codes-1 left them (behaviour unchanged).
 - **Builders** (57 code occurrences in 11 modules): `long_x_fetch` and `long_macro_fetch`
   (fetch plans), `long_x_build` (`short_rate`, `us_short`, the foreign 10-year panel entries,
   the validation of publisher A's US long rate and publisher B's copper and wheat),
@@ -63,7 +66,7 @@ tree (at most 2 at once), with the temporary registry.
 
 | Result file | How | Verdict |
 |---|---|---|
-| `bond-resource-1.md` | real re-run of `bondres1_check.py` (a reproduction of W63, W66, W70, W74, W76, R76, W78: the script names each gate in `GRIMSTRADE_P8_REPRODUCE` while it runs it) | main's re-run byte-identical to the committed file; the branch's re-run byte-identical to the committed file after relabelling; stdout equal too (the 7 gate t values unchanged) |
+| `bond-resource-1.md` | real re-run of `bondres1_check.py` (a reproduction of W63, W66, W70, W74, W76, R76, W78: the script names each gate in `GRIMSTRADE_P8_REPRODUCE` while it runs it) | main's re-run byte-identical to the committed file; the branch's re-run byte-identical to the committed file after relabelling; stdout equal too. Five gate t values are computed and unchanged (W63, W66, W74, W76, W78); W70 and R76 are "blocked: input missing" in both main's re-run and the branch's, as in the committed file |
 | `data-long-3.md`, `.json` | equivalence harness (below), main against branch | byte-identical after relabelling (both files and stdout) |
 | `data-long-4.md`, `.json` | equivalence harness | byte-identical after relabelling |
 | `smooth-screen-1.json` (and `.md`) | equivalence harness, the two loader groups that read these series | byte-identical after relabelling |
@@ -83,8 +86,9 @@ series; a listing of a P8 folder returns the files of the fetch plans that exist
 different P8 file than the old id, that run would get different synthetic data, and the
 outputs would differ. The two trees asked for the same 101, 33 and 53 restricted files.
 Their outputs agree byte for byte after replacing P8's ids by the labels: 68 label
-occurrences in `data-long-3.md`, 11 in `data-long-4.md`, 9 in `smooth-screen-1.json`. The
-committed files got the same text replacement.
+occurrences in the harness's `data-long-3.md` (the synthetic spans change which short-rate
+sources the carry table lists; the committed file has 71), 11 in `data-long-4.md`, 9 in
+`smooth-screen-1.json`. The committed files got the same text replacement.
 
 ## 4. Found, not changed (for the lead)
 
