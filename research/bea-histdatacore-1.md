@@ -219,7 +219,7 @@ are the `/histdata/` pages and their data calls. Test:
 rule a later lane may ask the CoS browser agent for at most 15 named files; this lane does not
 ask.
 
-**Deferred option: at most 15 named files, only after the flagged P8 look.** The flagged look
+**Deferred option: at most 11 named files (within the CoS rule's 15), only after the flagged P8 look.** The flagged look
 at the P8 copies (held-rows-rebuild-3's WIDER item, section 5) comes first: it says directly
 whether the gaps are a stale vintage or rounding and aggregation, at no download cost. Only if it
 shows a stale copy do these files matter, because the gate's own vintage (BEA as of 2026-12-07)

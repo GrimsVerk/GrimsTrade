@@ -13,8 +13,8 @@ Stages (each runs only when named; nothing runs by default):
   apart. A URL is fetched only if `allowed()` passes: https, host in `HOSTS`, and the saved
   robots copy of that host allows the path for every agent (`can_fetch`, this module's own RFC
   9309 longest-match reading; a host whose robots copy is not on disk is refused). A path with a
-  `.` or `..` segment, an encoded dot or slash (`%2e`, `%2f`, `%5c`) or a backslash is refused,
-  and curl sends the path as given (`--path-as-is`), so the path checked is the path requested.
+  `.` or `..` segment, an empty segment (`//`), an encoded dot or slash (`%2e`, `%2f`, `%5c`)
+  or a backslash is refused, and curl sends the path as given (`--path-as-is`), so the path checked is the path requested.
   apps.bea.gov is further limited to `/histdatacore/` (this lane's brief); `/iTable/` belongs
   to bea-fetch-1. No redirect is ever followed: a 3xx answer is saved as it came, with its
   Location in the `.status` file.
@@ -126,10 +126,13 @@ def can_fetch(text: str, agent: str, path: str) -> bool:
 
 
 def unsafe_path(path: str) -> bool:
-    """True if the path could mean another path once normalised: a `.` or `..` segment, an
-    encoded dot, slash or backslash, or a backslash. Such URLs are refused, not normalised."""
+    """True if the path could mean another path once normalised: a `.` or `..` segment, an empty
+    segment (`//`), an encoded dot, slash or backslash, or a backslash. Such URLs are refused,
+    not normalised."""
     low = path.lower()
     if any(code in low for code in ("%2e", "%2f", "%5c")) or "\\" in path:
+        return True
+    if "//" in path:  # an empty segment: servers may collapse it into another path
         return True
     return any(seg in (".", "..") for seg in path.split("/"))
 

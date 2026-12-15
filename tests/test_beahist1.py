@@ -99,3 +99,13 @@ def test_archive_file_paths_are_closed_robots_matching_is_case_sensitive() -> No
             assert not bh.can_fetch(APPS, agent, path), (agent, path)
     assert not bh.allowed("https://apps.bea.gov" + nipa, ROBOTS)
     assert bh.can_fetch(APPS, "*", "/histdatacore/x")
+
+
+def test_empty_path_segments_are_refused() -> None:
+    for url in (
+        "https://apps.bea.gov/histdatacore//histdata/",
+        "https://apps.bea.gov/histdatacore/a//b.xlsx",
+        "https://www.bea.gov//search/x",
+    ):
+        assert not bh.allowed(url, ROBOTS), url
+    assert bh.unsafe_path("/a//b") and not bh.unsafe_path("/a/b/")
