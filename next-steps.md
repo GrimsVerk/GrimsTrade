@@ -3679,6 +3679,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - LEAD: rule whether a rounding-level miss (W48: dose within 1e-9, t gap 1.3e-10) counts as a reproduction; if yes, W48's cure steps (switch `wide31`'s loader, capture, draws, aggregates) are a short follow-up.
   - Summary lanes: gate-power aggregates with W96 back in (record, section 3).
   - WIDER (optional): rebuilt rows W97-rb, W102-rb on BEA's tables, outside every aggregate.
+- IN PROGRESS 2026-12-15 review-nits-2: optional review nits of #584, #585, #586, #589 (text and comments only; W48 ruling recorded); branch review-nits-2
 
 ## Lane queue (each from `main`)
 
