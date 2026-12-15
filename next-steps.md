@@ -888,6 +888,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (only if needed): NIPA 1.1.3 and 5.3.3 quantity indexes for W101's real-investment cell before 2007.
 - DONE 2026-12-09 longpanel-data-2 (PR #584; record `research/longpanel-data-2.md`; no card, no outcome statistic): structure, coverage and pooled-IR power of the three long panels ruled open (ids P20-P22 retired, sources named). Power at pooled IR 0.30, own null crit: four-century commodities 1674-2005 0.98, before 1877 0.77; 1850-2025 commodities 0.65; sovereign bonds 1822-1980 0.68, outside P1's source years 0.33 (no prices after 1980). Proposals: (1) commodity trend on the four-century panel 1675-1876 (one-year skip dose), card only after the lead's go and three checks (paper's data appendix on early-year construction, averages or year-end, count ruling); (2) five-year reversal, 0.78, likely fails the re-test guard under bsv-bar-1. Sovereign: cross-check cells only.
   - DEEPER: read the four-century paper's data appendix (CoS browser item if the journal page needs it). WIDER: an open monthly commodity source before 1877.
+- STOPPED 2026-12-09 short-rate-uk-long-1 at step 1 (PR #586; card `research/cards/short-rate-uk-long-1.md` with
+  amendments A and B, record `research/short-rate-uk-long-1.md`; dose only, no share or excess return read; no gate,
+  **W131 released**, counts unchanged): re-test of `fed-hiking` on the UK relative short rate 1781-2005 (Bank of England
+  millennium workbook, sheet M9). As-known dose: 2,426 rows, 202 years (usury rule 211, splice dummies 47). Dose-only
+  power at pooled IR 0.30 (per year; lower of mean-t and direct-Sharpe readings, own null critical value, 100,000 draws):
+  full span **40.4%** (slow-noise cell; 80.5-84.4% on independent noise); untouched leg alone (dose months 1781-1875 and
+  1914-1951, 111.5 years; CoS rule: a gate on long data needs the guard met there) **14.3%**. Both short of 70%; the
+  lead stopped the lane (no replication run).
+  - Licence wording (CoS ruling): the workbook is NOT OGL v3; free to download; the publisher's website terms allow
+    personal or internal non-commercial use; reuse or republication needs permission; the share index from 1962-05 is
+    third party. Open in our sense; own statistics only in public. Older records' "OGL v3" label: #587 (draft).
+  - DEEPER (low): R1 counts the lower reading; whether the direct-Sharpe reading's sqrt(12) annualisation is the right
+    yardstick when the implied position's monthly returns are autocorrelated (the readings part by about 0.77 here) is
+    an open methods question for a later lane; it changes no verdict here (the untouched leg fails on every cell).
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
