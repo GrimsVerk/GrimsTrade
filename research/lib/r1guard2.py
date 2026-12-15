@@ -119,7 +119,9 @@ def cell_draws(
         raise ValueError("the guard needs the design's own simulated null value (null_draws > 0)")
     kw = sr._cell_kw(ppy, lags, effects, cell)
     ps = seed if probe_seed is None else probe_seed
-    ratio_t, ratio_h = sr.probe_ratios(dose, ppy, lags, effects, cell, probe_draws, ps, second="hac")
+    ratio_t, ratio_h = sr.probe_ratios(
+        dose, ppy, lags, effects, cell, probe_draws, ps, second="hac"
+    )
     irs = (0.0, *(v / ratio_t for v in IRS_POOLED), *(v / ratio_h for v in IRS_POOLED))
     res = pc.design_power(
         dose, irs=irs, draws=draws, seed=seed, null_draws=null_draws, keep_t=True, **kw
@@ -151,8 +153,9 @@ def power_at_bar(cd: Mapping[str, Any], bar: float) -> dict[str, Any]:
         )
     t = np.asarray(cd["t_draws"])
     n = len(IRS_POOLED)
-    out: dict[str, Any] = {k: cd[k] for k in ("cell", "slow", "ratio_t", "ratio_h", "null_crit",
-                                              "years", "rows_n", "probe_draws", "probe_seed")}  # fmt: skip
+    keep = ("cell", "slow", "ratio_t", "ratio_h", "null_crit", "years", "rows_n", "probe_draws",
+            "probe_seed")  # fmt: skip
+    out: dict[str, Any] = {k: cd[k] for k in keep}
     out["second_reading"] = "hac"
     out["bar"] = float(bar)
     out["readings"] = []
@@ -173,7 +176,9 @@ def guard_cell(
 ) -> dict[str, Any]:  # fmt: skip
     """One cell against a bar fixed beforehand (e.g. pinned on a card); as
     `shortrateuklong1.guard_power(..., second_reading="hac", bar=bar)` with this module's probe."""
-    cd = cell_draws(dose, ppy, effects, lags, null_draws, cell, draws, seed, probe_draws, probe_seed)
+    cd = cell_draws(
+        dose, ppy, effects, lags, null_draws, cell, draws, seed, probe_draws, probe_seed
+    )
     return power_at_bar(cd, bar)
 
 

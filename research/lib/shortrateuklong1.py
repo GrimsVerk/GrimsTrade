@@ -366,7 +366,9 @@ def guard_power(
                                      seed=seed, probe_draws=probe_draws, probe_seed=probe_seed)  # fmt: skip
         return r1guard2.power_at_bar(draws_, bar)
     if bar is not None:
-        raise ValueError("bar is used by the HAC reading only; the direct reading keeps R1's own values")
+        raise ValueError(
+            "bar is used by the HAC reading only; the direct reading keeps R1's own values"
+        )
     kw = _cell_kw(ppy, lags, effects, cell)
     ratio_t, ratio_s = probe_ratios(dose, ppy, lags, effects, cell, probe_draws,
                                     seed if probe_seed is None else probe_seed)  # fmt: skip

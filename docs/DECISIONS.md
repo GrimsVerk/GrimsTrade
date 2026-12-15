@@ -15,6 +15,14 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   PASS obtained under the new reading does not count until it has replicated on separate data;
   (4) the 0.70 power floor and the IR 0.30 target do not move. This settles the open question in the
   Q3 entry below.
+  - Code, 2026-12-15 (lane `r1-hac-reading-1`, PR #627; with ruling (b) below; no number changes):
+    new cards call `research/lib/r1guard2.guard_power_v2` (mean-t and HAC Sharpe, 12 Bartlett lags as
+    #614 section 7, monthly designs only; seed-stable 50,000-draw probe by default), which builds the
+    size-corrected bar (`size_corrected_bar`, acf1 threshold the constant 0.5) from every cell's own
+    null and takes every cell's power against that bar; usage note in the module docstring. The old
+    `shortrateuklong1.guard_power` keeps reading (ii) and the 500-draw probe by default, so every
+    recorded run reproduces (pinned in `tests/test_r1guard2.py`); its `second_reading="hac"` needs
+    the bar.
 - 2026-12-15 (CoS ruling on lead 4's proposal; records #614 F1, #618 `gate-size-persist-1`):
   **for a dose with lag-1 autocorrelation of 0.5 or more, the critical value comes from a null that
   keeps the slow part of the noise, or from a real null that keeps the outcome's own persistence,

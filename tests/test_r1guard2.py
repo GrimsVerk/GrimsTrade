@@ -137,7 +137,7 @@ def test_threshold_boundary() -> None:
         g2.size_corrected_bar(0.1, None, None)
 
 
-# ------------------------------------------------------------------ the bar is the max of three terms
+# ------------------------------------------------------------------ bar = max of three terms
 
 
 @pytest.mark.parametrize(
