@@ -445,25 +445,40 @@ def desktop_origin(sub: str) -> tuple[str | None, str, str]:
     raise AssertionError("the table's last line matches every name")  # pragma: no cover
 
 
-def classify(rel: str) -> tuple[str, str, str] | None:
-    """(source, why, shown) of a path relative to a watched root, or None if it is open.
-    `why` is P8's kind (`snaps.p8_origin`: "raw" or a gate id) or the source id; `shown` is the
-    label the record and the message carry instead of the path."""
+Hit = tuple[str, str, str]  # (source, why, shown)
+
+
+def classes(rel: str) -> list[Hit]:
+    """Every restricted class of a path relative to a watched root (empty if it is open): P8's
+    alone, else the general origin and, inside the desktop store, the store table's class. An
+    open needs a flag that allows EACH of them."""
     snaps = _snaps
     assert snaps is not None
     why = snaps.p8_origin(rel)
     if why is not None:
-        return "P8", why, _redact(rel, why)
+        return [("P8", why, _redact(rel, why))]
     posix = rel.replace(os.sep, "/")
     parts = posix.split("/")
+    out: list[Hit] = []
+    if parts[0] == DESKTOP_STORE:
+        src, label, _ = desktop_origin("/".join(parts[1:]))
+        if src is not None:
+            out.append((src, _why(src, label), label))
     general = _general(posix, parts)
-    if parts[0] != DESKTOP_STORE:
-        return general
-    # The desktop store: its table, unless a general origin (a registry folder, a P10 lane
-    # folder, a pattern) is stricter.
-    src, label, _ = desktop_origin("/".join(parts[1:]))
-    table = None if src is None else (src, _why(src, label), label)
-    return stricter(table, general)
+    if general is not None and general not in out:
+        out.append(general)
+    return out
+
+
+def classify(rel: str) -> Hit | None:
+    """(source, why, shown) of a path relative to a watched root, or None if it is open: the
+    strictest of `classes` (the store table's on a tie). `why` is P8's kind (`snaps.p8_origin`:
+    "raw" or a gate id) or the source id; `shown` is the label the record and the message carry
+    instead of the path."""
+    hit: Hit | None = None
+    for h in classes(rel):
+        hit = stricter(hit, h)
+    return hit
 
 
 def _why(src: str, label: str) -> str:
@@ -489,7 +504,7 @@ def _general(posix: str, parts: list[str]) -> tuple[str, str, str] | None:
     return None
 
 
-def _strictness(hit: tuple[str, str, str] | None) -> int:
+def _strictness(hit: Hit | None) -> int:
     """3: no flag opens it (P2, key files, frozen P0); 2: only a replay of the runner's record
     (runner P0); 1: a reproduction flag (P0 held, P8, P10); 0: open."""
     if hit is None:
@@ -500,10 +515,9 @@ def _strictness(hit: tuple[str, str, str] | None) -> int:
     return 2 if why == "runner" else 1
 
 
-def stricter(
-    a: tuple[str, str, str] | None, b: tuple[str, str, str] | None
-) -> tuple[str, str, str] | None:
-    """The stricter of two classifications (`a` on a tie)."""
+def stricter(a: Hit | None, b: Hit | None) -> Hit | None:
+    """The stricter of two classifications (`a` on a tie). Only for showing one class: an open
+    is checked against every class (`check`), since each source and kind has its own flag."""
     return b if _strictness(b) > _strictness(a) else a
 
 
@@ -529,28 +543,33 @@ def check(path: object) -> None:
         s = os.path.normpath(s)
     if not placeholder and not s.startswith(_watch) and s + os.sep not in _abs:
         return
-    hit: tuple[str, str, str] | None = None
+    hits: list[Hit] = []
     rel = _under(s)
     if rel is not None:
-        hit = classify(rel)
-        # A symlink inside the root is tested by its target too, and the stricter class counts
-        # (a link from an open name into a restricted folder or file, under the root or to an
-        # absolute watched path such as the key folder). Only paths under the root pay for
-        # `realpath`; a link from outside the root into it is not followed (the cache holds no
-        # links).
+        hits = classes(rel)
+        # A symlink inside the root is tested by its target too (a link from any name into a
+        # restricted folder or file, under the root or to an absolute watched path such as the
+        # key folder): the open needs a flag that allows the link's classes AND the target's.
+        # Only paths under the root pay for `realpath`; a link from outside the root into it is
+        # not followed (the cache holds no links).
         real = os.path.realpath(s)
         if real != s:
             r = _under(real)
-            target = classify(r) if r is not None else None
-            if target is None and (a := _absolute(real)) is not None:
-                target = (a[0], a[0], a[1])
-            hit = stricter(hit, target)
-    if hit is None and (a := _absolute(os.path.normpath(s))) is not None:
-        hit = (a[0], a[0], a[1])
-    if hit is None and placeholder and rel is None:
-        hit = classify(os.path.normpath(s))
-    if hit is None:
-        return
+            target = classes(r) if r is not None else []
+            if not target and (a := _absolute(real)) is not None:
+                target = [(a[0], a[0], a[1])]
+            hits += [h for h in target if h not in hits]
+    if not hits and (a := _absolute(os.path.normpath(s))) is not None:
+        hits = [(a[0], a[0], a[1])]
+    if not hits and placeholder and rel is None:
+        hits = classes(os.path.normpath(s))
+    # strictest first, so a refusal names the class no flag can open
+    for hit in sorted(hits, key=_strictness, reverse=True):
+        _refuse_unless_allowed(hit)
+
+
+def _refuse_unless_allowed(hit: Hit) -> None:
+    """Return if the reproduction flag of `hit`'s source allows it; else record and raise."""
     src, why, shown = hit
     snaps = _snaps
     assert snaps is not None

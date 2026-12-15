@@ -325,3 +325,39 @@ def test_a_symlink_takes_the_stricter_class_of_its_target(
         "<private ledger> (P2)",
         "<key or salt file> (keys)",
     ]
+
+
+def test_a_link_opens_only_with_a_flag_for_its_own_class_and_its_targets(
+    tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A link whose own class and target class differ in source or kind opens only when the
+    flags allow both (each source and kind has its own flag); the same class still opens."""
+    p10 = _write(tmp_path / "p10dir" / "idx" / "a.csv")
+    held = _write(tmp_path / "p0-held" / "bars" / "SPY.csv")
+    hours = _write(tmp_path / "intraday-desktop" / "etf-1h" / "SPY.csv")
+    held_to_p10 = tmp_path / "p0-held" / "bars" / "QQQ.csv"
+    hours_to_p10 = tmp_path / "intraday-desktop" / "etf-1h" / "QQQ.csv"
+    held_to_held = tmp_path / "p0-held" / "bars" / "GLD.csv"
+    hours_to_hours = tmp_path / "intraday-desktop" / "etf-1h" / "GLD.csv"
+    for link, target in ((held_to_p10, p10), (hours_to_p10, p10), (held_to_held, held),
+                         (hours_to_hours, hours)):  # fmt: skip
+        link.symlink_to(target)
+    p10_flag = "GRIMSTRADE_P10_REPRODUCE"
+    monkeypatch.delenv(p10_flag, raising=False)
+    origins = {"p10dir": ("P10", "<P10 held files>")}
+    with p8audit.watching(tmp_path, origins=origins), p8audit.expected() as got:
+        monkeypatch.setenv(P0, "W27")
+        with pytest.raises(p8audit.P10AuditError):
+            held_to_p10.read_bytes()
+        assert held_to_held.read_bytes() == b"x"  # same source and kind: the P0 flag opens it
+        monkeypatch.setenv(P0, "runner-faults-2")
+        with pytest.raises(p8audit.P10AuditError):
+            hours_to_p10.read_bytes()
+        assert hours_to_hours.read_bytes() == b"x"
+        monkeypatch.setenv(p10_flag, "W93")  # both flags set: each class allowed, so it opens
+        assert hours_to_p10.read_bytes() == b"x"
+        monkeypatch.setenv(P0, "W27")
+        assert held_to_p10.read_bytes() == b"x"
+        with pytest.raises(p8audit.P0AuditError):  # W27 is not a replay of the runner's record
+            hours_to_p10.read_bytes()
+    assert got == ["<P10 held files> (P10)"] * 2 + ["<P0 ETF hours> (P0)"]
