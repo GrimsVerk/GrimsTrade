@@ -736,7 +736,8 @@ one month on about 216 years of UK data nobody had tested it on, with a design t
 power at an edge of paper size, failed: W41 stays dead. Share returns in the held months were
 higher on average, as predicted, but not by enough to clear the bar (t 2.2 against 3.6). Under the
 old kill-only rule (t >= 2 plus the placebo rank) the same numbers would have read as a kill-only
-pass; the bar set before the run turned that into a fail. That is R1's bar working as designed,
+pass; the bar set before the run turned that into a fail. The card's pre-set critical value
+decided (R1's own simulated value binds; the family bar z 3.209 would also have failed it); it is
 not evidence of an edge. Both short-hold designs run so far (W132, W133) have failed.
 
 Lead 4 merged 2 PRs after summary-37 (#622): #621 and #623 (none closed unmerged; #477, #552,
@@ -789,8 +790,9 @@ assigned by the lead before any outcome was read.
 
 - **A pre-set bar above t >= 2 turned what the old rule would have called a kill-only pass into a
   fail** (#623): W133's t +2.197 with rank 2 of 41 would have read as a kill-only pass under the
-  old t >= 2 rule; against the critical value 3.608, fixed before the outcome, it fails. That is
-  the R1 bar working as designed. It is not evidence of an edge.
+  old t >= 2 rule; against the critical value 3.608, fixed before the outcome, it fails. The card's
+  pre-set critical value decided (R1's own simulated value binds; the family bar z 3.209 would also
+  have failed it). It is not evidence of an edge.
 
 ## Verdicts of 2026-12-15 (lead 4, late evening, #616-#618, #620)
 

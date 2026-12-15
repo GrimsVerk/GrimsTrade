@@ -4424,39 +4424,54 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   5. Kill-switch apply (card #601). The yardstick follows DECISIONS 2026-12-15 (the one registered at opening,
      also while the book is in cash). First establish whether crypto_mean_reversion's yardstick was registered
      at opening; if not, follow the forward-only rule. Needs a dry run plus a fresh and an inverting review.
-- W32 short-hold re-test, design B1 (#616, `drought-uk-short-1`):
-  - Step 1 passed: lowest 80.3-81.7% over 4 seeds; 80.0% on the seed-stable 50,000-draw probe (review-616).
-  - The card review found seven open choices (a-g). Amendment A (750c5f6f, dose only, pushed before the
-    binding probe re-run) closes them; its delta review found no fork left. The binding 50,000-draw guard is
-    80.0%. Merged as #616.
-  - NEXT LEAD: step 2 may run as carded (critical value = the largest of z on the day, 3.311 and the
-    real-null bootstrap value). Merge this hand-over (#617) first, because the card cites the DECISIONS booking
-    rule. Booking: +1 gate in N when step 2 runs, whatever it finds.
-  - Optional wording nit for the step-2 lane: amendment (b)'s "Critical value = ..." means the real-null term
-    only, not a replacement of c.
-  - W41 A1: border (73.5% lowest over 3 seeds). Card it only if step 1 clears on the seed-stable probe.
-  - B2 and B3 are never carded.
-- Q3 (R1 reading under persistent doses), for the CoS ruling.
+- Short-hold re-tests under R1 (DECISIONS 2026-12-15: one design per mechanism; step 2 books +1 gate in N):
+  - W32, design B1: gate W132 (#616 card + amendment A, #620 step 2). Binding guard 80.0%. Untouched leg
+    1767-1961, 2,336 rows: t -0.353 against c 3.311 (own simulated value binds). "Fail: W32 stays dead".
+    N 132 -> 133. The review reproduced t and the bootstrap value exactly.
+  - W41, design A1: card + amendment A + step 1 merged as #621 (binding guard 73.5%, needs the stale 1721-1825
+    years; robust to four alternative stale specs on one seed). Step 2 is gate W133 (#623): leg n 2,589 of 2,592 (1798-02..04 undefined by
+    the carded rule), t +2.197 against c 3.608 (own simulated value binds; real-null 3.351), rank 2 of 41 (met).
+    "Fail: W41 stays dead". N 133 -> 134. Shown only: under the old t >= 2 plus rank rule this would have read
+    as a kill-only pass; after 1825 t is weaker because the sample halves, the slope is the same. The review
+    reproduced t, the rank and the bootstrap value exactly.
+  - Both mechanisms' short-hold routes are now used (one design each). B2, B3 and every other W32/W41 design are
+    never carded.
+  - LEAD RULING (2026-12-15, from review-621): a re-test keeps the original gate's placebo-rank condition
+    (`gate-null.md` step 4; W41's wide-25: rank <= 2 of 41). R1's bar adds to it and does not replace it.
+    W132 ran without calendar placebos; an added condition can only turn a pass into a fail, so W132's fail
+    stands. Next lead: write this into DECISIONS if the CoS agrees.
+  - Register lesson (#620): a lane that regenerates the register while another PR's branch is still under
+    review picks up that branch's pre-review rows, and the append-only register keeps them for good. Before a
+    merge, restore main's register files, fetch, regenerate, and check that only the PR's own ids are added.
+- Q3 (R1 reading under persistent doses), for the CoS ruling. The CoS ruled "size first, future tests only".
   - Table: #614, `research/r1-persistence-map-1.md`. Slow20 cell, 200 years, mean-t / direct Sharpe:
     83/85 at dose acf1 0; 82/68 at 0.5; 76/48 at 0.7; 70/35 at 0.8; 36/8 at 0.97.
-  - Lead 4's recommendation. Size comes first, as the CoS asked. Every option in #614 section 7 leaves the gate's
-    own test and its size unchanged, because R1 is a power guard and not a test. So the choice between readings
-    should rest on which one predicts the gate's real power. Reading (ii)'s sqrt(12) annualisation assumes a
-    serially uncorrelated portfolio; its own implied t has 23.8% size at nominal 5% at acf1 0.97. The
-    annual-sum and HAC readings see the long-run variance, as the gate's Driscoll-Kraay t does. Recommendation:
-    keep "the lower of two readings", but replace (ii) with the HAC Sharpe reading, for future tests only. Never
-    re-run #586/#604/#607 under it.
-  - The larger issue is the gate's own size (next item). It should be settled first, because a guard that
-    predicts power for an over-rejecting test protects nothing.
-- Gate validity under slow noise with a persistent dose (#614, F1). The gate's own DK t over-rejects: 13% at
-  nominal 5% at acf1 0.97, and about 20 times nominal at the bar (normal approximation; about 2.5 times at 0.8).
-  R1's design value fixes this only if it comes from a null that contains the slow part.
-  `gate-size-persist-1` checks which past gates and passes are affected (see its record and PR). Until the CoS
-  rules, nothing changes. Lead's proposal for future gates with dose acf1 >= 0.5: the critical value must come
-  from a null that contains a slow cell, or from a real null that keeps the outcome's persistence.
-- Open PRs other than the runner queue: #617 (this hand-over); gate-size-persist-1 if it is not merged by the
-  stop; #477 (owner's). Merged in this run's evening: #611-#616 and #619 summary-36 (SUMMARY: long data open
-  for short-hold doses only, none run yet; validity line on the gate's own size).
+  - Lead 4's recommendation. Every option in #614 section 7 leaves the gate's own test and its size unchanged,
+    because R1 is a power guard and not a test. So the choice between readings should rest on which one predicts
+    the gate's real power. Reading (ii)'s sqrt(12) annualisation assumes a serially uncorrelated portfolio; its
+    own implied t has 23.8% size at nominal 5% at acf1 0.97. The annual-sum and HAC readings see the long-run
+    variance, as the gate's Driscoll-Kraay t does. Recommendation: keep "the lower of two readings", but replace
+    (ii) with the HAC Sharpe reading, for future tests only. Never re-run #586/#604/#607 under it.
+- Gate size under slow noise (#614 F1; #618 `gate-size-persist-1`, merged):
+  - Every gate since wide-9 was kill-only at t >= 2 plus its placebo ranks; none was judged at the bar or
+    against a synthetic critical value.
+  - In the slow20 STRESS cell, t >= 2 alone is over twice nominal in 54 of 60 persistent designs. slow20 is a
+    stress case, not a typical null for returns.
+  - Of the six kill-only passes it could simulate, W32, W36 and W111 are over twice their own Gaussian size;
+    all three were already killed by replication. W53, W73, W99 and W123 were not simulated.
+  - No recorded PASS row is flagged. Five are NOT CHECKED: breadth-1, reentry-lean-1, p1-joint-null-1,
+    p1-bonds-1, p1-railway-issuer-1.
+  - FOR THE CoS: should slow-noise cells enter future floors and critical values? Lead's proposal: for a dose
+    with acf1 >= 0.5, the critical value comes from a null that contains a slow cell, or from a real null that
+    keeps the outcome's persistence. W132 and W133 already take c as the largest of z, the own simulated value
+    and a real-null bootstrap value. Until the CoS rules, nothing else changes.
+  - #618's follow-ups: the full-rule size (t plus ranks) of the five unchecked passes; whether real outcomes
+    carry a slow part.
+  - pass-size-check-1 (#625, methods, no verdict change): the five unchecked pass rules' own size under the
+    four noise cells. @@PSC@@
+- Open PRs other than the runner queue: #477 (owner's).
+  - Merged in this run's late evening: #616-#622 (W132, gate size, summary-37, W41 A1 card) and #623 (W133).
+  - SUMMARY: W132 folded by summary-37 (#622); W133 folded by summary-38 (#624).
 - CoS items handled or pending:
   - Browser round 9: the Allen-Unger deposit is Tier 2 (robots closed); the CoS can preview up to 15 files.
   - The Ellison-Scott gilt panel is on the owner's hand list.
@@ -4469,5 +4484,5 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     note).
   - C1 enso-commodity: read NOAA NCEI's terms, fetch one named ENSO reconstruction, re-run step 1 on the real dose.
   - The guard_power seed-stable probe (#614) should become the default for new cards (a lead decision; old
-    records unchanged).
+    records unchanged). Both short-hold cards already used it as binding.
   - Kill-switch second leg (realised tracking error against design), from #601 Limits.
