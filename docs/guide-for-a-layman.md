@@ -107,8 +107,8 @@ check for a step in the input around 2009 that lines up with the outcome's own p
 ## 4. What the record shows so far
 
 **Nothing has passed.** In plain numbers on `main` (`research/gate-null.md`, "Count after
-summary-33", recounted unchanged on 2026-12-15; `research/SUMMARY.md`, "Verdicts of
-2026-12-09/15"):
+summary-33", recounted unchanged twice on 2026-12-15; `research/SUMMARY.md`, "Verdicts of
+2026-12-09/15" and "Verdicts of 2026-12-15"):
 
 - 150 mechanisms written down, 30 tested by a full strategy, none passed.
 - 132 gates run. Ten passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117, W123),
@@ -136,11 +136,22 @@ summary-33", recounted unchanged on 2026-12-15; `research/SUMMARY.md`, "Verdicts
 - A dead idea may be tested again only with a design that has real power, shown before any
   result (`docs/DECISIONS.md`, 2026-12-09). The first two such re-tests (W125, W126) both failed,
   and so did the two new ideas tested after them (W127 share turnover, W128 top income share).
-  Since the power scale was corrected, no gate has run: every new candidate, including two
-  re-tests on UK data back to the 1750s, stopped before any result was read, on power or on a
-  missing as-known route (the two UK re-tests because the years no earlier study had seen were
-  too few) (`research/xtsmom-uk-long-1.md`, `research/short-rate-uk-long-1.md`,
+  Since the power scale was corrected, no gate has run: every new candidate, including four
+  re-tests on UK data back to the 1700s, stopped before any result was read, on power or on a
+  missing as-known route (`research/xtsmom-uk-long-1.md`, `research/short-rate-uk-long-1.md`,
+  `research/drought-uk-long-1.md`, `research/cabinet-uk-long-1.md`,
   `research/longpanel-data-2.md`).
+- **Long data does not rescue designs that hold a position for months, as the power rule is read
+  today** (`research/SUMMARY.md`, "What we know now", the power bullet, point 2). Three of those
+  UK re-tests had about 200 years each, more than the 155 the rule asks for. They had enough power
+  when the noise in returns was assumed independent from month to month, but only 38-47% (70% is
+  needed) when part of the noise was assumed slow, the way real market noise often is: a position
+  held for several months then gains or loses with that slow drift, and the yearly Sharpe the rule
+  reads overstates what the test can see. Whether the rule should be read that way is an open
+  question for the Chief of Staff or the owner; a change would apply to future tests only.
+- **So, as of 2026-12-15, the project has no near-term way to confirm or refute a modest edge.**
+  The past tests were too weak, long data is closed for such designs under today's reading, and
+  the daily forward record would need decades (section 5).
 
 **Why that is still useful:**
 
@@ -192,7 +203,16 @@ can have looked at (`docs/forward-registry.md`, "Why").
   significant given the number of strategies tried, before real money is even discussed
   (`docs/DESIGN.md`, "Graduation bar"). How long a record must be: even five years of weekly
   returns would need an annual Sharpe of about 2.15 against zero at the current count
-  (`research/register/BAR.md`, "The bar per record length").
+  (`research/register/BAR.md`, "The bar per record length"). Put the other way round, a book
+  with an edge of the size papers report (a yearly Sharpe of 0.30) needs about 30 years of record
+  for an even chance of showing it at the usual 5% level, and over a century at the project's
+  own bar; the books move together, so pooling them hardly helps; each has about a month
+  (`research/forward-record-power-1.md`, "Plainly").
+- **A stop rule can catch only large failures.** A rule for stopping a live book has been
+  designed but not yet applied (`research/killswitch-card-1.md`): it would stop a broken book
+  (one losing heavily every month) within a year almost always, and a healthy book by mistake
+  about 4% of the time in ten years, but a book with no edge at all only about 14% of the time
+  in ten years. Faster checks that a book runs as written are the daily reconcile's job.
 - **Not real fills.** Costs are modelled (fees, a spread, a rebalance band), not real trades
   (`docs/DESIGN.md`, "Costs").
 - **Not every live book is its final rule yet.** For example, `own_vol_70` holds a fixed 70%
@@ -223,7 +243,7 @@ data that arrives after the freeze (`docs/forward-registry.md`; `docs/DECISIONS.
   (`research/cards/inputs-map-1.md`, rules; `research/SUMMARY.md`, "Data and rule changes of the
   run"; an example: `research/fed-text-1.md`).
 
-## 7. Glossary (31 terms)
+## 7. Glossary (32 terms)
 
 Each term in one or two sentences, with the file that defines it.
 
@@ -317,3 +337,8 @@ Each term in one or two sentences, with the file that defines it.
     over its markets (the "pooled IR"; 0.30 is paper size, 0.15 realistic live), simulated on the
     test's own design. `docs/DECISIONS.md` (2026-12-09, CoS ruling R1), `research/power-calib-1.md`,
     `research/power-floor-1.md`.
+32. **Slow (persistent) noise.** Random movement in returns that drifts over months instead of
+    changing independently from one month to the next. Power checks simulate it as one of their
+    noise cases; under it a test of a position held for months has far less power than under
+    independent noise. `research/short-rate-uk-long-1.md`, `research/drought-uk-long-1.md`,
+    `research/cabinet-uk-long-1.md`.
