@@ -138,7 +138,7 @@ def report_md(o: Mapping[str, Any]) -> str:
          "seed-stable probe seeded by the run seed (#614). Both bind (card).", "",
          f"Position P(t) = D(t-2) (event month held one month): rows {p['rows']}, {p['years']:.1f} years; non-zero rows "
          f"{100 * p['share_nonzero']:.2f}%; acf1 {p['acf1']:.3f}, acf2 {p['acf2']:.3f}, acf3 {p['acf3']:.3f}, acf12 {p['acf12']:.3f}. "
-         f"Event months in the dose span (`cabinetuklong1.event_months`): {o['event_months_leg_span']}.", ""]  # fmt: skip
+         f"Event months over the whole defined dose span (1716-01 .. 1920-12 and 1950-01 .. 1975-12, `cabinetuklong1.event_months`): {o['event_months_leg_span']}; of these 42 enter the leg's position (the other four, 1717-04, 1718-03, 1955-04, 1957-01, serve the placebo calendars only).", ""]  # fmt: skip
     L += _run_md(o["run_500"], "## Run (A): 500-draw ratio probe")
     L += [""] + _run_md(o["run_probe"], "## Run (B): 50,000-draw seed-stable probe (binding)")
     L += ["", "## Step-1 stop rule (card): the lower reading per seed, both runs", "",
