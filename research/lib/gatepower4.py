@@ -694,7 +694,7 @@ def report() -> tuple[list[dict[str, Any]], dict[str, Any]]:  # pragma: no cover
                     "ir_power": {str(v): gp3.ir_power(pw, ir, v) for v in IR_TARGETS},
                     "record_note": rec["note"]})  # fmt: skip
     g3 = {g["gid"]: g for g in json.loads((RESULTS / "gate-power-3.json").read_text())["gates"]}
-    d3 = {}
+    d3: dict[str, list[float] | None] = {}
     for gid in RULE_D3:
         zd = load_draws(gid, "d")
         if zd is None or gid not in g3:
@@ -792,7 +792,8 @@ def section_md(rows: Sequence[dict[str, Any]], d3: Mapping[str, Any],
         ]
     md += [
         f"- **With gate-power-4 rows** (all kept rows of gate-power-2, -3 and -4: {allr['n']} "
-        f"gates; held and withdrawn rows out, as gate-power-custody): median main-rule power at "
+        f"gates; held and withdrawn rows out, as gate-power-custody; W96 back in on its open "
+        f"copy, held-rows-rebuild-3 #589): median main-rule power at "
         f"r 1% {gp2.pct(allr['median'][2])}%; classes realistic / moderate / large only "
         f"{allr['classes']['realistic']} / {allr['classes']['moderate']} / "
         f"{allr['classes']['large only']}; expected passes "
@@ -800,8 +801,8 @@ def section_md(rows: Sequence[dict[str, Any]], d3: Mapping[str, Any],
         + " at r 0 / 0.5 / 1 / 2 / 4%; size above 6% at r 0 on "
         f"{allr['size_above_6']} rows.",
         "",
-        "### Post hoc: power at a pooled annual IR (tally-4's yardstick, not on the card's "
-        "classes)",
+        "### Post hoc: the kill-only main rule at a pooled annual IR (tally-4's mean-t "
+        "yardstick; an upper bound, not the guard's reading: see the R1 subsection below)",
         "",
         "| Gate | power at pooled IR 0.15 | 0.30 | 0.50 | card's analytic power at per-market "
         "IR 0.30 |",
@@ -851,8 +852,9 @@ NOT_RUN: list[tuple[str, str, str]] = [
     ("critical-slowing, W12", "wide-6, wide-7", "the record gives no regression t"),
     ("W13, W14, W15, W17, weather-1", "wide-7, wide-8, wide-9, weather-1",
      "the record gives no predicted side (no side to plant an effect on; not guessed)"),
-    ("held rows", "-", "W48, W51, W63, W66, W73, R73, W78, W82, W83, W90, W96, W97, W102, R99: "
-     "held-rows-rebuild-1 (#561) owns them"),
+    ("held rows", "-", "W48, W51, W63, W66, W73, R73, W78, W82, W83, W90, W97, W102, R99: "
+     "the held-rows lanes own them (#561, #589); W96 was cured by held-rows-rebuild-3 (#589) "
+     "and is back in the aggregate line on its open copy"),
     ("R36, W50, W53-W55", "-", "withdrawn (P8-origin)"),
 ]  # fmt: skip
 RULE_D_NOT_RUN = (
@@ -862,20 +864,54 @@ RULE_D_NOT_RUN = (
 )
 
 
-def write_results(day: str) -> str:  # pragma: no cover - needs the cache
-    rows, d3 = report()
-    prev = [
+CURED_FROM = "held-rows-rebuild-3-power.json"  # #589: W96 cured on BEA's own table
+
+
+def cured_rows() -> list[dict[str, Any]]:
+    """Held rows cured on an open copy (held-rows-rebuild-3, #589): their open-copy rows, which
+    enter the aggregates in place of the held P8-built rows (W96: equal in every figure)."""
+    import heldrebuild3 as h3
+
+    js = json.loads((RESULTS / CURED_FROM).read_text())["rows"]
+    return [{**js[g]["open"], "gid": g, "src": h3.SOURCE[g]} for g in h3.CURED]
+
+
+def kept_prev() -> list[Mapping[str, Any]]:
+    """Custody's kept rows of gate-power-2 and -3 plus the cured rows (85 on 2026-12-15)."""
+    return [
         *kept_rows(json.loads((RESULTS / "gate-power.json").read_text())["gates"]),
         *kept_rows(json.loads((RESULTS / "gate-power-3.json").read_text())["gates"]),
+        *cured_rows(),
     ]
-    text = section_md(rows, d3, prev, NOT_RUN, day)
-    with (RESULTS / "gate-power.md").open("a") as f:
-        f.write(text)
+
+
+SECTION_HEAD = "\n## gate-power-4 ("
+
+
+def replace_section(text: str, new: str) -> str:
+    """This lane's section of gate-power.md replaced (it is the file's last section, not yet on
+    main); every part above it unchanged."""
+    i = text.find(SECTION_HEAD)
+    if i < 0:
+        return text + new
+    if "\n## " in text[i + len(SECTION_HEAD) :]:
+        raise RuntimeError("another section follows gate-power-4's: append instead")
+    return text[:i] + new
+
+
+def write_results(day: str) -> str:  # pragma: no cover - needs the cache
+    rows, d3 = report()
+    pooled = pooled_report(rows)
+    prev = kept_prev()
+    text = section_md(rows, d3, prev, NOT_RUN, day) + pooled_md(pooled)
+    f = RESULTS / "gate-power.md"
+    f.write_text(replace_section(f.read_text(), text))
     js = {"gates": rows, "rule_d_w123_r123": d3, "not_run": NOT_RUN,
           "aggregate_this_lane": aggregate(rows) if rows else None,
           "aggregate_with_gate_power_4": aggregate([*prev, *rows]),
-          "r_grid": list(gp2.R_GRID)}  # fmt: skip
-    (RESULTS / "gate-power-4.json").write_text(json.dumps(js, indent=1, default=str))
+          "aggregate_cured_in": [g["gid"] for g in cured_rows()],
+          "r_grid": list(gp2.R_GRID), "r1_pooled": pooled}  # fmt: skip
+    (RESULTS / "gate-power-4.json").write_text(json.dumps(js, indent=1, default=str) + "\n")
     return text
 
 
@@ -964,6 +1000,90 @@ def r1_figures(tp: np.ndarray, sharpe: np.ndarray | None, years: float, c_syn: f
     return f
 
 
+def _pp(v: float) -> str:
+    return gp2.pct(v) if math.isfinite(v) else "-"
+
+
+def pooled_md(out: Mapping[str, Any]) -> str:  # pragma: no cover - formatting
+    """The R1 subsection of this lane's section (card amendment 2026-12-15)."""
+    import powercalib1 as pc
+
+    rows, agg = out["rows"], out["aggregates"]
+    md = [
+        "### R1 reading (card amendment 2026-12-15): pooled per-year IR, simulated, lower of "
+        "mean-t and direct Sharpe",
+        "",
+        "CoS ruling R1 (`docs/DECISIONS.md`, with its dated note): power at a pooled per-year IR "
+        "(the annual Sharpe of the gate's whole pooled position), by simulation of the design, "
+        "read on both the mean-t yardstick (mean t shift / sqrt(years)) and the direct Sharpe of "
+        "the implied portfolio (equal weight per period); per row the **lower** power counts. "
+        "Method `powerscale1`'s, unchanged: 20,000 shared-phase draws of each design (the first "
+        "1,000 are this lane's draws; reproduction column), the real outcome as noise, the "
+        "true-position t only (no rank, no #284 condition). Critical values: (a) the bar "
+        f"{pc.Z:.3f}; (b) c_own, the design's real-null (1 - 0.10/150) quantile of the 20,000 "
+        "null draws (about 13 draws beyond it: noisy); (c) **R1's value, the larger of c_own "
+        "and c_syn**, c_syn = `powercalib1.design_power`'s null critical value on the design's "
+        "own dose grid (true rows at k = 0; two-way effects, market effects only for W115; the "
+        "gate's lags; synthetic noise, never an outcome; controls not carried), by an exact "
+        "dummy projection that equals design_power draw for draw (offline test). Power in %; "
+        "'-' = the target IR is not reached on the r grid (up to r 16%).",
+        "",
+        "| Gate | rows | years | c_own | c_syn (null draws) | R1 value | mean-t IR at r 1% | "
+        "direct IR at r 1% | (a) bar, lower: 0.15 / 0.30 | (b) c_own, lower: 0.15 / 0.30 | "
+        "**(c) R1, lower: 0.15 / 0.30** | repro (3.19 at r 1% / 4%: new vs recorded) |",
+        "|" + "---|" * 12,
+    ]
+    for gid, r in rows.items():
+        syn = r["syn"]
+        md.append(
+            f"| {gid} | {r['rows']:,} | {r['years']:.1f} | {r['c_own']:.2f} | "
+            f"{r['c_syn']:.2f} ({syn['draws']:,}) | {r['c_r1']:.2f} | {r['ir'][3]:.2f} | "
+            f"{r['dir_ir'][3]:.2f} | {_pp(r['a_low']['0.15'])} / {_pp(r['a_low']['0.3'])} | "
+            f"{_pp(r['b_low']['0.15'])} / {_pp(r['b_low']['0.3'])} | "
+            f"**{_pp(r['c_low']['0.15'])} / {_pp(r['c_low']['0.3'])}** | "
+            f"{_pp(r['repro'][0])} / {_pp(r['repro'][1])} vs {_pp(r['recorded'][0])} / "
+            f"{_pp(r['recorded'][1])}{'' if r['repro_ok'] else ' FAILED'} |"
+        )
+    md += [
+        "",
+        "Mean-t and direct readings before taking the lower (power in %, IR 0.30): "
+        + "; ".join(
+            f"{g} (a) {_pp(r['a']['0.3'])} / {_pp(r['a_dir']['0.3'])}, "
+            f"(c) {_pp(r['c']['0.3'])} / {_pp(r['c_dir']['0.3'])}"
+            for g, r in rows.items()
+        )
+        + ".",
+        "",
+        "Aggregates on the lower reading (rows reaching the IR / rows >= 50% / median / "
+        "expected passes):",
+        "",
+        "| set | rows | IR | (a) bar | (b) c_own | (c) R1 value |",
+        "|---|---:|---:|---|---|---|",
+    ]
+    for part, label in (("this_lane", "gate-power-4"),
+                        ("with_psr1", "with power-scale-recompute-1's rows")):  # fmt: skip
+        a = agg[part]
+        for v in (0.15, 0.30):
+            x = a[str(v)]
+            cells = [
+                f"{x[c]['reaching']} / {x[c]['ge50']} / {_pp(x[c]['median'])} / "
+                f"{x[c]['expected']:.1f}"
+                if c in x
+                else "- (no c_syn)"
+                for c in ("a_low", "b_low", "c_low")
+            ]
+            md.append(f"| {label} | {a['n']} | {v:.2f} | " + " | ".join(cells) + " |")
+    md += [
+        "",
+        "power-scale-recompute-1's rows are read as recorded (`results/power-scale-recompute-1"
+        ".json`, rows whose reproduction passed); they have no c_syn, so the R1-value column is "
+        "this lane's rows only. W96 (cured, #589) has no pooled draws and is not in these sets. "
+        f"Reproduction failed: {', '.join(out['failed_repro']) or 'none'}.",
+        "",
+    ]
+    return "\n".join(md)
+
+
 def _info(gid: str) -> dict[str, Any]:  # pragma: no cover - needs the cache
     out: dict[str, Any] = json.loads((cache_dir() / "check.json").read_text())[gid]
     return out
@@ -1045,10 +1165,10 @@ def pooled_draws(ids: Sequence[str]) -> None:  # pragma: no cover - needs the ca
             print(msg, flush=True)
 
 
-def pooled_report() -> dict[str, Any]:  # pragma: no cover - needs the cache
+def pooled_report(gates: Sequence[Mapping[str, Any]]) -> dict[str, Any]:  # pragma: no cover
     import powerscale1 as ps
 
-    rec = {g["gid"]: g for g in json.loads((RESULTS / "gate-power-4.json").read_text())["gates"]}
+    rec = {g["gid"]: g for g in gates}
     rows: dict[str, Any] = {}
     for gid in records():
         f = cache_dir("pooled") / f"{gid}.npz"

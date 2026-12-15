@@ -169,3 +169,20 @@ def test_r1_figures_lower_and_floor() -> None:
             assert v == min(got)
     g = g4.r1_figures(tp, None, 25.0, float("nan"))
     assert g["c_r1"] == g["c_own"] and g["a_low"] == g["a"]
+
+
+def test_kept_prev_has_w96_back() -> None:
+    """Custody's 84 kept rows plus W96's open-copy row (held-rows-rebuild-3, #589): 85."""
+    rows = g4.kept_prev()
+    ids = [g["gid"] for g in rows]
+    assert len(rows) == 85 and len(set(ids)) == 85
+    assert ids.count("W96") == 1
+    assert not set(ids) & {"W19", "W31", "W37", "weather-2", "seasonal-20y"}
+
+
+def test_replace_section() -> None:
+    base = "# t\n\n## a\nx\n"
+    new = "\n## gate-power-4 (d): s\ny\n"
+    once = g4.replace_section(base, new)
+    assert once == base + new
+    assert g4.replace_section(once, new.replace("y", "z")) == base + new.replace("y", "z")
