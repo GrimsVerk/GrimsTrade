@@ -18,7 +18,12 @@ import snaps  # type: ignore[import-not-found]  # noqa: E402
 
 def test_series_id_is_real_property_prices(monkeypatch: pytest.MonkeyPatch) -> None:
     seen: list[tuple[str, str]] = []
-    monkeypatch.setattr(hp, "p8_series", lambda key, c: seen.append((key, c)) or key)
+
+    def record(key: str, c: str) -> str:
+        seen.append((key, c))
+        return key
+
+    monkeypatch.setattr(hp, "p8_series", record)
     hp.sid("US")
     assert seen == [(snaps.BIS_REAL_PROPERTY, "US")]
     assert hp.vintage_dates()[0] == "2014-06-08"

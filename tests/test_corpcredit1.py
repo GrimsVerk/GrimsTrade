@@ -18,8 +18,13 @@ import snaps  # type: ignore[import-not-found]  # noqa: E402
 
 def test_series_id_is_the_corporate_one(monkeypatch: pytest.MonkeyPatch) -> None:
     seen: list[tuple[str, str]] = []
-    monkeypatch.setattr(cc, "p8_series", lambda key, c: seen.append((key, c)) or key)
-    monkeypatch.setattr(h, "p8_series", lambda key, c: seen.append((key, c)) or key)
+
+    def record(key: str, c: str) -> str:
+        seen.append((key, c))
+        return key
+
+    monkeypatch.setattr(cc, "p8_series", record)
+    monkeypatch.setattr(h, "p8_series", record)
     cc.sid("US"), h.sid("US")
     assert seen == [(snaps.BIS_CORP_CREDIT, "US"), (snaps.BIS_HH_CREDIT, "US")]
 
