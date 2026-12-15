@@ -795,8 +795,8 @@ assigned by the lead before any outcome was read.
   something about an edge of paper size in its design, because its power was shown before the
   outcome was read; the many earlier fails said little either way.
 - **A harsh noise case shows where a test is fragile, not that past results were wrong** (#618):
-  the check found the exposure, found no standing pass that rests on it, and named the rows it
-  could not check.
+  the check found the exposure, flagged no recorded pass, and named the rows it could not
+  check.
 
 ## Verdicts of 2026-12-15 (lead 4, evening, #611-#615)
 

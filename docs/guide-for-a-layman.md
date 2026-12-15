@@ -169,8 +169,7 @@ W132", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/1
   0.30). So an edge that large in this design is unlikely. A smaller one is not ruled out, and
   one failed design is not proof that the idea has no edge at all. W41's design (ministry
   changes, held one month) is at its first step, with no result read.
-- **A check on the test itself found no recorded pass that rests on its weak spot, but did not
-  check five** (`research/r1-persistence-map-1.md`, section 4; `research/gate-size-persist-1.md`;
+- **A check on the test itself flagged no recorded pass, but did not check five** (`research/r1-persistence-map-1.md`, section 4; `research/gate-size-persist-1.md`;
   as of 2026-12-15). When part of the noise is slow and the input persistent, the gates' own test
   raises false alarms more often than it should (13% instead of 5% in one simulated case with a very persistent input).
   The check of the past gates used a deliberately harsh noise case (a stress case, slower than
