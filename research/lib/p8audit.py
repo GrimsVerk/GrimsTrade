@@ -13,16 +13,21 @@ the cache root), `snaps.p8_origin` (P8) and a few absolute paths (`install`):
 - P0 (held, frozen, reproduction only): the held copy `<cache root>/p0-held/`, the in-place
   folders its manifest marks "held in place", and a worktree's old `research/data/{bars,adj}/`
   open only when `GRIMSTRADE_P0_REPRODUCE` names a gate or replication run before the ruling or a
-  lane that read the held versions (`snaps.P0_RECORDS`, `P0_LANES`); what the daily runner wrote
+  lane that read the held versions (`snaps.P0_RECORDS`, `P0_LANES`), and lanes' P0-built outputs
+  moved aside into a `p0-held-<date>/` folder (gate-power-4's, #570) the same way; what the daily
+  runner wrote
   (the ETF and index bars, rates and revisions of a trail copy, the intraday ETF hours and their
-  archives) opens only for a replay or reconciliation of that run (`snaps.P0_RUNNER_RECORDS`).
+  archives, the ETF hours and revisions log the desktop store's first run copied from them) opens
+  only for a replay or reconciliation of that run (`snaps.P0_RUNNER_RECORDS`).
   A name opens every path of its kind: the flag is not bound to one gate's files or version.
 - P10 (held, frozen, reproduction only): its snapshot folders and its lane sub-folders (private
   registry `[P10]`); `GRIMSTRADE_P10_REPRODUCE` naming a record that read P10 before its ruling
   (`snaps.P10_RECORDS`).
 - P2 (plain code only; no agent reads P2 rows): its row folder (private registry `[P2]
-  minute_base`), the desktop's private ledger and hourly store, the table built from P2 rows, and
-  copies whose writer is not established; no flag at all.
+  minute_base`), the desktop's private ledger, the table built from P2 rows, copies whose writer
+  is not established and every file of the desktop's hourly store outside its origin table
+  (`DESKTOP_STORE_TABLE`: coin series and run log open, seeded ETF hours P0, anything else P2;
+  CoS ruling 2026-12-10); no flag at all.
 - Key files (the market-data key, its endpoint config, the private-mode salt; local.toml
   `[marketdata]`, `[private]`, `~/.config/grimstrade/`, and the key material rescued with the
   GitHub cache entries): no flag at all.
@@ -162,10 +167,49 @@ ORIGINS: dict[str, tuple[str, str]] = {
     "p0-held": ("P0", "<P0 held copy>"),
     "private-ledger": ("P2", "<private ledger>"),  # grimstrade.desktop.LEDGER_DIR
     "derived/micro-1": ("P2", "<table built from P2 rows>"),  # micro1_days.py's daily table
-    # the desktop's hourly store (grimstrade.desktop, `intraday`): written by a desktop job that
-    # holds the private feed's key; P2 by the CoS ruling of 2026-12-09 23:25 UTC
-    "intraday-desktop": ("P2", "<desktop hourly store>"),
+    # gate-power-4's draws and captures built on held P0 rows, moved aside by #570 (CoS ruling: a
+    # power simulation on P0 rows is a new computation; the rows are out, the outputs held)
+    "gate-power-4/p0-held-2026-12-15": ("P0", "<P0 held power draws>"),
+    # The desktop's hourly store `intraday-desktop/` is classed file by file: `DESKTOP_STORE`.
 }
+# The desktop's hourly store (grimstrade.desktop, job `intraday`; `<cache root>/intraday-desktop/`)
+# by writer, file by file (CoS ruling 2026-12-10; research/intraday-origin-1.md). Its writers: the
+# first run's seed (`desktop.seed`, a copy of the newest GitHub cache entry rescued under
+# `actions-cache-rescue/`), then the hourly collector (`intraday.collect(..., etf_hours=False)`:
+# keyless exchange requests only; the job never reads the market-data key, and no code writes
+# here with it). Relative path inside the store -> (source or None for open, label, writer); first
+# match wins; the last line takes every other name: P2, the strictest class, whatever wrote it
+# (a file written with the private feed's key, or any writer not established).
+DESKTOP_STORE = "intraday-desktop"
+DESKTOP_STORE_TABLE: tuple[tuple[re.Pattern[str], str | None, str, str], ...] = (
+    (re.compile(r"^$"), None, "", "the store folder itself (its names are the collector's)"),
+    (
+        re.compile(r"^crypto-1h(?:/(?:BTC-USD|ETH-USD)\.csv)?$"),
+        None,
+        "",
+        "seed copy of the GitHub store's coin hours, then the collector (Coinbase, keyless)",
+    ),
+    (
+        re.compile(r"^(?:funding|open-interest)(?:/PF_(?:XBTUSD|ETHUSD)\.csv)?$"),
+        None,
+        "",
+        "seed copy of the GitHub store's perpetual series, then the collector (Kraken, keyless)",
+    ),
+    (re.compile(r"^collect-log\.jsonl$"), None, "", "the collector's run log (times, counts)"),
+    (
+        re.compile(r"^etf-1h(?:/|$)"),
+        "P0",
+        "<P0 ETF hours>",
+        "the first-run seed only (the runner's ETF hours from the old price host)",
+    ),
+    (
+        re.compile(r"^revisions\.jsonl$"),
+        "P0",
+        "<P0 ETF hours>",
+        "the seed's copy of the runner's log (ETF hour revisions), then coin lines appended",
+    ),
+    (re.compile(r""), "P2", "<desktop store, other writer>", "any other name: writer unknown"),
+)
 # Labels of P0 paths written by the daily runner (kind "runner" in `snaps.p0_allowed`): only a
 # replay or reconciliation of a recorded run opens them, never a gate's flag.
 RUNNER_LABELS = frozenset(("<P0 runner copy>", "<P0 ETF hours>"))
@@ -205,6 +249,9 @@ PATTERNS: tuple[tuple[re.Pattern[str], str, str], ...] = (
         "P0",
         "<P0 runner copy>",
     ),
+    # a folder of P0-built outputs moved aside by the lane that made them (`p0-held-<date>`,
+    # e.g. gate-power-4's, #570), wherever it lies under the root
+    (re.compile(r"(?:^|/)p0-held-[^/]+(?:/|$)"), "P0", "<P0 held power draws>"),
 )
 P0_MANIFEST = "p0-held/manifest.jsonl"
 IN_PLACE = "held in place"
@@ -377,6 +424,16 @@ def _absolute(s: str) -> tuple[str, str] | None:
     return None
 
 
+def desktop_origin(sub: str) -> tuple[str | None, str, str]:
+    """(source or None for open, label, writer) of `sub`, a path relative to the desktop's hourly
+    store (`DESKTOP_STORE_TABLE`; posix separators, "" for the store folder itself)."""
+    sub = sub.strip("/")
+    for pat, src, label, writer in DESKTOP_STORE_TABLE:
+        if pat.search(sub):
+            return src, label, writer
+    raise AssertionError("the table's last line matches every name")  # pragma: no cover
+
+
 def classify(rel: str) -> tuple[str, str, str] | None:
     """(source, why, shown) of a path relative to a watched root, or None if it is open.
     `why` is P8's kind (`snaps.p8_origin`: "raw" or a gate id) or the source id; `shown` is the
@@ -388,6 +445,11 @@ def classify(rel: str) -> tuple[str, str, str] | None:
         return "P8", why, _redact(rel, why)
     posix = rel.replace(os.sep, "/")
     parts = posix.split("/")
+    if parts[0] == DESKTOP_STORE:
+        src, label, _ = desktop_origin("/".join(parts[1:]))
+        if src is None:
+            return None
+        return src, "runner" if label in RUNNER_LABELS else src, label
     for n in range(1, min(len(parts), 4) + 1):
         hit = _origins.get("/".join(parts[:n]))
         if hit is not None:
