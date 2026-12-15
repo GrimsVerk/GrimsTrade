@@ -3778,6 +3778,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (`redactions.LOG_HEADS`: gate id, PASS or FAIL, or `wide-<n> candidate`), 0 private-matcher hits; the real-log test
   asserts `ledgerconsistency1.audit` is identical before and after. Hazard if main's old code saw the held commit: up
   to 109 keys (77 + 32). Held step still NOT pushed.
+- IN PROGRESS 2026-12-15 append-redact-4: stage 4 of the documented redaction of the append-only logs (one data-error note row, its register row and its record key; CoS rulings 15:10); held step documented, not run; branch append-redact-4
 
 ## Lane queue (each from `main`)
 
