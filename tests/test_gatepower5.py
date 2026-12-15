@@ -18,7 +18,7 @@ def _row(p30: float, grid_ok: bool = True) -> dict[str, Any]:
 
 
 def test_deciding_rows_takes_fine_figures_and_drops_failed_rows() -> None:
-    rec = {
+    rec: dict[str, Any] = {
         "rows": {"A": _row(0.4), "B": _row(0.1), "C": _row(0.9, grid_ok=False)},
         "fine": {"A": {"a_low": {"0.3": 0.05}, "b_low": {"0.3": 0.04}, "c_low": {"0.3": 0.03}}},
         "deciding_grid": {"A": "fine", "B": "coarse"},
