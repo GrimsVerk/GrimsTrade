@@ -1166,6 +1166,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   only) lets runs on main finish and raises the timeout to 45 min.
   - Follow-ups: WIDER speed up the five `test_audit_data.py` tests (~13 of ~17 min locally); DEEPER test PRs against
     current main (merge queue or required up-to-date pytest check: admin settings, owner's list) or enforce the lane rule.
+- DONE log-guard-1 (PR #522, branch log-guard-1; `research/log-guard-1.md`): P9's name in the 4-7 Dec logs came
+  from its own parser and label, gone since #395. New test `tests/test_log_names.py` (offline, private registry names;
+  skips on CI). One live leak fixed (bill-rate parsers quoted unreadable answers; `rates.py` only). Runner change:
+  merge after a daily run with a fresh review. Its three P2 cases are expected-to-fail until #502 merges (switch off
+  by themselves). Follow-up (optional): quote only status codes for open hosts' error text too.
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
@@ -3682,6 +3687,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - IN PROGRESS 2026-12-15 boe-workbook-sweep-1: licence-label and series sweep for the long-run macro workbook (compliance, no statistic); branch boe-workbook-sweep-1
 - DONE 2026-12-15 boe-workbook-sweep-1 (PR #587; compliance only, no statistic, counts unchanged): the BoE millennium workbook's "OGL v3" / "Open Government Licence" label is taken off 22 places in current text (17 in 14 records and cards, 5 in code docstrings or comments; data-long-1, data-wide-2 x3, fx-peg-1, ideas-hunt-9 x3, ideas.md, insure-1709-1 + card, insure-bonds-1, jst-autocorr-2, p1-bonds-1, p1-credit-bonds-1 + card, p1-stocks-1; fxpeg1, insure1709, insurebonds1, jstautocorr2, p1bonds1) with the CoS line: not OGL; free to download; the Bank's website terms allow personal or internal non-commercial use; no series republished. Mentions that quote the label as wrong (#585, #586, next-steps) are left. No tries.md row carries the wrong label, so no correction row.
   - Series count: no committed file republishes a workbook series (no data file; result tables hold our own statistics: fall dates, depths, acf, counts, splice spans). The only raw values were three adjacent monthly $/GBP levels around the 1857-10 spike (fx-peg-1 and data-wide-2 records and results, fxpeg1.py, datawide2_run.py, a test fixture): replaced by ratios or wording, fixture made synthetic. They remain in append-only tries.md row 2026-11-25 23:27 (fx-peg-1), its register/tries.jsonl mirror and paper-trail's research_tries.jsonl, pending a CoS ruling (separate lane); history keeps them too (not rewritten).
+- DONE slot-522-prep (PR #522, branch log-guard-1): merged main of 2026-12-15; `tests/test_log_names.py` now uses the
+  tree guard's own matcher (the guard's API changed), 11 of 11 pass with #502 in; delta check and dry run in
+  `research/log-guard-1.md` section 6 (only the two bill-rate problem lines differ). Runner change: the lead merges
+  after a daily run, with a fresh review of the delta.
 
 ## Lane queue (each from `main`)
 
