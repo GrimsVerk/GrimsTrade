@@ -358,6 +358,43 @@ def _probe_job(args: tuple[str, int]) -> dict[str, Any]:  # pragma: no cover - c
             "years": res["dose"]["years"], "settings": out}  # fmt: skip
 
 
+def dose_acf(g: np.ndarray, lag: int) -> float:
+    """Lag autocorrelation of a (T, 1) dose grid over pairs of defined months (demeaned on its
+    defined months), as powercalib1.pooled_acf1 at lag 1."""
+    x = g[:, 0]
+    mk = np.isfinite(x)
+    v = np.where(mk, x - x[mk].mean(), 0.0)
+    both = mk[lag:] & mk[:-lag]
+    return float((v[lag:] * v[:-lag] * both).sum() / (v * v).sum())
+
+
+def equivalent_rho(cell: NoiseCell, f: float) -> float:
+    """The AR(1) dose acf1 whose full long-run factor F in `cell` equals f (bisection)."""
+    lo, hi = 0.0, 0.999
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if lrv_factor(cell, mid) < f else (lo, mid)
+    return (lo + hi) / 2
+
+
+def design_factors() -> list[dict[str, Any]]:  # pragma: no cover - cache
+    """POST HOC (after the map showed AR(1) doses far below the three designs' recorded mean-t
+    figures at the same acf1): each guard dose's own long-run factor F in slow20 and stale
+    (1 + 2 sum_l acf_dose(l) acf_noise(l), all lags to 600 and the 12 Bartlett lags) and the AR(1)
+    acf1 with the same full F. Dose only."""
+    out = []
+    for d in PROBE_CELLS:
+        g, _, _, _ = guard_grid(d, 0)
+        acfs = [dose_acf(g, k) for k in range(1, 601)]
+        row: dict[str, Any] = {"design": d, "acf": {k: acfs[k - 1] for k in (1, 3, 6, 12, 24, 60)}}
+        for c in CELLS[2:]:
+            full = 1 + 2 * sum(a * c.w_slow * c.phi_month**k for k, a in enumerate(acfs, 1))
+            b12 = 1 + 2 * sum((1 - k / 13) * acfs[k - 1] * c.w_slow * c.phi_month**k for k in range(1, 13))
+            row[c.name] = {"sqrtF_full": math.sqrt(full), "sqrtF_12": math.sqrt(b12), "equiv_rho": equivalent_rho(c, full)}
+        out.append(row)
+    return out
+
+
 PROBE_CELLS = {"586": 3, "604": 3, "607": 4}
 
 
@@ -619,6 +656,8 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
     elif what == "probe":
         res = run_probe(workers)
         (RESULTS / "r1-persistence-map-1-probe.json").write_text(json.dumps(res, indent=1) + "\n")
+    elif what == "factors":
+        (RESULTS / "r1-persistence-map-1-factors.json").write_text(json.dumps(design_factors(), indent=1) + "\n")
     elif what == "report":
         (RESULTS / "r1-persistence-map-1.md").write_text(report())
     else:
