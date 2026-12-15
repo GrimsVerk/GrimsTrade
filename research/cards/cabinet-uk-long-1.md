@@ -224,3 +224,34 @@ step 2 runs and reserves the gate id.
   so the direct-Sharpe reading should stay near the mean-t one in the slow cell; the Gaussian
   figure near the analytic 0.80-0.85; the stale cell a few points lower; the sparse dose may
   widen the null. GO and STOP both plausible; STOP a little likelier.
+
+## Amendment A (2026-12-15, after the five list pages were fetched; before any dose statistic or power number)
+
+The five pages were fetched once each (robots and terms as above; revision ids and sha256 in the
+record). Read for this amendment: the Prime Minister list's appointment dates, the First Lord
+list before 1721, the parliament lists' election years, and the general-election list's UK
+polling dates from 1802. **They do not give the date each parliament first met, nor polling days
+before 1802**, which rule 1 needs. Fixed now, before any count or power figure:
+
+1. **Which changes need the dates.** A change can lie in a rule-1 window only if its appointment
+   falls in the calendar year of a general election's first polling day or the year after (every
+   parliament in the span first met within months of its election). For those changes rule 1 is
+   decided as follows, in this order: (a) an appointment before the first polling day is an event
+   (no window yet); (b) an appointment no later than 90 days after the first polling day is inside
+   the window whatever the meeting date (a parliament cannot meet before its election starts);
+   (c) otherwise the date the parliament first met is read from that parliament's own article on
+   English Wikipedia ("<n>th Parliament of Great Britain" / "of the United Kingdom", same robots
+   and terms, one request each, at least five seconds apart, saved with sha256); if that article
+   gives no such date, the year's general-election article is read instead (one page). A death in
+   office (rule 1's exception) is decided from the Prime Minister and First Lord lists (left office
+   on the date of death, as the list's notes or the outgoing head's lifespan show).
+2. **Dose span.** The main rows (outcome months from 1721-01) need dose months from 1720-06; the
+   First Lord list gives Sunderland in office 1718-03-21 .. 1721-04-03, so those months carry no
+   event. For the earlier-dose placebo calendars, D is defined from **1716-01** (the First Lord
+   list; no general election between 1716 and 1721, so no date is needed); calendar rows whose
+   shifted dose falls before 1716-01 drop from that calendar only. Dose months 1951-1959 (for the
+   1960-1975 rows' calendars) use the Prime Minister list and the general-election list's polling
+   dates.
+3. **Unit check.** The First Lord list has two short interruptions that the Prime Minister list
+   does not (1746: two days; 1757: four days). By the card's unit (the Prime Minister list from
+   1721) neither is a change.
