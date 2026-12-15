@@ -3736,6 +3736,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-15 held-rows-p8look-1 (PR #603; record `research/held-rows-p8look-1.md`, card first; diagnosis only, no gate statistic, counts unchanged): flagged look (one gate per run, audit hook) at the P8 copies behind W97 and W102 against BEA's current tables. **W97: rounding, not stale** (copies to the million, BEA's interactive table to 0.1 billion; every year rounds to BEA's value). **W102: investment rounding the same way; government capital stock stale in 2021-2024** (up to 1.57%, earlier years round to BEA; consistent with the Fixed Assets release of 2025-09-26). No aggregation or scale.
   - CoS BROWSER ITEM (Tier 2, 3 named files, only if a cure is wanted): #592's list files 1, 4, 5 (record section 3). First check: do they carry values to the million? If not, the archive cannot cure W97 or W102.
   - WIDER (only if they do): cure lane for W97 and W102, card first; the other eight files of #592's list are not needed.
+- IN PROGRESS 2026-12-15 names-pass-p8codes-2: publisher A/B series in P8's id form in the long-run macro builders, their tests and generated results -> plain-words keys read through `snaps.p8_series` (mechanical, no number changes); branch names-pass-p8codes-2
 
 ## Lane queue (each from `main`)
 
