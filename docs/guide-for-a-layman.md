@@ -141,16 +141,19 @@ summary-33", recounted unchanged twice on 2026-12-15; `research/SUMMARY.md`, "Ve
   missing as-known route (`research/xtsmom-uk-long-1.md`, `research/short-rate-uk-long-1.md`,
   `research/drought-uk-long-1.md`, `research/cabinet-uk-long-1.md`,
   `research/longpanel-data-2.md`).
-- **Long data does not rescue designs that hold a position for months, as the power rule is read
-  today** (`research/SUMMARY.md`, "What we know now", the power bullet, point 2). Three of those
-  UK re-tests had about 200 years each, more than the 155 the rule asks for. They had enough power
-  when the noise in returns was assumed independent from month to month, but only 38-47% (70% is
-  needed) when a fifth of the noise was assumed slow (a case the cards fix in advance): a position
-  held for several months then gains or loses with that slow drift, and the yearly Sharpe the rule
+- **Even the longest unseen data found does not rescue designs that hold a position for months,
+  as the power rule is read today** (`research/SUMMARY.md`, "What we know now", the power bullet,
+  point 2). The first two UK re-tests (shares and consols; the short rate) stopped because the
+  years no earlier study had seen were too few. The next two had about 200 unseen years each, the
+  longest found and more than the 155 the rule asks for. They had enough power when the noise in
+  returns was assumed independent from month to month, but only 38.5% and 46.8% (70% is needed)
+  when a fifth of the noise was assumed slow (a case the cards fix in advance): a position held
+  for several months then gains or loses with that slow drift, and the yearly Sharpe the rule
   reads overstates what the test can see. Whether the rule should be read that way is an open
-  question for the Chief of Staff or the owner; a change would apply to future tests only.
+  question, put to the Chief of Staff (2026-12-15); a change would apply to future tests only.
 - **So, as of 2026-12-15, the project has no near-term way to confirm or refute a modest edge.**
-  The past tests were too weak, long data is closed for such designs under today's reading, and
+  The past tests were too weak, long data at the lengths found is closed for such designs under
+  today's reading, and
   the daily forward record would need decades (section 5).
 
 **Why that is still useful:**
@@ -339,6 +342,7 @@ Each term in one or two sentences, with the file that defines it.
     `research/power-floor-1.md`.
 32. **Slow (persistent) noise.** Random movement in returns that drifts over months instead of
     changing independently from one month to the next. Power checks simulate it as one of their
-    noise cases; under it a test of a position held for months has far less power than under
-    independent noise. `research/short-rate-uk-long-1.md`, `research/drought-uk-long-1.md`,
+    noise cases (a fifth of the variance); under it a test of a position held for months has far
+    less power on the direct-Sharpe reading the rule uses, and loses little on the mean-t reading
+    (`research/drought-uk-long-1.md`: 77.2% against 80.2%). `research/short-rate-uk-long-1.md`, `research/drought-uk-long-1.md`,
     `research/cabinet-uk-long-1.md`.

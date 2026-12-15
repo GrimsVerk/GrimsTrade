@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's, 442 after summary-35's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's, 443 after summary-35's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,7 +24,7 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 149 data, 148 fail, 85 tool, 32 killed, 12 pass, 10 open, 6 parked.
+Counts in this index: 149 data, 148 fail, 86 tool, 32 killed, 12 pass, 10 open, 6 parked.
 
 ## Themes
 
@@ -34,7 +34,7 @@ Counts in this index: 149 data, 148 fail, 85 tool, 32 killed, 12 pass, 10 open, 
 - [Text and news](#text-and-news) (8)
 - [Old and historical markets](#old-and-historical-markets) (32)
 - [Data surveys](#data-surveys) (41)
-- [Engineering and rules](#engineering-and-rules) (135)
+- [Engineering and rules](#engineering-and-rules) (136)
 
 ## Trend and timing
 
@@ -525,4 +525,5 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [killswitch-card-1](killswitch-card-1.md) | 2026-12-15 | Can a stop rule for the live books be carded that keeps healthy books running? | Yes, on synthetic data (not applied): false stops at active IR 0.30 4.1% in ten years; a broken book stopped at month 6 in 65-76% of cases and within 12 months in 98.7-99.8%; a book with IR 0 only 13.6% in ten years: only large failures are caught. | tool | - | #601 |
 | [names-pass-p8codes-1](names-pass-p8codes-1.md) | 2026-12-15 | Can P8's own series codes leave the current tree (first pass)? | Yes for records, cards and nine modules: plain-words labels citing the publisher's code, keyed through the private registry; no number changed; seven append-only rows wait for the combined redaction. | tool | - | #595 |
 | [names-pass-p8codes-2](names-pass-p8codes-2.md) | 2026-12-15 | Can the long-run macro builders drop P8's series codes too? | Yes: 275 occurrences in 20 files relabelled; bond-resource-1 re-run byte-identical, three other results identical in a synthetic-read check; no number changed. | tool | - | #605 |
-| [register-redact-3](register-redact-3.md) | 2026-12-09 | Can the last stage of the research-key redaction run, with the old log rows cleaned once? | Yes: 77 keys and an idea-level id; 141 old `tries.md` rows cleaned to their ids (32 keep a public head: gate id and PASS or FAIL); N, N_eff and the bar unchanged. Merged 2026-12-15 after a finished daily run. | tool | - | #538 |
+| [register-redact-3](register-redact-3.md) | 2026-12-09 | Can the last stage of the research-key redaction run, with the old log rows cleaned once? | Yes: 77 keys and an idea-level id; 141 old `tries.md` rows cleaned to their ids (32 keep a short public head: gate id, verdict or one of 4 `wide-<n> candidate` notes); N, N_eff and the bar unchanged. Merged 2026-12-15 after a finished daily run. | tool | - | #538 |
+| [p8-treasury-prefix-1](p8-treasury-prefix-1.md) | 2026-12-15 | Can the long-run builders' last P8-prefix Treasury reads move to the open source? | Yes: the seven daily Treasury yields are read by their public Board H.15 keys from the open file (input series identical), and smooth-screen-1's daily rows take their kind from a declared table; no committed number changed. | tool | - | #609 |
