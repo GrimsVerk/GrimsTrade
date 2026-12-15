@@ -65,7 +65,7 @@ plausible is the long shot, not the power). W41 failed with the wrong sign on 18
 
 | Role | Source | Path under the cache root | sha256 |
 |---|---|---|---|
-| Dose | English Wikipedia article pages (CC BY-SA 4.0; only dates, historical facts, used), fetched once by #607 on 2026-12-15 with revision ids in `cabinetuklong1.SOURCES`; the dates are transcribed in `cabinetuklong1.APPOINTMENTS` and `ELECTIONS`, and `cabinetuklong1.check_sources()` re-reads the cached pages and fails if a revision id or a transcribed date is not on its page | `cabinet-uk-long-1/wikipedia/2026-12-15/` (17 article pages, two robots files and the Terms page) | `MANIFEST.sha256` itself: `73106c263afd2ae6fdad94a11e0efc43c1bd17f99bef9603841d4c925d9f6119`; its entries checked with `sha256sum -c` by this lane, 2026-12-15 (all OK) |
+| Dose | English Wikipedia article pages (CC BY-SA 4.0; only dates, historical facts, used), fetched once by #607 on 2026-12-15 with revision ids in `cabinetuklong1.SOURCES`; the dates are transcribed in `cabinetuklong1.APPOINTMENTS` and `ELECTIONS`, and `cabinetuklong1.check_sources()` re-reads the cached pages and fails if a revision id or a transcribed date is not on its page | `cabinet-uk-long-1/wikipedia/2026-12-15/` (16 article pages, two robots files and the Terms page; corrected from 17 by amendment A (6)) | `MANIFEST.sha256` itself: `73106c263afd2ae6fdad94a11e0efc43c1bd17f99bef9603841d4c925d9f6119`; its entries checked with `sha256sum -c` by this lane, 2026-12-15 (all OK) |
 | Outcome (step 2 only) | Bank of England, "A millennium of macroeconomic data" v3.1 (free to download; the Bank's website terms allow personal or internal non-commercial use; reuse or republication needs permission; open in our sense, not OGL; no series republished) | `insure-1709-1/boe/millennium.xlsx` | `4c23dd392a498691eac92659aec283fb43f28118bd80511dc87fc595974195eb` (file bytes hashed 2026-12-15 by this lane; not opened) |
 
 Step 1 reads no cached file: the dose is the transcribed list in code. Step 2 checks the
@@ -135,7 +135,7 @@ before any parse; a mismatch is an abort (rule (g)). No file is committed.
   - **"Fail, wrong sign: W41 stays dead"** if t <= 0.
   Either way the gate counts +1 in N. Nothing is re-run under another lag, hold, skip, window,
   control set, event rule or leg.
-- **#607's placebo conditions do not decide here.** #607's kill-only rule also asked t >= 2 and
+- **(Superseded by amendment A: the placebo rank DECIDES.)** **#607's placebo conditions do not decide here.** #607's kill-only rule also asked t >= 2 and
   rank <= 2 of 41 among earlier-dose calendars. Here the verdict is the bar alone (B1's form; c >=
   3.209 implies t >= 2): step 1's power does not model a calendar rank, so a deciding rank would
   make the gate's power lower than the guard measured. Fixed now, before any number.
@@ -243,3 +243,63 @@ goes on, and the record states the count and which months were lost.
 - Guess before any number: the 500-draw run lands near #612's 73.5-76.2% (slow20 mean-t binds);
   the 50,000-draw probe moves the mean-t reading by a few points either way; with a margin of
   about 4 points, **STOP is about as likely as GO**; if step 2 runs, it most likely fails.
+
+## Amendment A (2026-12-15, after the review of #621 and the lead's ruling of about 22:01 UTC; dose only, no outcome read, pushed before any further number)
+
+Written after step 1's numbers (power only; synthetic outcomes) and the review's findings,
+**before any outcome is read and before the step-1 re-run below**. Where this amendment and the
+text above differ, this amendment holds.
+
+**(1) The placebo rank DECIDES (lead's ruling: precedent stands; `research/gate-null.md` step 4,
+W41's own card `cards/wide-25.md`, and #607 all make it decide; no exemption for re-tests).** The
+verdict words become:
+- **"Kill-only pass (re-test of W41; needs its own replication on untouched data)"** if **t >= c
+  AND rank <= 2 of 41**.
+- **"Fail: W41 stays dead"** if t > 0 and not both conditions hold.
+- **"Fail, wrong sign: W41 stays dead"** if t <= 0.
+c is unchanged (the largest of z on the day, the own simulated value and the real-null value).
+The sentence "#607's placebo conditions do not decide here" above is withdrawn.
+
+**(2) The calendars, exactly (#607's, at A1's dose).** Forty earlier-dose calendars, k = 25, 27,
+29, ..., 103 (odd k, W41's set). Calendar k's position: **P_k(t) = D(t - 2 - k)**, D =
+`cabinetuklong1.event_months()` (> 0 = 1), defined where `cabinetuklong1.dose_defined(t - 2 - k)`
+(dose months 1716-01 .. 1920-12 and 1950-01 .. 1975-12); on the gate's kept rows, a row whose
+shifted dose month is undefined drops **from that calendar only** (only rows early in 1721-1724
+drop; every 1960-1975 row keeps its calendars, since t - 2 - 103 >= 1951-04). Each calendar's t is
+**the gate's t on its own rows**: the same outcome y(t) and controls c1(t), c12(t) at t, the
+Frisch-Waugh residuals of y and P_k on [1, c1, c12] over that calendar's rows, `powercalib1.dk_bt`,
+12 lags, no small-sample factor.
+
+**(3) The rank rule.** rank = 1 + the number of calendars whose t is **strictly above** the true
+t (the predicted side, b > 0); a tie counts in the true calendar's favour; a calendar whose t is
+undefined (no event month on its rows, zero variance) counts as not above. Pass needs rank <= 2
+of 41 (1 true + 40 calendars). The 40 random-month surrogates (seed 2721) stay shown only.
+
+**(4) Step 1 is re-run with the rank modelled.** For each of the four seeds (1313, 9071, 5557,
+2468), four cells and both probes (500 and 50,000 draws, as above), the power at each planted
+pooled IR is the share of draws with **t >= the own simulated null critical value AND rank <= 2
+of 41**, the 40 calendars built on the synthetic grid exactly as (2) (`powercalib1.calendars_bt`:
+the same synthetic noise draw enters the true calendar and every calendar, the plant on the true
+calendar's rows). The plant, the probes, the noise cells, the 2,000 power draws and the 100,000
+null draws are step 1's, in the same random order, so the own critical values (3.608 at most) and
+the t >= c figures reproduce step 1 exactly; the rank is the only addition. The c1 and c12
+controls are still not modelled. **Lower reading per seed and run** = the lowest such power at
+pooled IR 0.30 over the four cells and both readings. **GO only if all eight are at least 0.70**
+and the lowest is at least twice the earlier best (21.0%); **otherwise STOP at step 1**: no gate is
+booked, and "W41 A1 stopped at step 1; W41's short-hold route closed".
+
+**(5) The dk_bt argument order.** `dk_bt(z, y, lags)` with **z = the position's Frisch-Waugh
+residual** (P or P_k on [1, c1, c12]) and **y = the outcome's Frisch-Waugh residual** (y on [1,
+c1, c12]), both (T, 1, 1); the same in the real-null resamples (rule (b)), where the controls
+and y are resampled jointly and P's residual is re-formed on the resampled controls. In the real
+null the calendars are not resampled: the rank decides on the real data only, the bootstrap sets
+c only.
+
+**(6) Wording.** The dose cache holds 16 article pages (`cabinetuklong1.SOURCES`), two robots files
+and the Terms page: 19 manifest entries. The manifest hash pins the set; "17" above is corrected.
+
+**(7) #607's shown cells "Neal's years alone" and "no skip": KEPT, shown only, never deciding.**
+Step 2 shows t for outcome months to 1811-02 only (Neal's three shares), and t with the no-skip
+dose P(t) = D(t-1) (W41's own one-month lag), beside the verdict. Reason: the card claims #607
+unchanged except the dose; dropping its shown cells would be an unstated change. Neither decides.
+
