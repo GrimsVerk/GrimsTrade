@@ -4602,3 +4602,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     - Merged #631 (state-page-1): research/STATE-2026-12.md, a plain-language state of the project (what was
       tested, what the power finding means, the size checks, the options: more data, a different horizon, or
       stop the hunt and keep the forward record); reviewed, no new statistic.
+  - At the weekly stop (02:30 UTC 16 Dec), two PRs are OPEN, ready but NOT reviewed (no new review was started
+    after the weekly meter reached 0.78). Next lead: a fresh independent review of each, then merge (main's lines first):
+    - #640 gate-size-deeper-2 (methods, flags only; card pushed before any number): the two rows #628 skipped,
+      at 2,000 draws a cell (MC SE 0.32-0.48 points). W121 full rule 3.00 / 2.80 / 4.80 / 2.40 % (Gaussian /
+      t4 / slow20 / stale), a slow20 stress note only; W126 2.50 / 2.05 / 3.35 / 2.15 %, no note. No flag;
+      both failed gates. Adds optional arguments to `gatesizedeeper1.full_row` (defaults unchanged): the
+      reviewer should check that #628's numbers reproduce. Left after it: the #284 rows' two-part rule at
+      1,000 surrogates, and W64/R64.
+    - #639 persistence-check-1 (a card, text only, no data read): fixes before any look how to tell whether
+      the five flagged PASS rows' real outcomes resemble the Gaussian, stale or slow20 cell (pooled lag 1-3
+      autocorrelation, nearest cell, block bootstrap; a methods result, no verdict change). Two limits it
+      states: the two bond rows are not blind (#399 already printed their pooled autocorrelation, near 0),
+      and reentry-lean-1's 21 P8 series cannot run. OPEN for the CoS: may a persistence statistic computed
+      inside a flagged P8/P0 reproduction count as reproduction? Until ruled, those rows stay unrun.
