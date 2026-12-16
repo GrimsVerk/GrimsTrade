@@ -790,7 +790,7 @@ SUMMARY), #636 (the second review of #628: record text, scope and W84's flag on 
 here) and #638 (the second review of #625 / #629: the stale cell and the bounds, used here) (none
 closed unmerged; #477, #552, #597, #606, #608, #630, #631, #635, #637 and this summary, #634,
 open). **Counts, recounted with
-`research/lib/ledgerconsistency1.py` on main 3f2314f7 (2026-12-16): 150 mechanisms, 30 tested by
+`research/lib/ledgerconsistency1.py` on main 3f2314f7 and again on 0701cf96 (2026-12-16): 150 mechanisms, 30 tested by
 a strategy, none passed; 134 gates; ten kill-only passes, all ten killed by their replications;
 family bar p < 0.10 / 150 = 0.00067, unchanged (`gate-null.md`, "Count after W133").** **Pick bar
 unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-39 on every remote branch:
