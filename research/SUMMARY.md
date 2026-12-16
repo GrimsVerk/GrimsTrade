@@ -731,6 +731,110 @@ listed under "Still open".
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
+## Verdicts of 2026-12-15/16 (lead 4, late night, #625-#629)
+
+In plain words: three methods lanes checked how often the project's pass rules would pass by
+chance on synthetic data with no effect in it, and one code lane put the CoS's new power-guard
+rulings into code. Two results sit side by side and should not be blended. (1) The kill-only
+rules as the gates actually ran them, with every placebo condition they had, held their size in
+the modelled cells: on Gaussian, heavy-tailed and stale-quote noise no kill-only pass is flagged,
+and the one flagged row is W84, a failed gate (#628). (2) The five recorded PASS rows that the
+earlier check left out were simulated, and all five carry flags: their short-memory or plain
+conditions pass by chance too often in at least one non-stress noise cell (#625, #629). Those
+figures are upper bounds that simulate one condition each, and the stale cell was not compared
+with the real data. By the CoS ruling a flag changes no verdict; a flagged PASS needs a
+replication before anyone leans on it. Read cautiously, those five PASS readings now wait for a
+real-data persistence check.
+
+Lead 4 merged 5 PRs after summary-38 (#624): #625, #626 (the lead's hand-over; its rulings were
+folded into SUMMARY by #626 itself), #627, #628 and #629 (none closed unmerged; #477, #552, #597,
+#606, #608, #630-#633 and this summary, #634, open). **Counts, recounted with
+`research/lib/ledgerconsistency1.py` on main 3f2314f7 (2026-12-16): 150 mechanisms, 30 tested by
+a strategy, none passed; 134 gates; ten kill-only passes, all ten killed by their replications;
+family bar p < 0.10 / 150 = 0.00067, unchanged (`gate-null.md`, "Count after W133").** **Pick bar
+unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-39 on every remote branch:
+6,023 distinct tries; no try removed). No gate ran; nothing was re-scored.
+
+### Methods: the full kill-only rule (synthetic; nothing re-scored, counts unchanged)
+
+- **gate-size-deeper-1 (#628), card pushed before any number:** the size of the FULL kill-only
+  rule (t >= 2 on the predicted side, the calendar rank, the dose-surrogate rank and, where the
+  gate had it, the #284 joint null) in #618's four noise cells on the gates' own designs, 10,000
+  draws per row and cell. 50 rows; **46 run**; **four not run**: W64 and R64 (rule not modelled),
+  W121 and W126 (stopped unfinished, time). Median full-rule size **Gaussian 2.21%, t(4) 2.23%,
+  slow20 3.48%, stale 2.99%** against nominal 2.275%. **Flagged (above 2 x nominal in a
+  non-stress cell): one row, W84** (stale 5.23%), a **failed** gate, so nothing changes. **No
+  kill-only pass is flagged in a non-stress cell.** Stress notes (slow20 only): 18 rows, among
+  them the kill-only passes W32 (5.44%) and W111 (5.94%) and, just over 4.55% and as upper
+  bounds, W114 (4.59%) and W117 (4.74%); W36 and W45 have no note. All kill-only passes were
+  already killed by their replications.
+- **Upper bounds.** All eight #284 rows (W114, W117, R114, R117, W122, W125, W127, W128): the
+  #284 condition was modelled one-sided only, looser than the gates' two-part rule (correction
+  from the review of #628, in the record); for W114 and W117 the slow20 note would likely vanish
+  under the gates' real rule. Ten rows with fewer than 20 recovered shifts have no calendar rank
+  modelled (it can only remove passes).
+- **What the conditions do.** In the 35 rows with 40 dose surrogates, slow20's median size goes
+  from 9.6% (t alone) to 5.8% (plus the calendar rank) to 3.4% (plus the surrogate rank): on
+  these synthetic worlds the surrogate and #284 conditions hold most of the slow20 excess, the
+  calendar rank alone does not. slow20 is a stress cell, not a measurement; whether the gates'
+  real outcomes carry a slow part is still open (needs a card).
+
+### Methods: the five recorded PASS rows (synthetic; nothing re-scored, counts unchanged)
+
+- **pass-size-check-1 (#625), card pushed before any number; pass-size-check-2 (#629) under the
+  same card:** size of each PASS rule's simulated condition on synthetic null worlds shaped by
+  its own design; flag = above 2 x nominal in a non-stress cell (Gaussian, t(4) or stale; slow20
+  is the stress cell). **All five are flagged:**
+  - breadth-1, IC condition (t >= 3): stale 7.8% (signal acf 0.90) and 10.7% (0.98) against
+    0.135%; Gaussian and t(4) hold nominal.
+  - reentry-lean-1, test A: stale 89% (review, with the record's code, 86%); its Gaussian size is
+    about twice nominal (about 9.6% pooled), at the flag line; slow20 0%.
+  - p1-bonds-1, timing condition: stale 14.4% (SE 3.7), **a point-estimate flag**; slow20 100%.
+  - p1-joint-null-1, joint-null bond reading: stale 10.4% (5 of 48, SE 4.4), **a point-estimate
+    flag at the line**; Gaussian and t(4) 4.2%; slow20 100%.
+  - p1-railway-issuer-1, timing condition: Gaussian and t(4) 12.5% (3 of 24 each, at the line;
+    by the card's attribution a short-sample effect) and stale 41.7% (10 of 24); slow20 100%.
+    Shown only, post hoc: a second batch on fresh seeds gave Gaussian 0 of 24 and stale 33.3%,
+    20.8% with the record's joint nulls added.
+- **What they are.** Each size simulates one condition of a fuller rule (breadth-1 also needed
+  conditions 2-5 and a placebo; the P1 rows also needed further nulls, cluster counts or the
+  insurance condition), so each bounds the full rule's size from above and none measures it. The
+  stale cell (monthly lag-1 autocorrelation 0.30; 0.51 at a weekly step) was **not measured
+  against the real data**: for breadth-1's coins and reentry-lean-1's bond, currency and index
+  series it is far more persistent at short lags than those returns are known to be; for the 1870-1926 quotes stale prices
+  of some size are plausible, but whether the real segments reach 0.30 is not measured. No pass
+  is shown false, and none is re-read.
+
+### Code: R1's guard for new cards (#627; no gate, no record re-run, counts unchanged)
+
+- **r1-hac-reading-1 (#627)** implements CoS rulings (b) and (c) of 2026-12-15 as
+  `research/lib/r1guard2.guard_power_v2`, **the only public route** to the new reading: mean-t and
+  HAC Sharpe power against the size-corrected bar (the largest of z, the design's own simulated
+  value, with a slow-noise cell required when the dose's lag-1 autocorrelation is 0.5 or more, and
+  the real-null value), plus the bar it used; 50,000-draw probe by default. The old
+  `shortrateuklong1.guard_power` is unchanged, so every recorded run reproduces (pinned in
+  `tests/test_r1guard2.py`). **Lead choice "own value = max over cells"** (review-627, for
+  consistency with W132 and W133): the own value is the largest over ALL cells, slow or not, which
+  is stricter than ruling (b) needs. **HAC limit:** the HAC reading uses 12 Bartlett lags and is
+  defined for **monthly designs only**; an annual or weekly design needs a lag-rule ruling before
+  it can use v2. The ruling names no minimum size of the slow part; cards state theirs (the house
+  cell is slow20). Dated code note in `docs/DECISIONS.md` under ruling (c).
+
+### Rulings (2026-12-15, in `docs/DECISIONS.md`)
+
+- Size checks of past rules flag only and change no verdict; **a flagged PASS needs a replication
+  before anyone leans on it** (CoS ruling, the slow-noise bar entry). This applies to the five PASS
+  rows above (W84's flag is on a failed gate, so it changes nothing).
+
+### Lessons
+
+- **Two size results, kept apart** (#628, #625, #629): in the modelled non-stress cells the
+  gates' full kill-only rules held their size (slow20, a stress cell, aside); the exposed part
+  found so far is the recorded PASS rows, which rest on short-memory or plain conditions. A flag
+  is a reason to check, not a finding that a pass is false.
+- **A condition simulated alone gives an upper bound, not a size** (#625, #629): the honest
+  reading of a flag on one condition of a fuller rule is "needs checking", never "fails".
+
 ## Verdicts of 2026-12-15 (lead 4, night, #621, #623)
 
 In plain words: one more gate ran, the second on long data with R1's power guard met. W41's idea
