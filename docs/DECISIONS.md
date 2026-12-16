@@ -29,6 +29,9 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     cells (conservative; no ruling asked for it). The old `shortrateuklong1.guard_power` is
     unchanged (reading (ii), 500-draw probe), so every recorded run reproduces (pinned in
     `tests/test_r1guard2.py`). Usage note in the module docstring.
+  - Code, 2026-12-16 (invert-627, inverting review of #627; no number changes): `guard_power_v2` refuses
+    fewer than 100,000 null draws (the 2026-12-09 (b) minimum for a guard; below it the own value can
+    fall under z and the bar silently becomes z), and the bar refuses non-finite own or real-null values.
 - 2026-12-15 (CoS ruling on lead 4's proposal; records #614 F1, #618 `gate-size-persist-1`):
   **for a dose with lag-1 autocorrelation of 0.5 or more, the critical value comes from a null that
   keeps the slow part of the noise, or from a real null that keeps the outcome's own persistence,

@@ -64,13 +64,18 @@ import r1persist1 as rp  # noqa: E402
 import shortrateuklong1 as sr  # noqa: E402
 
 __all__ = [
-    "GUARD_IR", "HAC_LAGS", "HAC_PPY", "IRS_POOLED", "PERSISTENT_ACF1", "PROBE_DRAWS", "READINGS",
+    "GUARD_IR", "HAC_LAGS", "HAC_PPY", "IRS_POOLED", "MIN_NULL_DRAWS", "PERSISTENT_ACF1",
+    "PROBE_DRAWS", "READINGS",
     "dose_acf1", "guard_power_v2", "hac_sharpe", "is_slow", "lowest", "probe_ratios",
     "size_corrected_bar",
 ]  # fmt: skip
 ACF1_TOL = 1e-12  # a bar dict's dose_acf1 must be this dose's to within this
 PERSISTENT_ACF1 = 0.5  # ruling (b): fixed 2026-12-15, "not tuned later"; deliberately no argument
 PROBE_DRAWS = 50_000  # #614's seed-stable ratio probe (moves the guard by at most 0.4 pp)
+# DECISIONS 2026-12-09 (b): at least 100,000 null draws for a guard. With few draws the own value
+# (the 1 - 0.10 / 150 quantile) falls below z, so a persistent dose's bar would silently be z
+# (invert-627: 20 draws gave own 2.16, bar z, on a dose with acf1 0.92 and the slow20 cell).
+MIN_NULL_DRAWS = 100_000
 IRS_POOLED = sr.IRS_POOLED  # 0.15 / 0.30 / 0.50
 GUARD_IR = 0.30
 READINGS = ("mean-t", "HAC Sharpe")
@@ -107,9 +112,13 @@ def size_corrected_bar(
     null value at the bar quantile from cells whose noise keeps a slow part (the largest over them);
     own_other: the same from the other cells. real_null: the real-null critical value, when given.
     The bar is the largest of z, the own values and the real-null value. With dose_acf1 >=
-    PERSISTENT_ACF1 a slow-noise own value is required (ValueError without it)."""
+    PERSISTENT_ACF1 a slow-noise own value is required (ValueError without it). Every value given
+    must be a finite number: a NaN would otherwise drop out of the max silently (invert-627)."""
     if not math.isfinite(dose_acf1):
         raise ValueError("dose_acf1 must be finite")
+    for name, v in (("own_slow", own_slow), ("own_other", own_other), ("real_null", real_null)):
+        if v is not None and not math.isfinite(float(v)):
+            raise ValueError(f"{name} must be a finite number when given, not {v!r}")
     persistent = dose_acf1 >= PERSISTENT_ACF1
     if persistent and own_slow is None:
         raise ValueError(
@@ -339,7 +348,14 @@ def guard_power_v2(
     with the slow-noise cells' value required for a persistent dose, `real_null`), then takes
     every cell's power against that one bar. Returns the dose acf1, the bar with its terms,
     `real_null_used`, every cell's readings, and `guard`: the lowest power at pooled IR 0.30 (the
-    figure the 0.70 floor reads)."""
+    figure the 0.70 floor reads). null_draws must be at least MIN_NULL_DRAWS (100,000)."""
+    if null_draws < MIN_NULL_DRAWS:
+        raise ValueError(
+            f"null_draws {null_draws}: a guard needs at least {MIN_NULL_DRAWS:,} null draws "
+            "(DECISIONS 2026-12-09 (b)); fewer let the own value fall below z unseen"
+        )
+    if real_null is not None and not math.isfinite(float(real_null)):
+        raise ValueError(f"real_null must be a finite number when given, not {real_null!r}")
     if not cells:
         raise ValueError("at least one noise cell")
     if any(c.get("stale") for c in cells) and stale_rows is None:

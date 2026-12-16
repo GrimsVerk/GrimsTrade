@@ -107,8 +107,8 @@ check for a step in the input around 2009 that lines up with the outcome's own p
 ## 4. What the record shows so far
 
 **Nothing has passed.** In plain numbers on `main` (`research/gate-null.md`, "Count after
-W133", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/15" and the four
-"Verdicts of 2026-12-15" sections):
+W133", recounted on 2026-12-15 and again on 2026-12-16; `research/SUMMARY.md`, "Verdicts of
+2026-12-09/15", the four "Verdicts of 2026-12-15" sections and "Verdicts of 2026-12-15/16"):
 
 - 150 mechanisms written down, 30 tested by a full strategy, none passed.
 - 134 gates run. Ten passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117, W123),
@@ -151,8 +151,10 @@ W133", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/1
   returns was assumed independent from month to month, but only 38.5% and 46.8% (70% is needed)
   when a fifth of the noise was assumed slow (a case the cards fix in advance): a position held
   for several months then gains or loses with that slow drift, and the yearly Sharpe the rule
-  reads overstates what the test can see. Whether the rule should be read that way is an open
-  question, put to the Chief of Staff (2026-12-15); a change would apply to future tests only.
+  reads overstates what the test can see. Whether the rule should be read that way was settled
+  on 2026-12-15 (`docs/DECISIONS.md`): future tests read it in a way that allows for that slow
+  drift, but only with a stricter pass line; the stopped designs stay stopped, and the first pass
+  under the new reading counts only after it is repeated on separate data.
 - **On the same years, designs that hold a position for about a month do have enough power, as
   the rule is read today** (2026-12-15; `research/longdata-shorthold-1.md`; planning only, no result read).
   For example, one month's rainfall held for one month reaches about 80% where the six-month
@@ -188,8 +190,23 @@ W133", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/1
   help only in part. Of the ten past passes the check could simulate six (W32, W36, W45, W111,
   W114, W117); the three most exposed by that measure among them (W32, W36, W111) had already
   been killed by their replications. Four (W53, W73, W99, W123) were not simulated, and all ten
-  were killed by their replications anyway. No recorded pass is flagged; five pass rows of other kinds were not checked
-  (they are listed in `research/SUMMARY.md`, "Still open"). No past result has been changed.
+  were killed by their replications anyway. No recorded pass was flagged at that point; five pass rows of other
+  kinds were not checked then (they were checked later: next bullet). No past result has been
+  changed.
+- **The follow-up checks found two different things** (`research/gate-size-deeper-1.md`,
+  `research/pass-size-check-1.md`, `research/pass-size-check-2.md`; as of 2026-12-16). With all
+  the placebo checks the gates really used, the gates' test kept its false-alarm rate close to
+  what it should be in the noise cases modelled (the harsh stress case aside), for the gates
+  checked; the one row flagged was a gate that had failed anyway. Four of the ten earlier
+  kill-only passes, and most gates checked only against calendars, were not part of that check. The five pass rows left out before were then checked on
+  made-up data, and all five were flagged by the check's own rule in at least one noise case (two
+  of them only just, at the line).
+  The noise was the same in both checks; what differs is the test. The gates compared each
+  result with placebo versions built on the same data, which carry the same memory; the five pass
+  rules compared it with simpler yardsticks that do not. The figures hold for the made-up data
+  only, and nobody has yet measured whether the real data carry this kind of memory. No result is changed, but by
+  the project's rule those five passes should not be relied on until they are repeated on new
+  data; the records suggest checking the real data for this kind of memory as part of that.
 - **So, as of 2026-12-15, the project has no near-term way to confirm or refute a modest edge.**
   The past tests were too weak, long data at the lengths found is closed for designs that hold
   for months under today's reading (open only for short-hold designs, one per idea; the two run
