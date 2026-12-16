@@ -4518,3 +4518,42 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - The guard_power seed-stable probe (#614) should become the default for new cards (a lead decision; old
     records unchanged). Both short-hold cards already used it as binding.
   - Kill-switch second leg (realised tracking error against design), from #601 Limits.
+- ADDENDUM (lead 4, after the resume 2026-12-15 23:20 UTC to the weekly stop):
+  - Merged: #625 pass-size-check-1 and #629 pass-size-check-2 (methods, flags only, no verdict change; CoS
+    ruling: a flagged PASS needs a replication before anyone leans on it):
+    - breadth-1: flagged on stale (7.8-10.7% vs nominal 0.135%, signal persistence not loaded, bracketed).
+    - reentry-lean-1: flagged on stale (89%); Gaussian about 9.6% pooled, at the 2x line, from the test's
+      construction (null D centred above zero), not a slow part.
+    - p1-bonds-1: flagged on stale as a point estimate only (14.4%, SE 3.7, 90 worlds).
+    - p1-joint-null-1: flagged on stale at the line (10.4%, SE 4.4, 48 worlds).
+    - p1-railway-issuer-1: flagged on stale (41.7%, 10 of 24; with the record's joint nulls, post hoc, 20.8%);
+      its first-batch Gaussian and t4 3 of 24 cannot carry an oversizing claim; the post-hoc t4 pooled 8 of 48
+      is a DEEPER item.
+    - The stale cell (monthly lag-1 0.30; weekly 0.51 for breadth-1) was not measured against the real data:
+      measuring the real outcomes' persistence is the next step before any recheck (a card).
+  - Merged: #627 r1-hac-reading-1. `research/lib/r1guard2.guard_power_v2` is the only public route to the new
+    R1 reading (CoS rulings b/c): HAC Sharpe (12-lag Bartlett, monthly designs only), the size-corrected bar
+    (largest of z, own value = max over all cells, real-null value), acf1 >= 0.5 needs a cell with a slow part
+    (w_slow > 0 and phi_slow > 0), 50,000-draw probe. Old `guard_power` is unchanged for old records.
+    FOR THE CoS: (1) a lag rule for annual or weekly designs (v2 refuses them now); (2) whether a minimum size of
+    the slow part should be fixed (cards state theirs for now); (3) confirm the lead's choice "own value = max
+    over all cells", which is stricter than ruling (b) also for doses below 0.5.
+  - Runner queue prep (no merge; runner-prep-1):
+    - Item 1 #552 (head 1b1d7bb8): main merged; two-state replay on a92e72ff (15 Dec run) R0/R1/R4/R5 PASS;
+      full suite green. Slot needs: a fresh review and the replay on the latest run at the slot.
+    - Item 3 #597 (head 665d627b): main merged clean; dry run green on current main; no blockers; it does not
+      depend on #538 or #552 (a trial merge with #552 is clean). Slot needs: a fresh review; the dry run again
+      only if `src/` changed. Older "main 3cdc0cc5" lines in its PR body are stale (its prep section says so).
+    - Replays on today's main show "77 keys replaced by opaque ids, 8 idea names" in both states: expected
+      (#538 is on main). The stage-3 run is the 16 Dec scheduled run.
+  - Merged: #628 gate-size-deeper-1 (methods, flags only): the FULL kill rule (t >= 2 AND the surrogate ranks
+    AND, where the gate had it, the #284 joint null) on 46 of 50 rows at 10,000 draws, nominal 2.275%. Median /
+    max: Gaussian 2.21 / 3.80, t4 2.23 / 3.81, slow20 (stress) 3.48 / 5.94, stale 2.99 / 5.23. No kill-only pass
+    is flagged in a non-stress cell; the only flag is W84 (stale 5.23%), a failed gate. The surrogate ranks take
+    most of slow20's excess (median 9.6% -> 5.8% -> 3.4% on 35 rows). The eight #284 rows are upper bounds (the
+    gates' |t| half not modelled; review's W117 check: full rule 3.15 Gaussian / 2.45 slow20). Not run: W64/R64
+    (rule not modelled), W121/W126 (time). Plain reading: #618's alarm about t >= 2 alone under slow noise does
+    not carry over to the rules the gates actually used, in the cells modelled.
+  - DEEPER follow-ups: W121/W126 with fewer draws; W114/W117/R114/R117 need recovered shifts for the panel
+    calendar rank; the #284 |t| half; W64/R64's rule; railway-issuer's post-hoc t4 8 of 48; and a card that
+    measures the real outcomes' persistence (does the stale or slow cell describe the real data?).
