@@ -18,11 +18,14 @@ Ideas not started yet. Move one to `next-steps.md` when you start it; delete it 
   `run_daily` and `reconcile.check_lines`, with tests for each start-time row of the record's
   table. Every start before 13:30 UTC then gives the same decision, and later ones skip. Measured
   cost of doing nothing: mean 1.6 bp over the four late runs of 2026-12-01..04.
-- P2 free market data / P8 macro as extra sources (keys via Actions secrets).
+- P2 market data as an extra source (keys via Actions secrets; private mode, still off:
+  `docs/data-sources.md`). P8 is retired (#406, 2026-12-08: its terms forbid caching); macro data
+  comes from its public-domain publishers instead (#414).
 - Macro and cycle research lane (owner idea, 2026-11-12). Investors watch slow, years-long forces;
-  test whether knowing which phase we are in helps the agent. Not yet tested by any research run
-  (runs 1-3 only used prices; run 2 named P8 rates and credit spreads as the next kind of
-  information). Candidates, each a card with its pass bar fixed first:
+  test whether knowing which phase we are in helps the agent. Tested since (`research/SUMMARY.md`,
+  2026-12-08): policy surprises, Fed statement tone, money growth, surveys and other new inputs
+  were gated and none survived; the halving rule failed train and its one forward window is spent
+  (#397). Candidates as first listed, each a card with its pass bar fixed first:
   - Fed policy: hiking vs cutting, level and direction of the fed funds rate (P8 `H.15 RIFSPFF_N.M`,
     `H.15 RIFSPFF_N.D`), real rates, yield curve (`H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B`). Cheap money tends to lift asset prices.
   - Money supply / liquidity: M2 growth (`H.6 M2.M`), Fed balance sheet (`H.4.1 RESPPMA_N.WW`), "money printing".
@@ -32,13 +35,14 @@ Ideas not started yet. Move one to `next-steps.md` when you start it; delete it 
   - Credit spreads (`lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`, high-yield OAS) as a risk-off warning.
   Honesty traps: macro data is published late and revised (use release dates / P8 vintages,
   never today's revised numbers, or it is look-ahead); few cycles means few independent tests.
-  Bar to beat: the 12-month trend rule, which already reacts to these cycles with a lag. P8
-  csv downloads (`P8 graph CSV?id=...`) are keyless.
+  Bar to beat: the 12-month trend rule, which already reacts to these cycles with a lag.
 - Own reinforcement-learning trading agent (owner's main interest, 2026-11-12). Train it on the
   5080 in the gym (environment: `grimstrade.gym_env`, docs/gym-env.md); the classic strategies
   are the baselines it must beat, and their data is its training data. Daily bars are thin for
   RL (about 30 years of ETFs, 12 of crypto), so better data comes first (next item). Ladder
-  rung 4 in `docs/DESIGN.md`.
+  rung 4 in `docs/DESIGN.md`. Tried since: rl-7 (#209), a policy gradient on past-price features,
+  not shown (it relearns trend); learning from prices alone stays closed, reopen only with other
+  inputs (`research/SUMMARY.md`).
 - Data search lane (owner, 2026-11-12, "we really really need"): hunt for more and better data:
   longer history, more assets, intraday bars, order books, crypto funding, on-chain, macro, news,
   sentiment. Free and keyless first. Paid only if very, very cheap: list it with its price for the
