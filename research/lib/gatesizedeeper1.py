@@ -173,10 +173,15 @@ def row_ids() -> list[str]:
     return list(KILL_ONLY_FIRST) + rest + [g for g in LAST if g in sel]
 
 
-def full_row(gid: str) -> str:  # pragma: no cover - needs the cache
+def full_row(gid: str, draws: int = DRAWS, cells: Sequence[int] | None = None,
+             f: Path | None = None) -> str:  # pragma: no cover - needs the cache
+    """One row's full-rule sizes. Defaults are #628's run; gate-size-deeper-2 passes fewer draws,
+    one cell index per job and its own output file (per-cell seeds, so a cell's draws are the
+    first `draws` of #628's stream for that row and cell)."""
     import gatenull5 as g5
 
-    f = cache_dir("full") / f"{gid}.json"
+    if f is None:
+        f = cache_dir("full") / f"{gid}.json"
     if f.exists():
         return f"{gid}: cached"
     if gid in NOT_MODELLED:
@@ -200,15 +205,17 @@ def full_row(gid: str) -> str:  # pragma: no cover - needs the cache
     xs = {k: g5.row_values(p, grid[:, :, None], k) for k in [0, *shifts]}
     keeps = {k: g5.sub(p, k).keep for k in xs}
     keep0 = keeps[0]
-    out: dict[str, Any] = {"draws": DRAWS, "shifts": len(shifts), "calendar_modelled": cal,
+    out: dict[str, Any] = {"draws": draws, "shifts": len(shifts), "calendar_modelled": cal,
                            "surr": cond["surr"], "joint": cond["joint"],
                            "placebos": pls}  # fmt: skip
     t_start = time.time()
     for ci, cell in enumerate(gsp.CELLS):
+        if cells is not None and ci not in cells:
+            continue
         rng = np.random.default_rng([pc.SEED, 3, dd, len(p.markets), ci])
         cnt = {"t2": 0, "ruleb": 0, "full": 0}
-        for start in range(0, DRAWS, BATCH):
-            m = min(BATCH, DRAWS - start)
+        for start in range(0, draws, BATCH):
+            m = min(BATCH, draws - start)
             e = pc.synth_noise(rng, dd, len(p.markets), m, cell, s["ppy"])
             er = e[p.d - dmin, p.mk, :]
             t0 = g5.dk_t(p, 0, xs[0], er[keep0])[1]
@@ -230,9 +237,11 @@ def full_row(gid: str) -> str:  # pragma: no cover - needs the cache
             cnt["t2"] += int(full_pass(t0, []).sum())
             cnt["ruleb"] += int(full_pass(t0, conds_b).sum())
             cnt["full"] += int(full_pass(t0, conds).sum())
-        out[cell.name] = {k: v / DRAWS for k, v in cnt.items()}
+        out[cell.name] = {k: v / draws for k, v in cnt.items()}
     out["secs"] = time.time() - t_start
     f.write_text(json.dumps(out, indent=1))
+    if cells is not None:
+        return f"{gid} cells {list(cells)}: done ({out['secs']:.0f}s)"
     return (f"{gid}: full G {out['Gaussian']['full']:.4f} t4 {out['t(4)']['full']:.4f} slow20 "
             f"{out['slow20']['full']:.4f} stale {out['stale']['full']:.4f} "
             f"({out['secs']:.0f}s)")  # fmt: skip
