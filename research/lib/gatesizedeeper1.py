@@ -173,8 +173,9 @@ def row_ids() -> list[str]:
     return list(KILL_ONLY_FIRST) + rest + [g for g in LAST if g in sel]
 
 
-def full_row(gid: str, draws: int = DRAWS, cells: Sequence[int] | None = None,
-             f: Path | None = None) -> str:  # pragma: no cover - needs the cache
+def full_row(
+    gid: str, draws: int = DRAWS, cells: Sequence[int] | None = None, f: Path | None = None
+) -> str:  # pragma: no cover - needs the cache
     """One row's full-rule sizes. Defaults are #628's run; gate-size-deeper-2 passes fewer draws,
     one cell index per job and its own output file (per-cell seeds, so a cell's draws are the
     first `draws` of #628's stream for that row and cell)."""
