@@ -195,9 +195,10 @@ names that data and its design before step 2, with its own dose-only power. Opti
    only, never republished; #612 saw file names such as rice and wheat prices at south-Asian
    places): separate places, possibly long. Tier 2 host: frequency and spans unknown until the
    CoS browser opens at most 15 file previews (the item #612 already wrote).
-2. **The 1850-2025 real commodity panel** (Jacks, on disk, open): only 1950-2005 is separate in
-   time (1850-1949 overlaps the leg, 2006-2025 is W19's seen span); about 56 years, so its power at
-   pooled IR 0.30 is low (analytic about Phi(0.30 x sqrt(56) - 3.2), under 20%).
+2. **The 1850-2025 real commodity panel** (Jacks, on disk, open): only about 1950-1978 is separate
+   (1850-1949 overlaps the leg; 1979-2005 is read at step 2 by condition 4 and lies inside the
+   paper's years 1979-2013, so it counts as seen; 2006-2025 is W19's seen span); about 29 years, so
+   its power at pooled IR 0.30 is very low (analytic Phi(0.30 x sqrt(29) - 3.2), about 6%).
 3. Forward data: decades.
 
 If no option reaches a power the lead accepts, the card says a PASS would stay "not counted"
