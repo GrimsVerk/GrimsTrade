@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's, 443 after summary-35's, 448 after summary-36's, 450 after summary-37's, 451 after summary-38's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's, 443 after summary-35's, 448 after summary-36's, 450 after summary-37's, 451 after summary-38's, 454 after summary-39's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,7 +24,7 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 154 data, 150 fail, 87 tool, 32 killed, 12 pass, 10 open, 6 parked.
+Counts in this index: 157 data, 150 fail, 87 tool, 32 killed, 12 pass, 10 open, 6 parked.
 
 ## Themes
 
@@ -34,7 +34,7 @@ Counts in this index: 154 data, 150 fail, 87 tool, 32 killed, 12 pass, 10 open, 
 - [Text and news](#text-and-news) (8)
 - [Old and historical markets](#old-and-historical-markets) (35)
 - [Data surveys](#data-surveys) (41)
-- [Engineering and rules](#engineering-and-rules) (141)
+- [Engineering and rules](#engineering-and-rules) (144)
 
 ## Trend and timing
 
@@ -535,3 +535,6 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [r1-persistence-map-1](r1-persistence-map-1.md) | 2026-12-15 | How do R1's two readings move with dose persistence and years, and is each test's size right (the CoS's Q3)? | Slow-noise cell, 200 years: the direct-Sharpe reading falls through 0.70 at dose acf1 0.45, the mean-t at 0.79; with independent noise they agree. The gate's own DK t over-rejects under slow noise with a persistent dose (13.0% at nominal 5%, acf1 0.97); which past gates are exposed is gate-size-persist-1's question. 50,000-draw probe: #586, #604, #607 stay under 70%. No reading recommended. | data | - | #614 |
 | [gate-power-5](gate-power-5.md) | 2026-12-15 | What power did the kept gates have on R1's scale with the cured rows W97 and W102 added? | 75 rows: median 2.2% at pooled IR 0.30 (0.7% at 0.15), about 4.8 passes expected (with W97 and W102 at 0: 1.9%, about 4.2); still no row at 50%; W97 31.6% and W102 24.2% on the mean-t reading alone. Per-row line 93 rows, 43.1% at r 1%. | data | - | #615 |
 | [gate-size-persist-1](gate-size-persist-1.md) | 2026-12-15 | Which kept gates had a persistent dose, what was each judged against, and how large is its size under slow noise? | No kept gate was judged at the bar or against a synthetic value: every gate since wide-9 needed t >= 2 plus its own placebo ranks. In slow20, a stress cell, t >= 2 alone is above twice nominal in 54 of 60 persistent designs; against their own Gaussian size, of the six kill-only passes simulated only W32, W36 and W111 are above twice, all three already killed by replication. No recorded PASS flagged; five PASS rows NOT CHECKED (breadth-1, reentry-lean-1, p1-joint-null-1, p1-bonds-1, p1-railway-issuer-1). No verdict or count change. | data | - | #618 |
+| [pass-size-check-1](pass-size-check-1.md) | 2026-12-15 | Do the five recorded PASS rules gate-size-persist-1 did not check hold their size under null noise with a slow or short-memory part? | Three simulated, all flagged by the card's rule on the stale cell: breadth-1 (IC t >= 3 condition, 7.8-10.7% against 0.135%), reentry-lean-1 test A (89%; its Gaussian size about twice nominal, at the flag line) and p1-bonds-1 (14.4%, a point estimate); p1-joint-null-1 and p1-railway-issuer-1 not simulated (time). Upper bounds on the full rules, not measurements; stale is far more persistent at short lags than these markets' returns. Flags only: no verdict or count change (CoS ruling 2026-12-15). | data | - | #625 |
+| [pass-size-check-2](pass-size-check-2.md) | 2026-12-15 | Do p1-joint-null-1 and p1-railway-issuer-1, the two rows #625 did not simulate, hold their size under the same noise cells? | Both flagged by #625's card rule: p1-joint-null-1 on stale as a point estimate at the line (10.4%, 5 of 48); p1-railway-issuer-1 on Gaussian and t(4) at the line (12.5%, 3 of 24 each) and on stale (41.7%, 10 of 24). Upper bounds on the full rules; the stale cell (monthly lag-1 autocorrelation 0.30) is not measured against the real quotes. Flags only: no verdict or count change. | data | - | #629 |
+| [gate-size-deeper-1](gate-size-deeper-1.md) | 2026-12-15 | What is the size of the FULL kill-only rule (t >= 2, calendar rank, dose surrogates, #284 joint null) under gate-size-persist-1's four noise cells on the gates' own designs? | 46 of 50 rows run (W64, R64 not modelled; W121, W126 not run, time). Median full-rule size Gaussian 2.21%, t(4) 2.23%, slow20 3.48%, stale 2.99% (nominal 2.275%). One flag, W84 (stale 5.23%), a failed gate; no kill-only pass flagged in a non-stress cell; slow20 stress notes on 18 rows, among them W32 and W111; the eight #284 rows are upper bounds. Nothing standing changes. | data | - | #628 |
