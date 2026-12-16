@@ -4566,8 +4566,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     gates' |t| half not modelled; review's W117 check: full rule 3.15 Gaussian / 2.45 slow20). Not run: W64/R64
     (rule not modelled), W121/W126 (time). Plain reading: in the non-stress cells the full rules held size (W84 the only
     flag); under slow20 (stress) the conditions cut most of t-alone's excess (median 9.6% -> 3.4%), but 10 of
-    46 rows stay above 2 x nominal, among them the kill-only passes W32 5.44% and W111 5.94%, both already killed
-    by replication.
+    46 rows stay above 2 x nominal (max W111 5.94%, a kill-only pass); 18 rows carry a slow20 stress note,
+    among them the kill-only passes W32, W111, W114 and W117.
   - DEEPER follow-ups: W121/W126 with fewer draws; W114/W117/R114/R117 need recovered shifts for the panel
     calendar rank; the #284 |t| half; W64/R64's rule; railway-issuer's post-hoc t4 8 of 48; and a card that
     measures the real outcomes' persistence (does the stale or slow cell describe the real data?).
