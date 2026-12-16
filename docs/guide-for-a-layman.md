@@ -107,8 +107,8 @@ check for a step in the input around 2009 that lines up with the outcome's own p
 ## 4. What the record shows so far
 
 **Nothing has passed.** In plain numbers on `main` (`research/gate-null.md`, "Count after
-W133", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/15" and the four
-"Verdicts of 2026-12-15" sections):
+W133", recounted on 2026-12-15 and again on 2026-12-16; `research/SUMMARY.md`, "Verdicts of
+2026-12-09/15", the four "Verdicts of 2026-12-15" sections and "Verdicts of 2026-12-15/16"):
 
 - 150 mechanisms written down, 30 tested by a full strategy, none passed.
 - 134 gates run. Ten passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117, W123),
@@ -190,6 +190,15 @@ W133", recounted on 2026-12-15; `research/SUMMARY.md`, "Verdicts of 2026-12-09/1
   been killed by their replications. Four (W53, W73, W99, W123) were not simulated, and all ten
   were killed by their replications anyway. No recorded pass is flagged; five pass rows of other kinds were not checked
   (they are listed in `research/SUMMARY.md`, "Still open"). No past result has been changed.
+- **The follow-up checks found two different things** (`research/gate-size-deeper-1.md`,
+  `research/pass-size-check-1.md`, `research/pass-size-check-2.md`; as of 2026-12-16). With all
+  the placebo checks the gates really used, the gates' test kept its false-alarm rate close to
+  what it should be in the noise cases modelled (the harsh stress case aside); the one row flagged
+  was a gate that had failed anyway. The five pass rows left out before were then checked on
+  made-up data, and all five raised more false alarms than allowed in at least one noise case.
+  Those figures are upper limits, not measurements, and the noise was not compared with the real
+  data. No result is changed, but those five passes should not be relied on until their real data
+  is checked for this kind of memory and the result is repeated.
 - **So, as of 2026-12-15, the project has no near-term way to confirm or refute a modest edge.**
   The past tests were too weak, long data at the lengths found is closed for designs that hold
   for months under today's reading (open only for short-hold designs, one per idea; the two run
