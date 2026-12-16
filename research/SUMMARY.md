@@ -783,11 +783,13 @@ carry this kind of memory was not measured. By the CoS ruling a flag changes no 
 replication before anyone leans on it. Read cautiously, those five PASS readings now wait for a
 real-data persistence check.
 
-Lead 4 merged 7 PRs after summary-38 (#624): #625, #626 (the lead's hand-over; its rulings were
+Lead 4 merged 9 PRs after summary-38 (#624): #625, #626 (the lead's hand-over; its rulings were
 folded into SUMMARY by #626 itself), #627, #628, #629, #632 (summary-trace-1, an audit of SUMMARY
-against the records: stale lines only, fixed here) and #636 (the second review of #628: record
-text, scope and W84's flag on fresh seeds, used here) (none closed unmerged; #477, #552, #597,
-#606, #608, #630, #631, #633, #635, #637, #638 and this summary, #634, open). **Counts, recounted with
+against the records: stale lines only, fixed here), #633 (front-door docs brought in line with
+SUMMARY), #636 (the second review of #628: record text, scope and W84's flag on fresh seeds, used
+here) and #638 (the second review of #625 / #629: the stale cell and the bounds, used here) (none
+closed unmerged; #477, #552, #597, #606, #608, #630, #631, #635, #637 and this summary, #634,
+open). **Counts, recounted with
 `research/lib/ledgerconsistency1.py` on main 3f2314f7 (2026-12-16): 150 mechanisms, 30 tested by
 a strategy, none passed; 134 gates; ten kill-only passes, all ten killed by their replications;
 family bar p < 0.10 / 150 = 0.00067, unchanged (`gate-null.md`, "Count after W133").** **Pick bar
@@ -3797,16 +3799,16 @@ live code versions (#166).
   5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-14 slot
   (started 2026-12-15 16:08 UTC, the first with #522) passed. #538 (register-redact-3) merged on
   2026-12-15 at 16:30 UTC, after that run, so the next scheduled run is the first with it.
-- Open at the time of writing (2026-12-16, after #636): this summary (summary-39, #634); gate
-  W119 `fraud-revelation` (#477, an owner item); drafts #630 (hand-over addendum), #631 and #633
-  (documentation), #635 (a design sketch), #637 (an `r1guard2` fix) and #638 (record text of
-  the second review of #629). The
+- Open at the time of writing (2026-12-16, after #638): this summary (summary-39, #634); gate
+  W119 `fraud-revelation` (#477, an owner item); drafts #630 (hand-over addendum), #631
+  (documentation), #635 (a design sketch) and #637 (an `r1guard2` fix). The
   runner-slot queue, each after a finished daily run, in this order: #552 (visible-bars bisect),
   #608 (stage 4 of the append-only log redaction, with a held step), #597 (open hosts' error
   lines described, not quoted), #606 (the desktop store's first-run seed copies only the coin
   series, a precondition for installing the desktop timers), then the stop rule (#601's card).
-  #337-#636 are merged and folded (#632, the SUMMARY trace, and #636, the second review of #628,
-  through this summary's text), except #398, #427,
+  #337-#638 are merged and folded (#632, the SUMMARY trace, #636 and #638, the second reviews of
+  #628 and of #625 / #629, through this summary's text; #633, front-door docs, needs no fold),
+  except #398, #427,
   #435, #442, #464, #503, #529, #539, #540 and #567 (closed unmerged; the one-commit copies #430, #444,
   #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
   never merged) and the open PRs above.
