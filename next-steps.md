@@ -3865,6 +3865,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - IN PROGRESS 2026-12-15 state-page-1: one plain-language page `research/STATE-2026-12.md` ("State of the project, December 2026"; text only, no new statistic); branch state-page-1
 - DONE 2026-12-16 state-page-1 (PR #631; text only, no new statistic, counts unchanged, recounted with ledgerconsistency1 on 0bffbf33: 150 / 30 / 134 / ten kill-only): `research/STATE-2026-12.md`, a plain-language "State of the project, December 2026" for a non-specialist: what was tested (loop, tallies, ten kill-only passes all killed), the power finding (R1 guard 0.70 at pooled IR 0.30; past median 2.2%, #591/#615; W132 and W133 well-powered fails), the size checks (#618, #625, #628, #629 with second reviews #636, #638; CoS ruling: a flagged PASS needs a replication), the three options with costs (#596, #612, #150, #594, #601), how to read. Every number cites its PR.
 
+- IN PROGRESS 2026-12-16 gate-size-deeper-2: size of the FULL kill-only rule for W121 and W126 (not run in #628, time) under #618's four noise cells, same code path, fewer draws (methods only, flags, no verdict or count change); branch gate-size-deeper-2
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
