@@ -19,6 +19,13 @@ sr: Any = importlib.import_module("shortrateuklong1")
 g2: Any = importlib.import_module("r1guard2")
 
 KW: dict[str, Any] = {"draws": 60, "seed": 11}
+GUARD_NULL_DRAWS = g2.MIN_NULL_DRAWS  # read before the fixture below lowers it
+
+
+@pytest.fixture(autouse=True)
+def _few_null_draws(monkeypatch: pytest.MonkeyPatch) -> None:
+    """These tests run 200 null draws for speed; the 100,000 floor has its own test."""
+    monkeypatch.setattr(g2, "MIN_NULL_DRAWS", 200)
 
 
 def _grid(rho: float = 0.7, t: int = 120) -> np.ndarray:
@@ -284,3 +291,29 @@ def test_v2_defaults_to_the_seed_stable_probe() -> None:
         ps = inspect.signature(fn).parameters
         assert ps["probe_draws"].default == 50_000
         assert ps["probe_seed"].default is None  # None: the run seed
+
+
+# ------------------------------------------------------------------ invert-627: misuse paths
+
+
+def test_v2_refuses_fewer_null_draws_than_a_guard_needs(monkeypatch: pytest.MonkeyPatch) -> None:
+    """DECISIONS 2026-12-09 (b). With 20 draws the own value fell below z, so a persistent dose
+    with the slow20 cell got bar z (invert-627)."""
+    assert GUARD_NULL_DRAWS == 100_000
+    monkeypatch.setattr(g2, "MIN_NULL_DRAWS", GUARD_NULL_DRAWS)
+    with pytest.raises(ValueError, match="100,000 null draws"):
+        g2.guard_power_v2(_grid(), 12, "market", 12, 99_999, probe_draws=200, **KW)
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")])
+def test_non_finite_values_never_drop_out_of_the_bar(bad: float) -> None:
+    """A NaN own value hid a finite one (bar z on a persistent dose), and a NaN real_null was
+    ignored while real_null_used said True (invert-627)."""
+    with pytest.raises(ValueError, match="own_slow must be a finite"):
+        g2.size_corrected_bar(0.9, bad, 4.0)
+    with pytest.raises(ValueError, match="own_other must be a finite"):
+        g2.size_corrected_bar(0.1, None, bad)
+    with pytest.raises(ValueError, match="real_null must be a finite"):
+        g2.size_corrected_bar(0.9, 4.0, None, bad)
+    with pytest.raises(ValueError, match="real_null must be a finite"):
+        g2.guard_power_v2(_grid(), 12, "market", 12, 200, real_null=bad, probe_draws=200, **KW)
