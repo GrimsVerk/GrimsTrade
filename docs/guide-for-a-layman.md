@@ -190,20 +190,23 @@ W133", recounted on 2026-12-15 and again on 2026-12-16; `research/SUMMARY.md`, "
   help only in part. Of the ten past passes the check could simulate six (W32, W36, W45, W111,
   W114, W117); the three most exposed by that measure among them (W32, W36, W111) had already
   been killed by their replications. Four (W53, W73, W99, W123) were not simulated, and all ten
-  were killed by their replications anyway. No recorded pass is flagged; five pass rows of other kinds were not checked
-  (they are listed in `research/SUMMARY.md`, "Still open"). No past result has been changed.
+  were killed by their replications anyway. No recorded pass was flagged at that point; five pass rows of other
+  kinds were not checked then (they were checked later: next bullet). No past result has been
+  changed.
 - **The follow-up checks found two different things** (`research/gate-size-deeper-1.md`,
   `research/pass-size-check-1.md`, `research/pass-size-check-2.md`; as of 2026-12-16). With all
   the placebo checks the gates really used, the gates' test kept its false-alarm rate close to
   what it should be in the noise cases modelled (the harsh stress case aside), for the gates
   checked; the one row flagged was a gate that had failed anyway. Four of the ten earlier
   kill-only passes, and most gates checked only against calendars, were not part of that check. The five pass rows left out before were then checked on
-  made-up data, and all five raised more false alarms than allowed in at least one noise case.
+  made-up data, and all five were flagged by the check's own rule in at least one noise case (two
+  of them only just, at the line).
   The noise was the same in both checks; what differs is the test. The gates compared each
   result with placebo versions built on the same data, which carry the same memory; the five pass
   rules compared it with simpler yardsticks that do not. The figures hold for the made-up data
-  only, and nobody has yet measured whether the real data carry this kind of memory. No result is changed, but those five passes should not be relied on until their real data
-  is checked for this kind of memory and the result is repeated.
+  only, and nobody has yet measured whether the real data carry this kind of memory. No result is changed, but by
+  the project's rule those five passes should not be relied on until they are repeated on new
+  data; the records suggest checking the real data for this kind of memory as part of that.
 - **So, as of 2026-12-15, the project has no near-term way to confirm or refute a modest edge.**
   The past tests were too weak, long data at the lengths found is closed for designs that hold
   for months under today's reading (open only for short-hold designs, one per idea; the two run

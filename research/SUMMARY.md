@@ -53,8 +53,8 @@ listed under "Still open".
   readings (#399, #456, #577) carry size flags on synthetic stale-quote noise (#625, #629; upper
   bounds on the synthetic worlds only; whether the real quotes carry such memory was not measured,
   and #629 calls stale quotes of some size plausible for 1870-1926): they stand, but need a
-  replication with a real-data persistence check before anyone leans on them (CoS ruling
-  2026-12-15).
+  replication before anyone leans on them (CoS ruling 2026-12-15); the records suggest one with a real-data memory check
+  (#625, #629).
   On floating currencies no timing is shown. Norwegian bonds 1823-1984 do not hold (4 of 11 falls of 5%), UK
   consols 1867-1926 are in between (9 of 10; share 0.42 against 0.24 fixed, p_rot 0.069, not
   shown) (#219); JST bonds in 14 countries lost less in 9 of 12 falls of 10%, timing gap below
@@ -415,8 +415,10 @@ listed under "Still open".
   large failures (#601).
 - **The gate's own test can reject too often under slow noise with a persistent dose. Under the
   kept gates' full kill-only rules, whose nulls are drawn on the same outcome, size held in the
-  modelled non-stress cells; the five recorded PASS rules have no such null, all carry size flags
-  and need a real-data persistence check before anyone leans on them** (2026-12-15/16; r1-persistence-map-1, #614; gate-size-persist-1, #618;
+  modelled non-stress cells in 45 of the card's 46 run rows (W84, a failed gate, flagged on
+  stale); the five recorded PASS rules have no such null and are all flagged by the card's rule
+  (two only as point estimates at the line); a flagged PASS needs a replication before anyone
+  leans on it (CoS ruling), and the records suggest one with a real-data memory check** (2026-12-15/16; r1-persistence-map-1, #614; gate-size-persist-1, #618;
   gate-size-deeper-1, #628; pass-size-check-1, #625; pass-size-check-2, #629; methods, synthetic;
   no verdict re-ruled, no count change). With a fifth of the noise variance slow and a persistent
   dose, the gate's DK t (12 lags) rejected 13.0% of the time at nominal 5% (dose lag-1
@@ -440,10 +442,11 @@ listed under "Still open".
   against nominal 2.275%; **none of the six kill-only passes simulated (W32, W36, W45, W111, W114,
   W117) is flagged in a non-stress cell; W53, W73 and W99 (the most persistent doses) and W123
   (daily) were not simulated; the only flag is W84** (stale, about 4.8% on 10 fresh seeds against
-  the 4.55% line, second review, #636), **a failed gate**; the eight #284 rows are upper bounds (condition modelled one-sided
-  only); in slow20 the full rule stays above twice nominal in 10 of 46 rows, W32 and W111 among
+  the 4.55% line, second review, #636), **a failed gate**; the eight #284 rows are read as upper bounds (condition modelled
+  one-sided only; a net reading checked on W117 only, not a bound by construction: the cut to 200
+  surrogates reads low, the omitted |t| part reads high; second review, #636); in slow20 the full rule stays above twice nominal in 10 of 46 rows, W32 and W111 among
   them, both already killed. (b) **The five recorded PASS rows** that #618 did not check were
-  simulated (#625, #629) and **all five are flagged**: on the stale cell breadth-1, reentry-lean-1,
+  simulated (#625, #629) and **all five are flagged by the card's rule**: on the stale cell breadth-1, reentry-lean-1,
   p1-bonds-1 (a point estimate), p1-joint-null-1 (a point estimate at the line) and
   p1-railway-issuer-1 (also at the line on Gaussian and t(4)). The same stale cell was used in #618, #628, #625 and #629, and on the bare t it hurt the gates
   too (in #618 all 11 weekly rows and 23 of 39 monthly rows were above twice nominal under stale;
@@ -770,18 +773,20 @@ In plain words: three methods lanes checked how often the project's pass rules w
 chance on synthetic data with no effect in it, and one code lane put the CoS's new power-guard
 rulings into code. Two results sit side by side and should not be blended. (1) The kill-only
 rules as the gates actually ran them, with every placebo condition they had, held their size in
-the modelled cells on the card's 46 rows: on Gaussian, heavy-tailed and stale-quote noise none of
-the six kill-only passes simulated is flagged, and the one flagged row is W84, a failed gate
+the non-stress cells (Gaussian, heavy-tailed and stale-quote noise) in 45 of the card's 46 run
+rows: none of the six kill-only passes simulated is flagged, and the one flagged row is W84 (on
+stale), a failed gate; in the slow20 stress cell 10 of 46 rows were above twice nominal
 (#628). Four kill-only passes (W53, W73, W99, W123) were not simulated, and most calendar-only
 kept gates were outside the card's set (second review, #636). (2) The five recorded PASS rows that the
-earlier check left out were simulated, and all five carry flags: their short-memory or plain
-conditions pass by chance too often in at least one non-stress noise cell (#625, #629). The
+earlier check left out were simulated, and all five are flagged by the card's rule in at least
+one non-stress noise cell, two of them only as point estimates at the line (p1-joint-null-1 on
+stale, 5 of 48; p1-railway-issuer-1 on Gaussian and t(4), 3 of 24) (#625, #629). The
 noise cell was the same in both checks: the difference is in the test. The gates' rules draw
 their placebo nulls on the same outcome; the five PASS rules have no such null (second review,
 #638). The PASS figures are upper bounds on the synthetic worlds only, and whether the real data
 carry this kind of memory was not measured. By the CoS ruling a flag changes no verdict; a flagged PASS needs a
 replication before anyone leans on it. Read cautiously, those five PASS readings now wait for a
-real-data persistence check.
+replication; the records suggest one with a real-data memory check.
 
 Lead 4 merged 9 PRs after summary-38 (#624): #625, #626 (the lead's hand-over; its rulings were
 folded into SUMMARY by #626 itself), #627, #628, #629, #632 (summary-trace-1, an audit of SUMMARY
@@ -816,7 +821,9 @@ unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-39 on every 
   already killed by their replications.
 - **Upper bounds.** All eight #284 rows (W114, W117, R114, R117, W122, W125, W127, W128): the
   #284 condition was modelled one-sided only, looser than the gates' two-part rule (correction
-  from the review of #628, in the record); for W114 and W117 the slow20 note would likely vanish
+  from the review of #628, in the record). This is a net reading checked on W117 only, not a
+  bound by construction: the cut to 200 surrogates reads low, the omitted |t| part reads high
+  (second review, #636); for W114 and W117 the slow20 note would likely vanish
   under the gates' real rule. Ten rows with fewer than 20 recovered shifts have no calendar rank
   modelled (it can only remove passes).
 - **What the conditions do.** In the 35 rows with 40 dose surrogates, slow20's median size goes
@@ -880,8 +887,9 @@ unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-39 on every 
 ### Lessons
 
 - **The null decides, not the noise cell** (#628, #625, #629; second review, #638): in the same
-  stale cell the gates' full kill-only rules held their size on the card's rows (slow20, a stress
-  cell, aside; four kill-only passes and most calendar-only gates not simulated) because their
+  stale cell the gates' full kill-only rules held their size in 45 of the card's 46 run rows (W84,
+  a failed gate, flagged on stale; slow20, a stress cell, aside, with 10 of 46 above twice
+  nominal; four kill-only passes and most calendar-only gates not simulated) because their
   nulls are drawn on the same outcome, while the five PASS rules, with a plain or short-memory
   null, did not. A flag is a reason to check, not a finding that a pass is false.
 - **A condition simulated alone gives an upper bound, not a size** (#625, #629): the honest
@@ -1018,7 +1026,8 @@ assigned by the lead before any outcome was read.
   null for returns. Of the six kill-only passes simulated, only **W32, W36 and W111** are above
   twice their own Gaussian size, and all three were already killed by their replications (W53,
   W73, W99 and W123 were not simulated). **No recorded PASS row is flagged; five were NOT
-  CHECKED** (breadth-1, reentry-lean-1, p1-joint-null-1, p1-bonds-1, p1-railway-issuer-1), because
+  CHECKED** (checked later, #625 / #629: all five flagged) (breadth-1, reentry-lean-1,
+  p1-joint-null-1, p1-bonds-1, p1-railway-issuer-1), because
   they rest partly on a plain value or a short-memory null and are not gate designs this lane
   could simulate. No verdict, count or figure changed. Open from it: the gate's full rule under
   slow20 with its surrogate and joint-null conditions (DEEPER; done later for the card's set,
