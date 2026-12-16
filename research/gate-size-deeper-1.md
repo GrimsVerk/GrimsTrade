@@ -1,4 +1,4 @@
-# gate-size-deeper-1 (methods; no count change): with every condition the gates had, the kill-only rule's size stays under 2 x nominal in every non-stress cell in 45 of 46 rows run; the one flag (W84, stale 5.23%) is a failed gate. In slow20 (stress) the full rule is above 2 x nominal in 10 of 46, among them the kill-only passes W32 (5.44%) and W111 (5.94%), and just over it for W114 and W117; the dose surrogates and the #284 joint null cut slow20's median size from 9.6% (t alone) to 3.4%. Nothing standing rests on any of these rows
+# gate-size-deeper-1 (methods; no count change): with every condition the gates had, the kill-only rule's size stays under 2 x nominal in every non-stress cell in 45 of 46 rows run; the one flag (W84, stale 5.23%) is a failed gate. In slow20 (stress) the full rule is above 2 x nominal in 10 of 46, among them the kill-only passes W32 (5.44%) and W111 (5.94%), and just over it for W114 and W117 (upper bounds; under the gates' real #284 rule likely under it); the dose surrogates and the #284 joint null cut slow20's median size from 9.6% (t alone) to 3.4%. Nothing standing rests on any of these rows
 
 **Card rule (from `research/cards/gate-size-deeper-1.md`, pushed c88098f4 before any number).**
 Size of the FULL kill-only rule (t >= 2 on the predicted side AND the calendar rank AND the
@@ -37,14 +37,16 @@ verdict, nothing re-scored, **no count change, no SUMMARY figure changed**, no d
   (shifted rank 4 of 41): an oversized test that failed changes nothing. Its t condition alone
   is already 5.2% under Gaussian noise (249 weekly rows, a short sample).
 - **Stress notes (slow20 only): 18 rows**: W32, W111, W114, W117 (kill-only passes), W102, W97,
-  W87, W122, W88, W93, W106, W44, W72, W85, W96, W118, W113, W103. Ten of them are above 4.55%
-  in slow20 (W32, W111, W114, W117, W122, W106, W44, W72, W85; W84 is flagged on stale); the
+  W87, W122, W88, W93, W106, W44, W72, W85, W96, W118, W113, W103. Nine of them are above 4.55%
+  in slow20 (W32, W111, W114, W117, W122, W106, W44, W72, W85); the tenth row above 4.55% in
+  slow20 is W84, which is the flagged row (on stale), not a stress note. The
   rest are above 2 x their own Gaussian size but under 4.55% (several have a Gaussian size near
   0.8-1.5%, where the surrogate and calendar ranks are conservative).
 - **What the surrogate conditions do.** In the 35 rows with 40 dose surrogates, slow20's median
   size goes from **9.6%** (t alone) to **5.8%** (plus the calendar rank) to **3.4%** (plus the
   surrogate rank); their Gaussian median is 2.1%. In the 8 rows with the #284 joint null, slow20
-  goes from 7.0% to **4.3%** (calendar not modelled in five of them: see below). In the three
+  goes from 7.0% to **4.3%** (an upper bound: the #284 condition is modelled one-sided only, and
+  the calendar is not modelled in five of them; see section 2). In the three
   calendar-only kill-only passes the full rule is rule (b): slow20 median 5.4%. So #618's open
   question has an answer on these synthetic worlds: the surrogate and #284 conditions hold most
   of the slow20 excess, the calendar rank alone does not.
@@ -55,7 +57,8 @@ verdict, nothing re-scored, **no count change, no SUMMARY figure changed**, no d
   - **W45** 1.87 / 1.93 / 2.38 / 2.48: no flag, no note (its IAAFT rank holds slow20).
   - **W111** 2.16 / 1.94 / 5.94 / 3.55 (slow20 2.8 x own Gaussian): stress note.
   - **W114** 3.37 / 3.18 / 4.59 / 3.88: stress note (slow20 just over 4.55%); an **upper bound**,
-    its calendar rank (on cross-country means) is not modelled.
+    its panel calendar rank is not modelled (#618's captured design has no recovered shifts for
+    it) and its #284 condition is modelled one-sided only (correction below).
   - **W117** 3.80 / 3.81 / 4.74 / 4.48: stress note (slow20 just over); an **upper bound** as
     W114; its stale cell 4.48% sits 0.07 points under the flag line (MC SE about 0.21), and its
     Gaussian size is the largest of the 46 (t alone 4.90% under Gaussian noise).
@@ -75,7 +78,8 @@ verdict, nothing re-scored, **no count change, no SUMMARY figure changed**, no d
   recovered shifts, as #618); (3) dose-surrogate rank <= 2 of 41 among 40 surrogates of the
   design's own dose grid in the gate's gating family (IAAFT 50 rounds, phase, or shared-phase for
   W118); (4) the #284 joint null (shared-phase, not re-demeaned) or W122's 1,000-phase condition,
-  **with 200 surrogates and rank <= 10 of 201** (card departure for time, fixed before any
+  **with 200 surrogates and rank <= 10 of 201**, one-sided only (the gates' condition also
+  needed |t| above the null's 95% |t| quantile: see the correction in section 2) (card departure for time, fixed before any
   number). Surrogate sets are drawn afresh for each batch of 200 draws, so each figure averages
   over sets where the gate drew one set once.
 - The gating family was read from each gate's placebo cell in `gate-null.md` (tested parser;
@@ -84,8 +88,35 @@ verdict, nothing re-scored, **no count change, no SUMMARY figure changed**, no d
 ## 2. Rows whose figure is an upper bound
 
 Fewer than 20 recovered shifts, so the calendar rank is **not modelled** (it can only remove
-passes): W114, W117, R114, R117 (calendars on cross-country means), W122, W69, R53, R45, W57,
-R106b. For W114 and W117 the slow20 stress note may vanish with the calendar in; not tested here.
+passes): W114, W117, R114, R117, W122, W69, R53, R45, W57, R106b. For W114, W117, R114 and R117
+the gates' calendar rank was on the panel (rank <= 2 of 41 earlier-dose calendars); what ran on
+the cross-country means was the regime-step check (rule (b) of #422). The calendar is not
+modelled here because #618's captured design has no recovered shifts for these rows. W122's 40
+calendars (443 rows from 1988-02) are likewise a gate condition not modelled.
+
+**All eight #284 rows are upper bounds as well**: W114, W117, R114, R117, W122, W125, W127,
+W128 (the #284 condition is modelled one-sided only; see the correction below). For W114 and
+W117 the slow20 stress note would likely vanish under the gates' real rule.
+
+**Correction (2026-12-16, from review-628; the card file stays unchanged).** The card (Method,
+item 4) and section 1 above describe the original #284 / 1,000-surrogate condition as a rank at
+"the 5% level". The gates' own cards (sentiment-eu-1, invest-rate-xc-1 and tankan-xc-1, item 4)
+and DECISIONS 2026-12-02 define it as two parts: t below the S null's 5% quantile **and** |t|
+above the S null's 95% |t| quantile. This lane modelled only the first part (one-sided rank <= 10
+of 201), so the modelled rule is looser than the gate's and every #284 row's figure is an upper
+bound. Review evidence (the reviewer's scratch check on W117, 2,000 draws, own seed, under the
+P8 open-audit hook; not this lane's run): the gate's actual rule (1,000 surrogates, both parts)
+gave **3.15% Gaussian and 2.45% slow20**, against this lane's 4.25% and 4.35% on the same draws.
+The cut from 1,000 to 200 surrogates by itself is **not conservative in slow20**: on paired draws
+the one-sided rule gave 4.35% with 200 and 4.80% with 1,000, so the cut alone can read slightly
+low. The omitted |t| part dominates (1.1 points Gaussian, 1.9 points slow20), so the net figure
+is an upper bound. No flag is missed.
+
+**Demeaning.** The shared-phase surrogates use each design's own `demeaned` setting (the card
+says "not re-demeaned, as W73's #284 row"; DECISIONS 2026-12-02 says demeaned by period). In
+every design that used them here (W114, W117, R114, R117, W125, W127, W128, and W118's
+multivariate family) the setting is False, so no surrogate was re-demeaned by period. W122 uses
+phase surrogates, where the setting does not apply.
 
 ## 3. Reading
 
@@ -117,7 +148,8 @@ R106b. For W114 and W117 the slow20 stress note may vanish with the calendar in;
 ## Follow-ups
 
 - DEEPER: W121 and W126 (two-way #284 panels; more than 34 CPU minutes each at 10,000 draws
-  and 200 joint surrogates: fewer draws or a cheaper projection); W114 / W117 / R114 / R117 with the calendar rank on cross-country means modelled;
+  and 200 joint surrogates: fewer draws or a cheaper projection); W114 / W117 / R114 / R117 with their panel calendar rank (#618's captured design has no
+  recovered shifts for them); the eight #284 rows with the gates' two-part condition;
   W64 / R64's permutation-plus-book rule.
 - Still open from #618: whether real outcomes carry a slow part (spectrum check of the outcomes
   the gates used, outcome statistics only, needs a card).

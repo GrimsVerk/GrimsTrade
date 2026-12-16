@@ -320,7 +320,10 @@ def table_md(res: Mapping[str, Any]) -> str:
         "`research/cards/gate-size-deeper-1.md`). Synthetic noise on each design's own dose "
         f"grid; {DRAWS:,} null draws per row and cell; nominal {pct(NOMINAL, 3)}% (t >= 2); "
         f"MC SE about {pct(mc_se(NOMINAL), 2)} points at nominal. Full = every modelled "
-        "condition; rule (b) = t and calendar rank only (same draws); t = t >= 2 alone.",
+        "condition; rule (b) = t and calendar rank only (same draws); t = t >= 2 alone. "
+        "Every #284 row (W114, W117, R114, R117, W122, W125, W127, W128) is an upper bound: "
+        "the gates' #284 condition also needs |t| above the null's 95% |t| quantile, not "
+        "modelled here (review-628; record section 2).",
         "",
         "| gate | dose acf1 | conditions modelled | full: Gaussian / t(4) / slow20 / stale, % "
         "| full slow20 / stale x own Gaussian | rule (b): Gaussian / slow20, % | t alone: "
@@ -334,11 +337,14 @@ def table_md(res: Mapping[str, Any]) -> str:
             continue
         cm = ["t >= 2"]
         cm.append(f"calendar rank ({r['shifts']} shifts)" if r["calendar_modelled"]
-                  else "calendar NOT modelled (< 20 shifts)")  # fmt: skip
+                  else "calendar NOT modelled (no recovered shifts; upper bound)")  # fmt: skip
         if r["surr"]:
             cm.append(f"{r['surr']} surrogates 40")
         if r["joint"]:
-            cm.append(f"{r['joint']} joint {N_JOINT} (#284 / 1,000)")
+            cm.append(
+                f"{r['joint']} joint {N_JOINT} (#284 / 1,000), one-sided only: the gate's |t| "
+                "part not modelled, upper bound"
+            )
         full = " / ".join(pct(r[c]["full"]) for c in CELL_NAMES)
         gs = r["Gaussian"]["full"]
         rat = " / ".join(
