@@ -435,11 +435,11 @@ listed under "Still open".
   by side: (a) **under the FULL kill-only rules the gates used** (t >= 2, calendar rank, dose
   surrogates, #284 joint null; #628, 46 of 50 rows of the card's set run, four not run: W64 and
   R64 not modelled, W121 and W126 for time; 25 of #618's 28 calendar-only kept gates are outside
-  the set, second review, PR #636) the median size was 2.21% Gaussian, 2.23% t(4) and 2.99% stale
+  the set, second review, #636) the median size was 2.21% Gaussian, 2.23% t(4) and 2.99% stale
   against nominal 2.275%; **none of the six kill-only passes simulated (W32, W36, W45, W111, W114,
   W117) is flagged in a non-stress cell; W53, W73 and W99 (the most persistent doses) and W123
   (daily) were not simulated; the only flag is W84** (stale, about 4.8% on 10 fresh seeds against
-  the 4.55% line, second review, PR #636), **a failed gate**; the eight #284 rows are upper bounds (condition modelled one-sided
+  the 4.55% line, second review, #636), **a failed gate**; the eight #284 rows are upper bounds (condition modelled one-sided
   only); in slow20 the full rule stays above twice nominal in 10 of 46 rows, W32 and W111 among
   them, both already killed. (b) **The five recorded PASS rows** that #618 did not check were
   simulated (#625, #629) and **all five are flagged**: on the stale cell breadth-1, reentry-lean-1,
@@ -765,7 +765,7 @@ rules as the gates actually ran them, with every placebo condition they had, hel
 the modelled cells on the card's 46 rows: on Gaussian, heavy-tailed and stale-quote noise none of
 the six kill-only passes simulated is flagged, and the one flagged row is W84, a failed gate
 (#628). Four kill-only passes (W53, W73, W99, W123) were not simulated, and most calendar-only
-kept gates were outside the card's set (second review, PR #636). (2) The five recorded PASS rows that the
+kept gates were outside the card's set (second review, #636). (2) The five recorded PASS rows that the
 earlier check left out were simulated, and all five carry flags: their short-memory or plain
 conditions pass by chance too often in at least one non-stress noise cell (#625, #629). Those
 figures are upper bounds that simulate one condition each, and the stale cell was not compared
@@ -773,9 +773,11 @@ with the real data. By the CoS ruling a flag changes no verdict; a flagged PASS 
 replication before anyone leans on it. Read cautiously, those five PASS readings now wait for a
 real-data persistence check.
 
-Lead 4 merged 5 PRs after summary-38 (#624): #625, #626 (the lead's hand-over; its rulings were
-folded into SUMMARY by #626 itself), #627, #628 and #629 (none closed unmerged; #477, #552, #597,
-#606, #608, #630-#633 and this summary, #634, open). **Counts, recounted with
+Lead 4 merged 7 PRs after summary-38 (#624): #625, #626 (the lead's hand-over; its rulings were
+folded into SUMMARY by #626 itself), #627, #628, #629, #632 (summary-trace-1, an audit of SUMMARY
+against the records: stale lines only, fixed here) and #636 (the second review of #628: record
+text, scope and W84's flag on fresh seeds, used here) (none closed unmerged; #477, #552, #597,
+#606, #608, #630, #631, #633, #635, #637, #638 and this summary, #634, open). **Counts, recounted with
 `research/lib/ledgerconsistency1.py` on main 3f2314f7 (2026-12-16): 150 mechanisms, 30 tested by
 a strategy, none passed; 134 gates; ten kill-only passes, all ten killed by their replications;
 family bar p < 0.10 / 150 = 0.00067, unchanged (`gate-null.md`, "Count after W133").** **Pick bar
@@ -788,12 +790,12 @@ unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-39 on every 
   rule (t >= 2 on the predicted side, the calendar rank, the dose-surrogate rank and, where the
   gate had it, the #284 joint null) in #618's four noise cells on the gates' own designs, 10,000
   draws per row and cell. 50 rows, the card's set (25 of #618's 28 calendar-only kept gates are
-  outside it, second review, PR #636, so every statement here applies to these rows only); **46
+  outside it, second review, #636, so every statement here applies to these rows only); **46
   run**; **four not run**: W64 and R64 (rule not modelled),
   W121 and W126 (stopped unfinished, time). Median full-rule size **Gaussian 2.21%, t(4) 2.23%,
   slow20 3.48%, stale 2.99%** against nominal 2.275%. **Flagged (above 2 x nominal in a
   non-stress cell): one row, W84** (stale; the flag holds on 10 fresh seeds at about 4.8%
-  against the 4.55% line, second review, PR #636), a **failed** gate, so nothing changes. **None
+  against the 4.55% line, second review, #636), a **failed** gate, so nothing changes. **None
   of the six kill-only passes simulated (W32, W36, W45, W111, W114, W117) is flagged in a
   non-stress cell; the other four (W53, W73 and W99, P8 custody and the most persistent doses,
   and W123, daily) were not simulated.** Stress notes (slow20 only): 18 rows, among
@@ -3780,13 +3782,16 @@ live code versions (#166).
   5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-14 slot
   (started 2026-12-15 16:08 UTC, the first with #522) passed. #538 (register-redact-3) merged on
   2026-12-15 at 16:30 UTC, after that run, so the next scheduled run is the first with it.
-- Open at the time of writing (2026-12-16, after #629): this summary (summary-39, #634); gate
-  W119 `fraud-revelation` (#477, an owner item); four drafts: #630 (hand-over addendum), #631, #632 and #633 (documentation and a SUMMARY trace). The
+- Open at the time of writing (2026-12-16, after #636): this summary (summary-39, #634); gate
+  W119 `fraud-revelation` (#477, an owner item); drafts #630 (hand-over addendum), #631 and #633
+  (documentation), #635 (a design sketch), #637 (an `r1guard2` fix) and #638 (record text of
+  the second review of #629). The
   runner-slot queue, each after a finished daily run, in this order: #552 (visible-bars bisect),
   #608 (stage 4 of the append-only log redaction, with a held step), #597 (open hosts' error
   lines described, not quoted), #606 (the desktop store's first-run seed copies only the coin
   series, a precondition for installing the desktop timers), then the stop rule (#601's card).
-  #337-#629 are merged and folded, except #398, #427,
+  #337-#636 are merged and folded (#632, the SUMMARY trace, and #636, the second review of #628,
+  through this summary's text), except #398, #427,
   #435, #442, #464, #503, #529, #539, #540 and #567 (closed unmerged; the one-commit copies #430, #444,
   #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
   never merged) and the open PRs above.

@@ -25,6 +25,10 @@ verdict, nothing re-scored, **no count change, no SUMMARY figure changed**, no d
   W121 and W126 (two-way #284 panels of 9,225 and 17,445 rows): **not run (time)**; both ran
   for about 34 minutes without finishing and were stopped. Every design loaded under the P8 open-audit hook, flag unset, no
   refusal.
+  Out of scope by the card: the other 25 of #618's 28 calendar-only rows (their full rule is
+  rule (b), which #618 measured in Gaussian and slow20 only; W29, W35 and W24 are above 4.55% in
+  slow20 there). The counts here (45 of 46, 10 of 46) are about these 46 rows, not every kept
+  gate (review2-628).
 - **Check against #618.** The t condition alone on this lane's draws matches #618's 100,000-draw
   figures within Monte Carlo error in every row (e.g. W87 slow20 29.07% vs 29.26%; W32 8.80% vs
   8.77%), and rule (b) (t plus calendar rank) matches #618's rule (b) (W32 slow20 5.44% vs 5.54%;
@@ -33,7 +37,12 @@ verdict, nothing re-scored, **no count change, no SUMMARY figure changed**, no d
   (3.81%), slow20 **3.48%** (5.94%, W111), stale **2.99%** (5.23%, W84). Above 2 x nominal:
   Gaussian 0, t(4) 0, stale 1, slow20 10.
 - **Flagged: one row, W84** (stale 5.23%, MC SE about 0.22 points, so about 3 SE over the 4.55%
-  line; its own Gaussian full-rule size is 3.03%, stale 1.7 x that). W84 is a **failed** gate
+  line; its own Gaussian full-rule size is 3.03%, stale 1.7 x that). Second review
+  (review2-628, scratch, same code path, ten other seeds of 4,000 draws, P8 open-audit hook, flag
+  unset): stale **4.82%** over 40,000 draws (SE 0.10; single seeds 4.42-5.47%, three of ten under
+  the line), so the flag holds (about 2.6 SE over 4.55%) but 5.23% is a high draw; Gaussian
+  2.89%, slow20 4.71%. Drawing one surrogate set per batch of 200 draws does not widen the MC
+  error here (batch-clustered SE 0.97-1.10 x the binomial SE). W84 is a **failed** gate
   (shifted rank 4 of 41): an oversized test that failed changes nothing. Its t condition alone
   is already 5.2% under Gaussian noise (249 weekly rows, a short sample).
 - **Stress notes (slow20 only): 18 rows**: W32, W111, W114, W117 (kill-only passes), W102, W97,
@@ -62,7 +71,10 @@ verdict, nothing re-scored, **no count change, no SUMMARY figure changed**, no d
   - **W117** 3.80 / 3.81 / 4.74 / 4.48: stress note (slow20 just over); an **upper bound** as
     W114; its stale cell 4.48% sits 0.07 points under the flag line (MC SE about 0.21), and its
     Gaussian size is the largest of the 46 (t alone 4.90% under Gaussian noise).
-  - No kill-only pass is flagged in a non-stress cell.
+  - None of these six kill-only passes is flagged in a non-stress cell. They are six of #618's
+    ten: W53, W73, W99 (P8 custody, not loaded; recorded dose acf1 0.98, 0.96, 0.998, the most
+    persistent doses) and W123 (daily, no period calendar) are not simulated here, as in #618,
+    so this lane says nothing about their full rule (review2-628).
 - **No verdict, count or SUMMARY figure changes.**
 
 ## 1. Method (as carded)
@@ -111,6 +123,17 @@ The cut from 1,000 to 200 surrogates by itself is **not conservative in slow20**
 the one-sided rule gave 4.35% with 200 and 4.80% with 1,000, so the cut alone can read slightly
 low. The omitted |t| part dominates (1.1 points Gaussian, 1.9 points slow20), so the net figure
 is an upper bound. No flag is missed.
+
+**Second review (review2-628, 2026-12-16; scratch check, not this lane's run).** The nearest
+non-stress miss is W117 stale (4.48%), which the first review's check did not cover. W117 stale,
+4,000 draws, own seeds, under the P8 open-audit hook, flag unset, calendar not modelled as here:
+t alone 6.18%; this lane's rule (200, rank <= 10 of 201) 4.58%; 1,000 surrogates one-sided
+4.80%; the gate's two-part rule (1,000) **3.20%**. Pooled over this lane's 10,000 draws, the
+first review's 2,000 and these 4,000, this lane's one-sided rule reads about 4.6% in W117 stale,
+at the flag line, and the 1,000-surrogate one-sided rule is over it; only the |t| part brings it
+under. So no flag is missed for W117, but "upper bound" for the #284 rows is a net reading
+checked on W117 alone (the 200 cut reads low, the omitted |t| part reads high), not a bound that
+holds by construction.
 
 **Demeaning.** The shared-phase surrogates use each design's own `demeaned` setting (the card
 says "not re-demeaned, as W73's #284 row"; DECISIONS 2026-12-02 says demeaned by period). In
