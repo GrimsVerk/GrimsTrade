@@ -1,4 +1,4 @@
-# Research summary (2026-11-25/26, night 6; updated 2026-12-15)
+# Research summary (2026-11-25/26, night 6; updated 2026-12-16)
 
 Every research record in one plain-language table, by theme: [`INDEX.md`](INDEX.md).
 
@@ -49,7 +49,11 @@ listed under "Still open".
   (#565); issuer by issuer on P1's railway debentures it holds (120 falls in 10 clusters
   1875-1926; per fall beyond joint worlds, per cluster at the 10% level; fragile: price only
   (coupon credited in default not ruled out) loses it) (#577). 7 of those 10 clusters overlap
-  the sovereign calendar, so it is not independent of the sovereign reading.
+  the sovereign calendar, so it is not independent of the sovereign reading. All three timing
+  readings (#399, #456, #577) carry size flags on synthetic stale-quote noise (#625, #629; upper
+  bounds, the stale cell not measured against the real quotes): they stand, but need a
+  replication with a real-data persistence check before anyone leans on them (CoS ruling
+  2026-12-15).
   On floating currencies no timing is shown. Norwegian bonds 1823-1984 do not hold (4 of 11 falls of 5%), UK
   consols 1867-1926 are in between (9 of 10; share 0.42 against 0.24 fixed, p_rot 0.069, not
   shown) (#219); JST bonds in 14 countries lost less in 9 of 12 falls of 10%, timing gap below
@@ -200,7 +204,9 @@ listed under "Still open".
   -0.010, SE 0.016; US 1930-1993 -0.092, SE 0.031; #271): those zeros raise the share for about
   six months after each re-entry, and those months have paid about twice the usual return per
   unit of risk (post hoc). The re-entry phase replicated descriptively on 25 independent
-  series (Sharpe gap +0.28, z 1.99; #276); the full-slot lean book passed its carded kill rules
+  series (Sharpe gap +0.28, z 1.99; #276; its test A carries a size flag on synthetic stale noise,
+  an upper bound, and a Gaussian size about twice nominal, #625, so it needs a replication before
+  anyone leans on it); the full-slot lean book passed its carded kill rules
   (+0.023, z 2.18) but against a share-matched twin gains +0.015 (z 1.41-1.42), no more than the same lean at depth-matched dates without a re-entry
   (+0.005; Q_DEP +0.009, z 0.47): **the re-entry lean is dead** (#279), while the same lean at
   random invested dates loses 0.031 (z -2.73). Commodities run the other way throughout; why is
@@ -331,7 +337,9 @@ listed under "Still open".
   as W132, W41 A1 as W133), each with at least 73.5% power at pooled IR 0.30, both failed**
   (2026-12-15, #620, #623; below). Both mechanisms' short-hold routes are now used (one design per
   mechanism). From 2026-12-15 future cards read R1 with a HAC Sharpe in place of the direct Sharpe,
-  only together with a bar from nulls that keep slow noise; the closed routes stay closed, a new
+  only together with a bar from nulls that keep slow noise (in code as
+  `research/lib/r1guard2.guard_power_v2`, #627, the only route to it; monthly designs only until a
+  lag rule for other designs is ruled); the closed routes stay closed, a new
   attempt on that data needs a new design on an unseen leg, and the first PASS under the new
   reading counts only after it replicates on separate data (CoS rulings, `docs/DECISIONS.md`). On this scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs
   about 155 years, and a gate on long data must meet the guard on the years no earlier study saw
@@ -403,10 +411,12 @@ listed under "Still open".
   (W32 B1 as W132, W41 A1 as W133), each with at least 73.5% power at pooled IR 0.30, both failed
   (#620, #623). A stop rule on results can catch only
   large failures (#601).
-- **The gate's own test can reject too often under slow noise with a persistent dose; the check
-  of the kept gates flags no recorded pass, and five PASS rows were not checked** (2026-12-15;
-  r1-persistence-map-1, #614; gate-size-persist-1, #618; methods, synthetic; no verdict re-ruled,
-  no count change). With a fifth of the noise variance slow and a persistent
+- **The gate's own test can reject too often under slow noise with a persistent dose. Under the
+  kept gates' full kill-only rules, size held in the modelled non-stress cells; the five recorded
+  PASS rows all carry size flags (upper bounds) and need a real-data persistence check before
+  anyone leans on them** (2026-12-15/16; r1-persistence-map-1, #614; gate-size-persist-1, #618;
+  gate-size-deeper-1, #628; pass-size-check-1, #625; pass-size-check-2, #629; methods, synthetic;
+  no verdict re-ruled, no count change). With a fifth of the noise variance slow and a persistent
   dose, the gate's DK t (12 lags) rejected 13.0% of the time at nominal 5% (dose lag-1
   autocorrelation 0.97, 200 years; 7.0% at 0.8). At the research bar the gap is larger for a
   gate judged against the independent-noise bar value: a normal-approximation estimate in the
@@ -420,11 +430,22 @@ listed under "Still open".
   one-year variance ratio of about 2.7 monthly, where real returns sit near 1), t >= 2 alone is
   above twice its nominal size in 54 of the 60 designs with a persistent dose (acf1 >= 0.5).
   Against their own Gaussian size, of the six kill-only passes simulated only W32, W36 and W111 are
-  above twice, and all three were already killed by their replications. No recorded PASS row is
-  flagged; **five PASS rows were NOT CHECKED** (breadth-1, reentry-lean-1, p1-joint-null-1,
-  p1-bonds-1, p1-railway-issuer-1; they rest partly on a plain value or a short-memory null), so
-  for them "not flagged" means not simulated, not "not affected". slow20 is a stress case, not a
-  typical null for returns. No pass or fail is re-read.
+  above twice, and all three were already killed by their replications. Two later checks, side
+  by side: (a) **under the FULL kill-only rules the gates used** (t >= 2, calendar rank, dose
+  surrogates, #284 joint null; #628, 46 of 50 rows run, four not run: W64 and R64 not modelled,
+  W121 and W126 for time) the median size was 2.21% Gaussian, 2.23% t(4) and 2.99% stale against
+  nominal 2.275%; **no kill-only pass is flagged in a non-stress cell; the only flag is W84** (stale
+  5.23%), **a failed gate**; the eight #284 rows are upper bounds (condition modelled one-sided
+  only); in slow20 the full rule stays above twice nominal in 10 of 46 rows, W32 and W111 among
+  them, both already killed. (b) **The five recorded PASS rows** that #618 did not check were
+  simulated (#625, #629) and **all five are flagged**: on the stale cell breadth-1, reentry-lean-1,
+  p1-bonds-1 (a point estimate), p1-joint-null-1 (a point estimate at the line) and
+  p1-railway-issuer-1 (also at the line on Gaussian and t(4)). These sizes are **upper bounds**:
+  each simulates one condition of a fuller rule, and the stale cell's realism was not measured
+  against the real data. By the CoS ruling (2026-12-15) the flags change no verdict, and **a
+  flagged PASS needs a replication before anyone leans on it**; on the cautious reading, those five
+  PASS rows are not leaned on until that is done. slow20 is a stress case, not a typical null for
+  returns. No pass or fail is re-read.
 - **Borrowed ideas: 150 mechanisms counted, 30 tested by a strategy, none passed; 134 gates,
   ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
@@ -718,8 +739,8 @@ listed under "Still open".
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 150 = 0.00067 (`gate-null.md`: "Count after W133", #623, 150 / 30 / 134 / ten,
-  recounted with `research/lib/ledgerconsistency1.py` (#466, #506) by summary-38 on 2026-12-15 with
-  the same result; it supersedes "Count after W132" (#620, 150 / 30 / 133 / ten, recounted
+  recounted with `research/lib/ledgerconsistency1.py` (#466, #506) by summary-38 on 2026-12-15 and
+  by summary-39 on 2026-12-16 with the same result; it supersedes "Count after W132" (#620, 150 / 30 / 133 / ten, recounted
   unchanged by summary-37), "Count after summary-33" (150 / 30 / 132 / ten, recounted
   unchanged by summary-34, summary-35 and summary-36), "Count after W128", "Count
   after W127", "Count after summary-32", "Count after W126", "Count after W125", "Count after summary-31", "Count after summary-30",
@@ -3745,13 +3766,13 @@ live code versions (#166).
   5.2 h, longest 23.2 h, runner-health-1, #520): every scheduled run through the 2026-12-14 slot
   (started 2026-12-15 16:08 UTC, the first with #522) passed. #538 (register-redact-3) merged on
   2026-12-15 at 16:30 UTC, after that run, so the next scheduled run is the first with it.
-- Open at the time of writing (2026-12-15, after #623): this summary (summary-38, #624); gate
-  W119 `fraud-revelation` (#477, an owner item). The
+- Open at the time of writing (2026-12-16, after #629): this summary (summary-39, #634); gate
+  W119 `fraud-revelation` (#477, an owner item); four draft documentation PRs (#630-#633). The
   runner-slot queue, each after a finished daily run, in this order: #552 (visible-bars bisect),
   #608 (stage 4 of the append-only log redaction, with a held step), #597 (open hosts' error
   lines described, not quoted), #606 (the desktop store's first-run seed copies only the coin
   series, a precondition for installing the desktop timers), then the stop rule (#601's card).
-  #337-#623 are merged and folded, except #398, #427,
+  #337-#629 are merged and folded, except #398, #427,
   #435, #442, #464, #503, #529, #539, #540 and #567 (closed unmerged; the one-commit copies #430, #444,
   #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
   never merged) and the open PRs above.
@@ -3837,16 +3858,31 @@ live code versions (#166).
   browser item, then a cure lane for W97 / W102 only if they carry that precision (#603, #592);
   the seven append-only rows with P8-form codes in the combined documented redaction (#595); the
   `[P8.series]` registry lines and guard words (#605, the lead's); three long-data browser items
-  (#596); added by lead 4's hand-over (#626): implementing the HAC Sharpe reading in R1's guard for
-  new cards (CoS ruling 2026-12-15); added by summary-37: **the five PASS rows gate-size-persist-1 did NOT CHECK** under
-  slow noise (breadth-1, reentry-lean-1, p1-joint-null-1, p1-bonds-1, p1-railway-issuer-1; #618);
-  the gate's full rule under slow20 with its surrogate and joint-null conditions (DEEPER, #618);
-  whether real outcomes carry a slow part (needs a card, #618); added by summary-36: C1 (`enso-commodity`) only after
+  (#596); added by summary-39: **the five recorded PASS rows, flagged, each needing a real-data
+  persistence card** (the real series' own short-lag autocorrelation and co-movement, design only,
+  then a replication with a null that keeps them) before anyone leans on them (breadth-1,
+  reentry-lean-1, p1-bonds-1, p1-joint-null-1, p1-railway-issuer-1; #625, #629); DEEPER from #628:
+  W121 and W126 (two-way #284 panels, not run for time), W114 / W117 / R114 / R117 with their panel
+  calendar rank, the eight #284 rows with the gates' two-part condition, W64 / R64's
+  permutation-plus-book rule; DEEPER from #629 (and #625): more worlds for p1-joint-null-1 and
+  p1-railway-issuer-1 (flags within one or two SE of the line), why heavy tails oversize the
+  railway rule's per-segment nulls (post hoc t(4) 8 of 48), the railway rule with the insurance
+  condition and a cluster rule that does not chain on synthetic calendars, reentry-lean-1 test B,
+  breadth-1 on its real dose grid with conditions 2-5, why test A's null D is centred above zero;
+  three CoS items from #627: a HAC lag rule for non-monthly (annual or weekly) designs, a minimum
+  size of the slow part in a slow-noise cell (the ruling names none; cards state theirs), and
+  confirmation of the lead's "own value = max over cells" choice; added by summary-37:
+  whether real outcomes carry a slow part (needs a card, #618; open after #628 too); added by
+  summary-36: C1 (`enso-commodity`) only after
   NOAA NCEI's terms are read and one named reconstruction is on disk (#612); the 52 series still
   on P8 in the coverage table, publisher A's 33 from bond-resource-1's hand download once it
   lands (#611); varying the guards' main seed and a map axis on the long-run factor (optional,
   #614). Done or dropped in lead 4's hand-over (#626): the Q3 ruling, the slow-noise bar ruling and
-  the re-test ruling (all in `docs/DECISIONS.md`, 2026-12-15). Done or dropped since summary-37: W41's A1 (step 1 GO at 73.5%, #621; gate W133,
+  the re-test ruling (all in `docs/DECISIONS.md`, 2026-12-15). Done or dropped since summary-38:
+  the HAC Sharpe reading in R1's guard for new cards (#627, `r1guard2.guard_power_v2`), the five
+  PASS rows "not checked" (now flagged, #625, #629), the gate's full rule under slow20 with its
+  surrogate and joint-null conditions (#628; four rows not run, listed above), the INDEX rows
+  (this summary). Done or dropped since summary-37: W41's A1 (step 1 GO at 73.5%, #621; gate W133,
   failed, #623), the INDEX row (this summary). Done or dropped since summary-36: W32's B1 step 2 (gate W132, failed, #620), the size
   check of the kept gates (#618: no recorded pass flagged, five PASS rows not checked), lead 4's
   hand-over rulings (#617), the INDEX rows (this summary). Done or dropped since summary-35: the three BEA archive files and the W97 / W102 cure
