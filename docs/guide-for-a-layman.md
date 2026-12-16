@@ -195,8 +195,9 @@ W133", recounted on 2026-12-15 and again on 2026-12-16; `research/SUMMARY.md`, "
 - **The follow-up checks found two different things** (`research/gate-size-deeper-1.md`,
   `research/pass-size-check-1.md`, `research/pass-size-check-2.md`; as of 2026-12-16). With all
   the placebo checks the gates really used, the gates' test kept its false-alarm rate close to
-  what it should be in the noise cases modelled (the harsh stress case aside); the one row flagged
-  was a gate that had failed anyway. The five pass rows left out before were then checked on
+  what it should be in the noise cases modelled (the harsh stress case aside), for the gates
+  checked; the one row flagged was a gate that had failed anyway. Four of the ten earlier
+  kill-only passes, and most gates checked only against calendars, were not part of that check. The five pass rows left out before were then checked on
   made-up data, and all five raised more false alarms than allowed in at least one noise case.
   Those figures are upper limits, not measurements, and the noise was not compared with the real
   data. No result is changed, but those five passes should not be relied on until their real data

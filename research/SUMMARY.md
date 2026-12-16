@@ -433,10 +433,13 @@ listed under "Still open".
   Against their own Gaussian size, of the six kill-only passes simulated only W32, W36 and W111 are
   above twice, and all three were already killed by their replications. Two later checks, side
   by side: (a) **under the FULL kill-only rules the gates used** (t >= 2, calendar rank, dose
-  surrogates, #284 joint null; #628, 46 of 50 rows run, four not run: W64 and R64 not modelled,
-  W121 and W126 for time) the median size was 2.21% Gaussian, 2.23% t(4) and 2.99% stale against
-  nominal 2.275%; **no kill-only pass is flagged in a non-stress cell; the only flag is W84** (stale
-  5.23%), **a failed gate**; the eight #284 rows are upper bounds (condition modelled one-sided
+  surrogates, #284 joint null; #628, 46 of 50 rows of the card's set run, four not run: W64 and
+  R64 not modelled, W121 and W126 for time; 25 of #618's 28 calendar-only kept gates are outside
+  the set, second review, PR #636) the median size was 2.21% Gaussian, 2.23% t(4) and 2.99% stale
+  against nominal 2.275%; **none of the six kill-only passes simulated (W32, W36, W45, W111, W114,
+  W117) is flagged in a non-stress cell; W53, W73 and W99 (the most persistent doses) and W123
+  (daily) were not simulated; the only flag is W84** (stale, about 4.8% on 10 fresh seeds against
+  the 4.55% line, second review, PR #636), **a failed gate**; the eight #284 rows are upper bounds (condition modelled one-sided
   only); in slow20 the full rule stays above twice nominal in 10 of 46 rows, W32 and W111 among
   them, both already killed. (b) **The five recorded PASS rows** that #618 did not check were
   simulated (#625, #629) and **all five are flagged**: on the stale cell breadth-1, reentry-lean-1,
@@ -759,8 +762,10 @@ In plain words: three methods lanes checked how often the project's pass rules w
 chance on synthetic data with no effect in it, and one code lane put the CoS's new power-guard
 rulings into code. Two results sit side by side and should not be blended. (1) The kill-only
 rules as the gates actually ran them, with every placebo condition they had, held their size in
-the modelled cells: on Gaussian, heavy-tailed and stale-quote noise no kill-only pass is flagged,
-and the one flagged row is W84, a failed gate (#628). (2) The five recorded PASS rows that the
+the modelled cells on the card's 46 rows: on Gaussian, heavy-tailed and stale-quote noise none of
+the six kill-only passes simulated is flagged, and the one flagged row is W84, a failed gate
+(#628). Four kill-only passes (W53, W73, W99, W123) were not simulated, and most calendar-only
+kept gates were outside the card's set (second review, PR #636). (2) The five recorded PASS rows that the
 earlier check left out were simulated, and all five carry flags: their short-memory or plain
 conditions pass by chance too often in at least one non-stress noise cell (#625, #629). Those
 figures are upper bounds that simulate one condition each, and the stale cell was not compared
@@ -782,11 +787,16 @@ unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-39 on every 
 - **gate-size-deeper-1 (#628), card pushed before any number:** the size of the FULL kill-only
   rule (t >= 2 on the predicted side, the calendar rank, the dose-surrogate rank and, where the
   gate had it, the #284 joint null) in #618's four noise cells on the gates' own designs, 10,000
-  draws per row and cell. 50 rows; **46 run**; **four not run**: W64 and R64 (rule not modelled),
+  draws per row and cell. 50 rows, the card's set (25 of #618's 28 calendar-only kept gates are
+  outside it, second review, PR #636, so every statement here applies to these rows only); **46
+  run**; **four not run**: W64 and R64 (rule not modelled),
   W121 and W126 (stopped unfinished, time). Median full-rule size **Gaussian 2.21%, t(4) 2.23%,
   slow20 3.48%, stale 2.99%** against nominal 2.275%. **Flagged (above 2 x nominal in a
-  non-stress cell): one row, W84** (stale 5.23%), a **failed** gate, so nothing changes. **No
-  kill-only pass is flagged in a non-stress cell.** Stress notes (slow20 only): 18 rows, among
+  non-stress cell): one row, W84** (stale; the flag holds on 10 fresh seeds at about 4.8%
+  against the 4.55% line, second review, PR #636), a **failed** gate, so nothing changes. **None
+  of the six kill-only passes simulated (W32, W36, W45, W111, W114, W117) is flagged in a
+  non-stress cell; the other four (W53, W73 and W99, P8 custody and the most persistent doses,
+  and W123, daily) were not simulated.** Stress notes (slow20 only): 18 rows, among
   them the kill-only passes W32 (5.44%) and W111 (5.94%) and, just over 4.55% and as upper
   bounds, W114 (4.59%) and W117 (4.74%); W36 and W45 have no note. All kill-only passes were
   already killed by their replications.
@@ -851,7 +861,8 @@ unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-39 on every 
 ### Lessons
 
 - **Two size results, kept apart** (#628, #625, #629): in the modelled non-stress cells the
-  gates' full kill-only rules held their size (slow20, a stress cell, aside); the exposed part
+  gates' full kill-only rules held their size on the card's rows (slow20, a stress cell, aside;
+  four kill-only passes and most calendar-only gates not simulated); the exposed part
   found so far is the recorded PASS rows, which rest on short-memory or plain conditions. A flag
   is a reason to check, not a finding that a pass is false.
 - **A condition simulated alone gives an upper bound, not a size** (#625, #629): the honest
@@ -991,8 +1002,8 @@ assigned by the lead before any outcome was read.
   CHECKED** (breadth-1, reentry-lean-1, p1-joint-null-1, p1-bonds-1, p1-railway-issuer-1), because
   they rest partly on a plain value or a short-memory null and are not gate designs this lane
   could simulate. No verdict, count or figure changed. Open from it: the gate's full rule under
-  slow20 with its surrogate and joint-null conditions (DEEPER; done later, #628, 46 of 50 rows,
-  only W84 flagged, a failed gate), whether real outcomes carry a slow
+  slow20 with its surrogate and joint-null conditions (DEEPER; done later for the card's set,
+  #628, 46 of 50 rows, only W84 flagged, a failed gate), whether real outcomes carry a slow
   part (needs a card), and whether future synthetic floors add a slow-noise cell (a ruling).
 
 ### Rulings recorded (lead 4's hand-over, #617; `docs/DECISIONS.md`, 2026-12-15)
@@ -3883,7 +3894,8 @@ live code versions (#166).
   the re-test ruling (all in `docs/DECISIONS.md`, 2026-12-15). Done or dropped since summary-38:
   the HAC Sharpe reading in R1's guard for new cards (#627, `r1guard2.guard_power_v2`), the five
   PASS rows "not checked" (now flagged, #625, #629), the gate's full rule under slow20 with its
-  surrogate and joint-null conditions (#628: 46 of 50 rows run, only W84 flagged, a failed gate;
+  surrogate and joint-null conditions (#628, the card's set: 46 of 50 rows run, only W84 flagged,
+  a failed gate; W53, W73, W99, W123 not simulated;
   W121, W126, W64, R64 and the two-part #284 rows stay DEEPER, listed above), the INDEX rows
   (this summary). Done or dropped since summary-37: W41's A1 (step 1 GO at 73.5%, #621; gate W133,
   failed, #623), the INDEX row (this summary). Done or dropped since summary-36: W32's B1 step 2 (gate W132, failed, #620), the size
