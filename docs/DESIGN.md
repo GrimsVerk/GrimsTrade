@@ -103,6 +103,19 @@ fractional Kelly, random matrix theory, HMM regimes, Hawkes processes, fractiona
 path signatures, optimal stopping, information theory, TDA; then econophysics and ecology. Sources:
 arXiv q-fin, SSRN, JF/JFE classics, AQR and Man Group research.
 
+Gate rules in force (2026-12-15; full text in `docs/DECISIONS.md` and `research/protocol.md`):
+the card is pushed before any number; a card's power guard (for a re-test of a dead mechanism:
+at least 0.70 at a pooled IR of 0.30 and twice its best earlier gate) is computed in step 1 on
+R1's scale (the lower of two readings) before any outcome is read, and a design that misses it
+stops there and books no gate. New cards compute it with `research/lib/r1guard2.guard_power_v2`
+(#627; mean t and a HAC Sharpe, monthly designs only) against a size-corrected bar: for a dose
+with lag-1 autocorrelation of 0.5 or more, the largest of z, the design's own value from a null that keeps
+slow noise, and the real-null value. The first PASS under the HAC reading counts only after it
+replicates on separate data. A re-test keeps every condition of the original gate, placebo ranks
+included; a later rule only adds conditions. At most one design per mechanism goes to step 2, and
+a re-test that runs step 2 counts +1 gate in N whatever it finds. Size checks of past gates flag only; a flagged PASS
+needs a replication before anyone leans on it.
+
 ### Project-wide count and bar (PROPOSED 2026-11-18, register-1; not settled)
 
 Lanes log tries on their own branches; each one only sees its own family, so "passed its bar"
@@ -127,7 +140,8 @@ can hide a search of thousands. Proposed convention, until the owner settles it:
 
 At least 6 months of forward paper trading, beats the benchmarks after costs, deflated Sharpe
 significant given the number of strategies tried, max drawdown the owner can stomach. Then the owner
-decides.
+decides. Six months is a minimum: for an even chance of confirming an edge at a pooled
+IR of 0.30 a book needs about 30 years of forward record (`research/SUMMARY.md`, 2026-12-15, #594).
 
 ## Milestones
 
