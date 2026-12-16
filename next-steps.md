@@ -4573,8 +4573,6 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
       test, not the cell. The stale cell's realism for these markets is unmeasured (not "unrealistic").
     - Merged #632 (summary-trace-1: SUMMARY traced to records; 0 drift, 11 stale claims, fixed in summary-39)
       and #633 (README/DESIGN/BACKLOG brought up to date with the rulings; no new statistic).
-    - FOR THE CoS: docs/VISION.md, DESIGN.md and BACKLOG.md already name a machine detail (GPU model and
-      memory) from earlier commits; not changed (rule: found public personal data -> tell the CoS).
     - DESIGN's heading "Project-wide count and bar (PROPOSED 2026-11-18; not settled)" may be stale; no
       DECISIONS entry settles it.
 @@STOPSTATE@@
