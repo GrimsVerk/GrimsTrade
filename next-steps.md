@@ -4581,4 +4581,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
       and #633 (README/DESIGN/BACKLOG brought up to date with the rulings; no new statistic).
     - DESIGN's heading "Project-wide count and bar (PROPOSED 2026-11-18; not settled)" may be stale; no
       DECISIONS entry settles it.
-@@STOPSTATE@@
+    - Merged #637 (inverting review of #627): old records re-run on main match (#604 byte-identical;
+      #607/#616 every number, two pre-existing metadata diffs); `design_power` from before and after
+      #627 byte-identical; no RNG side effects. Two misuse paths closed: `guard_power_v2` refuses fewer
+      than 100,000 null draws (DECISIONS 2026-12-09 (b)); non-finite own or real-null values raise.
+      Noted, not fixed: a tiny "slow" cell (w_slow, phi_slow near 0) passes as slow (the open
+      minimum-size question); a card rebuilding the bar by hand must be checked against `dose_acf1`.
+    - Merged #634 (summary-39): SUMMARY/INDEX fold #625-#629, #636, #638 and rulings (a)(b)(c); fixed
+      the 11 stale lines summary-trace-1 found; INDEX +3 rows (454).
+    - Merged #635 (shorthold-sketch-1, research/sketches/): a sketch, not a card, for W19
+      `enso-commodity` design C1 from #612 (annual, 1675-1949 leg, reconstructed ENSO dose). Long
+      shot (W19 failed with the wrong sign). BLOCKING for the CoS: `guard_power_v2` refuses ppy != 12,
+      so an annual design needs a ruling on its second reading (HAC with an annual lag rule, the
+      direct annual Sharpe, or mean-t alone) and a code change with tests. Replication data on disk
+      has about 6% power (1950-1978 only).
+    - #631 (state-page-1, research/STATE-2026-12.md, a plain-language state page): see its PR text
+      for state at the stop.
