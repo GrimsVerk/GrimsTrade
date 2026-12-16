@@ -358,10 +358,11 @@ listed under "Still open".
   monthly returns are then autocorrelated, and the annualised Sharpe overstates what the t can
   see. The event design (#607) was expected to escape this (#596) and did not. So, as R1 is read
   today, about 200 years, the longest untouched legs found (#596), did not suffice for a monthly
-  design whose position is that persistent. **Whether that reading is the right one is an open
-  question, put to the Chief of Staff (2026-12-15)** (filed as a DEEPER item for the lead's call
-  in #586, #604 and #607); any change would apply to future tests only, and these designs stay
-  stopped. #614 laid out the table for that ruling (methods, synthetic, no count change): in the
+  design whose position is that persistent. **Whether that reading was the right one was put to
+  the Chief of Staff and settled on 2026-12-15** (CoS ruling, `docs/DECISIONS.md`): future cards
+  read R1 with a HAC Sharpe in place of the direct Sharpe, only with a bar from nulls that keep
+  slow noise (#627, monthly designs only); #586, #604 and #607 are not re-run and stay stopped;
+  the first PASS under the new reading counts only after it replicates on separate data. #614 laid out the table for that ruling (methods, synthetic, no count change): in the
   slow-noise cell at 200 years the direct-Sharpe reading falls through 0.70 at a dose lag-1
   autocorrelation of 0.45 and the mean-t reading at 0.79; with independent noise the two agree;
   a 50,000-draw probe leaves all three stopped guards under 70%; no reading is recommended.
@@ -990,7 +991,8 @@ assigned by the lead before any outcome was read.
   CHECKED** (breadth-1, reentry-lean-1, p1-joint-null-1, p1-bonds-1, p1-railway-issuer-1), because
   they rest partly on a plain value or a short-memory null and are not gate designs this lane
   could simulate. No verdict, count or figure changed. Open from it: the gate's full rule under
-  slow20 with its surrogate and joint-null conditions (DEEPER), whether real outcomes carry a slow
+  slow20 with its surrogate and joint-null conditions (DEEPER; done later, #628, 46 of 50 rows,
+  only W84 flagged, a failed gate), whether real outcomes carry a slow
   part (needs a card), and whether future synthetic floors add a slow-noise cell (a ruling).
 
 ### Rulings recorded (lead 4's hand-over, #617; `docs/DECISIONS.md`, 2026-12-15)
@@ -1000,7 +1002,8 @@ assigned by the lead before any outcome was read.
 - The CoS's Q3 ruling: under R1's current reading long data is closed for monthly designs that
   hold a position for months; whether that reading is right is open and is decided from #614's
   map on size first, then power; any change of the reading is written down before the next
-  long-data test and applies to future tests only.
+  long-data test and applies to future tests only (settled later, `docs/DECISIONS.md`
+  2026-12-15: HAC Sharpe reading with a slow-noise bar, future cards only).
 - The CoS's Q5 ruling: the stop rule reads each book against the yardstick registered when the
   book was opened, also while the book is in cash; a yardstick changed after seeing the record is
   a new book.
@@ -3767,7 +3770,7 @@ live code versions (#166).
   (started 2026-12-15 16:08 UTC, the first with #522) passed. #538 (register-redact-3) merged on
   2026-12-15 at 16:30 UTC, after that run, so the next scheduled run is the first with it.
 - Open at the time of writing (2026-12-16, after #629): this summary (summary-39, #634); gate
-  W119 `fraud-revelation` (#477, an owner item); four draft documentation PRs (#630-#633). The
+  W119 `fraud-revelation` (#477, an owner item); four drafts: #630 (hand-over addendum), #631, #632 and #633 (documentation and a SUMMARY trace). The
   runner-slot queue, each after a finished daily run, in this order: #552 (visible-bars bisect),
   #608 (stage 4 of the append-only log redaction, with a held step), #597 (open hosts' error
   lines described, not quoted), #606 (the desktop store's first-run seed copies only the coin
@@ -3848,9 +3851,8 @@ live code versions (#166).
   (#587); the OECD dividend-income rate for the tax wedge only with a design that has pooled-scale
   power (#562); past governance releases from an archive, only if the lead wants
   `country-risk-xc` alive (#560); index rows in `INDEX.md` for the records since summary-33;
-  added by summary-35: a ruling (an open question, put to the Chief of Staff 2026-12-15) on whether R1's direct-Sharpe reading in a
-  slow-noise cell is right for persistent monthly designs (future cards only; #586, #604, #607);
-  `inflation-memory` on UK prices only after that ruling (#596's rank 3, a persistent dose);
+  added by summary-35: `inflation-memory` on UK prices, as a new card under the v2 guard
+  (`r1guard2.guard_power_v2`, #627; #596's rank 3, a persistent dose);
   the stop rule in the runner, after crypto_mean_reversion's yardstick is confirmed (runner slot;
   a tracking-error leg and a family-wise rate optional) (#601); a sequential design for the
   forward record's looks (optional, #594); the forward record's purpose stated as operational
@@ -3881,7 +3883,8 @@ live code versions (#166).
   the re-test ruling (all in `docs/DECISIONS.md`, 2026-12-15). Done or dropped since summary-38:
   the HAC Sharpe reading in R1's guard for new cards (#627, `r1guard2.guard_power_v2`), the five
   PASS rows "not checked" (now flagged, #625, #629), the gate's full rule under slow20 with its
-  surrogate and joint-null conditions (#628; four rows not run, listed above), the INDEX rows
+  surrogate and joint-null conditions (#628: 46 of 50 rows run, only W84 flagged, a failed gate;
+  W121, W126, W64, R64 and the two-part #284 rows stay DEEPER, listed above), the INDEX rows
   (this summary). Done or dropped since summary-37: W41's A1 (step 1 GO at 73.5%, #621; gate W133,
   failed, #623), the INDEX row (this summary). Done or dropped since summary-36: W32's B1 step 2 (gate W132, failed, #620), the size
   check of the kept gates (#618: no recorded pass flagged, five PASS rows not checked), lead 4's

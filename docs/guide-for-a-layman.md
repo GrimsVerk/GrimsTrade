@@ -151,8 +151,10 @@ W133", recounted on 2026-12-15 and again on 2026-12-16; `research/SUMMARY.md`, "
   returns was assumed independent from month to month, but only 38.5% and 46.8% (70% is needed)
   when a fifth of the noise was assumed slow (a case the cards fix in advance): a position held
   for several months then gains or loses with that slow drift, and the yearly Sharpe the rule
-  reads overstates what the test can see. Whether the rule should be read that way is an open
-  question, put to the Chief of Staff (2026-12-15); a change would apply to future tests only.
+  reads overstates what the test can see. Whether the rule should be read that way was settled
+  on 2026-12-15 (`docs/DECISIONS.md`): future tests read it in a way that allows for that slow
+  drift, but only with a stricter pass line; the stopped designs stay stopped, and the first pass
+  under the new reading counts only after it is repeated on separate data.
 - **On the same years, designs that hold a position for about a month do have enough power, as
   the rule is read today** (2026-12-15; `research/longdata-shorthold-1.md`; planning only, no result read).
   For example, one month's rainfall held for one month reaches about 80% where the six-month
