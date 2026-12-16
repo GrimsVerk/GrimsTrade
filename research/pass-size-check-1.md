@@ -1,4 +1,4 @@
-# pass-size-check-1 (methods; no count change, no verdict change): the five recorded PASS rows #618 left NOT CHECKED, sized on synthetic null worlds shaped by their own designs: all three simulated rows are flagged by the card's rule, each on the stale cell (breadth-1, p1-bonds-1 as a point estimate, reentry-lean-1 at 89%; reentry-lean-1's Gaussian size is also about twice nominal, at the flag line); p1-joint-null-1 and p1-railway-issuer-1 not simulated (time). Every condition simulated is one part of a rule that needed more, and stale is far more persistent at short lags than these markets' returns, so the sizes are upper bounds on the full rules, not measurements; by the CoS ruling of 2026-12-15 (docs/DECISIONS.md) a size check flags only and changes no verdict, and a flagged PASS needs a replication before anyone leans on it
+# pass-size-check-1 (methods; no count change, no verdict change): the five recorded PASS rows #618 left NOT CHECKED, sized on synthetic null worlds shaped by their own designs: all three simulated rows are flagged by the card's rule, each on the stale cell (breadth-1, p1-bonds-1 as a point estimate, reentry-lean-1 at 89%; reentry-lean-1's Gaussian size is also about twice nominal, at the flag line); p1-joint-null-1 and p1-railway-issuer-1 not simulated (time). Every condition simulated is one part of a rule that needed more, so the sizes are upper bounds on the full rules on these synthetic worlds, not measurements; stale is the same cell as #618 and #628 (the contrast with #628 is the tests' nulls, not the cell), far more persistent at short lags than coin, modern bond and currency returns, and not measured against the 1870-1926 quotes; by the CoS ruling of 2026-12-15 (docs/DECISIONS.md) a size check flags only and changes no verdict, and a flagged PASS needs a replication before anyone leans on it
 
 Methods lane `pass-size-check-1`, 2026-12-15 (UTC), lead 4 (follow-up of gate-size-persist-1,
 #618, section 5), PR #625. Simulation only; **no data file loaded** (no outcome, no dose panel,
@@ -50,7 +50,11 @@ Size in %, binomial Monte Carlo SE in brackets. Table from `passsizecheck1.py re
   (drawdown no more than 5 points worse) and a random-score placebo run through the same test;
   none is simulated here, so the IC
   condition's size bounds the pass rule's size from above, it does not measure it. breadth-1's
-  result already did not survive dsr-1's project-wide correction (INDEX).
+  result already did not survive dsr-1's project-wide correction (INDEX). The 0.90 / 0.98 signal
+  bracket is an assumption, not a bound: the stale size still rises past it (review2-629, fresh
+  seeds, 2,000 worlds a value: t >= 3 at 10.9% for 0.98, 11.5% for 0.995, 13.0% for 0.999;
+  Gaussian at nominal throughout), so a more persistent real turnover signal would sit a little
+  higher.
 - **reentry-lean-1** (test A: D / SE >= 1.645, SE from the joint circular 12-month block
   bootstrap; 25 monthly series on the recorded spans; 2,100 worlds per cell). **Gaussian size
   about twice nominal, at the flag line:** 10.6% (SE 0.7) here (t(4) 9.9%); the review of #625
@@ -98,13 +102,40 @@ Size in %, binomial Monte Carlo SE in brackets. Table from `passsizecheck1.py re
 - breadth-1: the common part is one series per batch of worlds; it is equal across a date's
   coins and so leaves every rank, and the IC, unchanged.
 - Every condition simulated is one part of a pass rule that needed more conditions, so each size
-  here bounds the full rule's size from above; none measures it.
+  here bounds the full rule's size from above on these synthetic worlds; none measures it. The
+  design choices (common share 0.40, monthly sd, spans, the breadth signal bracket) are not
+  conditions and can move the size either way.
+
+## Stale cell against #618 and #628 (review2-629, for SUMMARY)
+
+- **Same cell.** 60% of the variance in an AR(1) with per-step coefficient 0.5^(12/ppy), common
+  share 0.40: `powercalib1.synth_noise` with #618's `Cell("stale", 0.40, 0.0, None, 0.60,
+  0.5**12)` there (#628 reuses #618's cells), `panel_noise` with the same numbers here. Lag-1
+  autocorrelation 0.30 at a monthly step and 0.51 at a weekly step in both: #618's 11 sized weekly
+  gate rows ran at the same 0.51 as breadth-1.
+- **It bit the gates' bare t as hard.** #618, t >= 2 alone, stale: all 11 weekly rows above
+  2 x nominal (4.8% to 15.2%, median 11.4%) and 23 of 39 monthly rows (median 4.8%).
+- **What held the gates' size was their nulls.** #628's full rules judge t against shifted doses,
+  dose surrogates and the #284 joint null, all drawn on the same outcome, so the null carries the
+  outcome's memory: its 6 weekly rows in stale, t alone 10.0% to 15.4%, rule (b) 5.5% to 9.0%,
+  full rule 2.6% to 5.2%.
+- **The five passes' conditions have no such null.** breadth-1: a plain IC t. reentry-lean-1:
+  a bootstrap SE, but no null for D's mean. p1-bonds-1, p1-railway-issuer-1, p1-joint-null-1:
+  nulls refitted on the world's own segments, but with one AR lag or 3-month blocks; stale
+  decays as 0.6 x 0.5^k (0.15 at lag 2, 0.075 at lag 3, against 0.09 and 0.027 for an AR(1)
+  at 0.30), and the per-segment nulls also drop the co-movement.
+- **So** the two results differ by test, not by cell. A HAC t alone is not enough at a weekly
+  step: breadth-1's IC condition with a Newey-West t (4 lags, as #618's weekly gates) in stale
+  gives t >= 3 at 2.3% (acf 0.90) and 3.5% (0.98), still 17 to 26 x nominal, and t >= 2 at
+  7.5% and 10.0% (review2-629, 2,000 worlds each, post hoc, shown only).
 
 ## What this does not say
 
 - It does not say any of these passes is false: the worlds are synthetic, the stale and slow20
-  cells are much more persistent than the real returns of these markets are known to be at short
-  lags, and every pass needed further conditions. It says the plain or short-memory parts of
+  cells are much more persistent at short lags than coin, modern bond and currency returns are
+  known to be (for p1-bonds-1's 1870-1926 quotes and reentry-lean-1's four pre-1927 index series
+  this is not measured: stale or month-averaged quotes of that era can carry a lag-1 of this
+  order), and every pass needed further conditions. It says the plain or short-memory parts of
   these rules do not by themselves hold their size if the outcome carries memory of this kind.
 - No verdict, count or SUMMARY figure changes. CoS ruling of 2026-12-15 (docs/DECISIONS.md):
   gate-size-persist-1 and its follow-ups flag only and change no verdict; a flagged PASS needs a
