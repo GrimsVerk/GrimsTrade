@@ -15,8 +15,13 @@ Every evening after the US stock market closes, a robot on GitHub:
 Each strategy starts with a pretend 10,000 USD. The simple yardsticks (hold Bitcoin, hold SPY,
 60% stocks / 40% bonds, equal parts of everything) run next to five classic strategies from
 published research (trend following, momentum, volatility targeting, risk parity, and short-term
-"buy the dip" in crypto). A strategy only counts as good if it beats the yardsticks over months,
-after fees, and after allowing for how many ideas we tried (more tries means more luck to discount).
+"buy the dip" in crypto), two risk presets built on the trend rule, and `own_vol_70`, a trend book
+scaled by its own volatility (it holds a fixed 70% until its own 52-week volatility exists, about
+2027-01). A strategy only counts as good if it beats the yardsticks after fees, and after allowing
+for how many ideas we tried (more tries means more luck to discount). That takes years, not
+months: the research summary (2026-12-15) puts an even chance of confirming an edge of the size
+papers report (pooled IR 0.30) at about 30 years of forward record; sooner, the record shows that
+the strategies run as written and catches large failures.
 
 ## Where to look
 
@@ -27,6 +32,8 @@ after fees, and after allowing for how many ideas we tried (more tries means mor
 - What each strategy *would* have done in past years: `reports/backtest.md`. This is a
   backtest (hindsight, easy to flatter), so it is kept apart from the real forward record.
 - The logbook of every decision: `ledger/decisions.jsonl` on the same branch.
+- What the research has found so far: [`research/SUMMARY.md`](research/SUMMARY.md) ("What we
+  know now"); every record in one table: [`research/INDEX.md`](research/INDEX.md).
 - What's being worked on: `next-steps.md`.
 - New here? A plain-words guide with a glossary: [`docs/guide-for-a-layman.md`](docs/guide-for-a-layman.md).
 
