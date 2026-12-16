@@ -4532,3 +4532,73 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - The guard_power seed-stable probe (#614) should become the default for new cards (a lead decision; old
     records unchanged). Both short-hold cards already used it as binding.
   - Kill-switch second leg (realised tracking error against design), from #601 Limits.
+- ADDENDUM (lead 4, after the resume 2026-12-15 23:20 UTC to the weekly stop):
+  - Merged: #625 pass-size-check-1 and #629 pass-size-check-2 (methods, flags only, no verdict change; CoS
+    ruling: a flagged PASS needs a replication before anyone leans on it):
+    - breadth-1: flagged on stale (7.8-10.7% vs nominal 0.135%, signal persistence not loaded, bracketed).
+    - reentry-lean-1: flagged on stale (89%); Gaussian about 9.6% pooled, at the 2x line, from the test's
+      construction (null D centred above zero), not a slow part.
+    - p1-bonds-1: flagged on stale as a point estimate only (14.4%, SE 3.7, 90 worlds).
+    - p1-joint-null-1: flagged on stale at the line (10.4%, SE 4.4, 48 worlds).
+    - p1-railway-issuer-1: flagged on stale (41.7%, 10 of 24; with the record's joint nulls, post hoc, 20.8%);
+      its first-batch Gaussian and t4 3 of 24 cannot carry an oversizing claim; the post-hoc t4 pooled 8 of 48
+      is a DEEPER item.
+    - The stale cell (monthly lag-1 0.30; weekly 0.51 for breadth-1) was not measured against the real data:
+      measuring the real outcomes' persistence is the next step before any recheck (a card).
+  - Merged: #627 r1-hac-reading-1. `research/lib/r1guard2.guard_power_v2` is the only public route to the new
+    R1 reading (CoS rulings b/c): HAC Sharpe (12-lag Bartlett, monthly designs only), the size-corrected bar
+    (largest of z, own value = max over all cells, real-null value), acf1 >= 0.5 needs a cell with a slow part
+    (w_slow > 0 and phi_slow > 0), 50,000-draw probe. Old `guard_power` is unchanged for old records.
+    FOR THE CoS: (1) a lag rule for annual or weekly designs (v2 refuses them now); (2) whether a minimum size of
+    the slow part should be fixed (cards state theirs for now); (3) confirm the lead's choice "own value = max
+    over all cells", which is stricter than ruling (b) also for doses below 0.5.
+  - Runner queue prep (no merge; runner-prep-1):
+    - Item 1 #552 (head 1b1d7bb8): main merged; two-state replay on a92e72ff (15 Dec run) R0/R1/R4/R5 PASS;
+      full suite green. Slot needs: a fresh review and the replay on the latest run at the slot.
+    - Item 3 #597 (head 665d627b): main merged clean; dry run green on current main; no blockers; it does not
+      depend on #538 or #552 (a trial merge with #552 is clean). Slot needs: a fresh review; the dry run again
+      only if `src/` changed. Older "main 3cdc0cc5" lines in its PR body are stale (its prep section says so).
+    - Replays on today's main show "77 keys replaced by opaque ids, 8 idea names" in both states: expected
+      (#538 is on main). The stage-3 run is the 16 Dec scheduled run.
+  - Merged: #628 gate-size-deeper-1 (methods, flags only): the FULL kill rule (t >= 2 AND the calendar and
+    dose-surrogate ranks AND, where the gate had it, the #284 joint null) on 46 of 50 rows at 10,000 draws, nominal 2.275%. Median /
+    max: Gaussian 2.21 / 3.80, t4 2.23 / 3.81, slow20 (stress) 3.48 / 5.94, stale 2.99 / 5.23. No kill-only pass
+    is flagged in a non-stress cell; the only flag is W84 (stale 5.23%), a failed gate. The calendar and dose-surrogate
+    ranks take most of slow20's excess (median 9.6% -> 5.8% -> 3.4% on 35 rows). The eight #284 rows are upper bounds (the
+    gates' |t| half not modelled; review's W117 check: full rule 3.15 Gaussian / 2.45 slow20). Not run: W64/R64
+    (rule not modelled), W121/W126 (time). Plain reading: in the non-stress cells the full rules held size (W84 the only
+    flag); under slow20 (stress) the conditions cut most of t-alone's excess (median 9.6% -> 3.4%), but 10 of
+    46 rows stay above 2 x nominal (max W111 5.94%, a kill-only pass); 18 rows carry a slow20 stress note,
+    among them the kill-only passes W32, W111, W114 and W117.
+  - DEEPER follow-ups: W121/W126 with fewer draws; W114/W117/R114/R117 need recovered shifts for the panel
+    calendar rank; the #284 |t| half; W64/R64's rule; railway-issuer's post-hoc t4 8 of 48; and a card that
+    measures the real outcomes' persistence (does the stale or slow cell describe the real data?).
+  - Window 01:30 UTC 16 Dec (CoS: eight bounded lanes to the weekly stop):
+    - Merged #636 (second review of #628): "no kill-only pass flagged" covers 6 of #618's 10 kill-only passes
+      (W53, W73, W99 P8 custody and W123 daily not simulated); W84's stale flag holds at about 4.82% (SE 0.10)
+      over ten fresh seeds; for the #284 rows "upper bound" is a net reading checked on W117 only.
+    - Merged #638 (second review of #625/#629): the SAME stale cell was used in #618, #625, #628 and #629. #628's
+      full rules held size in stale because their nulls are drawn on the same outcome (shifted doses,
+      surrogates, joint nulls); the five PASS rules have no null drawn on the same outcome. The difference is in the
+      test, not the cell. The stale cell's realism for these markets is unmeasured (not "unrealistic").
+    - Merged #632 (summary-trace-1: SUMMARY traced to records; 0 drift, 11 stale claims, fixed in summary-39)
+      and #633 (README/DESIGN/BACKLOG brought up to date with the rulings; no new statistic).
+    - DESIGN's heading "Project-wide count and bar (PROPOSED 2026-11-18; not settled)" may be stale; no
+      DECISIONS entry settles it.
+    - Merged #637 (inverting review of #627; details from the lane's findings): old records re-run on main match (#604 byte-identical;
+      #607/#616 every number, two pre-existing metadata diffs); `design_power` from before and after
+      #627 byte-identical; no RNG side effects. Two misuse paths closed: `guard_power_v2` refuses fewer
+      than 100,000 null draws (DECISIONS 2026-12-09 (b)); non-finite own or real-null values raise.
+      Noted, not fixed: a tiny "slow" cell (w_slow, phi_slow near 0) passes as slow (the open
+      minimum-size question); a card rebuilding the bar by hand must be checked against `dose_acf1`.
+    - Merged #634 (summary-39): SUMMARY/INDEX fold #625-#629, #636, #638 and rulings (a)(b)(c); fixed
+      the 11 stale lines summary-trace-1 found; INDEX +3 rows (454).
+    - Merged #635 (shorthold-sketch-1, research/sketches/): a sketch, not a card, for W19
+      `enso-commodity` design C1 from #612 (annual, 1675-1949 leg, reconstructed ENSO dose). Long
+      shot (W19 failed with the wrong sign). BLOCKING for the CoS: `guard_power_v2` refuses ppy != 12,
+      so an annual design needs a ruling on its second reading (HAC with an annual lag rule, the
+      direct annual Sharpe, or mean-t alone) and a code change with tests. Replication data on disk
+      has about 6% power (1950-1978 only).
+    - Merged #631 (state-page-1): research/STATE-2026-12.md, a plain-language state of the project (what was
+      tested, what the power finding means, the size checks, the options: more data, a different horizon, or
+      stop the hunt and keep the forward record); reviewed, no new statistic.
