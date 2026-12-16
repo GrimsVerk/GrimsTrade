@@ -19,13 +19,14 @@ Ideas not started yet. Move one to `next-steps.md` when you start it; delete it 
   table. Every start before 13:30 UTC then gives the same decision, and later ones skip. Measured
   cost of doing nothing: mean 1.6 bp over the four late runs of 2026-12-01..04.
 - P2 market data as an extra source (keys via Actions secrets; private mode, still off:
-  `docs/data-sources.md`). P8 is retired (#406, 2026-12-08: its terms forbid caching); macro data
-  comes from its public-domain publishers instead (#414).
+  `docs/data-sources.md`). P8 is retired (#406, 2026-12-08: its terms forbid caching); its US
+  series now come from their own public-domain publishers (#414); third-party series are not
+  public domain.
 - Macro and cycle research lane (owner idea, 2026-11-12). Investors watch slow, years-long forces;
   test whether knowing which phase we are in helps the agent. Tested since (`research/SUMMARY.md`,
   2026-12-08): policy surprises, Fed statement tone, money growth, surveys and other new inputs
-  were gated and none survived; the halving rule failed train and its one forward window is spent
-  (#397). Candidates as first listed, each a card with its pass bar fixed first:
+  were gated and none survived (at low power, #591); the halving rule failed train and its one
+  forward window is spent (#397). Candidates as first listed, each a card with its pass bar fixed first:
   - Fed policy: hiking vs cutting, level and direction of the fed funds rate (P8 `H.15 RIFSPFF_N.M`,
     `H.15 RIFSPFF_N.D`), real rates, yield curve (`H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B`). Cheap money tends to lift asset prices.
   - Money supply / liquidity: M2 growth (`H.6 M2.M`), Fed balance sheet (`H.4.1 RESPPMA_N.WW`), "money printing".
