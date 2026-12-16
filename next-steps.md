@@ -4563,3 +4563,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER follow-ups: W121/W126 with fewer draws; W114/W117/R114/R117 need recovered shifts for the panel
     calendar rank; the #284 |t| half; W64/R64's rule; railway-issuer's post-hoc t4 8 of 48; and a card that
     measures the real outcomes' persistence (does the stale or slow cell describe the real data?).
+  - Window 01:30 UTC 16 Dec (CoS: eight bounded lanes to the weekly stop):
+    - Merged #636 (second review of #628): "no kill-only pass flagged" covers 6 of #618's 10 kill-only passes
+      (W53, W73, W99 P8 custody and W123 daily not simulated); W84's stale flag holds at about 4.82% (SE 0.10)
+      over ten fresh seeds; for the #284 rows "upper bound" is a net reading checked on W117 only.
+    - Merged #638 (second review of #625/#629): the SAME stale cell was used in #618, #625, #628 and #629. The
+      kept gates' full rules held size because their nulls are drawn on the same outcome (shifted doses,
+      surrogates, joint nulls); the five PASS rules have plain or short-memory nulls. The difference is in the
+      test, not the cell. The stale cell's realism for these markets is unmeasured (not "unrealistic").
+    - Merged #632 (summary-trace-1: SUMMARY traced to records; 0 drift, 11 stale claims, fixed in summary-39)
+      and #633 (README/DESIGN/BACKLOG brought up to date with the rulings; no new statistic).
+    - FOR THE CoS: docs/VISION.md, DESIGN.md and BACKLOG.md already name a machine detail (GPU model and
+      memory) from earlier commits; not changed (rule: found public personal data -> tell the CoS).
+    - DESIGN's heading "Project-wide count and bar (PROPOSED 2026-11-18; not settled)" may be stale; no
+      DECISIONS entry settles it.
+@@STOPSTATE@@
