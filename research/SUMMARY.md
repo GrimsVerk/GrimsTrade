@@ -51,7 +51,8 @@ listed under "Still open".
   (coupon credited in default not ruled out) loses it) (#577). 7 of those 10 clusters overlap
   the sovereign calendar, so it is not independent of the sovereign reading. All three timing
   readings (#399, #456, #577) carry size flags on synthetic stale-quote noise (#625, #629; upper
-  bounds, the stale cell not measured against the real quotes): they stand, but need a
+  bounds on the synthetic worlds only; whether the real quotes carry such memory was not measured,
+  and #629 calls stale quotes of some size plausible for 1870-1926): they stand, but need a
   replication with a real-data persistence check before anyone leans on them (CoS ruling
   2026-12-15).
   On floating currencies no timing is shown. Norwegian bonds 1823-1984 do not hold (4 of 11 falls of 5%), UK
@@ -205,7 +206,7 @@ listed under "Still open".
   six months after each re-entry, and those months have paid about twice the usual return per
   unit of risk (post hoc). The re-entry phase replicated descriptively on 25 independent
   series (Sharpe gap +0.28, z 1.99; #276; its test A carries a size flag on synthetic stale noise,
-  an upper bound, and a Gaussian size about twice nominal, #625, so it needs a replication before
+  an upper bound on the synthetic worlds, and a Gaussian size about twice nominal, #625, so it needs a replication before
   anyone leans on it); the full-slot lean book passed its carded kill rules
   (+0.023, z 2.18) but against a share-matched twin gains +0.015 (z 1.41-1.42), no more than the same lean at depth-matched dates without a re-entry
   (+0.005; Q_DEP +0.009, z 0.47): **the re-entry lean is dead** (#279), while the same lean at
@@ -413,9 +414,9 @@ listed under "Still open".
   (#620, #623). A stop rule on results can catch only
   large failures (#601).
 - **The gate's own test can reject too often under slow noise with a persistent dose. Under the
-  kept gates' full kill-only rules, size held in the modelled non-stress cells; the five recorded
-  PASS rows all carry size flags (upper bounds) and need a real-data persistence check before
-  anyone leans on them** (2026-12-15/16; r1-persistence-map-1, #614; gate-size-persist-1, #618;
+  kept gates' full kill-only rules, whose nulls are drawn on the same outcome, size held in the
+  modelled non-stress cells; the five recorded PASS rules have no such null, all carry size flags
+  and need a real-data persistence check before anyone leans on them** (2026-12-15/16; r1-persistence-map-1, #614; gate-size-persist-1, #618;
   gate-size-deeper-1, #628; pass-size-check-1, #625; pass-size-check-2, #629; methods, synthetic;
   no verdict re-ruled, no count change). With a fifth of the noise variance slow and a persistent
   dose, the gate's DK t (12 lags) rejected 13.0% of the time at nominal 5% (dose lag-1
@@ -444,9 +445,16 @@ listed under "Still open".
   them, both already killed. (b) **The five recorded PASS rows** that #618 did not check were
   simulated (#625, #629) and **all five are flagged**: on the stale cell breadth-1, reentry-lean-1,
   p1-bonds-1 (a point estimate), p1-joint-null-1 (a point estimate at the line) and
-  p1-railway-issuer-1 (also at the line on Gaussian and t(4)). These sizes are **upper bounds**:
-  each simulates one condition of a fuller rule, and the stale cell's realism was not measured
-  against the real data. By the CoS ruling (2026-12-15) the flags change no verdict, and **a
+  p1-railway-issuer-1 (also at the line on Gaussian and t(4)). The same stale cell was used in #618, #628, #625 and #629, and on the bare t it hurt the gates
+  too (in #618 all 11 weekly rows and 23 of 39 monthly rows were above twice nominal under stale;
+  second review, #638). The kept gates' full rules held their size because their nulls are drawn
+  on the same outcome (shifted doses, dose surrogates, the #284 joint null); the five PASS rules
+  have no such null (a plain IC t; no null for reentry-lean-1's mean; AR(1) or 3-month-block
+  nulls). So the difference between the two results is in the TEST, not in the noise cell.
+  The PASS sizes are **upper bounds on the synthetic worlds only** (each simulates one condition of
+  a fuller rule; breadth-1's signal bracket 0.90 / 0.98 is not a bound: at higher signal
+  persistence the size rises), and whether the real data carry stale-type memory was not
+  measured. By the CoS ruling (2026-12-15) the flags change no verdict, and **a
   flagged PASS needs a replication before anyone leans on it**; on the cautious reading, those five
   PASS rows are not leaned on until that is done. slow20 is a stress case, not a typical null for
   returns. No pass or fail is re-read.
@@ -767,9 +775,11 @@ the six kill-only passes simulated is flagged, and the one flagged row is W84, a
 (#628). Four kill-only passes (W53, W73, W99, W123) were not simulated, and most calendar-only
 kept gates were outside the card's set (second review, #636). (2) The five recorded PASS rows that the
 earlier check left out were simulated, and all five carry flags: their short-memory or plain
-conditions pass by chance too often in at least one non-stress noise cell (#625, #629). Those
-figures are upper bounds that simulate one condition each, and the stale cell was not compared
-with the real data. By the CoS ruling a flag changes no verdict; a flagged PASS needs a
+conditions pass by chance too often in at least one non-stress noise cell (#625, #629). The
+noise cell was the same in both checks: the difference is in the test. The gates' rules draw
+their placebo nulls on the same outcome; the five PASS rules have no such null (second review,
+#638). The PASS figures are upper bounds on the synthetic worlds only, and whether the real data
+carry this kind of memory was not measured. By the CoS ruling a flag changes no verdict; a flagged PASS needs a
 replication before anyone leans on it. Read cautiously, those five PASS readings now wait for a
 real-data persistence check.
 
@@ -833,11 +843,16 @@ unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-39 on every 
 - **What they are.** Each size simulates one condition of a fuller rule (breadth-1 also needed
   conditions 2-5 and a placebo; the P1 rows also needed further nulls, cluster counts or the
   insurance condition), so each bounds the full rule's size from above and none measures it. The
-  stale cell (monthly lag-1 autocorrelation 0.30; 0.51 at a weekly step) was **not measured
-  against the real data**: for breadth-1's coins and reentry-lean-1's bond, currency and index
-  series it is far more persistent at short lags than those returns are known to be; for the 1870-1926 quotes stale prices
-  of some size are plausible, but whether the real segments reach 0.30 is not measured. No pass
-  is shown false, and none is re-read.
+  bound holds on the synthetic worlds only, and breadth-1's signal bracket (0.90 / 0.98) is not a
+  bound: at higher signal persistence the size rises (second review, #638). The stale cell
+  (monthly lag-1 autocorrelation 0.30; 0.51 at a weekly step) was **not measured against the
+  real data**; #629 calls stale quotes of some size plausible for the 1870-1926 quotes. The same stale cell was used in #618, #628, #625 and #629, and on the bare t it hurt the gates
+  too (in #618 all 11 weekly rows and 23 of 39 monthly rows were above twice nominal under stale;
+  second review, #638). The kept gates' full rules held their size because their nulls are drawn
+  on the same outcome (shifted doses, dose surrogates, the #284 joint null); the five PASS rules
+  have no such null (a plain IC t; no null for reentry-lean-1's mean; AR(1) or 3-month-block
+  nulls). So the difference between the two results is in the TEST, not in the noise cell.
+  No pass is shown false, and none is re-read.
 
 ### Code: R1's guard for new cards (#627; no gate, no record re-run, counts unchanged)
 
@@ -862,11 +877,11 @@ unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-39 on every 
 
 ### Lessons
 
-- **Two size results, kept apart** (#628, #625, #629): in the modelled non-stress cells the
-  gates' full kill-only rules held their size on the card's rows (slow20, a stress cell, aside;
-  four kill-only passes and most calendar-only gates not simulated); the exposed part
-  found so far is the recorded PASS rows, which rest on short-memory or plain conditions. A flag
-  is a reason to check, not a finding that a pass is false.
+- **The null decides, not the noise cell** (#628, #625, #629; second review, #638): in the same
+  stale cell the gates' full kill-only rules held their size on the card's rows (slow20, a stress
+  cell, aside; four kill-only passes and most calendar-only gates not simulated) because their
+  nulls are drawn on the same outcome, while the five PASS rules, with a plain or short-memory
+  null, did not. A flag is a reason to check, not a finding that a pass is false.
 - **A condition simulated alone gives an upper bound, not a size** (#625, #629): the honest
   reading of a flag on one condition of a fuller rule is "needs checking", never "fails".
 

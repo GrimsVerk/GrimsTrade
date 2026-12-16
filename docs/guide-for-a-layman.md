@@ -199,8 +199,10 @@ W133", recounted on 2026-12-15 and again on 2026-12-16; `research/SUMMARY.md`, "
   checked; the one row flagged was a gate that had failed anyway. Four of the ten earlier
   kill-only passes, and most gates checked only against calendars, were not part of that check. The five pass rows left out before were then checked on
   made-up data, and all five raised more false alarms than allowed in at least one noise case.
-  Those figures are upper limits, not measurements, and the noise was not compared with the real
-  data. No result is changed, but those five passes should not be relied on until their real data
+  The noise was the same in both checks; what differs is the test. The gates compared each
+  result with placebo versions built on the same data, which carry the same memory; the five pass
+  rules compared it with simpler yardsticks that do not. The figures hold for the made-up data
+  only, and nobody has yet measured whether the real data carry this kind of memory. No result is changed, but those five passes should not be relied on until their real data
   is checked for this kind of memory and the result is repeated.
 - **So, as of 2026-12-15, the project has no near-term way to confirm or refute a modest edge.**
   The past tests were too weak, long data at the lengths found is closed for designs that hold
