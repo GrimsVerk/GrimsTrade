@@ -1,4 +1,4 @@
-# pass-size-check-2 (methods; no count change, no verdict change): p1-joint-null-1 and p1-railway-issuer-1, the two rows #625 left "not simulated (time)": both flagged by #625's card rule on the stale cell (p1-joint-null-1 10.4% as a point estimate at the line; p1-railway-issuer-1 41.7%, 20.8% with its joint nulls added), Gaussian sizes near nominal; sizes are upper bounds on the full rules, and the stale cell (monthly lag-1 autocorrelation 0.30) is not measured against the real quotes
+# pass-size-check-2 (methods; no count change, no verdict change): p1-joint-null-1 and p1-railway-issuer-1, the two rows #625 left "not simulated (time)": both flagged by #625's card rule (p1-joint-null-1 on stale, 10.4% as a point estimate at the line; p1-railway-issuer-1 on Gaussian 12.5% and t(4) 12.5%, 3 of 24 each, at the line, and on stale 41.7%, 10 of 24); sizes are upper bounds on the full rules, and the stale cell (monthly lag-1 autocorrelation 0.30) is not measured against the real quotes
 
 Methods lane `pass-size-check-2`, 2026-12-15 (UTC), lead 4, PR #629, branched from #625
 (`pass-size-check-1`, head 0338195d) to reuse its code. Run under **#625's card unchanged**:
@@ -46,7 +46,11 @@ such; the card's flag rests on the first batch.
 
 Size in %, binomial Monte Carlo SE in brackets (floor 0.25/n). Tables from `passsizecheck2.py
 report <out dir>` (first batch) and `... report <out dir> -b2` (second batch). Every run under
-`research/lib/p8audit.py` with the P8 flag unset, exit 0, no refusal; 3 worker processes.
+`research/lib/p8audit.py` with the P8 flag unset, exit 0, no refusal; 3 worker processes. Before
+the pre-run note was pushed, one timing probe ran one Gaussian world per row with 10 null worlds
+per null; it printed run time, falls and clusters only, no p and no size. Within a batch the null
+draws reuse each null kind's fixed seed in every outer world, as #625 and the records do; the
+outer worlds differ.
 
 First batch (the card's form; the flag rests on it):
 
@@ -57,7 +61,7 @@ First batch (the card's form; the flag rests on it):
 
 Second railway batch (post hoc, fresh seeds; see the note above):
 
-| row | nominal | Gaussian | t(4) | stale | slow20 (stress) | flagged (non-stress > 2 x nominal) |
+| row | nominal | Gaussian | t(4) | stale | slow20 (stress) | above 2 x nominal in a non-stress cell (post hoc, shown only) |
 |---|---:|---:|---:|---:|---:|---|
 | p1-railway-issuer-1 (timing: AR1/BB p < 0.05, S above fixed) | 5.000 | 0.00 (2.08) | 20.83 (8.29) | 33.33 (9.62) | 100.00 (2.08) | yes |
 | p1-railway-issuer-1 (timing and joint p_J G < 0.05: the record's final rule, less clusters and insurance) | 5.000 | 0.00 (2.08) | 12.50 (6.75) | 20.83 (8.29) | 100.00 (2.08) | yes |
@@ -83,24 +87,28 @@ Per null, share of worlds with that null's p < 0.05 (first batch; diagnostic, no
   p1-bonds-1's synthetic design; 48 worlds a cell, 60 null worlds per null). Gaussian and t(4)
   hold the nominal size (4.2%, 2 of 48 worlds). **Flagged by the card's rule, on stale, as a
   point estimate at the line: 10.4%** (5 of 48, SE 4.4; 2.5 x its own Gaussian size), just above
-  the 10% line and well inside its SE: with 48 worlds this flag could go either way. **slow20
+  the 10% line and well inside its SE (P(>= 5 of 48 at 5%) = 0.09): with 48 worlds this flag
+  could go either way. The stale cell has a monthly lag-1 autocorrelation of 0.30, not measured
+  against the real quotes (see below). **slow20
   (stress): 100%** (24 x its Gaussian size): as for p1-bonds-1 in #625, a year-long slow part
   makes the 12-month trend rule time the falls by construction, and joint nulls with 3-month
   blocks or a one-lag AR(1) do not carry it. JBB alone is oversized under Gaussian noise (16.7%,
   8 of 48); the larger-of rule with JAR1 brings it back to 4.2%.
 - **p1-railway-issuer-1** (the record's card timing condition: the larger of the per-segment
   AR(1) and 3-month stationary-bootstrap p < 0.05 and rule S above fixed S; 311 synthetic
-  segments, d 20%; 24 worlds a cell, 40 null worlds per null). **Flagged by the card's rule: on
-  stale 41.7%** (10 of 24, SE 10.1; 3.3 x its own Gaussian size). Its first-batch Gaussian size,
-  12.5% (3 of 24, SE 6.8), also sat above the 10% line, and t(4) the same. The second batch
-  (post hoc, fresh seeds) did not repeat the Gaussian excess (0 of 24; pooled 6.3%, SE 3.5, so
-  consistent with 5%) but did repeat stale (33.3%; pooled 37.5%, SE 7.0, 6.0 x the pooled own
+  segments, d 20%; 24 worlds a cell, 40 null worlds per null). **Flagged by the card's rule on
+  three non-stress cells: Gaussian 12.5%, t(4) 12.5% (3 of 24 each, SE 6.8) and stale 41.7%**
+  (10 of 24, SE 10.1). 3 of 24 cannot carry an oversizing claim (P(>= 3 of 24 at 5%) = 0.12), so
+  the Gaussian and t(4) flags sit at the line; by the card's attribution a row above 2 x nominal
+  under Gaussian noise is a short-sample effect, not a slow part, and stale is 3.3 x the row's own
+  Gaussian size. The stale cell has a monthly lag-1 autocorrelation of 0.30, not measured against
+  the real quotes (see below). Shown, post hoc: the second batch (fresh seeds) did not repeat the
+  Gaussian excess (0 of 24; pooled 6.3%, SE 3.5) but did repeat stale (33.3%; pooled 37.5%, SE 7.0, 6.0 x the pooled own
   Gaussian size) and t(4) (20.8%; pooled 16.7%, SE 5.4, above 2 x nominal too; why heavy tails
   would oversize these nulls is not tested here, and 48 worlds is thin). **With the record's
-  joint nulls added** (its final verdict was the weaker of the card and joint readings), stale
-  falls to **20.8%** (5 of 24, SE 8.3) and t(4) to 12.5%: the joint nulls help but the rule
-  stays above 2 x nominal on stale as a point estimate, so the flag stands for the final rule
-  too. slow20 (stress): 100% in both batches, with or without the joint nulls.
+  joint nulls added** (its final verdict was the weaker of the card and joint readings), shown,
+  post hoc: with the joint nulls the stale point estimate stays above 2 x nominal (**20.8%**, 5 of
+  24, SE 8.3), and t(4) is 12.5%. slow20 (stress): 100% in both batches, with or without the joint nulls.
 - **Upper bounds, not measurements.** Each simulated condition is one part of a fuller rule:
   p1-joint-null-1's final bond verdict also needed the per-segment AR(1)/BB condition and the
   insurance condition; p1-railway-issuer-1's final verdict also needed the joint nulls (second
@@ -123,9 +131,8 @@ Per null, share of worlds with that null's p < 0.05 (first batch; diagnostic, no
 - It does not say either pass is false: the worlds are synthetic, the samples are small (48 and
   24 outer worlds a cell, 40-60 null worlds a null), the designs are approximations from the
   records' counts, and each pass needed further conditions. It says the short-memory nulls these
-  two rules rest on do not by themselves hold their size if the outcome carries stale-quote or
-  year-long memory of this kind, and that the railway rule's per-segment nulls may be oversized
-  even without it.
+  two rules rest on may not hold their size if the outcome carries stale-quote or year-long
+  memory of this kind (railway stale 10 of 24 clearly; joint-null stale at the line).
 - No verdict, count or SUMMARY figure changes. CoS ruling of 2026-12-15 (docs/DECISIONS.md):
   gate-size-persist-1 and its follow-ups flag only and change no verdict; a flagged PASS needs a
   replication before anyone leans on it. That applies to both flags here. A replication could
@@ -135,6 +142,8 @@ Per null, share of worlds with that null's p < 0.05 (first batch; diagnostic, no
 
 ## Follow-ups
 
+- DEEPER: why heavy tails oversize the railway rule's per-segment nulls: t(4) pooled 8 of 48
+  (P(>= 8 of 48 at 5%) = 0.002), the strongest non-stale signal here, post hoc and unexplained.
 - DEEPER: more worlds for both rows (the flags sit within one or two SE of the line); the real
   segments' lag-1 to lag-3 autocorrelation from the records' fits, to place the stale cell; the
   railway rule with the insurance condition and a cluster rule that does not chain on synthetic
