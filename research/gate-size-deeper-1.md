@@ -22,8 +22,8 @@ verdict, nothing re-scored, **no count change, no SUMMARY figure changed**, no d
 - **Rows: 50** (#618's 47 with a surrogate, #284 or permutation condition, plus W32, W36 and
   W111, whose full rule is t >= 2 and the calendar rank). **Run: 46.** Not run: W64 and R64
   (rule not modelled: calendar-year permutations plus a tercile book with a block bootstrap),
-  W121 and W126 (two-way #284 panels of 9,225 and 17,445 rows: not run (time), unless the
-  results file shows them). Every design loaded under the P8 open-audit hook, flag unset, no
+  W121 and W126 (two-way #284 panels of 9,225 and 17,445 rows): **not run (time)**; both ran
+  for about 34 minutes without finishing and were stopped. Every design loaded under the P8 open-audit hook, flag unset, no
   refusal.
 - **Check against #618.** The t condition alone on this lane's draws matches #618's 100,000-draw
   figures within Monte Carlo error in every row (e.g. W87 slow20 29.07% vs 29.26%; W32 8.80% vs
@@ -110,13 +110,14 @@ R106b. For W114 and W117 the slow20 stress note may vanish with the calendar in;
   `<cache>/gate-size-deeper-1/full/` (not committed). The 46 rows took about 15 minutes; the
   #284 rows 100-200 s each.
 - Departures: #284 / 1,000-surrogate conditions at 200 surrogates and rank <= 10 of 201 (card);
-  W64 and R64 not modelled (card); W121, W126 last by card order.
+  W64 and R64 not modelled (card); W121 and W126 ran last, as the card ordered, and were stopped
+  unfinished at the time limit.
 - tries.md: one methods-note row (precedent #591, #614, #618).
 
 ## Follow-ups
 
-- DEEPER: W121 and W126 if not in the results file (two-way #284 panels; about 30-60 minutes
-  of CPU); W114 / W117 / R114 / R117 with the calendar rank on cross-country means modelled;
+- DEEPER: W121 and W126 (two-way #284 panels; more than 34 CPU minutes each at 10,000 draws
+  and 200 joint surrogates: fewer draws or a cheaper projection); W114 / W117 / R114 / R117 with the calendar rank on cross-country means modelled;
   W64 / R64's permutation-plus-book rule.
 - Still open from #618: whether real outcomes carry a slow part (spectrum check of the outcomes
   the gates used, outcome statistics only, needs a card).
