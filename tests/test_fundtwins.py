@@ -1,0 +1,191 @@
+"""Fund twins: names, near misses, matching, costs, luck test, zip reading and the sealed split."""
+
+from __future__ import annotations
+
+import io
+import math
+import zipfile
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from fundtwins import cost, fetch, luck, match, tables
+from fundtwins.index_names import find_index, key, near_miss
+
+
+cases = pytest.mark.parametrize
+
+
+@cases(
+    ("text", "want"),
+    [
+        (
+            "The Trust seeks to provide investment results that, before expenses, correspond "
+            "generally to the price and yield performance of the S&P 500&#174; Index (the Index).",
+            "s&p 500",
+        ),
+        (
+            "The Fund seeks to track the performance of the CRSP US Total Market Index that "
+            "measures the investment return of the overall stock market.",
+            "crsp us market",
+        ),
+        (
+            "The iShares MSCI EAFE ETF seeks to track the investment results of the MSCI EAFE "
+            "Index (the “Underlying Index”), which has been developed by MSCI Inc.",
+            "msci eafe",
+        ),
+        ("The manager picks companies it believes are undervalued.", None),
+    ],
+)
+def test_index_name_is_read_from_the_prospectus(text: str, want: str | None) -> None:
+    assert key(find_index(text)) == want
+
+
+def test_spelling_variants_of_one_index_share_a_key() -> None:
+    assert key("NASDAQ-100 Index®") == key("Nasdaq 100 Index")
+    assert key("Bloomberg U.S. Aggregate Bond Index") == key(
+        "Bloomberg Barclays US Aggregate Bond Index"
+    )
+    assert key("MSCI ACWI ex USA Index") != key("MSCI ACWI Index")
+
+
+def test_near_miss_words() -> None:
+    assert near_miss("iShares MSCI EAFE ETF", "iShares Currency Hedged MSCI EAFE ETF") == [
+        "currency hedged"
+    ]
+    assert near_miss("S&P 500 Fund", "Core S&P 500 ETF") == []
+
+
+def _fund(id: str, fee: float, **k: object) -> match.Fund:
+    rng = np.random.default_rng(1)
+    base = rng.normal(0.8, 4, 60)
+    noise = np.random.default_rng(abs(hash(id)) % 1000 if False else len(id)).normal(0, 0.02, 60)
+    d: dict[str, object] = {
+        "id": id,
+        "name": id,
+        "fee": fee,
+        "assets": 1e9,
+        "kind": "shares",
+        "weights": {"A": 0.5, "B": 0.5},
+        "countries": {"US": 1.0},
+        "returns": {i: float(v) for i, v in enumerate(base + noise - fee * 100 / 12)},
+    }
+    d.update(k)
+    return match.Fund(**d)  # type: ignore[arg-type]
+
+
+def test_cheapest_real_copy_wins() -> None:
+    a = _fund("a", 0.0009)
+    got = match.best(a, [a, _fund("bb", 0.0003), _fund("ccc", 0.0002)])
+    assert got is not None and got[0].id == "ccc"
+    assert got[1].overlap == pytest.approx(1)
+
+
+def test_canada_is_not_europe_and_asia() -> None:
+    a = _fund("a", 0.0032, weights={"JP": 0.9, "UK": 0.1}, countries={"JP": 0.9, "GB": 0.1})
+    w = {"JP": 0.82, "UK": 0.09, "RY": 0.09}
+    b = _fund("bb", 0.0004, weights=w, countries={"JP": 0.82, "GB": 0.09, "CA": 0.09})
+    v = match.judge(a, b)
+    assert not v.ok and any("country" in r for r in v.reasons)
+
+
+def test_alike_returns_with_other_holdings_are_no_twin() -> None:
+    v = match.judge(_fund("a", 0.005), _fund("bb", 0.0003, weights={"C": 1.0}))
+    assert not v.ok and any("holdings" in r for r in v.reasons)
+
+
+def test_a_fee_added_back_leaves_no_drift() -> None:
+    t = match.tracking(_fund("a", 0.0100), _fund("bb", 0.0010), 36)
+    assert t is not None
+    assert abs(t.drift) < 0.1
+    assert t.realised == pytest.approx(0.9, abs=0.1)
+
+
+def test_break_even() -> None:
+    assert cost.yearly_saving(10_000, 0.000945, 0.0002) == pytest.approx(7.45)
+    assert cost.break_even_years(0.003, 0.0, 0.15, 0.0) == 0.0
+    never_sell = cost.break_even_years(0.003, 0.5, 0.15, 0.0, later_rate=0.0)
+    sells = cost.break_even_years(0.003, 0.5, 0.15, 0.0)
+    assert never_sell is not None and sells is not None
+    # 7.5% of tax against roughly 0.3% a year
+    assert 24 < never_sell < 32
+    assert sells < never_sell
+    assert cost.break_even_years(0.0, 0.5, 0.15, 0.0) is None
+
+
+def test_luck_finds_real_skill_and_ignores_noise() -> None:
+    rng = np.random.default_rng(3)
+    n, k = 72, 300
+    market = rng.normal(0.8, 4.5, n)
+    resid = rng.normal(0, 0.8, (n, k))
+    edges = [
+        luck.edge(market + resid[:, i] + (0.6 if i == 0 else 0), market[:, None]) for i in range(k)
+    ]
+    t = np.array([e.t for e in edges])
+    null = luck.null_t(resid - resid.mean(axis=0), 400, seed=1)
+    win = luck.stepdown(t, null)
+    assert win[0]
+    assert win.sum() <= 2
+    assert edges[0].yearly == pytest.approx(7.2, abs=2.5)
+
+
+def test_luck_false_alarm_rate_is_about_the_level() -> None:
+    rng = np.random.default_rng(5)
+    hits = 0
+    for run in range(60):
+        n, k = 72, 60
+        common = rng.normal(0, 0.5, (n, 1))
+        resid = rng.standard_t(5, (n, k)) * 0.7 + common
+        market = rng.normal(0.8, 4.5, n)
+        t = np.array([luck.edge(market + resid[:, i], market[:, None]).t for i in range(k)])
+        hits += bool(luck.stepdown(t, luck.null_t(resid - resid.mean(0), 200, seed=run)).any())
+    assert hits <= 12
+
+
+def test_bh() -> None:
+    p = np.array([0.0001, 0.001, 0.2, 0.5, 0.9])
+    assert luck.bh(p, 0.1).tolist() == [True, True, False, False, False]
+    assert luck.years_needed(5.4, 1.0) == pytest.approx(228.6, abs=1)
+
+
+class _Memory(fetch.Client):
+    def __init__(self, blob: bytes) -> None:
+        super().__init__(gap=0)
+        self.blob = blob
+
+    def span(self, url: str, start: int, end: int) -> bytes:
+        return self.blob[start : end + 1]
+
+
+def test_one_table_is_read_out_of_a_remote_zip() -> None:
+    buf = io.BytesIO()
+    body = "ID\tVALUE\n" + "\n".join(f"{i}\t{i * i}" for i in range(50_000))
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("other.tsv", "x" * 100_000)
+        z.writestr("data/WANTED.tsv", body)
+    blob = buf.getvalue()
+    rz = fetch.RemoteZip(_Memory(blob), "u", len(blob))
+    got = list(tables.rows(rz.stream("wanted.tsv", piece=10_000), ["value", "nothere", "id"]))
+    assert len(got) == 50_000
+    assert got[-1] == [str(49_999**2), "", "49999"]
+
+
+def test_later_months_go_to_the_sealed_folder_only(tmp_path: Path) -> None:
+    cut = tables.month("2025-06-30")
+    assert cut is not None
+    s = tables.Split(tmp_path / "open.csv", tmp_path / "sealed" / "s.csv", ["m"], cut)
+    for d in ("30-JUN-2025", "2025-07-31", "20250501"):
+        m = tables.month(d)
+        assert m is not None
+        s.write(m, [tables.month_name(m)])
+    s.close()
+    assert (tmp_path / "open.csv").read_text().split() == ["m", "2025-06", "2025-05"]
+    assert (tmp_path / "sealed" / "s.csv").read_text().split() == ["m", "2025-07"]
+
+
+def test_bad_numbers_and_dates() -> None:
+    assert tables.number("N/A") is None
+    assert tables.number("nan") is None
+    assert tables.month("soon") is None
+    assert math.isclose(cost.tick_spread(50.0), 0.0002)
