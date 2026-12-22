@@ -1,0 +1,307 @@
+"""Turns fund records into verdicts, near-copies and the two files the page reads."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+from fundtwins import cost, luck, match, panel, tables, yardstick
+from fundtwins.luck import F
+
+MIN_MONTHS = 60
+DRAWS = 2000
+COLUMNS = [  # noqa: E501
+    "id",
+    "t",
+    "n",
+    "c",
+    "fam",
+    "idx",
+    "closed",
+    "rep",
+    "v",
+    "edge",
+    "lo",
+    "hi",
+    "months",
+    "mix",
+    "need",
+    "fee",
+    "assets",
+    "twin",
+    "why",
+    "tfee",
+    "te",
+    "overlap",
+    "drift",
+    "real",
+    "over",
+    "price",
+    "tprice",
+    "none",
+]
+
+
+@dataclass
+class Record:
+    """One share class."""
+
+    id: str
+    series: str
+    name: str
+    label: str = ""
+    ticker: str = ""
+    family: str = ""
+    fee: float | None = None  # fraction a year, after waivers
+    assets: float = 0.0  # whole fund, dollars
+    kind: str = "mixed"
+    index: str | None = None  # comparable key
+    index_name: str = ""
+    follows: bool = False  # an index fund, by its own filing
+    leveraged: bool = False
+    exchange_traded: bool = False
+    closed: str = ""
+    price: float | None = None
+    returns: dict[int, float] = field(default_factory=dict)
+    weights: dict[str, float] = field(default_factory=dict)
+    countries: dict[str, float] = field(default_factory=dict)
+
+
+@dataclass
+class Rated:
+    edge: luck.Edge
+    mix: list[tuple[str, float]]
+    verdict: str
+    pick: bool = False  # on the looser 10% false-discovery list
+
+
+def rate_all(
+    records: Sequence[Record],
+    sticks: Sequence[Record],
+    cash: Record,
+    cut: int,
+    seed: int = 20261222,
+) -> dict[str, Rated]:
+    """Verdict for every class with five years of months; fees and luck both counted."""
+    pool = [r for r in records if len(r.returns) >= MIN_MONTHS]
+    first = min(min(r.returns) for r in pool)
+    ids = {r.id: r.returns for r in [*pool, *sticks, cash]}
+    x = panel.matrix(ids, [s.id for s in sticks], first, cut)
+    c = panel.matrix(ids, [cash.id], first, cut)[:, 0]
+    y = panel.matrix(ids, [r.id for r in pool], first, cut)
+    known = np.isfinite(c) & np.isfinite(x).all(axis=1)
+    out: dict[str, Rated] = {}
+    resid = np.full(y.shape, np.nan)
+    kept: list[int] = []
+    for j, r in enumerate(pool):
+        own = np.array([s.id != r.id and s.series != r.series for s in sticks])
+        col = np.where(known, y[:, j], np.nan)
+        if np.isfinite(col).sum() < MIN_MONTHS:
+            continue
+        e, cols, u = yardstick.rate(col, x[:, own], c)
+        names = [s for s, o in zip(sticks, own, strict=True) if o]
+        mix = [(names[k].ticker, b) for k, b in zip(cols, e.betas, strict=True)]
+        out[r.id] = Rated(e, mix, "C")
+        resid[:, j] = u
+        kept.append(j)
+    t = np.array([out[pool[j].id].edge.t for j in kept])
+    null = luck.null_t(resid[:, kept], DRAWS, seed)
+    sure = luck.stepdown(t, null)
+    # chance of a t this large under no edge, from the same redraws, fund by fund
+    p = (1 + (np.abs(null) >= np.abs(t)).sum(axis=0)) / (DRAWS + 1)
+    loose = luck.bh(p, 0.10)
+    for i, j in enumerate(kept):
+        r, q = pool[j], out[pool[j].id]
+        q.pick = bool(loose[i])
+        if r.follows and not r.leveraged:
+            q.verdict = "I"
+        elif sure[i]:
+            q.verdict = "S" if t[i] > 0 else "W"
+    return out
+
+
+def as_fund(r: Record) -> match.Fund:
+    return match.Fund(
+        id=r.id,
+        name=f"{r.name} {r.label}",
+        fee=r.fee or 0.0,
+        assets=r.assets,
+        kind=r.kind,
+        index=r.index,
+        weights=r.weights,
+        countries=r.countries,
+        returns=r.returns,
+        exchange_traded=r.exchange_traded,
+    )
+
+
+def prefilter(records: Sequence[Record], targets: Sequence[Record], cut: int) -> F:
+    """Correlation of every record with every target over the 36 months to the cut-off."""
+    first = cut - 35
+
+    def z(rs: Sequence[Record]) -> F:
+        m = panel.matrix({r.id: r.returns for r in rs}, [r.id for r in rs], first, cut)
+        m = m - np.nanmean(np.where(np.isfinite(m).any(axis=0), m, 0.0), axis=0)
+        bad = np.isnan(m).any(axis=0)
+        m = np.where(bad, 0.0, m)
+        s = np.sqrt((m**2).sum(axis=0))
+        out: F = m / np.where(s > 0, s, 1)
+        return out
+
+    c: F = z(records).T @ z(targets)
+    return c
+
+
+def find_twins(
+    records: Sequence[Record], cut: int, rule: match.Rule | None = None
+) -> dict[str, tuple[str, match.Verdict]]:
+    """Cheapest passing copy of every living fund, among funds anyone can buy on an exchange."""
+    r = rule or match.Rule()
+    live = [a for a in records if not a.closed and a.fee is not None and not a.leveraged]
+    targets = [
+        b for b in live if b.exchange_traded and b.assets >= r.min_assets and b.fee is not None
+    ]
+    corr = prefilter(live, targets, cut)
+    funds = [as_fund(b) for b in targets]
+    fees = np.array([b.fee for b in targets], dtype=float)
+    out: dict[str, tuple[str, match.Verdict]] = {}
+    for i, a in enumerate(live):
+        near = np.nonzero((corr[i] > 0.97) & (fees <= (a.fee or 0) - r.min_gap + 1e-9))[0]
+        got = match.best(as_fund(a), [funds[k] for k in near if targets[k].series != a.series], r)
+        if got:
+            out[a.id] = (got[0].id, got[1])
+    return out
+
+
+def representative(records: Sequence[Record]) -> set[str]:
+    """One class per fund for the counts: the longest record, then the lowest fee."""
+    best: dict[str, Record] = {}
+    for r in records:
+        b = best.get(r.series)
+        if b is None or (len(r.returns), -(r.fee or 9), r.id) > (
+            len(b.returns), -(b.fee or 9), b.id):  # fmt: skip
+            best[r.series] = r
+    return {b.id for b in best.values()}
+
+
+def overpaid(
+    records: Sequence[Record], twins: Mapping[str, tuple[str, match.Verdict]]
+) -> dict[str, float]:
+    """Dollars a year per fund, once per fund: at its cheapest class, so a lower bound.
+
+    Filings give assets per fund and not per class. A fund whose cheapest class has no cheaper
+    copy counts as zero, even if its other classes overpay.
+    """
+    by = {r.id: r for r in records}
+    cheap: dict[str, Record] = {}
+    for r in records:
+        if r.fee is not None and not r.closed:
+            b = cheap.get(r.series)
+            if b is None or (r.fee, r.id) < (b.fee or 0, b.id):
+                cheap[r.series] = r
+    out = {}
+    for r in cheap.values():
+        if r.id in twins:
+            twin = by[twins[r.id][0]]
+            assert r.fee is not None and twin.fee is not None
+            out[r.series] = cost.yearly_saving(r.assets, r.fee, twin.fee)
+    return out
+
+
+def why(a: Record, b: Record, v: match.Verdict) -> str:
+    if a.kind in ("metal", "coin"):
+        return "Both hold the same thing and nothing else."
+    same = f"Both follow the same index and share {v.overlap:.0%} of their holdings."
+    if v.grade == "same index":
+        return same if a.kind == "shares" else "Both follow the same index."
+    return f"They follow different indexes but share {v.overlap:.0%} of their holdings."
+
+
+def write(
+    out: Path,
+    records: Sequence[Record],
+    rated: Mapping[str, Rated],
+    twins: Mapping[str, tuple[str, match.Verdict]],
+    meta: Mapping[str, object],
+) -> None:
+    by = {r.id: r for r in records}
+    rep = representative(records)
+    over = overpaid(records, twins)
+    paid: set[str] = set()
+
+    def f(v: float | None, d: int) -> str:
+        return "" if v is None else f"{v:.{d}f}"
+
+    lines = ["\t".join(COLUMNS)]
+    for r in sorted(records, key=lambda r: (r.fee is None, r.fee or 0, r.id)):
+        row = dict.fromkeys(COLUMNS, "")
+        row |= {
+            "id": r.id, "t": r.ticker, "n": r.name, "c": r.label, "fam": r.family,
+            "idx": r.index_name, "closed": r.closed, "rep": "1" if r.id in rep else "",
+            "v": "N", "fee": f(None if r.fee is None else r.fee * 100, 3),
+            "assets": f(r.assets, 0) if r.assets else "", "price": f(r.price, 2),
+        }  # fmt: skip
+        if r.id in rated:
+            q = rated[r.id]
+            e = q.edge
+            row |= {
+                "v": q.verdict, "edge": f(e.yearly, 2), "lo": f(e.yearly - 1.99 * e.se, 2),
+                "hi": f(e.yearly + 1.99 * e.se, 2), "months": str(e.months),
+                "mix": ";".join(f"{k}:{b:.2f}" for k, b in q.mix if round(b, 2)),
+                "need": f(luck.years_needed(e.te), 0),
+            }  # fmt: skip
+        if r.id in twins:
+            twin, v = twins[r.id]
+            t = by[twin]
+            assert t.fee is not None and v.track is not None
+            row |= {
+                "twin": twin, "why": why(r, t, v), "tfee": f(t.fee * 100, 3),
+                "te": f(v.track.te, 2), "overlap": f(v.overlap, 3), "drift": f(v.track.drift, 2),
+                "real": f(v.track.realised, 2), "tprice": f(t.price, 2),
+            }  # fmt: skip
+            if r.series in over and r.series not in paid:
+                paid.add(r.series)
+                row["over"] = f(over[r.series], 0)
+        lines.append("\t".join(str(row[c]).replace("\t", " ").replace("\n", " ") for c in COLUMNS))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "funds.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+
+
+def score_sealed(
+    pairs: Sequence[Mapping[str, str]], sealed: Mapping[str, Mapping[int, float]], first: int
+) -> dict[str, object]:
+    """The one-time check: did every named copy follow its original for the next twelve months?
+
+    A pair passes when both have all twelve months, the copy wobbled at most 1.5% a year around
+    the original, and it returned at least the original minus 0.5 points. Missing data is
+    reported apart, never counted as a pass.
+    """
+    months = range(first, first + 12)
+    ok: list[str] = []
+    bad: list[str] = []
+    gone: list[str] = []
+    for p in pairs:
+        a, b = sealed.get(p["id"], {}), sealed.get(p["twin"], {})
+        if not all(m in a and m in b for m in months):
+            gone.append(p["name"])
+            continue
+        d = np.array([b[m] - a[m] for m in months])
+        te = float(d.std(ddof=1) * np.sqrt(12))
+        (ok if te <= 1.5 and d.sum() >= -0.5 else bad).append(
+            f"{p['name']}: wobble {te:.2f}, copy minus original {d.sum():+.2f}"
+        )
+    n = len(ok) + len(bad)
+    return {
+        "pairs": len(pairs),
+        "scored": n,
+        "passed": len(ok),
+        "failed": bad,
+        "missing": gone,
+        "verdict": "pass" if n and len(bad) <= n / 10 else "fail",
+        "first_month": tables.month_name(first),
+    }

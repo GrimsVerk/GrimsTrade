@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from fundtwins import cost, fetch, luck, match, panel, tables, yardstick
+from fundtwins import build, cost, fetch, luck, match, panel, tables, yardstick
 from fundtwins.index_names import find_index, key, near_miss
 
 
@@ -234,3 +234,52 @@ def test_returns_written_as_fractions_are_spotted() -> None:
     m = {i: float(v) for i, v in enumerate(np.random.default_rng(2).normal(1, 4, 40))}
     assert panel.fractions({i: v / 100 for i, v in m.items()}, m)
     assert not panel.fractions({i: v * 0.9 for i, v in m.items()}, m)
+
+
+def test_records_to_page_files(tmp_path: Path) -> None:
+    """Made-up funds, only to find bugs: a skilled one, an index pair, noise and a closed fund."""
+    rng = np.random.default_rng(4)
+    first, n = 24240, 66
+    cut = first + n - 1
+    cash = np.full(n, 0.2)
+    market, bonds = rng.normal(0.9, 4.5, n), rng.normal(0.3, 1.5, n)
+
+    def rec(id: str, y: np.ndarray, **k: object) -> build.Record:
+        r = {first + i: float(v) for i, v in enumerate(y)}
+        base: dict[str, object] = {"series": f"S{id}", "name": f"Fund {id}", "returns": r}
+        return build.Record(id=id, **{**base, **k})  # type: ignore[arg-type]
+
+    shares = {"kind": "shares", "index": "big", "follows": True, "exchange_traded": True}
+    shares |= {"weights": {"A": 1.0}, "countries": {"US": 1.0}, "assets": 1e10}
+    sticks = [
+        rec("VTI", market - 0.002, ticker="VTI", fee=0.0003),
+        rec("BND", bonds - 0.002, ticker="BND", fee=0.0003),
+    ]
+    dear = rec("DEAR", market - 0.05 + rng.normal(0, 0.01, n), fee=0.006, ticker="DEAR", **shares)
+    cheap = rec("LOW", market + rng.normal(0, 0.01, n), fee=0.0002, ticker="LOW", **shares)
+    star = rec("STAR", market + 1.2 + rng.normal(0, 0.8, n), fee=0.01)
+    shut = rec("SHUT", market - 0.9 + rng.normal(0, 0.8, n), fee=0.01, closed="2025-06")
+    noise = [rec(f"N{i}", market + rng.normal(0, 1, n), fee=0.01) for i in range(30)]
+    everyone = [*sticks, dear, cheap, star, shut, *noise]
+    rated = build.rate_all(everyone, sticks, rec("CASH", cash), cut)
+    twins = build.find_twins(everyone, cut)
+    assert rated["STAR"].verdict == "S"
+    assert rated["SHUT"].verdict == "W"
+    assert rated["DEAR"].verdict == "I"
+    assert sum(rated[f"N{i}"].verdict == "C" for i in range(30)) >= 29
+    assert {k: v[0] for k, v in twins.items()} == {"DEAR": "LOW"}
+    assert build.overpaid(everyone, twins) == {"SDEAR": pytest.approx(1e10 * 0.0058)}
+    build.write(tmp_path, everyone, rated, twins, {"featured": ["DEAR"]})
+    rows = (tmp_path / "funds.csv").read_text().splitlines()
+    assert len(rows) == len(everyone) + 1
+    assert all(r.count("\t") == len(build.COLUMNS) - 1 for r in rows)
+
+
+def test_sealed_score_counts_missing_apart() -> None:
+    a = {m: 1.0 for m in range(100, 112)}
+    good = {m: 1.01 for m in a}
+    bad = {m: 1.0 + (-1) ** m for m in a}
+    pairs = [{"id": "a", "twin": t, "name": t} for t in ("good", "bad", "gone")]
+    got = build.score_sealed(pairs, {"a": a, "good": good, "bad": bad}, 100)
+    assert (got["scored"], got["passed"], got["missing"]) == (2, 1, ["gone"])
+    assert got["verdict"] == "fail"
