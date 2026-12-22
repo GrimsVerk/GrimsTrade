@@ -180,3 +180,24 @@ def test_fetch_obeys_robots_and_cap(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     f.fetch(tmp_path, ["https://h.example/2/full/800,/0/default.jpg"], pause=0)
     with pytest.raises(SystemExit, match="cap"):
         f.fetch(tmp_path, ["https://h.example/3/full/max/0/default.jpg"], pause=0)
+
+
+def test_blank_lines_do_not_switch_robots_rules_off() -> None:
+    f = _load("berlinfetch")
+    robots = """User-agent: badbot
+Disallow: /
+
+User-agent: *
+
+# Kitodo.
+Disallow: /viewer
+Disallow: /aktienf%C3%BChrer
+
+Disallow: /en/
+Allow: /en/open/
+"""
+    ok = {u: f.allowed(robots, "https://h.example" + u) for u in
+          ("/viewer/x", "/en/service/", "/en/open/1", "/aktienführer", "/scan/1.jpg",
+           "/")}  # fmt: skip
+    assert ok == {"/viewer/x": False, "/en/service/": False, "/en/open/1": True,
+                  "/aktienführer": False, "/scan/1.jpg": True, "/": True}  # fmt: skip

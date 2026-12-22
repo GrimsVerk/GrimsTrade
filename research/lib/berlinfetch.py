@@ -6,20 +6,25 @@ STORE is a folder outside git. `STORE/fetched.jsonl` counts every scan ever take
 (40, set by the owner's brief) holds across runs; text and index files are counted apart. A
 host's robots.txt is read before anything else and a refusal there ends the run. Reading
 pages in bulk needs the owner's separate yes and is not something this file can do.
+
+Found 2026-12-22: digi.bib.uni-mannheim.de publishes its page images only under paths its
+robots.txt closes to every program (/reichsanzeiger.fcgi, /viewer*, /periodika/fileadmin/),
+although the images carry the Public Domain Mark. So this file refuses them there: scans have
+to come from the owner's own browser or with the library's permission.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
 import urllib.error
 import urllib.request
-import urllib.robotparser
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 AGENT = "price-list-study/1.0"  # says what it is, names nobody
 CAP = 40
@@ -45,15 +50,54 @@ def taken(store: Path) -> list[dict[str, str]]:
     return [json.loads(x) for x in log.read_text().splitlines()] if log.exists() else []
 
 
+def rules(robots: str, agent: str = AGENT) -> list[tuple[bool, str]]:
+    """(allow, path pattern) rules for us, as RFC 9309 reads them. The standard library's parser
+    ends a group at a blank line; the scan library's file has blank lines inside its group, and
+    would be read there as "everything is allowed"."""
+    groups: list[tuple[list[str], list[tuple[bool, str]]]] = []
+    naming = False
+    for raw in robots.splitlines():
+        key, colon, value = raw.split("#", 1)[0].partition(":")
+        key, value = key.strip().lower(), value.strip()
+        if not colon:
+            continue
+        if key == "user-agent":
+            if not naming:
+                groups.append(([], []))
+            groups[-1][0].append(value.lower())
+            naming = True
+        elif key in ("allow", "disallow"):
+            naming = False
+            if groups and value:
+                groups[-1][1].append((key == "allow", value))
+    me = agent.split("/")[0].lower()
+    mine = [r for names, rs in groups if me in names for r in rs]
+    return mine or [r for names, rs in groups if "*" in names for r in rs]
+
+
 def allowed(robots: str, url: str) -> bool:
-    rp = urllib.robotparser.RobotFileParser()
-    rp.parse(robots.splitlines())
-    return rp.can_fetch(AGENT, url)
+    """Longest matching rule wins; a tie goes to "allow"."""
+    parts = urlsplit(url)
+    path = unquote(parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+    best = (0, True)
+    for ok, pattern in rules(robots):
+        body = unquote(pattern).removesuffix("$")
+        rx = ".*".join(re.escape(x) for x in body.split("*"))
+        if re.match(rx + ("$" if pattern.endswith("$") else ""), path):
+            best = max(best, (len(pattern), ok))
+    return best[1]
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect target has to pass the robots check too, so it is reported, not followed."""
+
+    def redirect_request(self, *a: object, **k: object) -> None:
+        return None
 
 
 def get(url: str, limit: int = 60_000_000) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(req, timeout=90) as r:
+    with urllib.request.build_opener(_NoRedirect).open(req, timeout=90) as r:
         body: bytes = r.read(limit + 1)
     if len(body) > limit:
         raise ValueError(f"too large: {url}")
