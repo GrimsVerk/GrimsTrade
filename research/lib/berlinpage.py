@@ -165,15 +165,22 @@ def find_columns(k: NDArray[np.bool_], want: int | None = None) -> list[tuple[in
     return [(a, b) for a, b in zip(cuts, cuts[1:], strict=False) if b - a > w * 0.06]
 
 
-def shear(g: Gray, slope: float) -> Gray:
+def shear(g: Gray, slope: float, middle: float | None = None) -> Gray:
     """Slide each pixel column up or down so lines that fall by `slope` come out level. A page
     bends on film, so each printed column needs its own small correction."""
     if abs(slope) < 0.0005:
         return g
     w = g.shape[1]
+    mid = w / 2 if middle is None else middle
     out = np.empty_like(g)
     for x in range(w):
-        out[:, x] = np.roll(g[:, x], -round(slope * (x - w / 2)))
+        out[:, x] = np.roll(g[:, x], -round(slope * (x - mid)))
+    return out
+
+
+def upright(page: Gray, lean: float, middle: float) -> Gray:
+    """Take out a sideways lean, so a printed column does not wander out of its strip."""
+    out: Gray = np.ascontiguousarray(shear(page.T, lean, middle).T)
     return out
 
 
@@ -276,7 +283,9 @@ def cut(
         ri, bot = round(region[2] * w), round(region[3] * h)
     else:
         le, top, ri, bot = text_block(k)
-    kk = k[top:bot, le:ri]
+    lean, middle = column_slope(k[top:bot, le:ri].T), (top + bot) / 2
+    page = upright(page, lean, middle)
+    kk = ink(page)[top:bot, le:ri]
     strips: list[Strip] = []
     number = 1
     pitches = []
@@ -310,6 +319,7 @@ def cut(
         "page": path.name,
         "angle": angle,
         "text": [le, top, ri, bot],
+        "lean": [lean, middle],
         "pitches": pitches,
         "tokens": sum(s.tokens for s in strips),
         "strips": [asdict(s) for s in strips],
@@ -321,8 +331,10 @@ def cut(
 def dispute_sheet(path: Path, meta: Path, lines: Sequence[int], height: int = 60) -> Image.Image:
     """Disputed lines under each other in one picture: one image to read instead of many."""
     page, _ = prepare(path)
+    known = json.loads(meta.read_text())
+    page = upright(page, *known["lean"])
     parts = []
-    for s in json.loads(meta.read_text())["strips"]:
+    for s in known["strips"]:
         ys = s["lines"]
         p = float(np.median(np.diff(ys))) if len(ys) > 1 else 30.0
         straight = shear(page[:, s["box"][0] : s["box"][2]], s["slope"])
