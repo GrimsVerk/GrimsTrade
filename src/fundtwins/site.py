@@ -47,20 +47,27 @@ def money(x: float) -> str:
 
 
 def words(
-    funds: int, closed: int, over: int, total: float, held: float, tally: Counter[str]
+    funds: int,
+    closed: int,
+    over: int,
+    total: float,
+    held: float,
+    tally: Counter[str],
+    loose: tuple[int, int],
 ) -> dict[str, object]:
     """Every sentence on the page that holds a number, so that text and data cannot disagree."""
     n = f"{funds:,}"
     won, lost = tally["S"], tally["W"]
-    unknown = round(100 * tally["C"] / max(1, funds - tally["I"]))
     return {
         "lead": f"{n} US funds with five or more years of results, {closed:,} of them closed, "
         "each judged from its own public filings.",
         "line": "Figures up to 30 June 2025. Newer filings are being kept aside unread, to test "
         "whether the copies named here really kept up.",
         "tally": f"Of {n} funds, {won or 'none'} showed skill",
-        "tallynote": f"{lost:,} did worse than bad luck can explain. For {unknown}% of the funds "
-        "that try to beat the market, the record cannot tell skill from luck.",
+        "tallynote": f"{lost:,} did worse than bad luck can explain. For the rest that try to beat "
+        "the market, the record is too short or too bumpy to say. A looser test on the monthly "
+        f"results, where about one name in ten is wrong, lists {loose[0]:,} funds that did better "
+        f"and {loose[1]:,} that did worse.",
         "top": f"{over:,} funds have a cheaper near-copy, worth {money(total)} a year",
         "topnote": f"Their owners hold {money(held)}. The total counts every fund once, at its "
         "cheapest share class, so the real figure is higher. Not all of it is waste: selling can "
@@ -74,13 +81,15 @@ def words(
              "many funds, some win by chance, so the bar is set so high that the chance of even "
              "one false winner in the whole list is about 5%."],
             ["Why so many say cannot tell", "Fund results swing a lot and five or six years is "
-             "short. A fund can be good and still not prove it. Cannot tell does not mean bad."],
+             "short. A fund can be good and still not prove it: in a trial with made-up funds, the "
+             "test found only about one in seven that truly beat the market by 4% a year. Cannot "
+             "tell does not mean bad."],
             ["Funds with calendar years only", "Monthly results are public from late 2019. "
              "Older and closed funds are judged on calendar years from their prospectuses. "
              "That is rougher, and funds that closed before five full years are not judged."],
-            ["How a near-copy is found", "Holdings and index come first. A share fund must share "
-             "80% of its holdings when both follow one index, and 90% otherwise, and no country "
-             "may differ by more than 2 points. Then three years of returns must move together. "
+            ["How a near-copy is found", "Holdings and index come first. Two share funds on one index must "
+             "share 80% of their holdings, others 90%. No country may differ by more than 2 "
+             "points, or 5 on one index. Then three years of returns must move together. "
              "Similar returns alone never make a copy."],
             ["What is not judged", "Savings-like funds, funds built to multiply daily moves, "
              "funds that hold only gold, silver or coins, and funds whose managers price their "
@@ -165,7 +174,8 @@ def main(argv: list[str]) -> None:
         "overpaid": round(total),
         "assets": round(held),
     }
-    meta |= words(funds, closed, len(over), total, held, tally)
+    meta |= words(funds, closed, len(over), total, held, tally, (up, len(loose) - up))
+    meta["looser"] = [up, len(loose) - up]
     build.write(a.out, rs, rated, twins, meta, pick(rs, CASH))
     cheapest: dict[str, str] = {}
     for i in sorted(twins, key=lambda i: (by[i].fee or 0, i)):
