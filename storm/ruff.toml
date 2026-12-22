@@ -1,0 +1,6 @@
+extend = "../pyproject.toml"
+line-length = 160
+
+[lint]
+# research scripts: compact numeric code
+ignore = ["E401", "E501", "F401", "F841", "E701", "E702", "E731", "E741", "F403", "F405", "B", "SIM", "UP", "I"]
