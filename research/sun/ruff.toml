@@ -1,0 +1,4 @@
+# compact research code: long lines, short names and loops that use their helpers at once
+extend = "../../pyproject.toml"
+[lint]
+ignore = ["E501", "E741", "B023"]
