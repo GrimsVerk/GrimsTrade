@@ -14,6 +14,7 @@ from pathlib import Path
 
 from fundtwins import tables
 from fundtwins.fetch import Client, RemoteZip, size_of
+from fundtwins.index_names import clean, find_index
 
 BASE = "https://www.sec.gov"
 CUT = "2025-06-30"
@@ -134,6 +135,79 @@ def holdings(client: Client, data: Path, q: str, keep: set[str]) -> str:
             if hid in wanted and (isin or tick):
                 w.writerow([hid, isin, tick])
     done.write_text(json.dumps({"holdings": n}))
+    return done.read_text()
+
+
+FEE_TAGS = {
+    "managementfeesoverassets",
+    "distributionandservice12b1feesoverassets",
+    "acquiredfundfeesandexpensesoverassets",
+    "expensesoverassets",
+    "feewaiverorreimbursementoverassets",
+    "netexpensesoverassets",
+    "maximumsaleschargeimposedonpurchasesoverofferingprice",
+    "maximumdeferredsaleschargeoverofferingprice",
+    "maximumdeferredsaleschargeoverother",
+    "portfolioturnoverrate",
+    "expensesrestatedtoreflectcurrent",
+}
+TEXT_TAGS = {
+    "objectiveprimarytextblock",
+    "strategynarrativetextblock",
+    "strategyheading",
+    "riskreturnheading",
+    "expensefootnotestextblock",
+}
+
+
+def rr_url(q: str) -> str:
+    return (
+        f"{BASE}/files/dera/data/mutual-fund-prospectus-risk/return-summary-data-sets/{q}_rr1.zip"
+    )
+
+
+def rr(client: Client, data: Path, sealed: Path, q: str, url: str) -> str:
+    """Fees, yearly returns and the index named, from one quarter of prospectuses."""
+    done = data / "rr" / f"{q}.done"
+    if done.exists():
+        return "had"
+    cut = int(CUT.replace("-", ""))
+    z = open_zip(client, url)
+    filed: dict[str, tuple[int, str, str]] = {}
+    for acc, cik, name, day in tables.rows(z.stream("sub.tsv"), ["adsh", "cik", "name", "filed"]):
+        filed[acc] = (int(day.replace("-", "") or 0), cik, name)
+    out = tables.Split(
+        data / "rr" / f"{q}_num.csv",
+        sealed / "rr" / f"{q}_num.csv",
+        ["acc", "filed", "cik", "series", "class", "tag", "ddate", "measure", "dims", "value"],
+        cut,
+    )
+    cols = ["adsh", "tag", "ddate", "series", "class", "measure", "otherdims", "value"]
+    for acc, tag, ddate, series, cls, measure, dims, value in tables.rows(
+        z.stream("num.tsv"), cols
+    ):
+        low = tag.lower()
+        if acc not in filed or not value:
+            continue
+        if low in FEE_TAGS or "annualreturn" in low or "rtrpct" in low or "annlrtr" in low:
+            when, cik, _ = filed[acc]
+            out.write(when, [acc, when, cik, series, cls, tag, ddate, measure, dims, value])
+    out.close()
+    txt = tables.Split(
+        data / "rr" / f"{q}_index.csv",
+        sealed / "rr" / f"{q}_index.csv",
+        ["acc", "filed", "series", "class", "tag", "index", "start"],
+        cut,
+    )
+    for acc, tag, series, cls, value in tables.rows(
+        z.stream("txt.tsv"), ["adsh", "tag", "series", "class", "value"]
+    ):
+        if acc in filed and tag.lower() in TEXT_TAGS:
+            when = filed[acc][0]
+            text = clean(value)
+            txt.write(when, [acc, when, series, cls, tag, find_index(text) or "", text[:1500]])
+    txt.close()
+    done.write_text(json.dumps({"num": out.counts[0], "text": txt.counts[0]}))
     return done.read_text()
 
 

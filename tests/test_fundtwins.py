@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from fundtwins import cost, fetch, luck, match, tables, yardstick
+from fundtwins import cost, fetch, luck, match, panel, tables, yardstick
 from fundtwins.index_names import find_index, key, near_miss
 
 
@@ -211,3 +211,26 @@ def test_yardstick_picks_the_right_mix_and_not_the_edge() -> None:
     assert e.months == 66 and np.isnan(resid[:6]).all()
     _, again, _ = yardstick.rate(y + 5.0, x, cash)
     assert again == cols
+
+
+def test_newest_filing_wins_and_bad_months_go(tmp_path: Path) -> None:
+    p = tmp_path / "r.csv"
+    p.write_text(
+        "acc,filed,series,class,month,ret\n"
+        "1,30-NOV-2024,S1,C1,24296,1.5\n"
+        "2,15-DEC-2024,S1,C1,24296,1.7\n"
+        "3,01-DEC-2024,S1,C1,24295,N/A\n"
+        "4,01-DEC-2024,S2,,24295,0.4\n"
+    )
+    got = panel.read([p])
+    assert got == {"C1": {24296: 1.7}, "S2": {24295: 0.4}}
+    r = {1: 0.0, 2: 0.0, 3: 1.0, 4: 0.0, 5: 900.0, 6: 2.0, 7: 0.0}
+    assert panel.clean(r) == {3: 1.0, 4: 0.0, 6: 2.0}
+    assert panel.clean({1: 1.0, 2: 9.0}, {1: 1.1, 2: 0.9}) == {1: 1.0}
+    assert panel.longest_run({1: 0, 2: 0, 9: 0, 10: 0, 12: 0}) == [9, 10, 12]
+
+
+def test_returns_written_as_fractions_are_spotted() -> None:
+    m = {i: float(v) for i, v in enumerate(np.random.default_rng(2).normal(1, 4, 40))}
+    assert panel.fractions({i: v / 100 for i, v in m.items()}, m)
+    assert not panel.fractions({i: v * 0.9 for i, v in m.items()}, m)
