@@ -2,14 +2,19 @@
 
 A paper trader for Europe's electricity prices. **Fake money only**: nothing here can send an order.
 
-Every morning, before the auctions for tomorrow's electricity close, a robot on GitHub:
+Every night a robot on GitHub:
 
-1. downloads the newest prices, and two weather forecasts,
-2. forecasts tomorrow's price for every hour in up to 27 countries,
-3. plans when a pretend battery (1 MW, 2 MWh) should charge and sell in each country,
-4. writes that down, next to what simple rules and two published methods would have said,
-5. pushes it to the [power-trail branch](../../../tree/power-trail). The time GitHub received the
-   push is the proof that the forecast came before the auction. After 10:00 UTC nothing is locked.
+1. downloads the newest prices, which came out the afternoon before,
+2. waits for two weather forecasts, the last one out at about 07:34 UTC,
+3. forecasts tomorrow's price for every hour in up to 43 price zones (Norway has five, Italy seven),
+4. plans when a pretend battery (1 MW, 2 MWh) should charge and sell in each zone,
+5. writes that down, next to what two published methods would have said,
+6. pushes it to the [power-trail branch](../../../tree/power-trail) at about 08:00 UTC. The time
+   GitHub received the push is the proof that the forecast came before the auction. From 10:00 UTC
+   on (09:50 in summer time) nothing is locked.
+
+GitHub starts scheduled jobs 3 to 23 hours late, so the workflow is started every hour. The first
+start between 03:00 and 10:00 UTC does the work; the others stop within seconds.
 
 The next day it scores the finished days: forecast error, and what the battery would have earned
 after fees, for us and for each rival.
@@ -19,12 +24,16 @@ after fees, for us and for each rival.
 - `*.py`, `RULES.md`: the desk itself, byte-for-byte copies. `SHA256SUMS` lists their fingerprints.
   **Never edit them here.** Change the desk folder, then run `scripts/sync-power.sh DESK_FOLDER`.
   `RULES.md` has the auction deadlines, fees, battery settings and their sources.
-- `FROZEN.json`: the fingerprints from the moment the models were
-  frozen. Without it the robot refuses to forecast.
+- `FROZEN.json`: the fingerprints from the moment the models were frozen. `SEALED.json`: the result
+  of the one test on the sealed year. Without both the robot refuses to forecast. Neither exists
+  yet: the models still have to be trained on ENTSO-E's prices.
+- `zones.py`, `masks.npz`: the price zones, and which weather cells speak for each. `entsoe.py`: the
+  price loader. `retrain.py`: one command from an API key to frozen models.
 - `requirements.txt`: exact package versions with hashes, Python 3.13. Kept apart from the rest of
   the repo, which never imports this folder.
 - The keeper of the record: `src/grimstrade/power_trail.py` (append-only check, hash chain,
-  deadline, scoring) and `power_weather.py` (puts back recent weather). The schedule:
+  deadline, scoring) and `power_weather.py` (recent weather, and the wait for
+  last night's). The schedule:
   `.github/workflows/power.yml`.
 
 ## Check the record yourself
@@ -52,9 +61,11 @@ uv run python -m grimstrade.power_trail publish --trail power-trail --message Se
 
 ## Good to know
 
-- Prices are per country. Italy, Norway, Sweden and Denmark really have several prices each, so
-  their battery results are averages nobody could trade.
-- In summer time (from 28 March 2027) Switzerland and Serbia close at 09:00 UTC, before the usual
-  lock. Their forecasts then prove nothing and must be left out of the score.
-- Sources: day-ahead prices from Ember (CC BY 4.0); weather from NOAA GFS and ECMWF open data
-  (CC BY 4.0).
+- The robot needs one GitHub secret, `ENTSOE_TOKEN` (Settings, Secrets and variables, Actions).
+- Prices belong to the power exchanges. The robot uses them and throws them away: they are never in
+  this repo, the record, a cache or an artifact.
+- Each zone has its own last moment, ten minutes before its own auction closes. Switzerland and
+  Serbia close an hour before the rest, Montenegro and North Macedonia earlier still. A zone that
+  was too late is named in the record and not scored.
+- Sources: prices from the ENTSO-E Transparency Platform; weather from NOAA GFS and ECMWF open data
+  (CC BY 4.0); zone shapes from entsoe-py (MIT) and Natural Earth.

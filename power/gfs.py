@@ -1,4 +1,4 @@
-"""GFS 00Z of the day BEFORE delivery (public ~04-05 UTC, auction closes 11:00 UTC). Europe box, 0.5 deg.
+"""GFS 00Z of the day BEFORE delivery (public by 04:07 UTC on all of 110 days checked on 2026-12-22). Europe box, 0.5 deg.
 gfs.py START END : one npz per run date in wx/: arr[var,step,lat,lon] float16, var=T2m,U100,V100,DSWRF(3h mean)."""
 import sys,os,datetime as D,numpy as np,requests,eccodes as ec
 from concurrent.futures import ThreadPoolExecutor
@@ -18,6 +18,8 @@ def one(d,st):
         g=s.get(u,headers={'Range':f'bytes={L[i][1]}-{e}'},timeout=60).content
         m=ec.codes_new_from_message(g); v=ec.codes_get_values(m).reshape(361,720); ec.codes_release(m); out[k]=v[np.ix_(ii,jj)]
     return out
+def ready(d):   # is the last step we need there yet?
+    return any(s.head(f'{B}gfs.{d:%Y%m%d}/{p}gfs.t00z.pgrb2.0p50.f{S[-1]:03d}.idx',timeout=30).ok for p in ('00/atmos/','00/'))
 def day(d):
     f=f'wx/{d:%Y%m%d}.npz'
     if os.path.exists(f): return

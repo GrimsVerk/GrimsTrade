@@ -1,5 +1,5 @@
 """From the experts' forecasts to the desk's final forecast. Used unchanged for development, the sealed year and live."""
-import numpy as np, stack
+import os, numpy as np, stack
 from combine import mix
 from score import naive
 from feats import load
@@ -16,7 +16,7 @@ def members(E):
     M=np.stack(M); m=np.nanmean(M,0); return np.where(np.isfinite(M),M,m)
 def final(E,D,i,first=None):
     """D = feats.load(panel), i = its index of the experts' first day. Weighted mix, then the correcting model. first = only that row on is needed (live)."""
-    M=members(E); P=D['P'][i:i+M.shape[1]]; return stack.run(M,D,i,base=mix(M,P)[0],seeds=(1,2,3),step=7,first=first)
+    M=members(E); P=D['P'][i:i+M.shape[1]]; return stack.run(M,D,i,mix(M,P)[0],nt=len(os.sched_getaffinity(0)),first=first)
 def frame(pn,d0,n):
     z=np.load(pn); days=z['days']; i=int(np.searchsorted(days,d0)); D=(days.astype('datetime64[D]').view('i8')+3)%7; P=z['P']; N=naive(P,D); Y=np.full_like(P,np.nan); Y[1:]=P[:-1]
     T=np.where(z['real'],P,np.nan) if 'real' in z.files else P   # hours that were interpolated are never scored

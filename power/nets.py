@@ -33,14 +33,6 @@ def train(p,X,Y,M,Xv,Yv,Mv,key,lr,wd,bs,ep,dr,vm):
         else: t=v<bv; bp=jax.tree.map(lambda n,o:jnp.where(t,n,o),p,bp)
         return (p,s,bp,jnp.where(t,v,bv)),v
     b0=jnp.full((nz,),1e9) if vm else 1e9; (p,s,bp,bv),_=jax.lax.scan(epoch,(p,s,p,b0),jax.random.split(key,ep)); return bp,bv,p
-def tens(D,kind,a0):
-    P=D['P']; nz=P.shape[1]; Xs=[]
-    for j in range(nz):
-        if kind=='dnn': A,U=design(D['Pf'],D['H'],D['F'],D['hol'],D['dow'],j); Xs.append((A,U))
-        else: Xs.append((wide(D,j),dums(D,j)))
-    return np.stack([x[0] for x in Xs]),np.stack([x[1] for x in Xs])   # [z,n,f]
-def pad(L): 
-    return L
 def run(kind,pn,d0,d1,full=56,fine=7,win=1456):
     D=load(pn); P=D['P']; Pf=D['Pf']; days=D['days']; nz=P.shape[1]; a,b=np.searchsorted(days,d0),np.searchsorted(days,d1)+1; A,U=[],[]
     for j in range(nz):
@@ -59,8 +51,8 @@ def run(kind,pn,d0,d1,full=56,fine=7,win=1456):
         X=np.clip(np.nan_to_num(np.arcsinh((A[:,lo:e]-S['m'][:,None])/S['s'][:,None])),-6,6)
         if kind=='pool':
             rm=np.stack([np.nanmean(np.stack([lag(Pf[:,j],k)[lo:e] for k in range(1,8)]),0) for j in range(nz)]); rs=np.stack([np.nanmean(abs(np.stack([lag(Pf[:,j],k)[lo:e] for k in range(1,15)])-rm[j]),(0,2)) for j in range(nz)])[:,:,None]+2
-            ty=np.arcsinh((np.nan_to_num(P[lo:e].transpose(1,0,2))-rm)/rs); X[:,:,:0]; 
-            pr=np.clip(np.concatenate([np.arcsinh((lag(Pf[:,j],k)[lo:e]-rm[j])/rs[j])[None] for j in range(nz) for k in (1,)],0),-6,6); X=np.concatenate([X,pr,np.log(rs),np.clip(rm.mean(2,keepdims=True)/rs/10,-6,6)],2)
+            ty=np.arcsinh((np.nan_to_num(P[lo:e].transpose(1,0,2))-rm)/rs)
+            pr=np.clip(np.stack([np.arcsinh((lag(Pf[:,j],1)[lo:e]-rm[j])/rs[j]) for j in range(nz)]),-6,6); X=np.concatenate([X,pr,np.log(rs),np.clip(rm.mean(2,keepdims=True)/rs/10,-6,6)],2)
         else: ty=np.arcsinh((np.nan_to_num(P[lo:e].transpose(1,0,2))-S['q'][:,0][:,None,None])/S['q'][:,1][:,None,None])
         X=np.concatenate([X,U[:,lo:e]]+([np.repeat(np.eye(nz)[:,None],e-lo,1)] if kind=='pool' else []),2).astype('f4'); X=np.nan_to_num(X); ty=np.nan_to_num(ty).astype('f4')
         M=(okx&oky)[lo:e].T.astype('f4'); age=.5**((t-1-np.arange(lo,t))/450.); n=t-lo; rng=np.random.default_rng(t); va=np.zeros(n,bool)

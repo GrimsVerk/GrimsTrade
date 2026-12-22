@@ -13,25 +13,36 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     looked outside `src` and `tests`. Everything that is ours (the keeper
     `src/grimstrade/power_trail.py`, `power_weather.py`, tests) is checked as usual.
   - **Record branch `power-trail`.** No committed file may change; only `ledger/chain.txt` may grow.
-    Checked over the whole history before every commit. A forecast is refused from 10:00 UTC the
-    day before delivery, at the lock and again before every push attempt: the push is the proof.
-  - **The models' memory** (past expert forecasts, weather per country) is one base plus one file a
+    Checked over the whole history before every commit. A forecast is refused from 10:00 UTC (in
+    summer 09:50) the day before delivery, at the lock and again before every push attempt: the push is the proof.
+  - **The models' memory** (past expert forecasts, weather per zone) is one base plus one file a
     day with only the rows that day added or changed. Estimated from the desk's arrays, compressed:
     about 0.1 MB a day; the base about 0.1 GB, once. Cost: every full clone gets the base, the
     daily job's `fetch-depth: 0` checkout included (some seconds of its 20-minute limit).
   - **No downloaded price is stored in the record**: only our forecasts, errors and paper profit.
     The "yesterday" and "naive" yardsticks *are* published prices, so the desk rebuilds them when it
-    scores a day and never writes them. The base still holds weather averages per country (GFS and
+    scores a day and never writes them. The base still holds weather averages per zone (GFS and
     ECMWF open data). **Open: the owner's rule of 2026-12-08 says downloaded data never goes on
-    GitHub; are country averages of open weather data allowed?**
+    GitHub; are zone averages of open weather data allowed?**
   - **No fuel prices.** They came from the Yahoo chart API, which entry 2026-12-07 rules out, so the
     input was dropped and every model retrained before the freeze of 2026-12-22.
   - **Price source: ENTSO-E (owner, 2026-12-22).** The practice runs used Ember's file (CC BY 4.0),
     whose host's robots.txt disallows scripts; seen only after the first download, not fetched
-    since. The code here still reads Ember: before anything else runs, its price loader moves to the
-    ENTSO-E API (free key), the models are retrained and scored again on those prices, and
-    `FROZEN.json` is made anew. ENTSO-E publishes a day's prices the afternoon before, so the desk
-    can then start hours earlier each morning.
+    since, and deleted once ENTSO-E's prices replace it. ENTSO-E's terms leave day-ahead prices out
+    of the free re-use list, so they are for our own use: never in the repo, the record, GitHub's
+    cache or an artifact. The job therefore fetches what the models look back on (1,500 days) anew
+    every night. Great Britain is dropped (no prices there any more).
+  - **Price zones, not countries**: 43, on ENTSO-E's codes; a country average cannot be bought.
+    Prices of days before a zone's own history starts are filled from its neighbours, as model
+    input only: never scored.
+  - **A night job that is started every hour.** GitHub started 41 scheduled runs 2.8 to 23.2 hours
+    late, 13 of them over 8 hours. Applied to those 41 nights (the same delay for every start of a
+    night), a start in time existed on 28 with one start at 01:17 UTC, on 41 with hourly starts. A
+    start before 03:00 UTC stops at once: waiting for the weather (07:34 UTC on 109 of 110 days)
+    would meet the 6-hour limit of a job. After 08:10 UTC one weather model is enough.
+  - **One secret, `ENTSOE_TOKEN`**, in the two steps that download, nowhere else (tested).
+  - **No live day before the sealed test**: the live desk must read prices of the sealed year, so
+    the keeper and `live.py` refuse to lock without `SEALED.json`.
   - **Practice score, on Ember's prices** (2024-12-21 to 2025-12-20, a year the design could be adjusted on): error 17%
     below the best published method per country on average, at least 5% in all 27 live countries.
     The sealed year (2025-12-21 to 2026-12-20) has not been opened.

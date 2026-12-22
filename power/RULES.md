@@ -20,9 +20,10 @@ Method limit: most hosts were blocked from this session, so everything except th
   decoupling deadline 14:20 [O12]. Older documents say 12:45/12:57. Poll from 13:00 CET, treat missing at 14:30 CET as an incident.
 - 15-minute prices: SDAC trading day 30 Sep 2025, **delivery 1 Oct 2025** [O18]. 15/30/60-min orders are all accepted [O11].
 - SDAC price floor is **-600 EUR/MWh** from delivery 29 May 2026 (was -500) [O19]. SEEPEX negative prices from delivery 6 May 2026, floor -500 [S20].
-**Rule to use:** one lock for all 30 at **09:45 CET/CEST = 08:45 UTC winter, 07:45 UTC summer**. That precedes every sourced close above
-(the unconfirmed 10:00 MK time included). Compute deadlines from `Europe/Berlin` and `Europe/London`, never fixed UTC. Optional second lock at
-11:45 CET for SDAC only; score it separately. An on-time log needs an outside timestamp (e.g. a pushed commit) [my suggestion].
+**Rule used (2026-12-22):** the forecast is made as soon as the 00Z weather is out (07:34 UTC) and pushed around 07:50. Each zone has its own last
+moment, ten minutes before its own auction closes and never after 10:00 UTC (`zones.lock_by`): SDAC 10:00 winter / 09:50 summer, CH and RS 09:50 / 08:50,
+ME 09:05 / 08:05, MK 08:50 / 07:50 (the earlier, unconfirmed 10:00 local close). A zone past it is left out; a zone whose push came later is not scored.
+GB is dropped: ENTSO-E has no day-ahead prices for it any more.
 ## 2. Fees
 | Item | Number | Source |
 |---|---|---|
@@ -68,16 +69,12 @@ Day-ahead-only revenue, 1 MW / 2 MWh, k EUR per MW per year (before exchange fee
   were not confirmed, and IDA1 had many 2026 cancellations and decouplings [O29]. Possible phase 2.
 - Country-to-country spread: not something a participant can buy in a coupled auction. Reject.
 - Long/short against our own forecast: no second real price. Reject; use as an accuracy score only.
-## 4. ENTSO-E API token (free) [S30; official help article O31, extract only]
-1. Register at https://transparency.entsoe.eu and confirm the email address.
-2. From that same address email **transparency@entsoe.eu**, subject **"Restful API access"**, with the registered address in the body.
-3. Wait for the approval email: within 3 working days per the help article [O31].
-4. Log in, My Account, generate the Web API security token (a new one replaces the old).
-5. Call `https://web-api.tp.entsoe.eu/api?securityToken=...`. Reported limit 400 requests a minute [S30].
-The user must do steps 1-4 (it is an account). Late-2026 menu wording not confirmed.
-Token-free alternatives: Energy-Charts API covers AT BE CH CZ DE-LU DK1 DK2 FR HU IT-North NL NO2 PL SE4 SI [S32]; licence varies by zone, some are
-private/internal use only [O33]. GB N2EX hourly CSV from NESO [O34]. SEEPEX, MEPX and MEMO: no free machine feed confirmed.
-**This session's network refused api.energy-charts.info.** ENTSO-E and NESO were not tested. The desk needs a price host allowed.
+## 4. ENTSO-E (the price source) [S30; official help article O31, extract only]
+- Free account and API access, asked for on 2026-12-22; then My Account, generate the Web API security token (a new one replaces the old).
+- `https://web-api.tp.entsoe.eu/api`, document A44. The token goes in the HTTP header `SECURITY_TOKEN` or the parameter `securityToken`; `entsoe.py` does both.
+- At most 400 requests a minute [S30, O31]; the loader keeps to 240. One year and 100 series a reply.
+- Licence: day-ahead prices are not on ENTSO-E's free re-use list; they belong to the exchanges. So: own use, source named, and never a raw price on
+  GitHub, in its cache or on a page. Forecasts, errors and paper profit are ours.
 ## 5. Published accuracy to compare against (all self-reported; no live public leaderboard found)
 | Zone, test period | MAE EUR/MWh | rMAE vs naive | Source |
 |---|---|---|---|
@@ -98,7 +95,7 @@ private/internal use only [O33]. GB N2EX hourly CSV from NESO [O34]. SEEPEX, MEP
    (about 7k EUR/MW/yr in DE) and % of perfect foresight, with confidence intervals. Rank order of hours matters more than MAE.
 2. Trade zones, not countries: IT, NO, SE and DK have several prices, and a country average cannot be bought [U].
 3. Hourly trades stay valid: settle an hour at the mean of its four quarter-hours. 15-min schedules added about 2.6k EUR/MW/yr in [G2].
-4. Any input must have been public before 08:45 / 07:45 UTC. ENTSO-E wind and solar forecasts may arrive after the auction: log the fetch time [U].
+4. Any input must have been public before the lock at about 07:50 UTC. ENTSO-E wind and solar forecasts may arrive after the auction: log the fetch time [U].
 5. RS, ME, MK are thin; 1 MW could move the price, so mark those results lower confidence [U]. Handle 23- and 25-hour days.
 ## Sources
 S1 https://www.jao.eu/sites/default/files/2025-10/PC%20report%20-%20MK-RS.pdf | S2 https://www.dynvolt.com/glossary | S3 https://www.jao.eu/sites/default/files/2025-11/PC%20report%20-%20ME-RS.pdf

@@ -1,4 +1,4 @@
-"""ECMWF open data, 00Z HRES of D-1 (public by ~07:55 UTC, auction closes 10:00-11:00 UTC). Same grid as gfs.py.
+"""ECMWF open data, 00Z HRES of D-1 (public at 07:34 UTC on 109 of 110 days checked on 2026-12-22; once at 11:18). Same grid as gfs.py.
 ec/DATE.npz: a[var,step,lat,lon] float16, var = T2m, wind speed 10m, wind speed 100m (nan before late 2024), SSRD 3h mean W/m2 (nan before late 2024)."""
 import sys,os,json,datetime as D,numpy as np,requests,eccodes as ec
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +20,8 @@ def one(d,st):
             la=np.linspace(90,-90,nj); lo=l0+np.arange(ni)*360/ni; lo=np.where(lo>=180,lo-360,lo); k=np.argsort(lo); lo=lo[k]; v=v[:,k]; a=(la<=72)&(la>=33); b=(lo>=-13)&(lo<=33)
             out[V.index(q['param'])]=RG((la[a][::-1],lo[b]),v[np.ix_(a,b)][::-1])(gg)
     return out
+def ready(d):   # is the last step we need there yet?
+    return s.head(f'{B}{d:%Y%m%d}/00z/ifs/0p25/oper/{d:%Y%m%d}000000-{S[-1]}h-oper-fc.index',timeout=30).ok
 def day(d):
     f=f'ec/{d:%Y%m%d}.npz'
     if os.path.exists(f): return

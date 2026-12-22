@@ -79,12 +79,11 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    item names; the CoS then adds the manifest lines. Why: these sources are open for our use but
    only a person may fetch them. None blocks a running lane; value low to medium (order as listed).
 
-4. Power desk (branch `claude/power-desk`, section "Power desk" below). Three things: (a) say yes or
-   no to pushing the branch, merging it, and pushing the record branch `power-trail` (about 0.1 GB,
-   once; public). (b) Get a free ENTSO-E API key: register at transparency.entsoe.eu, then email
-   transparency@entsoe.eu (`power/RULES.md` section 4). (c) After the first
-   push, in Settings > Rules > Rulesets, add a branch ruleset for `power-trail` that blocks force
-   pushes and deletions. No secret is needed.
+4. Power desk (branch `claude/power-desk`, section "Power desk" below). (a) The ENTSO-E API key:
+   asked for on 2026-12-22. Once it is there, save it as the repository secret `ENTSOE_TOKEN`. (b) Say
+   yes or no to the merge and to pushing the record branch `power-trail` (about 0.1 GB, once;
+   public). (c) After the first push, in Settings > Rules > Rulesets, add a branch ruleset for
+   `power-trail` that blocks force pushes and deletions.
 
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the P1 terms
 (accepted), the contact for hosts that require one (a project address in the private folder;
@@ -94,29 +93,20 @@ the terms allow). A lane adds an entry here only when it needs the owner's hands
 ## Power desk (2026-12-22, branch `claude/power-desk`; NOT running)
 
 A paper-only forecaster of Europe's day-ahead power prices with a paper battery (`power/README.md`,
-DECISIONS 2026-12-22). Built and tested offline with a small fake desk; nothing is pushed or
-scheduled, and `power.yml` has never run. Before it can go live, in this order:
+DECISIONS 2026-12-22). The ENTSO-E loader, 43 price zones and the night job are built and tested
+offline; `power.yml` has never run. Waiting for the ENTSO-E key. Then, in this order:
 
-1. **Start time: the planned schedule will probably miss most mornings.** The desk must push before
-   10:00 UTC and cannot start before about 09:17. GitHub started the 22:30 UTC daily job 3.5 to 8
-   hours late on 22 of 26 days, later on the rest (`research/eng-latecron-1.md`). If mornings are
-   like that, all three starts (09:22, 09:32, 09:42) come too late. Options: an outside timer that
-   starts `workflow_dispatch` at 09:18 (needs a token somewhere); or start GitHub's schedule at
-   about 01:00 to 05:00 and let the job wait (`power_trail.OPENS` does the waiting: raise
-   `MAX_WAIT` to 6 h, and `timeout-minutes` to 360, GitHub's limit per job). First measure how late
-   morning starts are, with a job that does nothing else.
-2. **Price source**: move the loader to ENTSO-E, retrain, score the practice year again, freeze again
-   (DECISIONS 2026-12-22). Needs the owner's key.
-3. **Sealed test**: `sealed.py run`, once, about an hour and a half on 4 cores. The present
-   `power/FROZEN.json` is for the Ember models and goes with step 2; any change to them needs a new freeze before this test, never after.
-4. **Time one real lock on GitHub.** A rehearsal on an old day took 4 minutes on 4 cores with the
-   weather already downloaded; installing and downloading come on top. It must fit between 09:17 and
-   10:00 UTC.
-5. **Seed** `power-trail` (`power/README.md`, "Start the record"), after the owner's yes, then
-   merge, then start the workflow once by hand between 09:17 and 09:40 UTC and look at the result.
-6. Register the tries listed in DECISIONS 2026-12-22.
-7. Before 28 March 2027 (summer time): leave Switzerland and Serbia out of the score, or lock
-   earlier. Their auctions then close at 09:00 UTC.
+1. **Retrain**: `retrain.py` in the desk folder, one command: loads prices up to 2025-12-20 only,
+   trains, scores the practice year, runs the peeking tests, freezes. Look at its data report first:
+   the loader has only seen hand-made replies.
+2. **Sealed test**: `sealed.py run`, once. No change to the models after it. Copy `FROZEN.json` and
+   `SEALED.json` here with `scripts/sync-power.sh`.
+3. **Seed** `power-trail` (`power/README.md`, "Start the record"), after the owner's yes; set the
+   secret `ENTSOE_TOKEN`; merge.
+4. **Watch the first night.** Expected: prices fetched by 04:00 UTC, weather complete at 07:34, push
+   before 08:00. Starts: with the delays of 41 recorded nights an hourly schedule had a start in
+   time on every one, a single start at 01:17 on 28.
+5. Register the tries listed in DECISIONS 2026-12-22.
 
 ## Fetch list for the CoS browser agent
 

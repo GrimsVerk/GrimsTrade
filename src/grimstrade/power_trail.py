@@ -8,15 +8,21 @@ The record is the `power-trail` branch, checked out in a folder of its own:
 - `ledger/DAY.json`: the forecast, battery plan and rival forecasts for delivery day DAY, exactly
   as `live.py lock` wrote them. `ledger/chain.txt`: one line per lock, `DAY TIME FILEHASH LINK`,
   where LINK = sha256(previous LINK + FILEHASH).
-- `settled/DAY.json`: errors and paper profit per country once the real prices are out.
+- `settled/DAY.json`: errors and paper profit per price zone once the real prices are out. A zone
+  whose own auction was about to close when the forecast was committed is named as late, not
+  scored.
 - `state/base/`: what the models remember, as it was on the first day; `state/days/DAY.npz`: only
   the rows that DAY's lock added or changed (about 0.1 MB). Base plus days gives back the arrays
   bit for bit, so the branch grows by one small file a day, not by a copy of everything.
 
 Nothing on the branch may change once committed, except that `ledger/chain.txt` grows. `verify`
 checks that over the branch's whole history, and `publish` refuses to commit or push anything
-else. A forecast is pushed before DEADLINE or not at all: the time GitHub received the push is
+else. A forecast is pushed before its deadline or not at all: the time GitHub received the push is
 the proof that it came before the auction.
+
+One night: any start from EARLIEST on fetches the prices, waits for the weather (out at 07:34 UTC),
+forecasts and pushes before 08:00. GitHub ends a job after 6 hours, so an earlier start stops at
+once and leaves the night to the next one; the workflow starts every hour.
 
     python -m grimstrade.power_trail COMMAND --trail power-trail
 
@@ -27,7 +33,6 @@ need the desk's packages (`power/requirements.txt`).
 from __future__ import annotations
 
 import argparse
-import gzip
 import hashlib
 import json
 import math
@@ -43,6 +48,7 @@ from datetime import UTC, date, datetime, timedelta
 from datetime import time as clock
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
+from zoneinfo import ZoneInfo
 
 from grimstrade import ledger
 
@@ -56,14 +62,16 @@ BRANCH = "power-trail"
 CHAIN = "ledger/chain.txt"
 ALLOWED = re.compile(
     r"README\.md|ledger/chain\.txt|(ledger|settled)/\d{4}-\d\d-\d\d\.json"
-    r"|state/base/(all|data)/\w+\.npz|state/base/data/ne50\.json\.gz|state/base/base\.json"
+    r"|state/base/(all|data)/\w+\.npz|state/base/base\.json"
     r"|state/days/\d{4}-\d\d-\d\d\.npz"
 )
-DEADLINE = clock(10)  # UTC on the day before delivery; the same as in power/live.py
-OPENS = clock(9, 17)  # UTC: the price file is refreshed at about 09:16, no lock works before
-MAX_WAIT = timedelta(minutes=45)  # how early a run may start and still wait for OPENS
-RETRY = 90  # seconds between attempts: a late price file, a download that failed
-GIVE_UP = timedelta(days=7)  # then a day is settled without the countries still missing
+DEADLINE = clock(10)  # UTC on the day before delivery, at the latest
+AUCTION = clock(12)  # Brussels time: the common European auction closes (10:00 UTC in summer)
+MARGIN = timedelta(minutes=10)
+EARLIEST = clock(3)  # UTC. An earlier start would meet GitHub's 6-hour limit before it is done
+RETRY = 90  # seconds between attempts: a price server or a download that failed
+FROZEN, SEALED = "FROZEN.json", "SEALED.json"
+GIVE_UP = timedelta(days=7)  # then a day is settled without the zones still missing
 WEATHER = ("data/wxfeat", "data/wxec")
 BATTERY_MWH, BATTERY_MW, LEG = 2.0, 1.0, 0.88**0.5  # power/battery.py: 88% there and back
 ROUNDING = 0.02  # MWh: 24 hourly amounts, each rounded to 0.001
@@ -88,7 +96,10 @@ def utcnow() -> datetime:
 
 
 def deadline(day: date) -> datetime:
-    return datetime.combine(day - timedelta(days=1), DEADLINE, UTC)
+    """No forecast for delivery day `day` is locked or pushed from this moment on."""
+    before = day - timedelta(days=1)
+    auction = datetime.combine(before, AUCTION, ZoneInfo("Europe/Brussels")).astimezone(UTC)
+    return min(datetime.combine(before, DEADLINE, UTC), auction - MARGIN)
 
 
 def _sha(data: bytes) -> str:
@@ -244,20 +255,23 @@ def publish(
 
 def check_code(desk: Path) -> list[str]:
     """The fingerprinted files' names. Raises Refused unless each matches SHA256SUMS, nothing was
-    added, and the models' own freeze (FROZEN.json) exists and agrees."""
+    added, the models' own freeze (FROZEN.json) exists and agrees, and the sealed test is done:
+    the live desk reads prices of the sealed year, so not one live day may come before it."""
     sums = {}
     for line in (desk / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split("  ", 1)
         sums[name] = digest
-    extra = sorted({p.name for p in desk.glob("*.py")} - sums.keys())
+    extra = sorted({p.name for g in ("*.py", "*.npz") for p in desk.glob(g)} - sums.keys())
     if extra:
         raise Refused(f"power/ holds files without a fingerprint: {extra}")
     for name, digest in sums.items():
         if not (desk / name).is_file() or _sha((desk / name).read_bytes()) != digest:
             raise Refused(f"power/{name} is not the file that was copied from the desk")
-    if "FROZEN.json" not in sums:
-        raise Refused("power/FROZEN.json is missing: the models are not frozen yet")
-    frozen = json.loads((desk / "FROZEN.json").read_text())["files"]
+    if FROZEN not in sums:
+        raise Refused(f"power/{FROZEN} is missing: the models are not frozen yet")
+    if SEALED not in sums:
+        raise Refused(f"power/{SEALED} is missing: the sealed test comes before the first live day")
+    frozen = json.loads((desk / FROZEN).read_text())["files"]
     changed = sorted(name for name, digest in frozen.items() if sums.get(name) != digest)
     if changed:
         raise Refused(f"changed after the freeze: {changed}")
@@ -354,8 +368,6 @@ def seed(trail: Path, desk: Path) -> date:
     if len(lengths) != 1:
         raise Refused(f"the experts' histories differ in length: {sorted(lengths)}")
     last = date(2024, 10, 1) + timedelta(lengths.pop() - 1)  # 2024-10-01: first day in all/
-    shapes = (desk / "data/ne50.json").read_bytes()
-    (trail / "state/base/data/ne50.json.gz").write_bytes(gzip.compress(shapes, mtime=0))
     (trail / "state/base/base.json").write_text(json.dumps({"last": last.isoformat()}) + "\n")
     (trail / "README.md").write_text(TRAIL_README)
     return last
@@ -371,9 +383,14 @@ def _work_folder(work: Path, desk: Path, names: Iterable[str]) -> None:
         (work / folder).mkdir()
 
 
-def _python(work: Path, *args: str) -> int:
+def _python(work: Path, *args: str, limit: float | None = None) -> int:
+    """Exit code; 1 when it ran longer than `limit` seconds and was stopped."""
     env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1])}
-    return subprocess.run([sys.executable, *args], cwd=work, env=env).returncode
+    try:
+        return subprocess.run([sys.executable, *args], cwd=work, env=env, timeout=limit).returncode
+    except subprocess.TimeoutExpired:
+        print(f"stopped after {limit:.0f} s: {' '.join(args)}", flush=True)
+        return 1
 
 
 def battery_fault(plan: Sequence[float]) -> str | None:
@@ -396,42 +413,47 @@ def battery_fault(plan: Sequence[float]) -> str | None:
 def _check_record(record: dict[str, Any], frozen: dict[str, str]) -> None:
     if record["code"] != frozen:
         raise Refused("the forecast names other code than power/FROZEN.json")
-    if not record["forecast"] or record["forecast"].keys() != record["trades"].keys():
-        raise Refused("the forecast is empty or has no battery plan for some country")
-    for country, plan in record["trades"].items():
-        prices = record["forecast"][country]
+    zones = record["forecast"].keys()
+    if not zones or zones != record["trades"].keys() or zones != record["lock_by"].keys():
+        raise Refused("the forecast is empty, or lacks a battery plan or a closing time somewhere")
+    for zone, plan in record["trades"].items():
+        prices = record["forecast"][zone]
         if len(prices) != 24 or not all(math.isfinite(x) for x in prices):
-            raise Refused(f"{country}: the forecast is not 24 numbers")
+            raise Refused(f"{zone}: the forecast is not 24 numbers")
         if fault := battery_fault(plan):
-            raise Refused(f"{country}: impossible battery plan ({fault})")
+            raise Refused(f"{zone}: impossible battery plan ({fault})")
 
 
-def _attempt(trail: Path, desk: Path, names: list[str], day: date, raw: Path, work: Path) -> bool:
-    """One `live.py lock` on a fresh copy of the memory; True once its result is in the trail."""
+def _prepare(trail: Path, desk: Path, names: list[str], raw: Path, work: Path) -> Arrays:
+    """A work folder as the desk's own, with the memory the last lock left. Downloads go to `raw`,
+    which outlives the attempt. Returns the memory."""
     import numpy as np
 
     _work_folder(work, desk, names)
-    for folder in ("wx", "ec"):  # raw weather, kept between attempts
-        (raw / folder).mkdir(exist_ok=True)
-        (work / folder).symlink_to(raw / folder, target_is_directory=True)
-    before = restore(trail)
-    for file, arrays in before.items():
+    for name, link in (("wx", "wx"), ("ec", "ec"), ("prices", "data/prices")):
+        (raw / name).mkdir(exist_ok=True)
+        (work / link).symlink_to(raw / name, target_is_directory=True)
+    memory = restore(trail)
+    for file, arrays in memory.items():
         np.savez(work / f"{file}.npz", **arrays)  # type: ignore[arg-type]
-    shapes = gzip.decompress((trail / "state/base/data/ne50.json.gz").read_bytes())
-    (work / "data/ne50.json").write_bytes(shapes)
     (work / "state.json").write_text(json.dumps({"days": [_last(trail).isoformat()]}))
-    chain = trail / CHAIN
-    if chain.exists():
-        shutil.copyfile(chain, work / CHAIN)
-    if _python(work, "-m", "grimstrade.power_weather", day.isoformat()):
+    if (trail / CHAIN).exists():
+        shutil.copyfile(trail / CHAIN, work / CHAIN)
+    return memory
+
+
+def _attempt(
+    trail: Path, desk: Path, names: list[str], day: date, raw: Path, work: Path, limit: float
+) -> bool:
+    """One `live.py lock` on a fresh copy of the memory; True once its result is in the trail."""
+    before = _prepare(trail, desk, names, raw, work)
+    if _python(work, "-m", "grimstrade.power_weather", "catchup", day.isoformat(), limit=limit):
         return False
-    if _python(work, "live.py", "lock", day.isoformat()):
+    if _python(work, "live.py", "lock", day.isoformat(), limit=limit):
         return False
 
     result = work / "ledger" / f"{day}.json"
-    _check_record(
-        json.loads(result.read_text()), json.loads((desk / "FROZEN.json").read_text())["files"]
-    )
+    _check_record(json.loads(result.read_text()), json.loads((desk / FROZEN).read_text())["files"])
     rows: dict[str, Any] = {}
     for file, arrays in before.items():
         after = _load(work / f"{file}.npz")
@@ -441,7 +463,7 @@ def _attempt(trail: Path, desk: Path, names: list[str], day: date, raw: Path, wo
     (trail / "ledger").mkdir(exist_ok=True)
     _save(trail / "state/days" / f"{day}.npz", rows)
     shutil.copyfile(result, trail / "ledger" / result.name)
-    shutil.copyfile(work / CHAIN, chain)
+    shutil.copyfile(work / CHAIN, trail / CHAIN)
     return True
 
 
@@ -452,34 +474,53 @@ def lock(
     sleep: Callable[[float], None] = time.sleep,
 ) -> bool:
     """Lock tomorrow into the trail's folder (`publish` then commits it). False if there was
-    nothing to do: locked already, or hours too early. Tries again until the deadline."""
+    nothing to do: locked already, or too early in the night. Fetches the prices and the older
+    weather at once, waits for last night's weather, then forecasts. Every step is tried again
+    until the deadline."""
     day = now().date() + timedelta(days=1)
     if day in verify(trail):
         print(f"{day} is locked already: nothing to do")
         return False
     if now() >= deadline(day):
-        raise TooLate(f"no forecast for {day}: it is past {DEADLINE:%H:%M} UTC")
-    opens = datetime.combine(now().date(), OPENS, UTC)
-    if opens - now() > MAX_WAIT:
-        print(f"too early for {day}: prices arrive at about {OPENS:%H:%M} UTC")
+        raise TooLate(f"no forecast for {day}: it is past {deadline(day):%H:%M} UTC")
+    if now().time() < EARLIEST:
+        print(f"too early for {day}: a start before {EARLIEST:%H:%M} UTC cannot wait long enough")
         return False
     names = check_code(desk)
-    if now() < opens:
-        sleep((opens - now()).total_seconds())
+
+    def left() -> float:
+        return (deadline(day) - now()).total_seconds()
+
     with tempfile.TemporaryDirectory() as top:
-        for n in range(1, 1000):
-            work = Path(top) / f"try{n}"
-            work.mkdir()
-            if _attempt(trail, desk, names, day, Path(top), work):
-                check_chain(trail)
-                print(f"{day} locked at attempt {n}")
-                return True
-            shutil.rmtree(work)
-            if now() + timedelta(seconds=RETRY) >= deadline(day):
-                break
-            print(f"attempt {n} failed, next one in {RETRY} s", flush=True)
-            sleep(RETRY)
-    raise TooLate(f"no forecast for {day}: every attempt failed before {DEADLINE:%H:%M} UTC")
+        raw = Path(top)
+
+        def until(what: str, step: Callable[[Path], bool]) -> None:
+            for n in range(1, 1000):
+                work = raw / f"{what}{n}"
+                work.mkdir()
+                if step(work):
+                    return
+                shutil.rmtree(work)
+                if left() <= RETRY:
+                    break
+                print(f"{what}: attempt {n} failed, next one in {RETRY} s", flush=True)
+                sleep(RETRY)
+            raise TooLate(f"no forecast for {day}: {what} failed until {deadline(day):%H:%M} UTC")
+
+        def night(work: Path) -> bool:
+            _prepare(trail, desk, names, raw, work)
+            text = day.isoformat()
+            return not (
+                _python(work, "live.py", "fetch", text, limit=left())
+                or _python(work, "-m", "grimstrade.power_weather", "catchup", text, limit=left())
+                or _python(work, "-m", "grimstrade.power_weather", "wait", text, limit=left())
+            )
+
+        until("prices and weather", night)
+        until("forecast", lambda work: _attempt(trail, desk, names, day, raw, work, left()))
+        check_chain(trail)
+        print(f"{day} locked at {now():%H:%M} UTC")
+    return True
 
 
 def open_days(trail: Path, today: date) -> list[date]:
@@ -488,9 +529,18 @@ def open_days(trail: Path, today: date) -> list[date]:
     return [d for d in _days(trail / "ledger") if d <= today and d not in done]
 
 
+def committed(trail: Path, name: str) -> datetime:
+    """When a file came onto the branch."""
+    stamp = _git(trail, "log", "--diff-filter=A", "--format=%ct", "--", name).split()
+    if not stamp:
+        raise Refused(f"{name} is not committed yet")
+    return datetime.fromtimestamp(int(stamp[-1]), UTC)
+
+
 def settle(trail: Path, desk: Path, now: Clock = utcnow) -> list[date]:
     """Score every open day whose prices are out, one new file per day, written once. A day waits
-    for missing countries for GIVE_UP. The real prices themselves are not stored again."""
+    for missing zones for GIVE_UP. A zone whose auction was about to close when the forecast was
+    committed is named as late and left out. The real prices themselves are never stored."""
     verify(trail)
     today = now().date()
     todo = open_days(trail, today)
@@ -506,18 +556,23 @@ def settle(trail: Path, desk: Path, now: Clock = utcnow) -> list[date]:
         scores = json.loads((work / "settled.json").read_text())
     done = []
     for day in todo:
-        countries = scores.get(day.isoformat(), {})
-        locked = json.loads((trail / f"ledger/{day}.json").read_text())["forecast"]
-        missing = sorted(locked.keys() - countries.keys())
-        if not countries or (missing and today - day < GIVE_UP):
+        zones = scores.get(day.isoformat(), {})
+        record = json.loads((trail / f"ledger/{day}.json").read_text())
+        came = committed(trail, f"ledger/{day}.json")
+        late = sorted(z for z, t in record["lock_by"].items() if came >= ledger.parse_time(t))
+        missing = sorted(record["forecast"].keys() - zones.keys())
+        if not zones or (missing and today - day < GIVE_UP):
             print(f"{day}: prices still missing for {', '.join(missing)}")
             continue
         entry = {
             "delivery": day.isoformat(),
             "settled_at": ledger.iso(now()),
             "missing": missing,
-            "countries": {
-                k: {"err": v["err"], "pnl": v["pnl"]} for k, v in sorted(countries.items())
+            "late": late,
+            "zones": {
+                k: {"err": v["err"], "pnl": v["pnl"]}
+                for k, v in sorted(zones.items())
+                if k not in late
             },
         }
         (trail / "settled").mkdir(exist_ok=True)
@@ -531,9 +586,10 @@ def plan(trail: Path, now: Clock = utcnow) -> dict[str, bool]:
     """What this run has to do, before anything is installed."""
     locked = verify(trail)
     today = now().date()
-    early = datetime.combine(today, OPENS, UTC) - now() > MAX_WAIT
+    tomorrow = today + timedelta(days=1)
+    in_time = now().time() >= EARLIEST and now() < deadline(tomorrow)
     return {
-        "lock": today + timedelta(days=1) not in locked and not early,
+        "lock": tomorrow not in locked and in_time,
         "settle": bool(open_days(trail, today)),
     }
 
@@ -548,9 +604,9 @@ What each folder holds: `src/grimstrade/power_trail.py` on `main`. To check the 
     git worktree add power-trail origin/power-trail
     uv run python -m grimstrade.power_trail verify --trail power-trail
 
-Sources: day-ahead prices from Ember (CC BY 4.0); weather from NOAA GFS (public domain) and ECMWF
-open data (CC BY 4.0), averaged per country by us; country shapes from Natural Earth (public
-domain).
+Sources: day-ahead prices from the ENTSO-E Transparency Platform, used to forecast and to score and
+not published here (they belong to the power exchanges); weather from NOAA GFS (public domain) and
+ECMWF open data (CC BY 4.0), averaged per price zone by us.
 """
 
 
