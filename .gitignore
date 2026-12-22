@@ -7,6 +7,8 @@ __pycache__/
 .ruff_cache/
 dist/
 /trail/
+/power-trail/
+/.venv-power/
 # Machine-specific settings (copy local.toml.example)
 /local.toml
 /intraday/

@@ -1,0 +1,76 @@
+name: Power desk (paper)
+
+# Every morning before Europe's power auctions close: forecast tomorrow's prices, plan a paper
+# battery, and push both to the power-trail branch. The time GitHub received that push is the
+# proof that the forecast came first. Then score finished days. Plain Python, no LLM, no secrets,
+# no orders. It never touches paper-trail (docs/DECISIONS.md, 2026-12-22).
+on:
+  schedule:
+    # The price file is refreshed at about 09:16 UTC; nothing is locked from 10:00 UTC on. Three
+    # starts because GitHub's schedule runs late; whichever comes first does the work, the others
+    # find the day locked and stop.
+    - cron: "22 9 * * *"
+    - cron: "32 9 * * *"
+    - cron: "42 9 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: power
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    # Only code that is on main may write the record (a manual start can pick any branch).
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: true
+      # A branch that is missing or cannot be fetched stops the run: never start a new record here.
+      # Its whole history is needed to check that nothing was rewritten.
+      - name: Check out the record into power-trail/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+            echo "::error::not the newest commit on main: start the job again, do not re-run." >&2
+            exit 1
+          fi
+          git fetch --no-tags origin refs/heads/power-trail:refs/heads/power-trail
+          git worktree add power-trail power-trail
+      - name: Check the record and see what is left to do
+        id: plan
+        run: uv run --locked --no-dev python -m grimstrade.power_trail plan --trail power-trail >> "$GITHUB_OUTPUT"
+      # The desk's own packages, in their own environment, every file checked by hash.
+      - name: Install the desk's packages
+        if: steps.plan.outputs.lock == 'yes' || steps.plan.outputs.settle == 'yes'
+        run: |
+          uv venv --python 3.13 .venv-power
+          uv pip sync --python .venv-power --require-hashes power/requirements.txt
+      - name: Lock tomorrow
+        id: lock
+        if: steps.plan.outputs.lock == 'yes'
+        env:
+          PYTHONPATH: src
+        run: .venv-power/bin/python -m grimstrade.power_trail lock --trail power-trail
+      - name: Push the forecast (refused from 10:00 UTC on)
+        id: publish
+        if: steps.lock.outcome == 'success'
+        run: uv run --locked --no-dev python -m grimstrade.power_trail publish --trail power-trail --message "Lock"
+      # After the push, so that scoring can never delay a forecast. Also when no forecast was made.
+      - name: Score finished days
+        if: >-
+          !cancelled() && steps.plan.outputs.settle == 'yes' && steps.publish.outcome != 'failure'
+        env:
+          PYTHONPATH: src
+        run: |
+          .venv-power/bin/python -m grimstrade.power_trail settle --trail power-trail
+          uv run --locked --no-dev python -m grimstrade.power_trail publish --trail power-trail --message "Settle"
