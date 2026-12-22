@@ -116,7 +116,7 @@ def holdings(client: Client, data: Path, q: str, keep: set[str]) -> str:
             if r[0] in keep:
                 w.writerow(r)
                 n += 1
-                if not any(c not in "0N/A" for c in r[5]):
+                if r[13] == "RF" or not any(c not in "0N/A" for c in r[5]):
                     wanted.add(r[1])
     with (data / "holdings" / f"{q}_isin.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -274,6 +274,45 @@ def ncen(client: Client, data: Path, sealed: Path, q: str, url: str) -> str:
     return done.read_text()
 
 
+# Metal and coin trusts are not investment companies: they file company reports instead.
+TRUSTS = {
+    "GLD": 1222333, "GLDM": 1618181, "IAU": 1278680, "IAUM": 1759124, "SGOL": 1450923,
+    "BAR": 1690437, "AAAU": 1708646, "OUNZ": 1546652, "SLV": 1330568, "SIVR": 1450922,
+    "PPLT": 1460235, "PLTM": 1690842, "PALL": 1459862, "GLTR": 1483386, "GBTC": 1588489,
+    "BTC": 2015034, "IBIT": 1980994, "FBTC": 1852317, "BITB": 1763415, "HODL": 1838028,
+    "BRRR": 1841175, "EZBC": 1992870, "BTCO": 1855781, "BTCW": 1850391, "ETHE": 1725210,
+    "ETH": 2020455, "ETHA": 2000638, "FETH": 2000046, "ETHW": 2013744, "ETHV": 1860788,
+    "EZET": 2011535, "QETH": 1995569,
+}  # fmt: skip
+
+
+def trust(client: Client, data: Path, sealed: Path, ticker: str) -> str:
+    """Every tagged number of one metal or coin trust, later dates sealed unread."""
+    out_path = data / "trusts" / f"{ticker}.csv"
+    if out_path.exists():
+        return "had"
+    cut = tables.month(CUT)
+    assert cut is not None
+    url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{TRUSTS[ticker]:010d}.json"
+    facts = json.loads(client.get(url))["facts"]
+    out = tables.Split(
+        out_path,
+        sealed / "trusts" / f"{ticker}.csv",
+        ["tag", "unit", "start", "end", "filed", "form", "value"],
+        cut,
+    )
+    for space in facts.values():
+        for tag, body in space.items():
+            for unit, items in body["units"].items():
+                for x in items:
+                    m = tables.month(x["end"])
+                    if m is not None:
+                        out.write(m, [tag, unit, x.get("start", ""), x["end"], x["filed"],
+                                      x["form"], x["val"]])  # fmt: skip
+    out.close()
+    return str(out.counts[0])
+
+
 def links(client: Client, data: Path, page: str, name: str) -> list[str]:
     """Data-set addresses listed on one of the site's own index pages."""
     html = client.save(page, data / "raw" / name).read_text(encoding="utf-8", errors="replace")
@@ -282,7 +321,7 @@ def links(client: Client, data: Path, page: str, name: str) -> list[str]:
 
 def main(argv: list[str]) -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("step", choices=["nport", "holdings", "rr", "ncen"])
+    ap.add_argument("step", choices=["nport", "holdings", "rr", "ncen", "trusts"])
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--sealed", type=Path, required=True)
     a = ap.parse_args(argv)
@@ -300,6 +339,9 @@ def main(argv: list[str]) -> None:
         for u in links(client, a.data, f"{index}/form-n-cen-data-sets", "ncen.htm"):
             q = u.split("/")[-1].split("_")[0]
             say(q, ncen(client, a.data, a.sealed, q, u))
+    elif a.step == "trusts":
+        for t in TRUSTS:
+            say(t, trust(client, a.data, a.sealed, t))
     elif a.step == "rr":
         page = f"{index}/mutual-fund-prospectus-riskreturn-summary-data-sets"
         for u in links(client, a.data, page, "rr.htm"):
