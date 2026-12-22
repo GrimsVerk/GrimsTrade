@@ -16,29 +16,29 @@ def choose(y: F, x: F, most: int = 4) -> list[int]:
     """Columns of ``x`` picked forward while the Bayesian criterion still improves,
     by enough that the length of the shelf (every fund on it is a try) is paid for."""
     ok = np.isfinite(y)
-    y = y[ok]
-    x = x[ok]
-    usable = [j for j in range(x.shape[1]) if np.isfinite(x[:, j]).all()]
-    y = y - y.mean()
-    z = x - np.where(np.isfinite(x), x, 0).mean(axis=0)
+    y, x = y[ok], x[ok]
+    usable = np.nonzero(np.isfinite(x).all(axis=0))[0]
     n = len(y)
+    left = y - y.mean()
+    q = x[:, usable] - x[:, usable].mean(axis=0)
+    size = (q**2).sum(axis=0)
+    fee = np.log(n) + 2 * np.log(max(len(usable), 2))
     picked: list[int] = []
-    score = n * np.log(max(float(y @ y), 1e-12) / n)
-    while len(picked) < most:
-        best: tuple[float, int] | None = None
-        for j in usable:
-            if j in picked:
-                continue
-            a = z[:, [*picked, j]]
-            b, *_ = np.linalg.lstsq(a, y, rcond=None)
-            u = y - a @ b
-            s = n * np.log(max(float(u @ u), 1e-12) / n) + np.log(n) * (len(picked) + 1)
-            if best is None or s < best[0]:
-                best = (float(s), j)
-        if best is None or best[0] >= score - 2 * np.log(max(len(usable), 2)):
+    rss = max(float(left @ left), 1e-12)
+    while len(picked) < min(most, len(usable)):
+        # q holds what each candidate adds beyond the picked ones
+        own = (q**2).sum(axis=0)
+        fresh = own > 1e-9 * size
+        gain = np.where(fresh, (q.T @ left) ** 2 / np.where(fresh, own, 1.0), 0.0)
+        k = int(np.argmax(gain))
+        new = max(rss - float(gain[k]), 1e-12)
+        if n * np.log(rss / new) <= fee:
             break
-        score = best[0]
-        picked.append(best[1])
+        d = q[:, k] / np.sqrt(own[k])
+        left = left - d * (d @ left)
+        q = q - np.outer(d, d @ q)
+        rss = new
+        picked.append(int(usable[k]))
     return picked
 
 
