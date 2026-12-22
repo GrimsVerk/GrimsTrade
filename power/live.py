@@ -8,7 +8,7 @@ LIVE=[k for k in 'AT BE BG HR CZ DK EE FI FR DE GR HU IE IT LV LT NL NO PL PT RO
 def ember():
     r=requests.get(URL,timeout=300); d=pd.read_csv(zipfile.ZipFile(io.BytesIO(r.content)).open('all_countries.csv')); d=d.rename(columns={'Country':'country','Datetime (UTC)':'utc','Price (EUR/MWhe)':'price'}); d['utc']=pd.to_datetime(d['utc']); return d,r.headers['Last-Modified']
 def lock(day):
-    import panel,gfs,ecmwf,experts; from desk import experts as rd,clean,final,published,frame; import battery as B
+    import panel,gfs,ecmwf,experts; from desk import experts as rd,clean,final,published,frame; from feats import load; import battery as B
     prev=D.date.fromisoformat(day)-D.timedelta(1); dead=D.datetime.combine(prev,D.time(10),D.UTC); now=lambda:D.datetime.now(D.UTC)
     assert now()<dead,'too late: the auction may be closed'; d,mod=ember()
     P=panel.prices(d,pd.date_range(day,day)-pd.Timedelta(days=1)); have=[k for j,k in enumerate(panel.ZN) if np.isfinite(P[0,j]).all()]; print('prices of the day before for',len(have),'countries; file dated',mod); assert set(LIVE)-set(have)<={'IE'},set(LIVE)-set(have)
@@ -21,22 +21,22 @@ def lock(day):
     pn=f'data/live_{day}.npz'; panel.build(d,day,pn); last=sorted(json.load(open('state.json'))['days'])[-1]; d0=str(D.date.fromisoformat(last)+D.timedelta(1)); od=f'live/run_{day}'; experts.run(pn,d0,day,od)
     for k in ('gbm','lear','learx','pool','dnn'): np.savez(f'all/{k}.npz',O=np.concatenate([np.load(f'all/{k}.npz')['O'],np.load(f'{od}/{k}.npz')['O']]))
     ds=[str(x.date()) for x in pd.date_range('2024-10-01',day)]; json.dump(dict(days=ds),open('state.json','w'))
-    E=rd('all'); f=frame(pn,'2024-10-01',len(ds)); E={k:clean(v,f['Pall'],f['i']) for k,v in E.items()}; P=f['P']; F=final(E,P)[0][-1]; pub={k:v[-1] for k,v in published(E).items()}; z=f['zones']; rec=dict(delivery=day,locked_at=now().strftime('%Y-%m-%dT%H:%M:%SZ'),price_file=mod,ecmwf=w[1],code=json.load(open('FROZEN.json'))['files'] if os.path.exists('FROZEN.json') else None,forecast={},trades={},rivals={})
+    E=rd('all'); f=frame(pn,'2024-10-01',len(ds)); E={k:clean(v,f['Pall'],f['i']) for k,v in E.items()}; F=final(E,load(pn),f['i'],first=len(ds)-1)[-1]; pub={k:v[-1] for k,v in published(E).items()}; z=f['zones']; rec=dict(delivery=day,locked_at=now().strftime('%Y-%m-%dT%H:%M:%SZ'),price_file=mod,ecmwf=w[1],code=json.load(open('FROZEN.json'))['files'] if os.path.exists('FROZEN.json') else None,forecast={},trades={},rivals={})
     for j,k in enumerate(z):
         if k not in LIVE or k not in have: continue
-        rec['forecast'][k]=[round(float(x),2) for x in F[j]]; rec['trades'][k]=[round(float(x),3) for x in B.schedule(F[j])]; rec['rivals'][k]={q:[round(float(x),2) for x in v[j]] for q,v in list(pub.items())+[('naive',f['N'][-1]),('yesterday',f['Y'][-1])]}
+        rec['forecast'][k]=[round(float(x),2) for x in F[j]]; rec['trades'][k]=[round(float(x),3) for x in B.schedule(F[j])]; rec['rivals'][k]={q:[round(float(x),2) for x in v[j]] for q,v in pub.items()}   # forecasts only: no downloaded price is ever written to the ledger
     assert now()<dead,'finished too late'; s=json.dumps(rec,sort_keys=True,separators=(',',':')); os.makedirs('ledger',exist_ok=True); assert not os.path.exists(f'ledger/{day}.json'),'already locked'; open(f'ledger/{day}.json','w').write(s)
     h=hashlib.sha256(s.encode()).hexdigest(); prevh=open('ledger/chain.txt').read().split()[-1] if os.path.exists('ledger/chain.txt') else '0'; open('ledger/chain.txt','a').write(f"{day} {rec['locked_at']} {h} {hashlib.sha256((prevh+h).encode()).hexdigest()}\n"); print('locked',day,len(rec['forecast']),'countries',h)
 def settle():
     import panel,battery as B; d,mod=ember(); out={}
     for f in sorted(x for x in os.listdir('ledger') if x.endswith('.json') and x[0]=='2'):
-        r=json.load(open(f'ledger/{f}')); P=panel.prices(d,pd.date_range(r['delivery'],r['delivery']))[0]; o={}
+        r=json.load(open(f'ledger/{f}')); Q=panel.prices(d,pd.date_range(end=r['delivery'],periods=8)); P=Q[7]; Y=Q[6]; N=Q[0] if pd.Timestamp(r['delivery']).dayofweek in (0,5,6) else Q[6]; o={}
         for k,v in r['forecast'].items():
-            p=P[panel.ZN.index(k)]
+            j=panel.ZN.index(k); p=P[j]; r['rivals'][k].update(naive=list(N[j]),yesterday=list(Y[j]))   # rebuilt here, never stored
             if not np.isfinite(p).all(): continue
             e=lambda x:float(abs(np.array(x)-p).mean()); o[k]=dict(real=[round(float(x),2) for x in p],err=dict(DESK=e(v),**{q:e(x) for q,x in r['rivals'][k].items()}),pnl=dict(DESK=float(B.settle(np.array(r['trades'][k]),p)),**{q:float(B.settle(B.schedule(x),p)) for q,x in r['rivals'][k].items()}))
         if o: out[r['delivery']]=o
-    json.dump(out,open('ledger/settled.json'.replace('ledger/','' ),'w')); print({k:len(v) for k,v in out.items()}); return out
+    json.dump(out,open('settled.json','w')); print({k:len(v) for k,v in out.items()}); return out
 if __name__=='__main__':
     if sys.argv[1]=='lock': lock(sys.argv[2] if len(sys.argv)>2 else str(D.datetime.now(D.UTC).date()+D.timedelta(1)))
     else: settle()

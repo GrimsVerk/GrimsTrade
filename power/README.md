@@ -4,7 +4,7 @@ A paper trader for Europe's electricity prices. **Fake money only**: nothing her
 
 Every morning, before the auctions for tomorrow's electricity close, a robot on GitHub:
 
-1. downloads the newest prices, two weather forecasts and fuel prices,
+1. downloads the newest prices, and two weather forecasts,
 2. forecasts tomorrow's price for every hour in up to 27 countries,
 3. plans when a pretend battery (1 MW, 2 MWh) should charge and sell in each country,
 4. writes that down, next to what simple rules and two published methods would have said,
@@ -19,7 +19,7 @@ after fees, for us and for each rival.
 - `*.py`, `RULES.md`: the desk itself, byte-for-byte copies. `SHA256SUMS` lists their fingerprints.
   **Never edit them here.** Change the desk folder, then run `scripts/sync-power.sh DESK_FOLDER`.
   `RULES.md` has the auction deadlines, fees, battery settings and their sources.
-- `FROZEN.json` (arrives with the final copy): the fingerprints from the moment the models were
+- `FROZEN.json`: the fingerprints from the moment the models were
   frozen. Without it the robot refuses to forecast.
 - `requirements.txt`: exact package versions with hashes, Python 3.13. Kept apart from the rest of
   the repo, which never imports this folder.
@@ -40,7 +40,7 @@ the branch (repository page, Activity) cannot.
 
 ## Start the record (once)
 
-Only after the models are frozen and `all/` holds their history. In the desk's own Python:
+Only after the sealed test, when `all/` holds their history. In the desk's own Python:
 
 ```sh
 git worktree add --orphan -b power-trail power-trail

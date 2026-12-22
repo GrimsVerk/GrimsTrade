@@ -81,9 +81,8 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
 
 4. Power desk (branch `claude/power-desk`, section "Power desk" below). Three things: (a) say yes or
    no to pushing the branch, merging it, and pushing the record branch `power-trail` (about 0.1 GB,
-   once; public). (b) Your rule of 2026-12-08 says downloaded data never goes on GitHub, but each
-   forecast file holds yesterday's published prices (openly licensed, CC BY 4.0) as a yardstick:
-   allow that for this desk, or have it removed before the models are frozen. (c) After the first
+   once; public). (b) Choose the price source: allow Ember's file although its robots.txt disallows
+   scripts, or get a free ENTSO-E key (DECISIONS 2026-12-22). (c) After the first
    push, in Settings > Rules > Rulesets, add a branch ruleset for `power-trail` that blocks force
    pushes and deletions. No secret is needed.
 
@@ -106,11 +105,12 @@ scheduled, and `power.yml` has never run. Before it can go live, in this order:
    about 01:00 to 05:00 and let the job wait (`power_trail.OPENS` does the waiting: raise
    `MAX_WAIT` to 6 h, and `timeout-minutes` to 360, GitHub's limit per job). First measure how late
    morning starts are, with a job that does nothing else.
-2. **Fuel prices**: replace the source or drop the input (DECISIONS 2026-12-22), before the freeze.
-3. **Final copy**: once the desk's models are frozen, `scripts/sync-power.sh DESK_FOLDER`. Until
-   `power/FROZEN.json` is there the job refuses to lock.
-4. **Time one real lock** on a machine like GitHub's (4 cores): install, downloads, all models. Not
-   measured yet; it must fit between 09:17 and 10:00 UTC.
+2. **Price source**: the owner's choice (DECISIONS 2026-12-22).
+3. **Sealed test**: `sealed.py run`, once, about an hour and a half on 4 cores. The models are frozen
+   (`power/FROZEN.json`); any change to them needs a new freeze before this test, never after.
+4. **Time one real lock on GitHub.** A rehearsal on an old day took 4 minutes on 4 cores with the
+   weather already downloaded; installing and downloading come on top. It must fit between 09:17 and
+   10:00 UTC.
 5. **Seed** `power-trail` (`power/README.md`, "Start the record"), after the owner's yes, then
    merge, then start the workflow once by hand between 09:17 and 09:40 UTC and look at the result.
 6. Register the tries listed in DECISIONS 2026-12-22.

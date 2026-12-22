@@ -6,9 +6,9 @@ CODE='gfs.py ecmwf.py panel.py feats.py base_lear.py nets.py x_learx.py x_gbm.py
 fp=lambda:{f:hashlib.sha256(open(f,'rb').read()).hexdigest() for f in CODE if os.path.exists(f)}
 S0,S1='2025-12-21','2026-12-20'
 def evaluate(pn,d0,od,s0,s1,out):
-    from desk import experts,clean,final,published,frame; from score import score,dm; import battery as B
+    from desk import experts,clean,final,published,frame; from score import score,dm; from feats import load; import battery as B
     E=experts(od); n=len(E['lear']); f=frame(pn,d0,n); E={k:clean(v,f['Pall'],f['i']) for k,v in E.items()}
-    fx=final(E,f['P'])[0]
+    fx=final(E,load(pn),f['i'])
     a,b=np.searchsorted(f['days'],s0),np.searchsorted(f['days'],s1)+1; pub=published(E); z=f['zones']; cut=lambda x:x[a:b]
     F={'DESK':cut(fx),**{k:cut(v) for k,v in pub.items()},'own LEARX':cut(E['learx'].mean(2)),'own GBM':cut(E['gbm'][:,:,0]),'own POOL':cut(E['pool'].mean(2)),'yesterday':cut(f['Y'])}
     main=[j for j,k in enumerate(z) if k not in ('ME','MK','GB')]; R={}

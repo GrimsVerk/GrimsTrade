@@ -18,7 +18,7 @@ def model(pn,cmd,d0,d1,Ts):
 if __name__=='__main__':
     if sys.argv[1]=='--panel':
         import pandas as pd,panel; T=sys.argv[3]; d=pd.read_pickle(sys.argv[2]); e=d.copy(); m=e.utc>=pd.Timestamp(T)-pd.Timedelta(hours=2); m=m&(e.utc.dt.tz_localize('UTC').dt.tz_convert('Europe/Brussels').dt.tz_localize(None)>=pd.Timestamp(T)); e.loc[m,'price']=999.
-        r=[]; F0=panel.requests.get
+        r=[]
         for q,x in enumerate((d,e)):
             f=f'data/_lt{q}.npz'; panel.build(x,'2025-12-20',f); r.append(dict(np.load(f))); os.remove(f)
         i=int(np.searchsorted(r[0]['days'],T)); same=all(np.array_equal(r[0][k],r[1][k],equal_nan=True) for k in ('H','G','F','hol')); p=np.array_equal(r[0]['P'][:i],r[1]['P'][:i],equal_nan=True); print('panel clean' if same and p and (r[1]['P'][i:]==999).any() else 'PANEL LEAK')

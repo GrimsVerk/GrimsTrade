@@ -19,14 +19,21 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     day with only the rows that day added or changed. Estimated from the desk's arrays, compressed:
     about 0.1 MB a day; the base about 0.1 GB, once. Cost: every full clone gets the base, the
     daily job's `fetch-depth: 0` checkout included (some seconds of its 20-minute limit).
-  - **Real prices are not stored in `settled/`**, only errors and paper profit. But the desk's own
-    forecast file holds the "yesterday" and "naive" rivals, which *are* published prices (Ember,
-    CC BY 4.0), and the base holds weather averages. The owner's rule of 2026-12-08 says
-    downloaded data never goes on GitHub. **Open: the owner must allow this or the desk must stop
-    writing those two rivals** (they can be rebuilt from the price file).
-  - **Fuel prices come from the Yahoo chart API**, which entry 2026-12-07 rules out (its robots.txt
-    disallows scripts; "a disallowed use is not kept"). **Open: another source, or no fuel input,
-    before the models are frozen**; a change afterwards is a new model.
+  - **No downloaded price is stored in the record**: only our forecasts, errors and paper profit.
+    The "yesterday" and "naive" yardsticks *are* published prices, so the desk rebuilds them when it
+    scores a day and never writes them. The base still holds weather averages per country (GFS and
+    ECMWF open data). **Open: the owner's rule of 2026-12-08 says downloaded data never goes on
+    GitHub; are country averages of open weather data allowed?**
+  - **No fuel prices.** They came from the Yahoo chart API, which entry 2026-12-07 rules out, so the
+    input was dropped and every model retrained before the freeze of 2026-12-22.
+  - **Price source: open, blocks everything after the freeze.** Prices come from Ember's file (CC BY
+    4.0), but its host's robots.txt disallows scripts, seen only after the first download. Not
+    fetched since. The owner either allows it or the desk moves to the ENTSO-E API (free key).
+    ENTSO-E publishes a day's prices the afternoon before, so the desk could then start hours
+    earlier each morning; the models would be retrained and frozen again first.
+  - **Practice score** (2024-12-21 to 2025-12-20, a year the design could be adjusted on): error 17%
+    below the best published method per country on average, at least 5% in all 27 live countries.
+    The sealed year (2025-12-21 to 2026-12-20) has not been opened.
   - **Tries, not registered yet** (`ledger/tries.jsonl` is on `paper-trail`, which this branch does
     not touch). To register with `ledger.register_try` when it goes live, one line each:
     `power_desk` (the mix), its own models `power_learx`, `power_gbm`, `power_pool`, and the

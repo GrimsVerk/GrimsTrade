@@ -407,8 +407,9 @@ def load(name: str, monkeypatch: pytest.MonkeyPatch, **stubs: Any) -> ModuleType
 
 
 def test_live_itself_refuses_from_the_same_deadline(monkeypatch: pytest.MonkeyPatch) -> None:
-    ours = ("panel", "gfs", "ecmwf", "experts", "desk", "battery", "pandas", "requests")
-    desk_names = {k: None for k in ("experts", "clean", "final", "published", "frame")}
+    ours = ("panel", "gfs", "ecmwf", "experts", "desk", "feats", "battery", "pandas", "requests")
+    names = ("experts", "clean", "final", "published", "frame", "load")
+    desk_names = {k: None for k in names}
     live = load("live", monkeypatch, **{k: SimpleNamespace(**desk_names) for k in ours})
 
     class Reached(Exception):

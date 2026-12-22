@@ -2,7 +2,7 @@
 dnn  = published method 2 (Lago et al. 2021 DNN: one two-layer net per zone, 24 outputs, MAE, Adam, early stopping, 4-member average), same inputs as LEAR.
 pool = own model 3: one net trained on all zones at once, wide cross-border inputs, predicts change from the past week.
 Full retrain every 56 days, warm-start fine-tune every 7 days (all on past data only)."""
-import sys,time,functools,numpy as np,jax,jax.numpy as jnp,optax
+import os,sys,time,functools,numpy as np,jax,jax.numpy as jnp,optax
 from feats import *; from base_lear import design,med_mad
 def init(k,sz,z=None):
     P=[]
@@ -49,6 +49,7 @@ def run(kind,pn,d0,d1,full=56,fine=7,win=1456):
         A.append(x); U.append(u)
     f=max(x.shape[1] for x in A); A=np.stack([np.pad(x,((0,0),(0,f-x.shape[1]))) for x in A]).astype('f4'); U=np.stack(U).astype('f4'); okx=np.isfinite(A).all(2).T; oky=np.isfinite(P).all(2)
     cf=[dict(h=(240,160),lr=1e-3,dr=.1,s=1),dict(h=(320,120),lr=7e-4,dr=.2,s=2),dict(h=(180,180),lr=1.5e-3,dr=.05,s=3),dict(h=(280,200),lr=5e-4,dr=.0,s=4)] if kind=='dnn' else [dict(h=(384,192),lr=1e-3,dr=.25,s=1),dict(h=(256,256,128),lr=1e-3,dr=.2,s=2),dict(h=(512,128),lr=7e-4,dr=.35,s=3)]
+    if os.environ.get('MEMBER'): cf=[cf[int(os.environ['MEMBER'])]]   # one member per process; seeds depend on the member and day only
     O=np.full((b-a,nz,len(cf),24),np.nan); S={}; T=time.time()
     for t in range(a,b,fine):
         e=min(t+fine,b); lo=max(8,t-win); isf=(t-a)%full==0; VL=84 if kind=='dnn' else 42

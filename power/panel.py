@@ -1,7 +1,7 @@
 """Build the panel every model reads. python panel.py PRICES.pkl OUT.npz LASTDAY
 Day D row holds: P = prices of D (the target). X = inputs for D that were public before D's auction (11:00 UTC on D-1):
 weather from the 00Z run of D-1, fuel closes up to D-2, calendar. Models may use P[:D] (all prices through D-1) and X[:D+1]."""
-import sys,json,os,numpy as np,pandas as pd,holidays,shapely,requests,datetime as DT
+import sys,json,os,numpy as np,pandas as pd,holidays,shapely
 Z={'AT':'Austria','BE':'Belgium','BG':'Bulgaria','HR':'Croatia','CZ':'Czechia','DK':'Denmark','EE':'Estonia','FI':'Finland','FR':'France','DE':'Germany','GR':'Greece','HU':'Hungary','IE':'Ireland','IT':'Italy','LV':'Latvia','LT':'Lithuania','ME':'Montenegro','NL':'Netherlands','MK':'North Macedonia','NO':'Norway','PL':'Poland','PT':'Portugal','RO':'Romania','RS':'Serbia','SK':'Slovakia','SI':'Slovenia','ES':'Spain','SE':'Sweden','CH':'Switzerland','GB':'United Kingdom'}
 ZN=list(Z); D0='2021-01-01'
 LA=np.arange(71,34.4,-.5); LO=np.arange(-11,31.1,.5)
@@ -54,12 +54,8 @@ def consensus(H,E,fit=400):
             only=np.isfinite(E[:,j,v]).all(1)&~np.isfinite(H[:,j,v]).all(1); O[only,j,v]=m[only]
     return O
 def fuels(days):
-    out=[]
-    for s in ('TTF=F','MTF=F','CO2.L'):
-        r=requests.get(f'https://query1.finance.yahoo.com/v8/finance/chart/{s}',params=dict(period1=1600000000,period2=int(days[-1].timestamp())+86400,interval='1d'),headers={'User-Agent':'Mozilla/5.0'},timeout=60).json()['chart']['result'][0]
-        x=pd.Series(r['indicators']['quote'][0]['close'],index=pd.to_datetime(r['timestamp'],unit='s').normalize()).dropna(); x=x[~x.index.duplicated()]
-        out.append(x.reindex(pd.date_range(x.index[0],days[-1])).ffill().reindex(days-pd.Timedelta(days=2)).values)  # closes through D-2
-    return np.stack(out,1)
+    """Always zero. Fuel prices were dropped before the freeze: the only daily source reachable here is one the project's rules exclude."""
+    return np.zeros((len(days),3))
 def prices(pk,days):
     d=pd.read_pickle(pk) if isinstance(pk,str) else pk; P=np.full((len(days),len(ZN),24),np.nan); global RAW; RAW=np.zeros((len(days),len(ZN),24),bool)
     for j,k in enumerate(ZN):
