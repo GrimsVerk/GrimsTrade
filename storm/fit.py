@@ -15,22 +15,22 @@ def build(cut, train_from, test_to, assets, fmts=("1h", "24h")):
     """one file per asset and format: everything before `cut` for learning, from `cut` to `test_to` for practice scoring; the season never sees past `cut`"""
     os.makedirs(W, exist_ok=True)
     c = minute(cut)
-    cs = {}
     lo = minute(train_from) - 60 * 1440
-    for a in list(dict.fromkeys(["BTC", "ETH"] + assets)):
-        t = time.time()
-        px = Px(a, end=min(minute(test_to), minute("2026-12-01")))
+    end = min(minute(test_to), minute("2026-12-01"))
+
+    def state(a):
+        px = Px(a, end=end)
         sea = Season(px, c)
         sec = sec_load(a, px.t0, px.n)
-        sec = sec if np.isfinite(sec[-1000:, 0]).any() else None
-        st = State(px, sea, sec, max(0, px.cols(lo)))
-        del sec
-        if a in ("BTC", "ETH"):
-            cs[a] = st
-        if a not in assets:
-            continue
         with open(f"{W}/sea_{cut}_{a}.pkl", "wb") as h:
             pickle.dump(sea, h)
+        return State(px, sea, sec if np.isfinite(sec[-1000:, 0]).any() else None, max(0, px.cols(lo)))
+
+    cs = {a: state(a) for a in ("BTC", "ETH")}  # both leaders first: every table uses both
+    for a in assets:
+        t = time.time()
+        st = cs[a] if a in cs else state(a)
+        px = st.px
         bv = {b: bvol_state(b, px.t0, px.n) for b in ("BTC", "ETH")}
         for fmt in fmts:
             B = BUCK[fmt]

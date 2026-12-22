@@ -64,21 +64,24 @@ class Standard:
         for spec in self.st.specs(kind):
             X = self.st.x(spec, g - F["lag"])
 
-            def f(p):
-                l = X @ p[:-1]
-                s = np.exp(np.clip(l, -14, 0))[:, None] * V
-                return shape.crps(y, s, np.clip(p[-1], 0, 1.25)).mean() * 1e4
+            Z, U, w1 = y / V, V, np.full(len(g), 1e4 / V.shape[1])
+            mu, sd = X.mean(0), X.std(0)
+            mu[-1], sd[-1] = 0.0, 1.0
+            Xs = (X - mu) / sd  # well-scaled inputs, so the search ends at the optimum and not where it started
 
-            p0 = np.r_[np.zeros(X.shape[1] - 1), 0.0, 0.5]
-            p0[:-2] = 1.0 / max(1, X.shape[1] - 1)
-            r = minimize(
-                f,
-                p0,
-                method="Nelder-Mead" if len(p0) < 4 else "Powell",
-                options=dict(maxiter=4000, xtol=1e-3, ftol=1e-6) if len(p0) >= 4 else dict(xatol=1e-3, fatol=1e-5),
-            )
-            if self.best is None or r.fun < self.best[0]:
-                self.best = (r.fun, spec, r.x)
+            def f(w, tau):
+                L, G1, _ = shape.loss_grad(np.clip(Xs @ w, -14, 0), np.full(len(g), tau), Z, U, w1, shape.G, shape.DG, shape.YG)
+                return L.mean(), Xs.T @ G1 / len(g)
+
+            w0 = np.r_[sd[:-1] / max(1, X.shape[1] - 1), 0.0]
+            w0[-1] = (mu[:-1] / max(1, X.shape[1] - 1)).sum()
+            for tau in (0.0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0):
+                r = minimize(f, w0, args=(tau,), jac=True, method="L-BFGS-B", options=dict(maxiter=500, ftol=1e-11, gtol=1e-7))
+                w0 = r.x
+                p = r.x / sd
+                p[-1] = r.x[-1] - (r.x[:-1] * mu[:-1] / sd[:-1]).sum()
+                if self.best is None or r.fun < self.best[0]:
+                    self.best = (float(r.fun), spec, np.r_[p, tau])
         self.tried = len(self.st.specs(kind))
 
     def __getstate__(self):
