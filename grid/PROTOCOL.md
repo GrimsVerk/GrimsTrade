@@ -39,3 +39,19 @@ walk-forward from past days only.
 
 **Known weakness.** The 2024 data is public, and Chronos-3 (December 2026) may have been trained on it.
 Only 2025 and 2026 data that is not public can settle that.
+
+## Added after reading the dataset card and target list, before any load data
+
+- Licence: CC BY 4.0 (dataset), Apache 2.0 (Chronos-3 files). Sources: Liander, Open-Meteo, ENTSO-E,
+  Energiedatawijzer.
+- Development stations (19 of 55), as the rule above gives them: feeders Edam, Sassenheim,
+  Waarderpolder, Heerenveen Pim Mulier, Ureterp; solar Oosterwolde, Leeuwarden; station installations
+  Almere, Apeldoorn, Bergum, Waskemeer, Noordwolde; transformers Apeldoorn, Ede, Middenmeer, Grouw,
+  Wieringerwerf; wind Alphen aan den Rijn, Opmeer. The other 36 are held back.
+- The dataset's "limits" are not the stations' real limits. They are the 98th and 2nd percentile of
+  the year's own load, so by construction each station passes them about 2% of the time. Megawatt
+  results are therefore about how a forecast could be used, not about real capacity.
+- Solar and wind parks are scaled to 0..1 and their measurements arrive two days late, so they have
+  scores but no megawatts.
+- Chronos-3's published training list ends on 2025-01-15. It names Belgian and Danish grid data but
+  not Liander. That lowers the worry about leaked 2024 data; it does not remove it.

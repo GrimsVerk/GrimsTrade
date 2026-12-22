@@ -80,6 +80,8 @@ def fast_scores(y: np.ndarray, q: np.ndarray) -> dict[str, float]:
 
 
 def log_try(name: str, stations: str, scores: dict, note: str = "") -> None:
+    if "synth" in DATA.name:  # made-up data is never a score
+        return
     line = {
         "at": datetime.now(UTC).isoformat(timespec="seconds"),
         "name": name,

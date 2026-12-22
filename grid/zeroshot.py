@@ -1,4 +1,4 @@
-"""Chronos-3 forecasts issued at 06:00 only, saved with all native quantiles, resumable per target.
+"""Chronos-3 forecasts issued at 06:00 only, saved at 25 levels, resumable per target.
 
     python grid/zeroshot.py --size small --cov base --out c3s-base [--only KEY] [--limit N] [--engine ov]
 
@@ -20,6 +20,7 @@ from gridlib import DATA, dev_keys, key, provider
 from openstef_core.datasets import VersionedTimeSeriesDataset
 
 STEP = pd.Timedelta("15min")
+KEEP = [0.005, 0.01, 0.02, *[round(0.05 * i, 2) for i in range(1, 20)], 0.98, 0.99, 0.995]
 BASE = ["shortwave_radiation", "wind_speed_80m", "temperature_2m"]
 
 
@@ -164,6 +165,8 @@ def main() -> None:
     i, n = map(int, a.part.split("/"))
     ts = ts[i::n]
     e = Engine(a.size, a.engine)
+    lv = np.array(e.meta["native_quantiles"])
+    keep = np.array([int(np.argmin(np.abs(lv - k))) for k in KEEP])
     patch = e.meta["output_patch_size"]
     ctx = a.context or min(e.meta["context_length"], 60 * 96)
     ctx -= ctx % patch
@@ -187,7 +190,7 @@ def main() -> None:
                 return
             d, first_row = pack(buf, ctx, e.meta.get("text_embed_dim"))
             y = e.run(d)[first_row]  # (batch, native quantiles, horizon)
-            preds.append(y[:, :, 72 : 72 + 96].astype("f4"))  # day D only: 18 h to 42 h ahead
+            preds.append(y[:, keep, 72 : 72 + 96].astype("f4"))  # day D only: 18 h to 42 h ahead
             done_iss.extend(biss)
             buf.clear()
             biss.clear()
@@ -208,7 +211,7 @@ def main() -> None:
         np.savez(
             tmp,
             issues=np.array([x.value for x in done_iss]),
-            q=np.array(e.meta["native_quantiles"]),
+            q=lv[keep],
             y=y,
         )
         Path(tmp).rename(f)
