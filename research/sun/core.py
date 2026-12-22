@@ -8,8 +8,8 @@ import numpy as np
 
 from loc import HOME
 
-BASE = HOME
-OUT = HOME + "/out"
+FEAT = os.environ.get("SUN_FEAT", HOME + "/feat")
+OUT = os.environ.get("SUN_OUT", HOME + "/out")
 SEALS = {
     9069: "2022-12-01",
     9068: "2024-05-01",
@@ -64,7 +64,7 @@ CLOUDY = [1199, 1200, 1201, 1202, 1203, 1239, 1403, 9069, 14200, 14201]
 
 
 def data(kind="da", d=None, shapes=True):
-    d = d or os.path.join(BASE, "feat")
+    d = d or FEAT
     P = [np.load(f) for f in sorted(glob.glob(d + "/*.npz")) if os.path.basename(f)[:-4].isdigit()]
 
     def c(k):

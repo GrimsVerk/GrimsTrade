@@ -64,6 +64,15 @@ def raw(i, d):
 
 
 def special(i, d):
+    if i == 9069:  # 40 inverters; the two farm meters cover only parts of the time
+        q = d[cols(d, "inverter_")]
+        return (q.mean(axis=1) * q.shape[1]).where(q.notna().sum(axis=1) >= 0.7 * q.shape[1])
+    if i == 9068:  # two inverters
+        return d[cols(d, "inverter_1_ac", "inverter_2_ac")].sum(axis=1, min_count=2)
+    if i in (14200, 14201):  # farm meter, clock already UTC
+        return d[cols(d, "power_meter")[0]]
+    if i == 1403:  # one of two equal inverters failed in 2019, so the other stands for both
+        return d[cols(d, "inv2")[0]] * 2 / 1000
     raise NotImplementedError(i)
 
 
@@ -87,6 +96,11 @@ CLOCK = {
     1278: (-8, "US/Pacific"),
     1367: (-8, "US/Pacific"),
     2107: ("US/Pacific", "US/Pacific"),
+    9068: ("US/Mountain", "US/Mountain"),
+    9069: ("US/Eastern", "US/Eastern"),
+    14200: (0, 0),
+    14201: (0, 0),
+    1403: (-5, -5),
 }
 
 
