@@ -81,8 +81,8 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
 
 4. Power desk (branch `claude/power-desk`, section "Power desk" below). Three things: (a) say yes or
    no to pushing the branch, merging it, and pushing the record branch `power-trail` (about 0.1 GB,
-   once; public). (b) Choose the price source: allow Ember's file although its robots.txt disallows
-   scripts, or get a free ENTSO-E key (DECISIONS 2026-12-22). (c) After the first
+   once; public). (b) Get a free ENTSO-E API key: register at transparency.entsoe.eu, then email
+   transparency@entsoe.eu (`power/RULES.md` section 4). (c) After the first
    push, in Settings > Rules > Rulesets, add a branch ruleset for `power-trail` that blocks force
    pushes and deletions. No secret is needed.
 
@@ -105,9 +105,10 @@ scheduled, and `power.yml` has never run. Before it can go live, in this order:
    about 01:00 to 05:00 and let the job wait (`power_trail.OPENS` does the waiting: raise
    `MAX_WAIT` to 6 h, and `timeout-minutes` to 360, GitHub's limit per job). First measure how late
    morning starts are, with a job that does nothing else.
-2. **Price source**: the owner's choice (DECISIONS 2026-12-22).
-3. **Sealed test**: `sealed.py run`, once, about an hour and a half on 4 cores. The models are frozen
-   (`power/FROZEN.json`); any change to them needs a new freeze before this test, never after.
+2. **Price source**: move the loader to ENTSO-E, retrain, score the practice year again, freeze again
+   (DECISIONS 2026-12-22). Needs the owner's key.
+3. **Sealed test**: `sealed.py run`, once, about an hour and a half on 4 cores. The present
+   `power/FROZEN.json` is for the Ember models and goes with step 2; any change to them needs a new freeze before this test, never after.
 4. **Time one real lock on GitHub.** A rehearsal on an old day took 4 minutes on 4 cores with the
    weather already downloaded; installing and downloading come on top. It must fit between 09:17 and
    10:00 UTC.

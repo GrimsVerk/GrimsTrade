@@ -26,12 +26,13 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     GitHub; are country averages of open weather data allowed?**
   - **No fuel prices.** They came from the Yahoo chart API, which entry 2026-12-07 rules out, so the
     input was dropped and every model retrained before the freeze of 2026-12-22.
-  - **Price source: open, blocks everything after the freeze.** Prices come from Ember's file (CC BY
-    4.0), but its host's robots.txt disallows scripts, seen only after the first download. Not
-    fetched since. The owner either allows it or the desk moves to the ENTSO-E API (free key).
-    ENTSO-E publishes a day's prices the afternoon before, so the desk could then start hours
-    earlier each morning; the models would be retrained and frozen again first.
-  - **Practice score** (2024-12-21 to 2025-12-20, a year the design could be adjusted on): error 17%
+  - **Price source: ENTSO-E (owner, 2026-12-22).** The practice runs used Ember's file (CC BY 4.0),
+    whose host's robots.txt disallows scripts; seen only after the first download, not fetched
+    since. The code here still reads Ember: before anything else runs, its price loader moves to the
+    ENTSO-E API (free key), the models are retrained and scored again on those prices, and
+    `FROZEN.json` is made anew. ENTSO-E publishes a day's prices the afternoon before, so the desk
+    can then start hours earlier each morning.
+  - **Practice score, on Ember's prices** (2024-12-21 to 2025-12-20, a year the design could be adjusted on): error 17%
     below the best published method per country on average, at least 5% in all 27 live countries.
     The sealed year (2025-12-21 to 2026-12-20) has not been opened.
   - **Tries, not registered yet** (`ledger/tries.jsonl` is on `paper-trail`, which this branch does
