@@ -121,6 +121,17 @@ def names(data: Path) -> tuple[dict[str, str], dict[str, tuple[str, str]]]:
     return {k: v[1] for k, v in series.items()}, {k: v[1:] for k, v in classes.items()}
 
 
+def by_ticker(data: Path) -> dict[str, tuple[str, str, str]]:
+    """Any ticker a class ever had: (series, class, label), the newest use of it."""
+    out: dict[str, tuple[str, str, str, str]] = {}
+    for p in sorted((data / "rr").glob("*_names.csv")):
+        for r in _csv(p):
+            t = r["ticker"].upper().strip()
+            if t and r["filed"] >= out.get(t, ("",))[0]:
+                out[t] = (r["filed"], r["series"], r["class"], r["label"])
+    return {k: v[1:] for k, v in out.items()}
+
+
 def indexes(data: Path) -> dict[str, str]:
     """series: the index named in its newest prospectus (objective first, then strategy)."""
     best: dict[str, tuple[str, int, str]] = {}

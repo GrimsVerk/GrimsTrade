@@ -12,6 +12,12 @@ from dataclasses import dataclass, field
 
 from fundtwins.index_names import near_miss
 
+# These change a fund even when the prospectus names the same index.
+ALWAYS = {
+    "currency hedged", "values screen", "equal weight", "leveraged or inverse",
+    "covered call or buffer", "fixed end date", "one US state", "without China",
+}  # fmt: skip
+
 
 @dataclass(frozen=True)
 class Rule:
@@ -116,7 +122,7 @@ def judge(a: Fund, b: Fund, rule: Rule | None = None) -> Verdict:
     same = a.index is not None and a.index == b.index
     share = overlap(a.weights, b.weights)
     label_a, label_b = f"{a.name} {a.index or ''}", f"{b.name} {b.index or ''}"
-    misses = [] if same else near_miss(label_a, label_b)
+    misses = [m for m in near_miss(label_a, label_b) if not same or m in ALWAYS]
     why += [f"differs in: {m}" for m in misses]
     grade = "same index" if same else "nearly the same holdings"
     if a.kind == "shares":

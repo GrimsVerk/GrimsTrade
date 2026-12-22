@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from fundtwins import build, cost, fetch, luck, match, panel, tables, yardstick
+from fundtwins import annual, build, cost, fetch, luck, match, panel, tables, yardstick
 from fundtwins.index_names import find_index, key, near_miss
 
 cases = pytest.mark.parametrize
@@ -29,7 +29,7 @@ cases = pytest.mark.parametrize
         (
             "The Fund seeks to track the performance of the CRSP US Total Market Index that "
             "measures the investment return of the overall stock market.",
-            "crsp us market",
+            "crsp us total market",
         ),
         (
             "The iShares MSCI EAFE ETF seeks to track the investment results of the MSCI EAFE "
@@ -298,3 +298,22 @@ def test_the_contact_goes_to_the_filings_site_only(tmp_path: Path) -> None:
     none = HTTPMessage()
     assert move(ask, io.BytesIO(), 302, "", none, "https://example.com/a") is None
     assert move(ask, io.BytesIO(), 302, "", none, "https://www.sec.gov/b") is not None
+
+
+def test_yearly_returns_are_judged_with_few_years() -> None:
+    assert annual.tail(2.571, 5) == pytest.approx(0.05, abs=0.001)
+    assert annual.tail(0.0, 9) == pytest.approx(1.0)
+    assert annual.holm([0.001, 0.2, 0.02], 0.05) == [True, False, True]
+    rng = np.random.default_rng(8)
+    years = range(2005, 2019)
+    market = {y: float(v) for y, v in zip(years, rng.normal(8, 17, 14), strict=True)}
+    bonds = {y: float(v) for y, v in zip(years, rng.normal(4, 4, 14), strict=True)}
+    shelf = {"M": market, "B": bonds, "CASH": dict.fromkeys(years, 1.0)}
+    funds = {
+        "bad": {y: market[y] - 4 + float(rng.normal(0, 0.5)) for y in years},
+        "short": {y: market[y] for y in range(2005, 2009)},
+    }
+    got = annual.rate_all(funds, shelf, "CASH")
+    assert set(got) == {"bad"}
+    e, mix, p = got["bad"]
+    assert mix[0][0] == "M" and e.yearly == pytest.approx(-4, abs=1) and p < 0.001

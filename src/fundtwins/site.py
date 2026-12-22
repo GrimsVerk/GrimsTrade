@@ -12,8 +12,8 @@ from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
 
-from fundtwins import build, tables
-from fundtwins.assemble import records
+from fundtwins import annual, build, tables
+from fundtwins.assemble import by_ticker, kinds, names, records
 from fundtwins.build import Record
 from fundtwins.pipeline import CUT
 
@@ -66,9 +66,22 @@ def main(argv: list[str]) -> None:
             print("yardstick too short:", t, len(r.returns))
     rated = build.rate_all(rs, shelf, pick(rs, CASH), cut)
     print("rated", len(rated), flush=True)
+    ticks = by_ticker(a.data)
+    fund_name, class_name = names(a.data)
+    years = annual.read(sorted((a.data / "rr").glob("*_num.csv")))
+    known = {
+        s: (fund_name.get(s, ""), *class_name.get(annual.longest(c)[0], ("", "")))
+        for s, c in years.items()
+    }
+    series_ticker = {
+        ticks[t][0]: t for t in [*annual.SHELF, annual.CASH] if t in ticks and ticks[t][0] in years
+    }
+    print("yearly shelf", len(series_ticker), "of", len(annual.SHELF) + 1, flush=True)
+    build.add_years(rs, rated, years, series_ticker, known, kinds(a.data), cut)
+    print("rated with yearly returns too", len(rated), flush=True)
     twins = build.find_twins(rs, cut)
     over = build.overpaid(rs, twins)
-    rep = build.representative(rs)
+    rep = build.representative(rs, rated)
     by = {r.id: r for r in rs}
     tally = Counter(rated[i].verdict for i in rated if i in rep)
     closed = sum(1 for i in rated if i in rep and by[i].closed)

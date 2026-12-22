@@ -16,16 +16,30 @@ _VERBS = (
     r"(?:track|tracks|tracking|correspond\w*|replicat\w*|match\w*|performance of|results of|"
     r"return of|returns of|comprising|included in|composed of|measured by|represented by)"
 )
+# One word of an index name. A full stop ends the sentence unless it belongs to U.S. or J.P.; a
+# bracket ends the name.
+_WORD = (
+    r"(?:(?:[A-Z]\.){1,3}|[A-Z0-9][\w&,'/+%-]*(?:\.\d+)?|&|\+|-|–|ex-[A-Z][\w-]*|"
+    r"of|and|ex|to|in|by)"
+)
+_NOT_A_FUND = r"(?!\s+(?:Fund|Portfolio|ETF|Trust|Series|Plus|Strategy|Securities))"
 _NAME = re.compile(
     _VERBS
-    + r"[^.;]{0,220}?\b(?:the|an?)\s+((?:[A-Z0-9][\w&.,'/+%-]*|&|of|and|ex|U\.S\.|-|\+|to|in|the)"
-    + r"(?:\s+(?:[A-Z0-9(][\w&.,'/+%)-]*|&|of|and|ex|ex-US|U\.S\.|-|–|\+|to|in|by)){0,16}?"
-    + r"\s+(?:Index|Average|Benchmark))\b",
+    + r"[^.;]{0,220}?\b(?:the|an?)\s+("
+    + _WORD
+    + r"(?:\s+"
+    + _WORD
+    + r"){0,16}?\s+(?:Index|Average|Benchmark))\b"
+    + _NOT_A_FUND
 )
-_ANY = re.compile(
-    r"\b((?:" + _PROVIDERS + r")(?:\s+(?:[A-Z0-9(][\w&.,'/+%)-]*|&|of|and|ex|-|–|\+|to|in)){0,14}?"
-    r"\s+(?:Index|Average))\b"
+_ANY = re.compile(r"\b((?:" + _PROVIDERS + r")(?:\s+" + _WORD + r"){0,14}?\s+(?:Index|Average))\b")
+_VAGUE = re.compile(
+    r"^(?:[A-Z][\w&.]*|S&P Dow Jones|U\.S\.|US|ESG|Value|Growth|Equity|Bond|Broad|Total|Market|"
+    r"Industry|Sector|Select|Dow Jones|Dividend)(?:\s(?:Equity|Bond|Market|Sector|Indices))?"
+    r"\s(?:Index|Average|Benchmark)$"
 )
+
+
 _DROP = {
     "index",
     "indices",
@@ -34,7 +48,6 @@ _DROP = {
     "net",
     "gross",
     "tr",
-    "total",
     "return",
     "usd",
     "nr",
@@ -76,27 +89,37 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def usable(name: str) -> bool:
+    """A real name, not "the Underlying Index", "Bloomberg Index" or "Value Index"."""
+    return not _BAD.match(name) and not _VAGUE.match(name.strip())
+
+
 def find_index(text: str) -> str | None:
     """The first index named as the thing to track; None when no name can be read safely."""
     text = clean(text)
     for m in _NAME.finditer(text):
         name = m.group(1).strip()
-        if not _BAD.match(name) and len(name.split()) >= 2:
+        if usable(name):
             return name
-    m2 = _ANY.search(text)
-    return m2.group(1).strip() if m2 else None
+    return next((m.group(1).strip() for m in _ANY.finditer(text) if usable(m.group(1))), None)
 
 
 def key(name: str | None) -> str | None:
     """Same index, same key: order kept, marks, filler words and spelling variants removed."""
     if not name:
         return None
-    s = clean(name).lower().replace("s & p", "s&p").replace("standard & poor's", "s&p")
+    s = clean(name).lower().replace("s & p", "s&p")
+    s = re.sub(r"standard (?:&|and) poor'?s", "s&p", s)
+    s = re.sub(
+        r"\b(?:net |gross )?total return\b|\bprice return\b|\bcomposite stock price\b", " ", s
+    )
     s = s.replace("nasdaq-100", "nasdaq 100").replace("u.s.", "us").replace("ex-us", "ex us")
     s = s.replace("ex-usa", "ex us").replace("j.p. morgan", "jpmorgan").replace("+", " plus ")
     s = re.sub(r"[^\w&%.]+", " ", s)
     words = [_SAME.get(w, w) for w in s.split()]
     kept = [w for w in words if w and w not in _DROP]
+    if kept[-2:] == ["agg", "bond"]:
+        kept.pop()
     return " ".join(kept) or None
 
 

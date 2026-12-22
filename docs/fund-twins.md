@@ -47,3 +47,10 @@ Every later change is listed here with its effect.
    a penalty for the length of the shelf. Gold, silver and coin trusts report values per quarter,
    so they are confirmed on quarters, at least four of them, instead of 36 months: holding the same
    metal is certain without returns.
+2. Before any verdict was computed: funds without five years of monthly filings (they start in
+   2019-07) are judged on calendar-year returns from prospectuses (2001 on), against a shelf of 16
+   older cheap funds, at most three each, with plain errors and a Student t. The 5% room for one
+   false alarm is split: 2.5% for the monthly family, 2.5% (Holm) for the yearly one.
+3. Before any pair was formed: reading index names on real prospectuses led to better name rules,
+   and words such as hedged, ESG or a fixed end date now rule a copy out even when both funds name
+   the same index.

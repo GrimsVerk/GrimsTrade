@@ -3,17 +3,20 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping, Sequence
+import re
+from collections.abc import Container, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 
-from fundtwins import cost, luck, match, panel, tables, yardstick
+from fundtwins import annual, cost, luck, match, panel, tables, yardstick
+from fundtwins.index_names import near_miss
 from fundtwins.luck import F
 
 MIN_MONTHS = 60
 DRAWS = 2000
+FALSE_ALARM = 0.025  # for each of the two families, monthly and yearly: 5% together
 COLUMNS = [  # noqa: E501
     "id",
     "t",
@@ -78,6 +81,7 @@ class Rated:
     mix: list[tuple[str, float]]
     verdict: str
     pick: bool = False  # on the looser 10% false-discovery list
+    yearly: bool = False  # judged on calendar years
 
 
 def rate_all(
@@ -111,7 +115,7 @@ def rate_all(
         kept.append(j)
     t = np.array([out[pool[j].id].edge.t for j in kept])
     null = luck.null_t(resid[:, kept], DRAWS, seed)
-    sure = luck.stepdown(t, null)
+    sure = luck.stepdown(t, null, FALSE_ALARM)
     # chance of a t this large under no edge, from the same redraws, fund by fund
     p = (1 + (np.abs(null) >= np.abs(t)).sum(axis=0)) / (DRAWS + 1)
     loose = luck.bh(p, 0.10)
@@ -123,6 +127,56 @@ def rate_all(
         elif sure[i]:
             q.verdict = "S" if t[i] > 0 else "W"
     return out
+
+
+def add_years(
+    records: list[Record],
+    rated: dict[str, Rated],
+    years: Mapping[str, Mapping[str, Mapping[int, float]]],
+    tickers: Mapping[str, str],
+    known: Mapping[str, tuple[str, str, str]],
+    kind: Mapping[str, Mapping[str, str]],
+    cut: int,
+) -> None:
+    """Rates funds without five years of months on calendar years; adds those not yet listed."""
+    of = {t: s for s, t in tickers.items()}
+    shelf = {}
+    for t in [*annual.SHELF, annual.CASH]:
+        if of.get(t) in years:
+            shelf[t] = annual.longest(years[of[t]])[1]
+    done = {r.series for r in records if r.id in rated}
+    by: dict[str, Record] = {r.id: r for r in records}
+    pool = {}
+    for s, classes in years.items():
+        if s not in done:
+            c, r = annual.longest(classes)
+            pool[c or s] = (s, r)
+    got = annual.rate_all({c: r for c, (_, r) in pool.items()}, shelf, annual.CASH)
+    order = list(got)
+    sure = annual.holm([got[c][2] for c in order], FALSE_ALARM)
+    for c, yes in zip(order, sure, strict=True):
+        s, r = pool[c]
+        e, mix, _ = got[c]
+        if c not in by:
+            name, label, tick = known.get(s, ("", "", ""))
+            info = kind.get(s, {})
+            by[c] = Record(
+                id=c,
+                series=s,
+                name=name,
+                label=label,
+                ticker=tick,
+                follows=info.get("is_index") == "Y" or bool(re.search(r"\bindex\b", name, re.I)),
+                leveraged=info.get("is_multi_inverse_index") == "Y"
+                or "leveraged or inverse" in near_miss(name, ""),
+                closed=str(max(r)) if max(r) < cut // 12 - 1 else "",
+            )
+            records.append(by[c])
+        rec = by[c]
+        verdict = "I" if rec.follows and not rec.leveraged else "C"
+        if yes and verdict == "C":
+            verdict = "S" if e.t > 0 else "W"
+        rated[c] = Rated(e, mix, verdict, yearly=True)
 
 
 def as_fund(r: Record) -> match.Fund:
@@ -181,13 +235,16 @@ def find_twins(
     return out
 
 
-def representative(records: Sequence[Record]) -> set[str]:
-    """One class per fund for the counts: the longest record, then the lowest fee."""
+def representative(records: Sequence[Record], rated: Container[str] = ()) -> set[str]:
+    """One class per fund for the counts: judged, then longest record, then lowest fee."""
+
+    def rank(r: Record) -> tuple[bool, int, float, str]:
+        return (r.id in rated, len(r.returns), -(r.fee or 9), r.id)
+
     best: dict[str, Record] = {}
     for r in records:
         b = best.get(r.series)
-        if b is None or (len(r.returns), -(r.fee or 9), r.id) > (
-            len(b.returns), -(b.fee or 9), b.id):  # fmt: skip
+        if b is None or rank(r) > rank(b):
             best[r.series] = r
     return {b.id for b in best.values()}
 
@@ -233,7 +290,7 @@ def write(
     meta: Mapping[str, object],
 ) -> None:
     by = {r.id: r for r in records}
-    rep = representative(records)
+    rep = representative(records, rated)
     over = overpaid(records, twins)
     paid: set[str] = set()
 
@@ -256,6 +313,7 @@ def write(
                 "v": q.verdict, "edge": f(e.yearly, 2), "lo": f(e.yearly - 1.99 * e.se, 2),
                 "hi": f(e.yearly + 1.99 * e.se, 2), "months": str(e.months),
                 "mix": ";".join(f"{k}:{b:.2f}" for k, b in q.mix if round(b, 2)),
+                "basis": "y" if q.yearly else "m",
                 "need": f(luck.years_needed(e.te), 0),
             }  # fmt: skip
         if r.id in twins:
