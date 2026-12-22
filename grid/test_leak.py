@@ -1,0 +1,96 @@
+"""No forecast may move when anything that became known after its issue time is changed.
+
+Runs on made-up data in the benchmark's layout. Skipped where OpenSTEF is not installed.
+    PYTHONPATH=grid pytest grid/test_leak.py
+"""
+
+import sys
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("openstef_beam")
+sys.path.insert(0, str(Path(__file__).parent))
+
+import gridlib  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+import synth  # noqa: E402
+import table  # noqa: E402
+import zeroshot  # noqa: E402
+
+DAY = pd.Timestamp("2024-05-15", tz="UTC")
+ISSUE = DAY - pd.Timedelta(hours=18)
+
+
+def spoil(root: Path) -> None:
+    """Change every value that was not yet known at the issue time."""
+    for p in root.rglob("*.parquet"):
+        d = pd.read_parquet(p)
+        late = (d["available_at"] > ISSUE).to_numpy()
+        for c in d.columns.drop(["timestamp", "available_at"]):
+            d.loc[late, c] = d.loc[late, c] * 7 + 1000
+        d.to_parquet(p)
+
+
+@pytest.fixture(scope="module")
+def frames(tmp_path_factory):
+    out = []
+    for spoiled in (False, True):
+        root = tmp_path_factory.mktemp("d") / "liander_dataset"
+        root.mkdir()
+        synth.main(root)
+        if spoiled:
+            spoil(root)
+        tp = gridlib.Liander2024TargetProvider(data_dir=root)
+        t = next(t for t in tp.get_targets() if t.group_name == "station_installation")
+        gl = zeroshot.group_loader(tp)
+        mats = [m for _, m in zeroshot.build(t, [ISSUE], "wx+price+cal+nb", 960, 288, tp, gl)]
+        for m in mats:  # the target's own future is blanked by pack(), as in the published runner
+            m[0, 960:] = 0
+        out.append((table.build_target(tp, t), mats[0]))
+    return out
+
+
+def test_features_do_not_see_the_future(frames):
+    a, b = (f[0] for f in frames)
+    rows = (a.index >= DAY) & (a.index < DAY + pd.Timedelta(days=1))
+    cols = [c for c in a.columns if c not in ("y", "scored", "served", "key")]
+    pd.testing.assert_frame_equal(a.loc[rows, cols], b.loc[rows, cols])
+    assert not np.allclose(a.loc[rows, "y"], b.loc[rows, "y"])
+
+
+def test_model_input_does_not_see_the_future(frames):
+    np.testing.assert_array_equal(frames[0][1], frames[1][1])
+
+
+def test_walk_forward_does_not_see_the_future():
+    import train
+
+    rng = np.random.default_rng(0)
+    t = pd.date_range("2024-03-01", periods=96 * 60, freq="15min", tz="UTC")
+    y = np.sin(np.arange(len(t)) / 96 * 2 * np.pi) + rng.normal(0, 0.1, len(t))
+    df = pd.DataFrame({"t": t, "y": y, "issue": gridlib.issue_time(t), "s_abs": 1.0, "scored": True})
+    z = np.zeros((len(t), len(train.WIDE))) + np.linspace(-1, 1, len(train.WIDE))
+    X = pd.DataFrame({"tod": np.arange(len(t)) % 96})
+    p = {**train.PARAMS, "min_child_samples": 20}
+    args = (X, z, np.ones(len(t)), 1, 14, p, 20)
+    _, a = train.walk(df, *args, verbose=False)
+    cut = pd.Timestamp("2024-04-10", tz="UTC")
+    df2 = df.copy()
+    df2.loc[df2["t"] >= cut, "y"] += 5
+    _, b = train.walk(df2, *args, verbose=False)
+    same = (df["issue"] <= cut).to_numpy()
+    np.testing.assert_array_equal(a[same], b[same])
+    assert not np.allclose(a[~same], b[~same])
+
+
+def test_lean_is_exact_on_a_known_case():
+    from stack import lean
+
+    lv = np.linspace(0.001, 0.999, 999)
+    q = np.tile(lv, (1, 1))  # uniform on 0..1, weight = max(x, 0.1)
+    got = lean(q, lv, np.array([1.0]), taus=(0.5,))[0, 0]
+    total = 0.1 * 0.1 + (1 - 0.01) / 2
+    want = np.sqrt(0.01 + 2 * (total / 2 - 0.01))
+    assert abs(got - want) < 0.003
