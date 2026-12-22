@@ -2,6 +2,39 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-22 (decided by the agents; branch `claude/power-desk`, **not merged, not running**): **a
+  paper-only power desk lives in `power/`, with its own workflow, packages and record branch.** It
+  forecasts Europe's day-ahead power prices and plans a paper battery (`power/README.md`). Why
+  apart: power has negative prices, many zones and a morning deadline, which fit neither the gym
+  nor the 22:30 UTC run; `daily.yml`, `paper-trail`, `ledger/` and `data/bars/` are untouched.
+  - **Fingerprinted files.** `power/*.py` and `power/RULES.md` are byte-for-byte copies made by
+    `scripts/sync-power.sh`; every forecast names their SHA-256. So `power/*.py` is left out of ruff
+    (`extend-exclude`: a formatter would break the fingerprints) and nothing else is; mypy never
+    looked outside `src` and `tests`. Everything that is ours (the keeper
+    `src/grimstrade/power_trail.py`, `power_weather.py`, tests) is checked as usual.
+  - **Record branch `power-trail`.** No committed file may change; only `ledger/chain.txt` may grow.
+    Checked over the whole history before every commit. A forecast is refused from 10:00 UTC the
+    day before delivery, at the lock and again before every push attempt: the push is the proof.
+  - **The models' memory** (past expert forecasts, weather per country) is one base plus one file a
+    day with only the rows that day added or changed. Estimated from the desk's arrays, compressed:
+    about 0.1 MB a day; the base about 0.1 GB, once. Cost: every full clone gets the base, the
+    daily job's `fetch-depth: 0` checkout included (some seconds of its 20-minute limit).
+  - **Real prices are not stored in `settled/`**, only errors and paper profit. But the desk's own
+    forecast file holds the "yesterday" and "naive" rivals, which *are* published prices (Ember,
+    CC BY 4.0), and the base holds weather averages. The owner's rule of 2026-12-08 says
+    downloaded data never goes on GitHub. **Open: the owner must allow this or the desk must stop
+    writing those two rivals** (they can be rebuilt from the price file).
+  - **Fuel prices come from the Yahoo chart API**, which entry 2026-12-07 rules out (its robots.txt
+    disallows scripts; "a disallowed use is not kept"). **Open: another source, or no fuel input,
+    before the models are frozen**; a change afterwards is a new model.
+  - **Tries, not registered yet** (`ledger/tries.jsonl` is on `paper-trail`, which this branch does
+    not touch). To register with `ledger.register_try` when it goes live, one line each:
+    `power_desk` (the mix), its own models `power_learx`, `power_gbm`, `power_pool`, and the
+    published rivals `power_lear`, `power_dnn`, `power_lear_dnn`; note: "Europe day-ahead power,
+    judged on price error and paper battery profit against `power_lear_dnn`, no Sharpe". Model
+    settings tried and dropped while building count too: the desk's builder must list them.
+    `naive` and `yesterday` are yardsticks, not tries.
+
 - 2026-12-15 (CoS ruling on lead 4's Q3 recommendation; records #614 `r1-persistence-map-1`
   sections 3-4, #618): **R1's guard keeps "the lower of two readings", and reading (ii), the direct
   Sharpe annualised by the square root of 12, is replaced by the HAC Sharpe reading.** Why: the map

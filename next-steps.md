@@ -79,10 +79,43 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    item names; the CoS then adds the manifest lines. Why: these sources are open for our use but
    only a person may fetch them. None blocks a running lane; value low to medium (order as listed).
 
+4. Power desk (branch `claude/power-desk`, section "Power desk" below). Three things: (a) say yes or
+   no to pushing the branch, merging it, and pushing the record branch `power-trail` (about 0.1 GB,
+   once; public). (b) Your rule of 2026-12-08 says downloaded data never goes on GitHub, but each
+   forecast file holds yesterday's published prices (openly licensed, CC BY 4.0) as a yardstick:
+   allow that for this desk, or have it removed before the models are frozen. (c) After the first
+   push, in Settings > Rules > Rulesets, add a branch ruleset for `power-trail` that blocks force
+   pushes and deletions. No secret is needed.
+
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the P1 terms
 (accepted), the contact for hosts that require one (a project address in the private folder;
 no owner action left), and sites that refuse scripts (fetched by the CoS browser agent where
 the terms allow). A lane adds an entry here only when it needs the owner's hands.
+
+## Power desk (2026-12-22, branch `claude/power-desk`; NOT running)
+
+A paper-only forecaster of Europe's day-ahead power prices with a paper battery (`power/README.md`,
+DECISIONS 2026-12-22). Built and tested offline with a small fake desk; nothing is pushed or
+scheduled, and `power.yml` has never run. Before it can go live, in this order:
+
+1. **Start time: the planned schedule will probably miss most mornings.** The desk must push before
+   10:00 UTC and cannot start before about 09:17. GitHub started the 22:30 UTC daily job 3.5 to 8
+   hours late on 22 of 26 days, later on the rest (`research/eng-latecron-1.md`). If mornings are
+   like that, all three starts (09:22, 09:32, 09:42) come too late. Options: an outside timer that
+   starts `workflow_dispatch` at 09:18 (needs a token somewhere); or start GitHub's schedule at
+   about 01:00 to 05:00 and let the job wait (`power_trail.OPENS` does the waiting: raise
+   `MAX_WAIT` to 6 h, and `timeout-minutes` to 360, GitHub's limit per job). First measure how late
+   morning starts are, with a job that does nothing else.
+2. **Fuel prices**: replace the source or drop the input (DECISIONS 2026-12-22), before the freeze.
+3. **Final copy**: once the desk's models are frozen, `scripts/sync-power.sh DESK_FOLDER`. Until
+   `power/FROZEN.json` is there the job refuses to lock.
+4. **Time one real lock** on a machine like GitHub's (4 cores): install, downloads, all models. Not
+   measured yet; it must fit between 09:17 and 10:00 UTC.
+5. **Seed** `power-trail` (`power/README.md`, "Start the record"), after the owner's yes, then
+   merge, then start the workflow once by hand between 09:17 and 09:40 UTC and look at the result.
+6. Register the tries listed in DECISIONS 2026-12-22.
+7. Before 28 March 2027 (summer time): leave Switzerland and Serbia out of the score, or lock
+   earlier. Their auctions then close at 09:00 UTC.
 
 ## Fetch list for the CoS browser agent
 

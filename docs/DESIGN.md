@@ -41,6 +41,9 @@ keeps score per strategy against the benchmarks.
 - `divcheck.py`: flags expected ETF distributions the record lacks (cadence learned from the
   stored history); the daily run prints its WARNING / NOTE lines in its log (never a stop), and
   `scripts/check-distributions.py` runs it by hand.
+- `power_trail.py`, `power_weather.py`: the keeper of the separate paper power desk in `power/`
+  (branch `power-trail`, workflow `power.yml`; `power/README.md`). The daily runner never imports
+  them.
 - `gym_env.py`: a Gymnasium environment for RL agents over the same replay, train data only by
   default (`docs/gym-env.md`; optional `rl` dependency group, never imported by the runner).
 
