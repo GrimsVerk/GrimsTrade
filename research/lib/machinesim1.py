@@ -29,6 +29,8 @@ RESULTS = HERE.parent / "results"
 H = 1836  # months of calendar in a world (153 years, the longest recorded gate)
 LINE = 3.2093829  # z of 0.10 / 150, the line R1 uses (powercalib1.Z)
 
+# The noise, the flattery of first legs and the follow-ups are set so that a world with few real
+# ideas ("sparse") shows what the record shows (machine-1.md, "Does it look like our record?").
 # Knobs of a world. A kind is a set of changes to these defaults ("ordinary" = no change).
 BASE: dict[str, Any] = {
     "roots": 150,  # mechanisms in the queue (150 recorded)
@@ -40,10 +42,10 @@ BASE: dict[str, Any] = {
     "p_sib": 0.25,  # share of mechanisms with a sibling input (as W114 / W117)
     "sib_real": 0.7,  # chance a sibling of a real idea is real too
     "rho_sib": 0.6,  # correlation of sibling / follow-up inputs
-    "kids": 2,  # follow-up ideas an agent proposes after a promising result
+    "kids": 1,  # follow-up ideas an agent proposes after a promising result
     "kid_open": 1.0,  # they appear only if the parent's first t is at least this
-    "hack": 0.5,  # share of first legs already picked over (best of `hack_k` inputs)
-    "hack_k": 3,
+    "hack": 0.3,  # share of first legs already picked over (best of `hack_k` inputs)
+    "hack_k": 2,
     "leak": 0.0,  # share of later legs called fresh that were in truth picked over as well
     "w_slow": 0.10,  # share of outcome variance in a slow AR(1) part
     "phi_slow": 0.944,  # its monthly coefficient (0.5 a year: the house slow cell)
