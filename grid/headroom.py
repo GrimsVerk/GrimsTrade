@@ -15,6 +15,12 @@ Reported per station, for load going up (toward `upper_limit`) and feed-in going
     today  share of quarter-hours already beyond the limit
     after  the same share if the new customer always takes the full offer
 Misses are quarter-hours where the offer pushes the station past a limit it was within.
+`even` is the average offer when every forecast is held to exactly the same miss rate, chosen in
+hindsight per group. It compares forecasts fairly; it is not something an operator could have run.
+
+The limits in this dataset are not the stations' real ones: they are the 98th and 2nd percentile of
+the year's load. So the megawatts show what a better forecast is worth, not real spare capacity.
+Solar and wind parks are left out: their data has no megawatts.
 """
 
 from __future__ import annotations
@@ -35,7 +41,7 @@ def load_run(name: str) -> dict:
     out = {}
     for t in tp.get_targets():
         p = RUNS / name / "backtest" / key(t) / "predictions.parquet"
-        if not p.exists():
+        if not p.exists() or t.group_name.endswith("park"):
             continue
         q = pd.read_parquet(p)
         if "timestamp" in q:
@@ -46,7 +52,7 @@ def load_run(name: str) -> dict:
         y = tp.get_measurements_for_target(t).select_version().data["load"].dropna()
         mask = tp.get_evaluation_mask_for_target(t)
         idx = q.index.intersection(y.index).intersection(mask)
-        out[key(t)] = (t, y.loc[idx], q.loc[idx, QCOLS])
+        out[key(t)] = (t, y.loc[idx] / 1e6, q.loc[idx, QCOLS] / 1e6)
     return out
 
 
@@ -58,6 +64,7 @@ def side(run: dict, sign: int, keys: list[str]) -> pd.DataFrame:
         lim = t.upper_limit if sign > 0 else t.lower_limit
         if lim is None or lim * sign <= 0:
             continue
+        lim /= 1e6
         hi = q[QCOLS[-1] if sign > 0 else QCOLS[0]] * sign
         mid = q[QCOLS[3]] * sign
         spread = np.maximum(hi - mid, 0.002 * abs(lim))
@@ -81,6 +88,8 @@ def side(run: dict, sign: int, keys: list[str]) -> pd.DataFrame:
         sel = df["group"] == g["group"].iloc[0]
         df.loc[sel, "c"] = df.loc[sel, "day"].map(c_of)
     df = df.dropna(subset=["c"])
+    even = df.groupby("group")["e"].transform(lambda e: e.quantile(1 - BUDGET))
+    df["even"] = np.clip(df["limit"] - (df["mid"] + even * df["spread"]), 0, None)
     df["offer"] = np.clip(df["limit"] - (df["mid"] + df["c"] * df["spread"]), 0, None)
     return df
 
@@ -97,6 +106,7 @@ def table(df: pd.DataFrame) -> pd.DataFrame:
                 "firm": max(0.0, (g["limit"] - g["y"]).min()),
                 "r85": g["offer"].quantile(0.15),
                 "mean": g["offer"].mean(),
+                "even": g["even"].mean(),
                 "perfect": np.clip(g["limit"] - g["y"], 0, None).quantile(0.15),
                 "today": over.mean(),
                 "after": after.mean(),
@@ -121,7 +131,7 @@ def main() -> None:
     res = pd.concat(out)
     res.to_csv(DATA / "headroom.csv", index=False)
     res["group"] = res["key"].str.split("/").str[0]
-    cols = ["limit", "firm", "r85", "mean", "perfect"]
+    cols = ["limit", "firm", "r85", "mean", "even", "perfect"]
     print(res.groupby(["side", "run"])[cols].sum().round(1).to_string())
     print(res.groupby(["side", "run"])[["today", "after", "miss"]].mean().round(5).to_string())
 

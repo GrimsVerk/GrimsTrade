@@ -162,6 +162,7 @@ def main() -> None:
     p.add_argument("--only", nargs="*")
     p.add_argument("--dev", action="store_true")
     p.add_argument("--part", default="0/1")
+    p.add_argument("--minutes", type=float, default=11, help="start no new station after this")
     a = p.parse_args()
     tp = provider()
     ts = tp.get_targets()
@@ -171,7 +172,6 @@ def main() -> None:
     if a.only:
         ts = [t for t in ts if any(o in key(t) for o in a.only)]
     i, n = map(int, a.part.split("/"))
-    ts = ts[i::n]
     e = Engine(a.size, a.engine)
     lv = np.array(e.meta["native_quantiles"])
     keep = np.array([int(np.argmin(np.abs(lv - k))) for k in KEEP])
@@ -181,10 +181,21 @@ def main() -> None:
     hor = (a.days * 96 // patch + 1) * patch
     gl = group_loader(tp)
     out = DATA / "zeroshot" / a.out
+    begin = time.time()
+    if a.dev:  # two stations of every group first, so early scores cover all groups
+        seen: dict[str, int] = {}
+        order = []
+        for t in ts:
+            seen[t.group_name] = seen.get(t.group_name, 0) + 1
+            order.append((seen[t.group_name] > 2, len(order)))
+        ts = [ts[j] for _, j in sorted(order)]
+    ts = ts[i::n]
     for t in ts:
         f = out / t.group_name / f"{t.name}.npz"
         if f.exists():
             continue
+        if time.time() - begin > a.minutes * 60:
+            raise SystemExit(75)  # not finished: the queue puts the job back
         t0 = time.time()
         first = pd.Timestamp(t.benchmark_start).ceil("D") - pd.Timedelta(hours=18)
         issues = pd.date_range(first, pd.Timestamp(t.benchmark_end), freq="24h")
