@@ -1,0 +1,3 @@
+# Research scripts: same rules as the project, longer lines allowed.
+extend = "../pyproject.toml"
+line-length = 110

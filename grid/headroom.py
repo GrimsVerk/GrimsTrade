@@ -23,6 +23,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+
 from gridlib import DATA, QCOLS, RUNS, key, provider
 
 BUDGET = 0.001  # misses allowed: 0.1% of the time, about 9 hours a year
@@ -61,9 +62,7 @@ def side(run: dict, sign: int, keys: list[str]) -> pd.DataFrame:
         mid = q[QCOLS[3]] * sign
         spread = np.maximum(hi - mid, 0.002 * abs(lim))
         frames.append(
-            pd.DataFrame(
-                {"key": k, "y": y * sign, "mid": mid, "spread": spread, "limit": lim * sign}
-            )
+            pd.DataFrame({"key": k, "y": y * sign, "mid": mid, "spread": spread, "limit": lim * sign})
         )
     df = pd.concat(frames)
     df["group"] = df["key"].str.split("/").str[0]

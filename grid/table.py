@@ -1,6 +1,6 @@
 """One row per target and quarter-hour: everything known at the issue time (D-1 06:00 UTC).
 
-    python grid/table.py            # writes cache/table/<group>/<name>.parquet
+python grid/table.py            # writes cache/table/<group>/<name>.parquet
 """
 
 from __future__ import annotations
@@ -10,10 +10,13 @@ import sys
 import holidays
 import numpy as np
 import pandas as pd
-from gridlib import CACHE, issue_time, key, known_at_issue, provider
+
+from gridlib import CACHE, OLDER, issue_time, key, known_at_issue, provider
 
 NL = holidays.country_holidays("NL", years=[2023, 2024, 2025])
 D = 96
+STEP = pd.Timedelta("15min")
+MAIN = ("shortwave_radiation", "wind_speed_80m", "temperature_2m")
 
 
 def sun_elevation(idx: pd.DatetimeIndex, lat: float, lon: float) -> np.ndarray:
@@ -37,7 +40,24 @@ def load_frame(tp, t) -> pd.DataFrame:
     return d.reindex(idx)
 
 
-def build_target(tp, t) -> pd.DataFrame:
+def weather_near(tp, ts: list, t, known: dict, n: int = 6) -> pd.DataFrame:
+    dist = {key(o): (o.latitude - t.latitude) ** 2 + (0.61 * (o.longitude - t.longitude)) ** 2 for o in ts}
+    seen, frames = set(), []
+    for o in sorted(ts, key=lambda o: dist[key(o)]):
+        place = (o.latitude, o.longitude)
+        if place in seen or place == (t.latitude, t.longitude):
+            continue
+        seen.add(place)
+        if key(o) not in known:
+            w = known_at_issue(tp.get_weather_for_target(o))[list(MAIN)]
+            known[key(o)] = w[~w.index.duplicated()].astype("f4")
+        frames.append(known[key(o)])
+        if len(frames) == n:
+            break
+    return pd.concat(frames).groupby(level=0).mean()
+
+
+def build_target(tp, t, near: pd.DataFrame | None = None) -> pd.DataFrame:
     lf = load_frame(tp, t)
     idx = lf.index
     y = lf["load"].to_numpy("f8")
@@ -54,13 +74,14 @@ def build_target(tp, t) -> pd.DataFrame:
     for c in num.columns:
         if num[c].notna().any() and num[c].nunique() > 1:
             out[f"x_{c}"] = num[c].to_numpy("f4")
-    for c in ("shortwave_radiation", "wind_speed_80m", "temperature_2m"):
+    for c in MAIN:
         s = known[c]
         for k in (-8, -4, -2, 2, 4, 8):
             # neighbours in time, all from forecasts known at their own day's issue time or
             # earlier; a look into the next day would use a later issue, so it is blanked
-            v = s.shift(-k).to_numpy("f4")
-            v[(iss + pd.Timedelta(0) != issue_time(idx + k * pd.Timedelta("15min"))) & (k > 0)] = np.nan
+            v = np.array(s.shift(-k).to_numpy("f4"))
+            if k > 0:
+                v[iss != issue_time(idx + k * STEP)] = np.nan
             out[f"x_{c}_s{k}"] = v
         m = s.to_numpy("f8").reshape(n_days, D)
         with np.errstate(all="ignore"):
@@ -69,9 +90,16 @@ def build_target(tp, t) -> pd.DataFrame:
             warnings.simplefilter("ignore")
             out[f"x_{c}_day"] = np.repeat(np.nanmean(m, axis=1), D).astype("f4")
             out[f"x_{c}_daymax"] = np.repeat(np.nanmax(m, axis=1), D).astype("f4")
-        out[f"x_{c}_prev"] = np.repeat(
-            np.r_[np.nan, np.nanmean(m, axis=1)[:-1]], D
-        ).astype("f4")
+        out[f"x_{c}_prev"] = np.repeat(np.r_[np.nan, np.nanmean(m, axis=1)[:-1]], D).astype("f4")
+
+    # --- the run a day older (a big change between runs means an uncertain forecast), and the
+    # average over the nearest other stations' weather, both known at the same issue time
+    older = known_at_issue(tp.get_predictors_for_target(t), OLDER)
+    older = older[~older.index.duplicated()].reindex(idx)
+    for c in MAIN:
+        out[f"x_{c}_old"] = older[c].to_numpy("f4")
+        if near is not None:
+            out[f"x_{c}_near"] = near[c].reindex(idx).to_numpy("f4")
 
     # --- calendar
     loc = idx.tz_convert("Europe/Amsterdam")
@@ -88,7 +116,9 @@ def build_target(tp, t) -> pd.DataFrame:
     ).astype("f4")
     out["c_doy"] = idx.day_of_year.astype("f4")
     out["c_sun"] = sun_elevation(idx, t.latitude, t.longitude).astype("f4")
-    out["x_clear"] = (known["shortwave_radiation"].to_numpy() / (1100 * np.clip(out["c_sun"], 0.05, 1))).astype("f4")
+    out["x_clear"] = (
+        known["shortwave_radiation"].to_numpy() / (1100 * np.clip(out["c_sun"], 0.05, 1))
+    ).astype("f4")
     out["c_lead"] = ((idx - iss) / pd.Timedelta("1h")).astype("f4")
 
     # --- load history, only values already known at the issue time
@@ -102,16 +132,16 @@ def build_target(tp, t) -> pd.DataFrame:
             z[k:] = Y[:-k]
         return z
 
-    b = {k: back(k) for k in range(1, 29)}
-    # yesterday is known only up to 06:00
-    a1 = np.full(len(idx), False)
-    a1[D:] = np.asarray(avail[:-D] <= iss[D:])
-    b1 = np.where(a1.reshape(n_days, D), b[1], np.nan)
-    a2 = np.full(len(idx), False)
-    a2[2 * D :] = np.asarray(avail[: -2 * D] <= iss[2 * D :])
-    b[2] = np.where(a2.reshape(n_days, D), b[2], np.nan)
-    b[1] = b1
-    last = np.where(np.isfinite(b1), b1, b[2])
+    # each lagged value counts only if it was published by the issue time (parks: two days late)
+    b = {}
+    for k in range(1, 30):
+        seen = np.zeros(len(idx), bool)
+        seen[k * D :] = np.asarray(avail[: -k * D] <= iss[k * D :])
+        b[k] = np.where(seen.reshape(n_days, D), back(k), np.nan)
+    b1 = b[1]
+    last = b[1]
+    for k in range(2, 6):
+        last = np.where(np.isfinite(last), last, b[k])
     import warnings
 
     warnings.simplefilter("ignore")
@@ -155,18 +185,20 @@ def build_target(tp, t) -> pd.DataFrame:
     start, end = pd.Timestamp(t.benchmark_start), pd.Timestamp(t.benchmark_end)
     out["served"] = (iss >= start) & (idx <= end)
     out["scored"] = out["served"].to_numpy() & idx.isin(mask) & ok
+    out["avail"] = avail
     out["key"] = key(t)
     return out
 
 
 def main() -> None:
     tp = provider()
-    for t in tp.get_targets():
+    ts, known = tp.get_targets(), {}
+    for t in ts:
         if len(sys.argv) > 1 and sys.argv[1] not in key(t):
             continue
         p = CACHE / "table" / t.group_name / f"{t.name}.parquet"
         p.parent.mkdir(parents=True, exist_ok=True)
-        df = build_target(tp, t)
+        df = build_target(tp, t, weather_near(tp, ts, t, known))
         df.to_parquet(p)
         print(key(t), df.shape, int(df["scored"].sum()), flush=True)
 

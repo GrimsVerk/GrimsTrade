@@ -1,4 +1,4 @@
-"""A second, different learner: a small convolutional net over the day, same inputs, same rules.
+"""A second, different learner: a small mixing net over the day, same inputs, same rules.
 
     python grid/nn.py --zs c3s-base --name nn1 [--dev]
 
@@ -17,6 +17,7 @@ import jax.numpy as jnp
 import numpy as np
 import optax
 import pandas as pd
+
 from gridlib import DATA, QS, QW, dev_keys, log_try, provider
 from stack import lean as lean_quantiles
 from stack import load_tables, save_run, score_frame
@@ -31,17 +32,17 @@ def init(key, f, st, width):
     def dense(a, b, scale=1.0):
         return {"w": jax.random.normal(next(ks), (a, b)) * scale / np.sqrt(a), "b": jnp.zeros(b)}
 
-    p = {"in": dense(f + 8, width), "emb": 0.1 * jax.random.normal(next(ks), (st, 8))}
+    p = {"in": dense(4 * f + 8, width), "emb": 0.1 * jax.random.normal(next(ks), (st, 8))}
     p["blocks"] = [
         {
-            "c": jax.random.normal(next(ks), (5, 1, width)) * 0.4,
-            "a": dense(width, 2 * width),
-            "z": dense(2 * width, width, 0.1),
-            "g": dense(width, width, 0.1),
+            "t1": dense(24, 48),
+            "t2": dense(48, 24, 0.1),
+            "c1": dense(width, 2 * width),
+            "c2": dense(2 * width, width, 0.1),
         }
-        for _ in range(4)
+        for _ in range(3)
     ]
-    p["out"] = dense(width, len(QS), 0.0)
+    p["out"] = dense(width, 4 * len(QS), 0.0)
     return p
 
 
@@ -54,20 +55,24 @@ def norm(x):
 
 
 def net(p, x, s, key, drop):
-    e = jnp.broadcast_to(p["emb"][s][:, None, :], (*x.shape[:2], 8))
-    h = dn(p["in"], jnp.concatenate([x, e], -1))
-    for i, b in enumerate(p["blocks"]):
-        c = jax.lax.conv_general_dilated(
-            norm(h), b["c"], (1,), "SAME", rhs_dilation=(2**i,),
-            dimension_numbers=("NWC", "WIO", "NWC"), feature_group_count=h.shape[-1],
-        )  # fmt: skip
-        g = dn(b["g"], h.mean(1, keepdims=True))
-        u = dn(b["z"], jax.nn.gelu(dn(b["a"], norm(c + g))))
-        if key is not None:
-            key, k = jax.random.split(key)
-            u = u * jax.random.bernoulli(k, 1 - drop, (*u.shape[:1], 1, u.shape[-1])) / (1 - drop)
+    """24 hourly tokens of four quarter-hours each; layers mix hours, then channels."""
+    n = x.shape[0]
+    e = jnp.broadcast_to(p["emb"][s][:, None, :], (n, 24, 8))
+    h = dn(p["in"], jnp.concatenate([x.reshape(n, 24, -1), e], -1))
+
+    def keep(u, key):
+        if key is None:
+            return u, None
+        key, k = jax.random.split(key)
+        return u * jax.random.bernoulli(k, 1 - drop, (n, 1, u.shape[-1])) / (1 - drop), key
+
+    for b in p["blocks"]:
+        u = dn(b["t2"], jax.nn.gelu(dn(b["t1"], norm(h).swapaxes(1, 2)))).swapaxes(1, 2)
+        u, key = keep(u, key)
         h = h + u
-    return dn(p["out"], norm(h))
+        u, key = keep(dn(b["c2"], jax.nn.gelu(dn(b["c1"], norm(h)))), key)
+        h = h + u
+    return dn(p["out"], norm(h)).reshape(n, 96, len(QS))
 
 
 def loss_fn(p, x, s, r, w, key, drop):
@@ -84,7 +89,7 @@ def main() -> None:
     a.add_argument("--dev", action="store_true")
     a.add_argument("--lean", type=int, default=1)
     a.add_argument("--every", type=int, default=14)
-    a.add_argument("--width", type=int, default=64)
+    a.add_argument("--width", type=int, default=96)
     a.add_argument("--drop", type=float, default=0.2)
     a.add_argument("--lr", type=float, default=1e-3)
     a.add_argument("--wd", type=float, default=0.05)
@@ -114,7 +119,7 @@ def main() -> None:
     w = np.where(good & np.isfinite(w), w, 0).astype("f4").reshape(n, 96)
     R = np.nan_to_num((y[:, None] - base) / rng[:, None]).astype("f4").reshape(n, 96, 7)
     issue = ns(df["issue"]).reshape(n, 96)[:, 0]
-    ready = ns(df["t"]).reshape(n, 96)[:, -1] + 3_600_000_000_000
+    ready = ns(df["avail"].ffill()).reshape(n, 96).max(axis=1)
     s = st.reshape(n, 96)[:, 0]
     has = w.sum(1) > 0
     A = A.reshape(n, 96, -1)
@@ -133,7 +138,10 @@ def main() -> None:
         te = np.flatnonzero((issue >= start) & (issue < start + a.every * day))
         flat = A[tr].reshape(-1, A.shape[-1])
         mu, sd = np.nanmean(flat, 0), np.nanstd(flat, 0) + 1e-3
-        std = lambda v: np.nan_to_num(np.clip((v - mu) / sd, -5, 5)).astype("f4")  # noqa: E731
+
+        def std(v, mu=mu, sd=sd):
+            return np.nan_to_num(np.clip((v - mu) / sd, -5, 5)).astype("f4")
+
         T = std(A[tr])
         steps = a.first if fits == 0 else a.steps
         lr = a.lr if fits == 0 else a.lr * 0.6
@@ -163,7 +171,10 @@ def main() -> None:
         if len(te):
             c = np.asarray(apply(ema, std(A[te]), s[te]))
             out[te] += c * rng.reshape(n, 96)[te][:, :, None]
-        print(f"{pd.Timestamp(start).date()} days {len(tr)} loss {float(v):.4f} {time.time() - t0:.0f}s", flush=True)
+        print(
+            f"{pd.Timestamp(start).date()} days {len(tr)} loss {float(v):.4f} {time.time() - t0:.0f}s",
+            flush=True,
+        )
         start += a.every * day
         fits += 1
     q = np.sort(out.reshape(-1, 7), 1)

@@ -20,13 +20,14 @@ from pathlib import Path
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 import pandas as pd
-from gridlib import RAW, RUNS, key, provider
 from openstef_beam.backtesting import BacktestConfig
 from openstef_beam.backtesting.backtest_forecaster import BacktestForecasterConfig
 from openstef_beam.benchmarking.benchmarks.liander2024 import create_liander2024_benchmark_runner
 from openstef_beam.benchmarking.callbacks.strict_execution_callback import StrictExecutionCallback
 from openstef_beam.benchmarking.storage.local_storage import LocalBenchmarkStorage
 from openstef_core.types import LeadTime, Q
+
+from gridlib import RAW, RUNS, key, provider
 
 QUANTILES = [Q(q) for q in (0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 0.95)]
 
@@ -98,9 +99,7 @@ def chronos_factory(size: str):
             quantiles=QUANTILES,
             horizons=[LeadTime.from_string("P3D")],
             target_column="load",
-            selected_features=Include(
-                "load", "shortwave_radiation", "wind_speed_80m", "temperature_2m"
-            ),
+            selected_features=Include("load", "shortwave_radiation", "wind_speed_80m", "temperature_2m"),
         )
     )
     return lambda _c, _t: FoundationModelBacktestForecaster.from_workflow(workflow, batch_size=16)

@@ -20,6 +20,7 @@ CACHE = DATA / "cache"
 RUNS = DATA / "runs"
 REVISION = "dce7fe9bbae0d62288986fa97fa1ee7e9d3b7044"
 AT = AvailableAt.from_string("D-1T06:00")
+OLDER = AvailableAt.from_string("D-2T06:00")
 QS = (0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 0.95)
 QUANTILES = [Q(q) for q in QS]
 QCOLS = [q.format() for q in QUANTILES]
@@ -55,9 +56,9 @@ def issue_time(index: pd.DatetimeIndex) -> pd.DatetimeIndex:
     return index.floor("D") - pd.Timedelta(hours=18)
 
 
-def known_at_issue(ds) -> pd.DataFrame:
+def known_at_issue(ds, at: AvailableAt = AT) -> pd.DataFrame:
     """For every timestamp, the newest version available at D-1 06:00 (the benchmark's own filter)."""
-    return ds.filter_by_available_at(AT).select_version().data
+    return ds.filter_by_available_at(at).select_version().data
 
 
 def wcrps_rows(y: np.ndarray, q: np.ndarray) -> np.ndarray:
@@ -91,4 +92,3 @@ def log_try(name: str, stations: str, scores: dict, note: str = "") -> None:
     }
     with (HERE / "tries.jsonl").open("a") as f:
         f.write(json.dumps(line) + "\n")
-

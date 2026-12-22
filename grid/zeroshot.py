@@ -16,8 +16,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from gridlib import DATA, dev_keys, key, provider
 from openstef_core.datasets import VersionedTimeSeriesDataset
+
+from gridlib import DATA, dev_keys, key, provider
 
 STEP = pd.Timedelta("15min")
 KEEP = [0.005, 0.01, 0.02, *[round(0.05 * i, 2) for i in range(1, 20)], 0.98, 0.99, 0.995]
@@ -40,19 +41,26 @@ class Engine:
             self.s = ort.InferenceSession(str(path), so, providers=["CPUExecutionProvider"])
             self.names = [i.name for i in self.s.get_inputs()]
         else:
+            # Fixed input sizes: twice as fast here, and the free-size graph comes out empty.
             import openvino as ov
 
-            core = ov.Core()
-            cfg = {"INFERENCE_NUM_THREADS": 1, "NUM_STREAMS": 1}
-            cfg["INFERENCE_PRECISION_HINT"] = "f32" if kind == "ov32" else "bf16"
-            self.s = core.compile_model(str(path), "CPU", cfg)
-            self.names = [i.get_any_name() for i in self.s.inputs]
+            self.core, self.path, self.compiled = ov.Core(), str(path), {}
+            self.cfg = {
+                "INFERENCE_NUM_THREADS": 1,
+                "NUM_STREAMS": 1,
+                "INFERENCE_PRECISION_HINT": "f32" if kind == "ov32" else "bf16",
+            }
 
     def run(self, inputs: dict[str, np.ndarray]) -> np.ndarray:
-        feed = {k: v for k, v in inputs.items() if k in self.names}
         if self.kind == "ort":
+            feed = {k: v for k, v in inputs.items() if k in self.names}
             return self.s.run([self.meta["output_name"]], feed)[0]
-        return np.asarray(self.s(feed)[self.meta["output_name"]])
+        shape = tuple(sorted((k, v.shape) for k, v in inputs.items()))
+        if shape not in self.compiled:
+            model = self.core.read_model(self.path)
+            model.reshape({k: list(v) for k, v in shape})
+            self.compiled[shape] = self.core.compile_model(model, "CPU", self.cfg)
+        return np.array(self.compiled[shape](inputs)[self.meta["output_name"]])
 
 
 def calendar_rows(idx: pd.DatetimeIndex) -> np.ndarray:
@@ -145,7 +153,7 @@ def main() -> None:
     p.add_argument("--size", default="small")
     p.add_argument("--cov", default="base")
     p.add_argument("--out", required=True)
-    p.add_argument("--engine", default="ov")
+    p.add_argument("--engine", default="ov32")
     p.add_argument("--days", type=int, default=3, help="horizon in days (published: 3)")
     p.add_argument("--context", type=int, default=0)
     p.add_argument("--batch", type=int, default=4)

@@ -13,6 +13,7 @@ import time
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
+
 from gridlib import DATA, QS, dev_keys, log_try, provider
 from stack import lean as lean_quantiles
 from stack import load_tables, save_run, score_frame, zeroshot_on
@@ -74,17 +75,13 @@ def ns(s: pd.Series) -> np.ndarray:
 
 
 def walk(df, X, z, rng, lean, every, params, rounds, seeds=1, min_days=21, verbose=True):
-    base = (
-        lean_quantiles(z, WIDE, df["s_abs"].to_numpy())
-        if lean
-        else z[:, [2, 3, 5, 7, 9, 11, 12]].copy()
-    )
+    base = lean_quantiles(z, WIDE, df["s_abs"].to_numpy()) if lean else z[:, [2, 3, 5, 7, 9, 11, 12]].copy()
     bad = ~np.isfinite(df["s_abs"].to_numpy()) & np.isfinite(z[:, 7])
     base[bad] = z[bad][:, [2, 3, 5, 7, 9, 11, 12]]
     out = base.copy()
     y = df["y"].to_numpy()
     issue = df["issue"]
-    known = ns(df["t"] + pd.Timedelta("1h"))  # outcomes count as known an hour later
+    known = ns(df["avail"])  # an outcome may be learned from only once it is published
     good = (
         np.isfinite(y) & np.isfinite(base).all(axis=1) & np.isfinite(rng) & (rng > 0)
         & df["scored"].to_numpy()
@@ -122,7 +119,10 @@ def walk(df, X, z, rng, lean, every, params, rounds, seeds=1, min_days=21, verbo
                     acc = acc + m.predict(xv[te])
                 out[te, j] = base[te, j] + acc / seeds * rng[te]
         if verbose:
-            print(f"{start.date()} train {len(tr)} serve {len(te)} {time.time() - t0:.0f}s", flush=True)
+            print(
+                f"{start.date()} train {len(tr)} serve {len(te)} {time.time() - t0:.0f}s",
+                flush=True,
+            )
         start = end
     return np.sort(base, axis=1), np.sort(out, axis=1)
 
@@ -146,7 +146,10 @@ def main() -> None:
     df = df[df["issue"] >= df.loc[df["served"], "issue"].min()].reset_index(drop=True)
     X, z, rng = features(df, a.zs)
     X = X.drop(columns=[c for c in X if any(c.startswith(d) for d in a.drop)])
-    params = {**PARAMS, **{k: float(v) if "." in v else int(v) for k, v in (s.split("=") for s in a.set)}}
+    params = {
+        **PARAMS,
+        **{k: float(v) if "." in v else int(v) for k, v in (s.split("=") for s in a.set)},
+    }
     base, out = walk(df, X, z, rng, a.lean, a.every, params, a.rounds, a.seeds)
     np.save(DATA / "cache" / f"walk-{a.name}.npy", out)
     save_run(a.name, df, out)

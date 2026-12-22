@@ -41,9 +41,8 @@ def main(root: Path) -> None:
             y = {"solar_park": -solar / 60, "wind_park": -15 * power}.get(
                 g, cons - (k / 2) * solar / 60
             ) + rng.normal(0, 0.3, n)
-            load = pd.DataFrame(
-                {"timestamp": t, "available_at": t + pd.Timedelta("15min"), "load": y}
-            )
+            late = pd.Timedelta(days=2 if g.endswith("park") else 0)
+            load = pd.DataFrame({"timestamp": t, "available_at": t + late, "load": y})
             p = root / "load_measurements" / g
             p.mkdir(parents=True, exist_ok=True)
             load.to_parquet(p / f"{name}.parquet")
@@ -90,7 +89,11 @@ def main(root: Path) -> None:
         }
     ).to_parquet(root / "EPEX.parquet")
     pd.DataFrame(
-        {"timestamp": t, "available_at": t - pd.Timedelta(days=30), "E1A": np.sin(h / 24 * 2 * np.pi)}
+        {
+            "timestamp": t,
+            "available_at": t - pd.Timedelta(days=30),
+            "E1A": np.sin(h / 24 * 2 * np.pi),
+        }
     ).to_parquet(root / "profiles.parquet")
     (root / "liander2024_targets.yaml").write_text(yaml.safe_dump(rows))
 

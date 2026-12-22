@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+
 from gridlib import CACHE, DATA, QCOLS, QS, RUNS, fast_scores, key, provider
 
 NS_DAY = 86_400_000_000_000
@@ -94,4 +95,3 @@ def save_run(name: str, df: pd.DataFrame, q: np.ndarray) -> None:
         p = RUNS / name / "backtest" / k / "predictions.parquet"
         p.parent.mkdir(parents=True, exist_ok=True)
         out.to_parquet(p)
-

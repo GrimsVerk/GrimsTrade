@@ -12,9 +12,10 @@ import pytest
 pytest.importorskip("openstef_beam")
 sys.path.insert(0, str(Path(__file__).parent))
 
-import gridlib  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+
+import gridlib  # noqa: E402
 import synth  # noqa: E402
 import table  # noqa: E402
 import zeroshot  # noqa: E402
@@ -33,8 +34,8 @@ def spoil(root: Path) -> None:
         d.to_parquet(p)
 
 
-@pytest.fixture(scope="module")
-def frames(tmp_path_factory):
+@pytest.fixture(scope="module", params=["station_installation", "wind_park"])
+def frames(request, tmp_path_factory):
     out = []
     for spoiled in (False, True):
         root = tmp_path_factory.mktemp("d") / "liander_dataset"
@@ -43,19 +44,21 @@ def frames(tmp_path_factory):
         if spoiled:
             spoil(root)
         tp = gridlib.Liander2024TargetProvider(data_dir=root)
-        t = next(t for t in tp.get_targets() if t.group_name == "station_installation")
+        ts = tp.get_targets()
+        t = next(t for t in ts if t.group_name == request.param)
         gl = zeroshot.group_loader(tp)
         mats = [m for _, m in zeroshot.build(t, [ISSUE], "wx+price+cal+nb", 960, 288, tp, gl)]
         for m in mats:  # the target's own future is blanked by pack(), as in the published runner
             m[0, 960:] = 0
-        out.append((table.build_target(tp, t), mats[0]))
+        near = table.weather_near(tp, ts, t, {}, 2)
+        out.append((table.build_target(tp, t, near), mats[0]))
     return out
 
 
 def test_features_do_not_see_the_future(frames):
     a, b = (f[0] for f in frames)
     rows = (a.index >= DAY) & (a.index < DAY + pd.Timedelta(days=1))
-    cols = [c for c in a.columns if c not in ("y", "scored", "served", "key")]
+    cols = [c for c in a.columns if c not in ("y", "scored", "served", "key", "avail")]
     pd.testing.assert_frame_equal(a.loc[rows, cols], b.loc[rows, cols])
     assert not np.allclose(a.loc[rows, "y"], b.loc[rows, "y"])
 
@@ -71,6 +74,7 @@ def test_walk_forward_does_not_see_the_future():
     t = pd.date_range("2024-03-01", periods=96 * 60, freq="15min", tz="UTC")
     y = np.sin(np.arange(len(t)) / 96 * 2 * np.pi) + rng.normal(0, 0.1, len(t))
     df = pd.DataFrame({"t": t, "y": y, "issue": gridlib.issue_time(t), "s_abs": 1.0, "scored": True})
+    df["avail"] = t + pd.Timedelta(days=2)
     z = np.zeros((len(t), len(train.WIDE))) + np.linspace(-1, 1, len(train.WIDE))
     X = pd.DataFrame({"tod": np.arange(len(t)) % 96})
     p = {**train.PARAMS, "min_child_samples": 20}
