@@ -36,3 +36,12 @@ the paired difference at least 1.65 standard errors plus the allowance for the n
 allowance; the project-wide count (`research/register/BAR.md`) is quoted beside it.
 
 **Peeking test.** Scramble every bar after a date and rebuild all inputs and positions: nothing up to that date may change.
+
+## Addendum, 2026-12-22, before goals 2 and 3 were scored on practice
+
+- Goal 1 has been scored on practice: 0.72 against 1.08 for the mix. It misses the bar. Its leave-half-year-out score was 2.93.
+- Choice rule for goals 2 and 3, fixed here: the setting with the highest leave-out score over the whole fit
+  period (2020-09 to 2024-12) is refitted once on all fit years and gets one scored look at practice.
+- Goal 2 is the learned trading rule on the trees' forecasts, or the small network on the raw inputs, whichever scores higher.
+- Goal 3 is the boosted-tree forecast with the hand-set rule. It may use open interest and long/short ratios.
+- Goals 2 and 3 share the same forecasts, so they are not two independent chances.
