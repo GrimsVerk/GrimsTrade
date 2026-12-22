@@ -11,12 +11,8 @@ import io
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 
-MONTHS = {
-    m: i + 1
-    for i, m in enumerate(
-        ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
-    )
-}
+_NAMES = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC"
+MONTHS = {_NAMES[i : i + 3]: i // 4 + 1 for i in range(0, 48, 4)}
 
 
 def lines(chunks: Iterable[bytes]) -> Iterator[str]:

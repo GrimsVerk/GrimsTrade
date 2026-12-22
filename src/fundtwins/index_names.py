@@ -112,8 +112,8 @@ NEAR_MISS: dict[str, re.Pattern[str]] = {
     "growth": re.compile(r"\bgrowth\b", re.I),
     "value": re.compile(r"\bvalue\b", re.I),
     "leveraged or inverse": re.compile(
-        r"\b(?:ultra\w*|inverse|bear|leverag\w*|[23]x|-1x|1\.\d+x|2\.\d+x|short (?:s&p|qqq|dow|russell|"
-        r"msci|high|20|7)\w*)\b",
+        r"\b(?:ultra\w*|inverse|bear|leverag\w*|[23]x|-1x|1\.\d+x|2\.\d+x|short (?:s&p|qqq|dow|"
+        r"russell|msci|high|20|7)\w*)\b",
         re.I,
     ),
     "covered call or buffer": re.compile(

@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from fundtwins import cost, fetch, luck, match, tables
+from fundtwins import cost, fetch, luck, match, tables, yardstick
 from fundtwins.index_names import find_index, key, near_miss
 
 
@@ -60,7 +60,7 @@ def test_near_miss_words() -> None:
 def _fund(id: str, fee: float, **k: object) -> match.Fund:
     rng = np.random.default_rng(1)
     base = rng.normal(0.8, 4, 60)
-    noise = np.random.default_rng(abs(hash(id)) % 1000 if False else len(id)).normal(0, 0.02, 60)
+    noise = np.random.default_rng(len(id)).normal(0, 0.02, 60)
     d: dict[str, object] = {
         "id": id,
         "name": id,
@@ -184,8 +184,30 @@ def test_later_months_go_to_the_sealed_folder_only(tmp_path: Path) -> None:
     assert (tmp_path / "sealed" / "s.csv").read_text().split() == ["m", "2025-07"]
 
 
+def test_month_names() -> None:
+    assert [tables.month(f"01-{m}-2025") for m in ("JAN", "SEP", "DEC")] == [
+        24300,
+        24308,
+        24311,
+    ]
+
+
 def test_bad_numbers_and_dates() -> None:
     assert tables.number("N/A") is None
     assert tables.number("nan") is None
     assert tables.month("soon") is None
     assert math.isclose(cost.tick_spread(50.0), 0.0002)
+
+
+def test_yardstick_picks_the_right_mix_and_not_the_edge() -> None:
+    rng = np.random.default_rng(11)
+    x = rng.normal(0.6, 4, (72, 12))
+    cash = np.full(72, 0.2)
+    y = cash + 0.7 * (x[:, 3] - cash) + 0.3 * (x[:, 8] - cash) - 0.05 + rng.normal(0, 0.1, 72)
+    y[:6] = np.nan
+    e, cols, resid = yardstick.rate(y, x, cash)
+    assert set(cols) >= {3, 8} and len(cols) <= 3
+    assert e.yearly == pytest.approx(-0.6, abs=0.3)
+    assert e.months == 66 and np.isnan(resid[:6]).all()
+    _, again, _ = yardstick.rate(y + 5.0, x, cash)
+    assert again == cols
