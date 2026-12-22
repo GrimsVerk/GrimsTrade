@@ -15,7 +15,6 @@ import pytest
 from fundtwins import build, cost, fetch, luck, match, panel, tables, yardstick
 from fundtwins.index_names import find_index, key, near_miss
 
-
 cases = pytest.mark.parametrize
 
 
