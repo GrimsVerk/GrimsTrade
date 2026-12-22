@@ -261,7 +261,7 @@ def check_code(desk: Path) -> list[str]:
     for line in (desk / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split("  ", 1)
         sums[name] = digest
-    extra = sorted({p.name for g in ("*.py", "*.npz") for p in desk.glob(g)} - sums.keys())
+    extra = sorted({p.name for g in ("*.py", "*.json") for p in desk.glob(g)} - sums.keys())
     if extra:
         raise Refused(f"power/ holds files without a fingerprint: {extra}")
     for name, digest in sums.items():

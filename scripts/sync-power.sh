@@ -3,7 +3,7 @@
 #
 #   scripts/sync-power.sh DESK_FOLDER
 #
-# Takes every *.py file at the top of the folder, RULES.md, masks.npz (which weather cells belong to
+# Takes every *.py file at the top of the folder, RULES.md, masks.json (which weather cells belong to
 # which price zone) and, once they exist, FROZEN.json and SEALED.json (the sealed test's result:
 # without it no live day is allowed). A file the desk no longer has is removed here too. power/README.md and
 # power/requirements.txt are ours and stay. Never edit a copied file in power/: change it in the
@@ -17,7 +17,7 @@ TO="$(cd "$(dirname "$0")/.." && pwd)/power"
 [ -f "$FROM/live.py" ] || { echo "no live.py in $FROM: not the desk folder" >&2; exit 1; }
 
 names=()
-for path in "$FROM"/*.py "$FROM/RULES.md" "$FROM/masks.npz" "$FROM/FROZEN.json" "$FROM/SEALED.json"; do
+for path in "$FROM"/*.py "$FROM/RULES.md" "$FROM/masks.json" "$FROM/FROZEN.json" "$FROM/SEALED.json"; do
   [ -f "$path" ] && names+=("$(basename "$path")")
 done
 

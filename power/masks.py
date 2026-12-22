@@ -1,4 +1,4 @@
-"""Which weather grid cells speak for which price zone. python masks.py  writes masks.npz (small, ours, shipped with the desk).
+"""Which weather grid cells speak for which price zone. python masks.py  writes masks.json (small, ours, shipped with the desk).
 Shapes: bidding zones from the package entsoe-py (MIT licence); Ireland, Montenegro and North Macedonia from Natural Earth (public domain).
 temp: cells near cities, weighted by people. wind: cells near the main wind regions where the fleet is concentrated, else the whole zone.
 sun: the whole zone. sea: offshore wind farms, else the same as wind. City sizes and wind regions are rough, typed in by hand."""
@@ -79,5 +79,14 @@ def group(M,cities=True):
     for n,k in enumerate(K):
         u=M[k]/M[k].sum(); W[n,0]=.8*spread(own[k],M[k])+.2*u if cities else u; W[n,1]=.75*spread(pt(WIND[k]))+.25*u if k in WIND and cities else u; W[n,2]=u; W[n,3]=spread(pt(SEA[k])) if k in SEA else W[n,1]
     return W,own
+KINDS=('temp','wind','sun','sea')
+def save(K,W,f='masks.json'):   # one line per zone and kind: grid row, grid column, weight
+    json.dump({'about':'weather cells per price zone: "row column weight; ..." on the 0.5 degree grid of masks.py, made by masks.py','zones':{k:{q:'; '.join(f'{r} {c} {W[n,m,r,c].astype("f4"):.9g}' for r,c in np.argwhere(W[n,m])) for m,q in enumerate(KINDS)} for n,k in enumerate(K)}},open(f,'w'),indent=1)
+def read(f):
+    """zones, row, col of every cell in use, weights [zone,kind,cell]."""
+    z=json.load(open(f))['zones']; W=np.zeros((len(z),4,len(LA),len(LO)),'f4')
+    for n,v in enumerate(z.values()):
+        for m,q in enumerate(KINDS): x=np.array([c.split() for c in v[q].split(';')],'f8'); W[n,m,x[:,0].astype(int),x[:,1].astype(int)]=x[:,2]
+    r,c=np.where(W.any((0,1))); return list(z),r,c,W[:,:,r,c]
 if __name__=='__main__':
-    M=inside(); W,own=group(M); K=list(M); r=np.where(W.any((0,1))); np.savez_compressed('masks.npz',zones=np.array(K),row=r[0].astype('i2'),col=r[1].astype('i2'),w=W[:,:,r[0],r[1]].astype('f4')); print(W.shape,'cells used',len(r[0]))
+    M=inside(); W,own=group(M); save(list(M),W); print(W.shape,'cells used',len(read('masks.json')[1]))

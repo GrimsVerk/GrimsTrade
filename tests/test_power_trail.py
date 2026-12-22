@@ -460,6 +460,9 @@ def test_changed_or_unfrozen_code_does_not_run(trail: Path, desk: Path) -> None:
     for name, why in (("SEALED", "sealed test comes before"), ("FROZEN", "not frozen yet")):
         kept = [x for x in sums.read_text().splitlines(True) if name not in x]
         sums.write_text("".join(kept))
+        with pytest.raises(pt.Refused, match="without a fingerprint"):
+            lock(trail, desk)
+        (desk / f"{name}.json").unlink()
         with pytest.raises(pt.Refused, match=why):
             lock(trail, desk)
 
@@ -494,8 +497,8 @@ def test_a_zone_whose_auction_was_closing_is_named_late_and_not_scored(
 def test_power_holds_exactly_the_files_that_were_copied() -> None:
     sums = (ROOT / "power/SHA256SUMS").read_text().splitlines()
     names = [line.split("  ", 1)[1] for line in sums]
-    assert {"live.py", "entsoe.py", "masks.npz", "RULES.md"} <= set(names)
-    assert {p.name for g in ("*.py", "*.npz") for p in (ROOT / "power").glob(g)} <= set(names)
+    assert {"live.py", "entsoe.py", "masks.json", "RULES.md"} <= set(names)
+    assert {p.name for g in ("*.py", "*.json") for p in (ROOT / "power").glob(g)} <= set(names)
     for line in sums:
         digest, name = line.split("  ", 1)
         assert hashlib.sha256((ROOT / "power" / name).read_bytes()).hexdigest() == digest, name

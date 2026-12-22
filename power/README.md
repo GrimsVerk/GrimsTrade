@@ -27,7 +27,7 @@ after fees, for us and for each rival.
 - `FROZEN.json`: the fingerprints from the moment the models were frozen. `SEALED.json`: the result
   of the one test on the sealed year. Without both the robot refuses to forecast. Neither exists
   yet: the models still have to be trained on ENTSO-E's prices.
-- `zones.py`, `masks.npz`: the price zones, and which weather cells speak for each. `entsoe.py`: the
+- `zones.py`, `masks.json`: the price zones, and which weather cells speak for each. `entsoe.py`: the
   price loader. `retrain.py`: one command from an API key to frozen models.
 - `requirements.txt`: exact package versions with hashes, Python 3.13. Kept apart from the rest of
   the repo, which never imports this folder.

@@ -2,10 +2,9 @@
 Day D row holds: P = prices of D (the target). X = inputs for D that were public before D's auction: weather from the 00Z run of D-1, calendar.
 Models may use P[:D] (all prices through D-1) and X[:D+1]. Days are Brussels days in every zone, as the auctions count them."""
 import os,sys,datetime as DT,numpy as np,pandas as pd,holidays
-import entsoe; from zones import ZONES
+import entsoe,masks; from zones import ZONES
 ZN=list(ZONES); D0='2021-01-01'   # Italy's present zones start on this day
-HERE=os.path.dirname(os.path.abspath(__file__)); _m=np.load(f'{HERE}/masks.npz'); assert [str(x) for x in _m['zones']]==ZN,'masks.npz is for other zones: run masks.py'
-ROW,COL,WGT=_m['row'].astype(int),_m['col'].astype(int),_m['w'].astype('f4')   # which weather cells speak for which zone
+HERE=os.path.dirname(os.path.abspath(__file__)); _z,ROW,COL,WGT=masks.read(f'{HERE}/masks.json'); assert _z==ZN,'masks.json is for other zones: run masks.py'   # which weather cells speak for which zone
 WX={'wx':'data/wxfeat.npz','ec':'data/wxec.npz'}   # raw folder of each weather model -> its table [day,zone,(temp,wind,sun,wind at sea),24]
 def curve(w): # rough fleet power curve
     return 1/(1+np.exp(-(w-8.5)/1.6))

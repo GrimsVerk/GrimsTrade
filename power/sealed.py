@@ -4,7 +4,7 @@ sealed.py dev               score the practice year (2024-12-21 to 2025-12-20)
 sealed.py run               refuses unless every fingerprint matches and no result exists; downloads the sealed prices, runs, scores, writes SEALED.json.
                             The coordinator runs it, once."""
 import sys,os,json,hashlib,datetime as D,numpy as np
-CODE='zones.py entsoe.py masks.npz gfs.py ecmwf.py panel.py feats.py base_lear.py nets.py x_learx.py x_gbm.py stack.py experts.py combine.py desk.py score.py battery.py sealed.py'.split()
+CODE='zones.py entsoe.py masks.py masks.json gfs.py ecmwf.py panel.py feats.py base_lear.py nets.py x_learx.py x_gbm.py stack.py experts.py combine.py desk.py score.py battery.py sealed.py'.split()
 fp=lambda:{f:hashlib.sha256(open(f,'rb').read()).hexdigest() for f in CODE if os.path.exists(f)}
 S0,S1='2025-12-21','2026-12-20'; FROM='2024-10-01'   # FROM: first day the forecasters are run on; the mix and the correcting model need a run-up
 SMALL=('ME','MK')   # two small markets with short histories, shown apart
