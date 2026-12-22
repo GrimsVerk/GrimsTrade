@@ -88,8 +88,8 @@ def words(
              "Older and closed funds are judged on calendar years from their prospectuses. "
              "That is rougher, and funds that closed before five full years are not judged."],
             ["How a near-copy is found", "Holdings and index come first. Two share funds "
-             "on one index must share 80% of their holdings, others 90%. No country may differ by more than 2 "
-             "points, or 5 on one index. Then three years of returns must move together. "
+             "on one index must share 80% of their holdings, others 90%. No country "
+             "may differ by more than 2 points, or 5 on one index. Then three years of returns must move together. "
              "Similar returns alone never make a copy."],
             ["What is not judged", "Savings-like funds, funds built to multiply daily moves, "
              "funds that hold only gold, silver or coins, and funds whose managers price their "
