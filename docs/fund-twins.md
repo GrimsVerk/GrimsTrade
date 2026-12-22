@@ -85,5 +85,13 @@ Every later change is listed here with its effect.
 11. Added a rival for the sealed check: the cheapest exchange-traded fund of the same group, where
     the group is the one yardstick a fund moves with most. It is scored on the same funds.
 
+12. The fourth run (no skill, 4 worse, 131 funds overpaying $2.2 billion) was read pair by pair.
+    IWM and VTWO both follow the Russell 2000 but failed the 2-point country rule: one reported its
+    holdings after the yearly June reshuffle, the other before. Two funds on one index may now
+    differ by 5 points. Insurance portfolios that filed made-up codes for tickers are now counted
+    as captive. Coin trusts get no copy: they value their coins at different hours, some on a
+    Sunday, so quarterly values cannot confirm one. One of them also gave 10% of its coins to a new
+    trust in 2024. This leaves out funds that very likely do overpay.
+
 The sealed year is scored once, by the holder of the sealed folder, with
 `python -m fundtwins.sealed --data DIR --sealed DIR`. Its rule is at the top of that file.

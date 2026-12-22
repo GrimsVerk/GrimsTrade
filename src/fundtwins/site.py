@@ -151,6 +151,9 @@ def main(argv: list[str]) -> None:
     held = sum({r.series: r.assets for r in rs if r.series in over}.values())
     funds = sum(tally.values())
     print(tally, "closed", closed, "twins", len(twins), "funds overpaying", len(over))
+    loose = [i for i in rated if i in rep and rated[i].pick and rated[i].verdict != "I"]
+    up = sum(rated[i].edge.yearly > 0 for i in loose)
+    print("looser list, one in ten false:", up, "better,", len(loose) - up, "worse")
     print("overpaid", money(total), "on", money(held))
     meta: dict[str, object] = {
         "featured": [pick(rs, t).id for t in FEATURED],

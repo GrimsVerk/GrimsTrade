@@ -262,8 +262,8 @@ def holdings(
     return dict(weights), dict(places), kind, price
 
 
-def quarterly(paths: list[Path]) -> dict[int, float]:
-    """Percent change of the value per share from one quarter-end to the next."""
+def per_share(paths: list[Path]) -> dict[int, float]:
+    """Value of one share at each quarter-end, from the newest filing."""
     nav: dict[int, tuple[str, float]] = {}
     for p in paths:
         if not p.exists():
@@ -272,10 +272,16 @@ def quarterly(paths: list[Path]) -> dict[int, float]:
             m, v = tables.month(r["end"]), tables.number(r["value"])
             if r["tag"] in NAV_TAGS and m is not None and v is not None and v > 0:
                 nav[m] = max(nav.get(m, ("", 0.0)), (r["filed"], v))
+    return {m: v for m, (_, v) in nav.items()}
+
+
+def quarterly(paths: list[Path]) -> dict[int, float]:
+    """Percent change of the value per share from one quarter-end to the next."""
+    nav = per_share(paths)
     out = {}
     for m in nav:
         if m - 3 in nav:
-            x = nav[m][1] / nav[m - 3][1] - 1
+            x = nav[m] / nav[m - 3] - 1
             if -0.45 < x < 0.95:  # a share split shows as a halving or doubling
                 out[m] = x * 100
     return out
@@ -303,6 +309,7 @@ def trusts(data: Path) -> list[Record]:
                 if s is not None and m - s == 2:
                     paid[m] = max(paid.get(m, ("", 0.0)), (r["filed"], v))
         ret = quarterly([data / "trusts" / f"{tick}.csv"])
+        nav = per_share([data / "trusts" / f"{tick}.csv"])
         months = [m for m in sorted(paid) if m in net and m - 3 in net][-2:]
         fee = None
         if months:
@@ -317,6 +324,7 @@ def trusts(data: Path) -> list[Record]:
                 assets=net[max(net)][1] if net else 0.0, index=thing, index_name=what,
                 kind="coin" if thing in COINS else "metal", follows=True, exchange_traded=True,
                 weights={thing: 1.0}, countries={}, returns=ret, per_year=4,
+                price=nav[max(nav)] if nav else None,
                 closed="" if ret and cut and max(ret) >= cut - 2 else "unknown",
             )
         )  # fmt: skip
@@ -335,9 +343,11 @@ def current_tickers(data: Path) -> dict[str, str]:
 NOT_FOR_SALE = {"S000025158"}  # Vanguard Total Bond Market II
 
 
-def insurance(info: dict[str, str], tickers: bool) -> bool:
-    """Held inside an insurance contract or plan, so its owner cannot simply buy another fund."""
-    return info.get("is_underlying_fund") == "Y" or not tickers
+def insurance(info: dict[str, str], tickers: bool, name: str = "", ticker: str = "") -> bool:
+    """Held inside an insurance contract or plan, so its owner cannot simply buy another fund.
+    Real fund tickers have at most five letters; insurers file longer codes of their own."""
+    label = re.search(r"\bv\.?[ip]\.?\b|\bvip\b|\bvariable\b|\binsurance\b", name, re.I)
+    return info.get("is_underlying_fund") == "Y" or not tickers or bool(label) or len(ticker) > 5
 
 
 RULER_TEXT = "VTI VUG VTV VB VEA VWO BND BIV BLV USHY MUB VNQ VGT VHT VDE VFH VGK EWJ"
@@ -452,7 +462,8 @@ def records(data: Path) -> list[Record]:
                 closed="" if last >= cut - 2 else tables.month_name(last),
                 price=(price.get(old) or price.get(tick)) if exchange(tick, label, etf) else None,
                 public=s in series_name or s in UNIT_TRUSTS,
-                captive=s in NOT_FOR_SALE or insurance(info, s in listed),
+                captive=s in NOT_FOR_SALE
+                or insurance(info, s in listed, name, today.get(c) or tick),
                 returns=ret, weights=weights.get(acc, {}), countries=places.get(acc, {}),
             )
         )  # fmt: skip

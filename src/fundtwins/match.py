@@ -26,6 +26,7 @@ class Rule:
     same_index_overlap: float = 0.80  # shares: same index, some funds hold a sample
     other_index_overlap: float = 0.90  # different index, nearly the same holdings
     country_gap: float = 0.02  # the Canada rule
+    country_gap_same: float = 0.05  # one index, but holdings reported up to two months apart
     months: int = 36
     metal_quarters: int = 4  # holding the same metal is certain; returns only confirm it
     max_te: float = 1.0  # percent a year
@@ -130,7 +131,7 @@ def judge(a: Fund, b: Fund, rule: Rule | None = None) -> Verdict:
         if share < need:
             why.append(f"only {share:.0%} of holdings shared")
         gap = country_gap(a.countries, b.countries)
-        if gap > r.country_gap:
+        if gap > (r.country_gap_same if same else r.country_gap):
             why.append(f"a country differs by {gap:.0%} of the fund")
     elif a.kind in ("metal", "coin"):
         if share < 0.98:

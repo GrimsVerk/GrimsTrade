@@ -327,6 +327,12 @@ def overpaid(
     return out
 
 
+COINS = (
+    "Cheaper trusts hold the same coin. We name none as a copy, because filings give their values "
+    "only once a quarter, at different hours, and that is too rough to confirm it."
+)
+
+
 def why(a: Record, b: Record, v: match.Verdict) -> str:
     if a.kind in ("metal", "coin"):
         return "Both hold the same thing and nothing else."
@@ -360,7 +366,8 @@ def write(
             "idx": r.index_name, "closed": r.closed, "rep": "1" if r.id in rep else "",
             "cap": "1" if r.captive else "",
             "v": "N", "fee": f(None if r.fee is None else r.fee * 100, 3),
-            "assets": f(r.assets, 0) if r.assets else "", "price": f(r.price, 2),
+            "assets": f(r.assets, 0) if r.assets else "",
+            "price": f(r.price if r.exchange_traded else 0.0, 2),
             "skip": "" if r.id in rated else unjudged(r, cash),
         }  # fmt: skip
         if r.id in rated:
@@ -376,6 +383,8 @@ def write(
                 "basis": "y" if q.yearly else "m",
                 "need": f(luck.years_needed(e.te), 0),
             }  # fmt: skip
+        if r.kind == "coin" and not r.closed:
+            row["why"] = COINS
         if r.id in twins:
             twin, v = twins[r.id]
             t = by[twin]
