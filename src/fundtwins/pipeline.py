@@ -366,20 +366,22 @@ def main(argv: list[str]) -> None:
             say(q, fetch_holdings(client, a.data, q))
     else:
         for q in [a.only] if a.only else HOLDINGS_FROM:
-            say(q, holdings(client, a.data, q, newest(a.data)))
+            keep = set(newest(a.data).values())
+            say(q, holdings(client, a.data, q, keep))
 
 
-def newest(data: Path) -> set[str]:
-    """The last holdings report of every fund up to the cut-off."""
+def newest(data: Path) -> dict[str, str]:
+    """series: the last holdings report up to the cut-off, as first filed: amendments made
+    after it are in later files, which are not opened for holdings."""
     best: dict[str, tuple[int, str]] = {}
-    for p in sorted((data / "nport").glob("*_fund.csv")):
-        with p.open(encoding="utf-8", newline="") as f:
+    for q in HOLDINGS_FROM:
+        with (data / "nport" / f"{q}_fund.csv").open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 m = tables.month(r["report"])
                 k = r["series"]
                 if m is not None and (k not in best or (m, r["acc"]) > best[k]):
                     best[k] = (m, r["acc"])
-    return {acc for _, acc in best.values()}
+    return {k: acc for k, (_, acc) in best.items()}
 
 
 if __name__ == "__main__":

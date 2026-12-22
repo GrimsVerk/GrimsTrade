@@ -46,6 +46,64 @@ def money(x: float) -> str:
     return f"${x / 1e9:.1f} billion" if x >= 1e9 else f"${x / 1e6:.0f} million"
 
 
+def words(
+    funds: int, closed: int, over: int, total: float, held: float, tally: Counter[str]
+) -> dict[str, object]:
+    """Every sentence on the page that holds a number, so that text and data cannot disagree."""
+    n = f"{funds:,}"
+    won, lost = tally["S"], tally["W"]
+    unknown = round(100 * tally["C"] / max(1, funds - tally["I"]))
+    return {
+        "lead": f"{n} US funds with five or more years of results, {closed:,} of them closed, "
+        "each judged from its own public filings.",
+        "line": "Figures up to 30 June 2025. Newer filings are being kept aside unread, to test "
+        "whether the copies named here really kept up.",
+        "tally": f"Of {n} funds, {won or 'none'} showed skill",
+        "tallynote": f"{lost:,} did worse than bad luck can explain. For {unknown}% of the funds "
+        "that try to beat the market, the record cannot tell skill from luck.",
+        "top": f"{over:,} funds have a cheaper near-copy, worth {money(total)} a year",
+        "topnote": f"Their owners hold {money(held)}. The total counts every fund once, at its "
+        "cheapest share class, so the real figure is higher. Not all of it is waste: selling can "
+        "trigger tax, and big traders pay for easy trading.",
+        "how": [
+            ["Where the numbers come from", "Fees, holdings, returns and closed funds come from "
+             "filings with the US Securities and Exchange Commission (SEC), which may be copied "
+             "and shared. The SEC has not checked or approved this page."],
+            ["How skill is judged", "Each fund is set against the mix of up to four cheap index "
+             "funds that moves most like it. What is left, after fees, is its edge. With this "
+             "many funds, some win by chance, so the bar is set so high that the chance of even "
+             "one false winner in the whole list is about 5%."],
+            ["Why so many say cannot tell", "Fund results swing a lot and five or six years is "
+             "short. A fund can be good and still not prove it. Cannot tell does not mean bad."],
+            ["Funds with calendar years only", "Monthly results are public from late 2019. "
+             "Older and closed funds are judged on calendar years from their prospectuses. "
+             "That is rougher, and funds that closed before five full years are not judged."],
+            ["How a near-copy is found", "Holdings and index come first. A share fund must share "
+             "80% of its holdings when both follow one index, and 90% otherwise, and no country "
+             "may differ by more than 2 points. Then three years of returns must move together. "
+             "Similar returns alone never make a copy."],
+            ["What is not judged", "Savings-like funds, funds built to multiply daily moves, "
+             "funds that hold only gold, silver or coins, and funds whose managers price their "
+             "own private loans. They can be looked up all the same."],
+            ["Still practice", "The rules were written down first, but some were changed after "
+             "seeing early results, and every change is listed with the code. The real test is "
+             "the year kept aside. If more than one copy in ten fails it, this method has failed."],
+        ],
+    }  # fmt: skip
+
+
+def spare(path: Path, rs: Sequence[Record], pairs: dict[str, str], only: set[str]) -> None:
+    """The rival's pairs, in the same form as ours, for the same check on the sealed year."""
+    by = {r.id: r for r in rs}
+    with path.open("w", newline="", encoding="utf-8") as g:
+        w = csv.writer(g)
+        w.writerow(["id", "twin", "name", "grade", "fee", "twin_fee", "over", "counted"])
+        for i, j in sorted(pairs.items()):
+            x, y = by[i], by[j]
+            w.writerow([i, j, f"{x.ticker or x.name} {x.label} to {y.ticker}", "same group",
+                        x.fee, y.fee, 0, int(i in only)])  # fmt: skip
+
+
 def main(argv: list[str]) -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", type=Path, required=True)
@@ -104,7 +162,8 @@ def main(argv: list[str]) -> None:
         "overpaid": round(total),
         "assets": round(held),
     }
-    build.write(a.out, rs, rated, twins, meta)
+    meta |= words(funds, closed, len(over), total, held, tally)
+    build.write(a.out, rs, rated, twins, meta, pick(rs, CASH))
     cheapest: dict[str, str] = {}
     for i in sorted(twins, key=lambda i: (by[i].fee or 0, i)):
         if by[i].series in over:
@@ -118,6 +177,10 @@ def main(argv: list[str]) -> None:
                 [i, j, f"{x.ticker or x.name} {x.label} to {y.ticker}", v.grade, x.fee, y.fee,
                  round(over.get(x.series, 0)), int(cheapest.get(x.series) == i)]
             )  # fmt: skip
+
+    rival = build.same_group(rs, shelf, cut)
+    spare(a.data / "rivals.csv", rs, rival, set(cheapest.values()))
+    print("the rival names a fund for", len({by[i].series for i in rival}), "funds")
 
 
 if __name__ == "__main__":

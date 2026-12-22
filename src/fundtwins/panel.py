@@ -11,24 +11,104 @@ import numpy as np
 
 from fundtwins import tables
 from fundtwins.luck import F
+from fundtwins.yardstick import choose
+
+Months = dict[int, float]
 
 
-def read(paths: Iterable[Path]) -> dict[str, dict[int, float]]:
-    """class id (or series id where none is given): month: percent, newest filing wins."""
-    best: dict[tuple[str, int], tuple[str, str, float]] = {}
+def read(paths: Iterable[Path]) -> tuple[dict[str, Months], dict[str, dict[int, int]]]:
+    """class id (or series id where none is given): month: percent, newest filing wins.
+
+    The second value gives the last month of the three-month filing each number came from.
+    """
+    best: dict[tuple[str, int], tuple[str, str, float, int]] = {}
+
+    def keep(block: list[tuple[int, float]], key: tuple[str, str, str]) -> None:
+        if block:
+            end = min(m for m, _ in block) + 2
+            acc, c, filed = key
+            for m, v in block:
+                new = (_day(filed), acc, v, end)
+                if (c, m) not in best or new > best[c, m]:
+                    best[c, m] = new
+
     for p in paths:
         with p.open(encoding="utf-8", newline="") as f:
+            block: list[tuple[int, float]] = []
+            now = ("", "", "")
             for r in csv.DictReader(f):
+                key = (r["acc"], r["class"] or r["series"], r["filed"])
+                if key != now:
+                    keep(block, now)
+                    block, now = [], key
                 v = tables.number(r["ret"])
-                if v is None:
-                    continue
-                k = (r["class"] or r["series"], int(r["month"]))
-                new = (_day(r["filed"]), r["acc"], v)
-                if k not in best or new > best[k]:
-                    best[k] = new
-    out: dict[str, dict[int, float]] = {}
-    for (c, m), (_, _, v) in best.items():
+                if v is not None:
+                    block.append((int(r["month"]), v))
+            keep(block, now)
+    out: dict[str, Months] = {}
+    ends: dict[str, dict[int, int]] = {}
+    for (c, m), (_, _, v, end) in best.items():
         out.setdefault(c, {})[m] = v
+        ends.setdefault(c, {})[m] = end
+    return out, ends
+
+
+def swap(r: Mapping[int, float], end: Mapping[int, int]) -> Months:
+    """First and last month of every filing exchanged, for filers who listed them backwards.
+
+    A month whose partner is not there (the filing runs past the cut-off) is dropped.
+    """
+    out = {}
+    for m in r:
+        t = 2 * end[m] - 2 - m
+        if t in r and end[t] == end[m]:
+            out[m] = r[t]
+    return out
+
+
+def backwards(
+    r: Mapping[int, float], end: Mapping[int, int], x: F, first: int
+) -> tuple[Months, bool]:
+    """Puts months in order when the fund follows its yardsticks at least twice as closely with
+    every filing read backwards. ``x`` is months from ``first`` by yardsticks. The average month
+    does not change, so neither does the fund's edge."""
+    other = swap(r, end)
+    both = [m for m in other if first <= m < first + len(x) and np.isfinite(x[m - first]).all()]
+    if len(both) < 24:
+        return dict(r), False
+
+    def miss(v: Mapping[int, float]) -> float:
+        y = np.array([v[m] for m in both])
+        z = x[[m - first for m in both]]
+        cols = choose(y, z, 4)
+        a = np.column_stack([np.ones(len(y)), z[:, cols]])
+        b, *_ = np.linalg.lstsq(a, y, rcond=None)
+        return float(((y - a @ b) ** 2).sum())
+
+    if miss(other) < 0.5 * miss(r):
+        return other, True
+    return dict(r), False
+
+
+def units(r: Mapping[int, float], years: Mapping[int, float]) -> Months:
+    """Months written as fractions (0.0123 for 1.23%), made percent where the fund's own calendar
+    year says so: the mix of quarters times 100 that lands within half a point of it."""
+    out = dict(r)
+    for y, bar in years.items():
+        months = list(range(y * 12, y * 12 + 12))
+        if not all(m in r for m in months):
+            continue
+        tries = []
+        for mask in range(16):
+            grown = 1.0
+            for i, m in enumerate(months):
+                grown *= 1 + r[m] * (100 if mask >> (i // 3) & 1 else 1) / 100
+            tries.append((abs((grown - 1) * 100 - bar), mask))
+        if tries[0][0] > 0.5 and min(tries)[0] <= 0.5:
+            mask = min(tries)[1]
+            for i, m in enumerate(months):
+                if mask >> (i // 3) & 1:
+                    out[m] = r[m] * 100
     return out
 
 

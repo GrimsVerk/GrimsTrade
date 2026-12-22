@@ -223,8 +223,9 @@ def test_newest_filing_wins_and_bad_months_go(tmp_path: Path) -> None:
         "3,01-DEC-2024,S1,C1,24295,N/A\n"
         "4,01-DEC-2024,S2,,24295,0.4\n"
     )
-    got = panel.read([p])
+    got, ends = panel.read([p])
     assert got == {"C1": {24296: 1.7}, "S2": {24295: 0.4}}
+    assert ends["S2"] == {24295: 24297}
     r = {0: 0.0, 1: 0.0, 2: 0.0, 3: 1.0, 4: 0.0, 5: 900.0, 6: 2.0, 7: 0.0}
     assert panel.clean(r) == {3: 1.0, 4: 0.0, 6: 2.0, 7: 0.0}
     assert panel.longest_run({1: 0, 2: 0, 9: 0, 10: 0, 12: 0}) == [9, 10, 12]
@@ -360,3 +361,44 @@ def test_months_are_checked_against_the_prospectus_year() -> None:
     r = {2023 * 12 + m: 1.0 for m in range(12)}
     assert panel.yearly_gap(r, {2023: 12.68, 2022: 5.0}) == pytest.approx(0, abs=0.01)
     assert panel.yearly_gap(r, {2021: 3.0}) is None
+
+
+def test_months_listed_backwards_are_put_in_order() -> None:
+    rng = np.random.default_rng(12)
+    x = rng.normal(1, 4, (48, 3))
+    right = {24240 + i: float(v) for i, v in enumerate(x[:, 0] + rng.normal(0, 0.3, 48))}
+    end = {24240 + i: 24240 + i - i % 3 + 2 for i in range(48)}
+    wrong = panel.swap(right, end)
+    assert wrong != right and sum(wrong.values()) == pytest.approx(sum(right.values()))
+    assert panel.backwards(wrong, end, x, 24240) == (right, True)
+    assert panel.backwards(right, end, x, 24240) == (right, False)
+    assert panel.swap({24240: 1.0, 24241: 2.0}, {24240: 24242, 24241: 24242}) == {24241: 2.0}
+
+
+def test_fractions_are_put_right_by_the_calendar_year() -> None:
+    r = {2023 * 12 + m: (0.01 if m < 6 else 1.0) for m in range(12)}
+    assert panel.units(r, {2023: 12.68}) == {2023 * 12 + m: 1.0 for m in range(12)}
+    assert panel.units(r, {2023: 6.2}) == r
+
+
+def test_range_is_wider_when_years_are_few() -> None:
+    assert annual.reach(3) == pytest.approx(3.182, abs=0.02)
+    assert annual.reach(120) == pytest.approx(1.980, abs=0.02)
+
+
+def test_rival_names_the_cheapest_fund_of_the_group() -> None:
+    rng = np.random.default_rng(5)
+    a, b = rng.normal(0, 4, 36), rng.normal(0, 4, 36)
+    cut = 24305
+
+    def rec(i: str, x: np.ndarray, fee: float, size: float = 1e9) -> build.Record:
+        months = {cut - 35 + k: float(v) for k, v in enumerate(x)}
+        return build.Record(
+            i, f"S{i}", i, fee=fee, assets=size, exchange_traded=True, returns=months
+        )
+
+    sticks = [rec("A", a, 0.001), rec("B", b, 0.001)]
+    dear = rec("DEAR", a + rng.normal(0, 2, 36), 0.01)
+    small = rec("SMALL", a, 0.0001, 1e6)
+    got = build.same_group([*sticks, dear, small], sticks, cut)
+    assert got == {"DEAR": "A"}

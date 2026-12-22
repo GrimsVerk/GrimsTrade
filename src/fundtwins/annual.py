@@ -11,6 +11,7 @@ import csv
 import re
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
+from functools import cache
 from pathlib import Path
 from statistics import median, pstdev
 
@@ -70,6 +71,16 @@ def tail(t: float, dof: int) -> float:
     w[x < start] = 0.0
     whole = np.cos(x) ** (dof - 1)
     return float(min(1.0, np.trapezoid(w, x) / np.trapezoid(whole, x)))
+
+
+@cache
+def reach(dof: int) -> float:
+    """How many standard errors a 95% range needs on each side: 2.0 for many years, 3.2 for few."""
+    low, high = 1.9, 13.0
+    for _ in range(40):
+        mid = (low + high) / 2
+        low, high = (mid, high) if tail(mid, dof) > 0.05 else (low, mid)
+    return high
 
 
 def rate(y: F, x: F, cash: F) -> tuple[Edge, list[int], float]:

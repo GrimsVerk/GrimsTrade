@@ -72,14 +72,20 @@ def run(data: Path, sealed: Path) -> dict[str, dict[str, object]]:
     cut = tables.month(CUT)
     assert cut is not None
     paths = sorted((sealed / "nport").glob("*_return.csv"))
-    raw = panel.read(paths)
+    # filings that straddle the cut-off have months on both sides, needed to put them in order
+    raw, ends = panel.read([*sorted((data / "nport").glob("*_return.csv"))[-6:], *paths])
+    known = data / "backwards.json"
+    swapped = set(json.loads(known.read_text())) if known.exists() else set()
     series: dict[str, dict[str, dict[int, float]]] = defaultdict(dict)
     for path in paths:
         with path.open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 c = r["class"] or r["series"]
-                if c in raw:
-                    series[r["series"]][c] = panel.clean(raw[c])
+                if c in raw and c not in series[r["series"]]:
+                    months = raw[c]
+                    if r["series"] in swapped:
+                        months = panel.swap(months, ends[c])
+                    series[r["series"]][c] = panel.clean(months)
     fee = {**fees(data), **fees(sealed)}
     returns: dict[str, dict[int, float]] = {}
     for classes in series.values():
@@ -93,10 +99,15 @@ def run(data: Path, sealed: Path) -> dict[str, dict[str, object]]:
         pairs = list(csv.DictReader(f))
     after = fees(sealed)
     counted = [p for p in pairs if p["counted"] == "1"]
-    return {
+    out = {
         "counted pairs": score(counted, returns, after, cut + 1),
         "every share class": score(pairs, returns, after, cut + 1),
     }
+    if (data / "rivals.csv").exists():
+        with (data / "rivals.csv").open(encoding="utf-8", newline="") as f:
+            rival = [r for r in csv.DictReader(f) if r["counted"] == "1"]
+        out["rival, same funds: cheapest in the group"] = score(rival, returns, after, cut + 1)
+    return out
 
 
 def main(argv: list[str]) -> None:

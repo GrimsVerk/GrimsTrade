@@ -109,7 +109,7 @@ def key(name: str | None) -> str | None:
     if not name:
         return None
     s = clean(name).lower().replace("s & p", "s&p")
-    s = re.sub(r"standard (?:&|and) poor'?s", "s&p", s)
+    s = re.sub(r"standard (?:&|and) poor'?s(?:\s*\(?s&p\)?)?", "s&p", s)
     s = re.sub(
         r"\b(?:net |gross )?total return\b|\bprice return\b|\bcomposite stock price\b", " ", s
     )
@@ -145,8 +145,7 @@ NEAR_MISS: dict[str, re.Pattern[str]] = {
         re.I,
     ),
     "fixed end date": re.compile(
-        r"\bibonds\b|\bbulletshares\b|\btarget (?:date|maturity)\b|\bterm (?:corporate|treasury|"
-        r"muni\w*)\b|\b20[2-7]\d\b",
+        r"\bibonds\b|\bbulletshares\b|\btarget (?:date|maturity)\b|\b20[2-7]\d\b",
         re.I,
     ),
     "one US state": re.compile(

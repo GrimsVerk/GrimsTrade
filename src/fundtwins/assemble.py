@@ -12,7 +12,9 @@ from pathlib import Path
 from fundtwins import annual, panel, tables
 from fundtwins.build import Record
 from fundtwins.index_names import key, near_miss
+from fundtwins.luck import F
 from fundtwins.pipeline import CUT, HOLDINGS_FROM
+from fundtwins.pipeline import newest as last_holdings
 
 # Unit trusts do not tag their fees. Read by hand from each one's own prospectus in force at the
 # cut-off (filed 2025-01-27, 01-27, 02-25 and 01-28).
@@ -193,6 +195,7 @@ def holdings(
             for r in _csv(p):
                 isin[r["holding_id"]] = (r["isin"], r["ticker"])
     lei: dict[str, Counter[str]] = defaultdict(Counter)
+    home: dict[str, Counter[str]] = defaultdict(Counter)
 
     def code(r: dict[str, str]) -> str:
         c = r["issuer_cusip"]
@@ -209,8 +212,13 @@ def holdings(
             c = code(r)
             if c and r["asset_cat"] in ("EC", "EP") and valid(r["issuer_lei"], 20):
                 lei[c][r["issuer_lei"]] += 1
+            if c and r["asset_cat"] in ("EC", "EP"):
+                home[c][r["investment_country"]] += 1
     issuer = {c: n.most_common(1)[0][0] for c, n in lei.items()}
-    del lei
+    # Filers put one company in different countries (where it is run, or where it is registered).
+    # The most common choice is used for all, so that only real differences remain.
+    place = {c: n.most_common(1)[0][0] for c, n in home.items()}
+    del lei, home
     weights: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     places: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     parts: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
@@ -225,7 +233,10 @@ def holdings(
                 n, v = tables.number(r["balance"]), tables.number(r["currency_value"])
                 if tick and n and v and n > 0 and v > 0 and r["currency_code"] == "USD":
                     seen[tick].append(v / n)
-            if acc not in wanted or w is None or cat in CASHLIKE or r["derivative_cat"]:
+            bill = cat == "STIV" and r["issuer_type"] == "UST"  # Treasury bills are holdings
+            if acc not in wanted or w is None or r["derivative_cat"]:
+                continue
+            if cat in CASHLIKE and not bill:
                 continue
             c = code(r)
             if cat in ("EC", "EP") and not fund:
@@ -233,10 +244,10 @@ def holdings(
                 part = "shares"
             else:
                 k = c
-                part = "funds" if fund else "bonds" if cat.startswith(DEBT) else "other"
+                part = "funds" if fund else "bonds" if bill or cat.startswith(DEBT) else "other"
             k = k or f"{r['issuer_name']}|{r['issuer_title']}".lower()
             weights[acc][k] += w
-            places[acc][r["investment_country"]] += w
+            places[acc][place.get(c, r["investment_country"])] += w
             parts[acc][part] += abs(w)
     kind = {}
     for acc, c2 in parts.items():
@@ -329,10 +340,24 @@ def insurance(info: dict[str, str], tickers: bool) -> bool:
     return info.get("is_underlying_fund") == "Y" or not tickers
 
 
+RULER_TEXT = "VTI VUG VTV VB VEA VWO BND BIV BLV USHY MUB VNQ VGT VHT VDE VFH VGK EWJ"
+RULER = RULER_TEXT.split()
+
+
+def measure(
+    raw: dict[str, dict[int, float]], class_name: dict[str, tuple[str, str]]
+) -> tuple[F, int]:
+    """Months by plain index funds, to see whether another fund's months are in order."""
+    by = {t: c for c, (_, t) in class_name.items() if t in RULER and c in raw}
+    ids = [by[t] for t in RULER if t in by]
+    first = min(min(raw[c]) for c in ids)
+    return panel.matrix(raw, ids, first, max(max(raw[c]) for c in ids)), first
+
+
 def records(data: Path) -> list[Record]:
     cut = tables.month(CUT)
     assert cut is not None
-    raw = panel.read(sorted((data / "nport").glob("*_return.csv")))
+    raw, ends = panel.read(sorted((data / "nport").glob("*_return.csv")))
     series_of: dict[str, str] = {}
     for p in sorted((data / "nport").glob("*_return.csv")):
         for r in _csv(p):
@@ -346,9 +371,8 @@ def records(data: Path) -> list[Record]:
     fee, (series_name, class_name) = fees(data), names(data)
     index, kind = indexes(data), kinds(data)
     alive = {s for c, s in series_of.items() if max(raw[c]) >= cut - 2}
-    weights, places, sort, price = holdings(
-        data, {v[1] for s, v in newest.items() if s in alive and v[0] >= cut - 5}
-    )
+    report = {s: acc for s, acc in last_holdings(data).items() if s in alive}
+    weights, places, sort, price = holdings(data, set(report.values()))
     today = current_tickers(data)
     listed = {
         s for c, s in series_of.items() if today.get(c) or class_name.get(c, ("", ""))[1]
@@ -358,22 +382,30 @@ def records(data: Path) -> list[Record]:
     for c, s in series_of.items():
         fund_of[s].append(c)
     years = annual.read(sorted((data / "rr").glob("*_num.csv")))
+    ruler, first = measure(raw, class_name)
+    swapped: list[str] = []
     tidy: dict[str, dict[int, float]] = {}
     mended: set[str] = set()
     checked = wrong = 0
     for s, cs in fund_of.items():
+        bars_of = years.get(s, {})
         group = {c: g for c in cs if (g := panel.clean(raw[c]))}
+        group = {c: panel.units(g, bars_of.get(c, {})) for c, g in group.items()}
         group = {
             c: {m: v * 100 for m, v in g.items()} if panel.fractions(g, market) else g
             for c, g in group.items()
         }
         if not group:
             continue
-        group, fixed = panel.align(group, fee)
+        ref = panel.reference(group)
+        if panel.backwards(group[ref], ends[ref], ruler, first)[1]:
+            swapped.append(s)
+            group = {c: panel.swap(g, ends[c]) for c, g in group.items()}
+        group, fixed = panel.align({c: g for c, g in group.items() if g}, fee)
         mended |= fixed
         gaps = [
             gap
-            for c, bars in years.get(s, {}).items()
+            for c, bars in bars_of.items()
             if c in group and (gap := panel.yearly_gap(group[c], bars)) is not None
         ]
         checked += bool(gaps)
@@ -382,12 +414,15 @@ def records(data: Path) -> list[Record]:
             group = {c: {} for c in group}
         tidy |= group
     print("months checked against prospectus years:", checked, "funds,", wrong, "set aside;",
-          len(mended), "classes had entry charges taken off every month", flush=True)  # fmt: skip
+          len(mended), "classes had entry charges taken off every month,", len(swapped),
+          "funds listed months backwards", flush=True)  # fmt: skip
+    (data / "backwards.json").write_text(json.dumps(sorted(swapped)))
     out = []
     for c, r1 in tidy.items():
         s = series_of[c]
         ret = {m: r1[m] for m in panel.longest_run(r1)}
-        _, acc, f = newest.get(s, (0, "", {}))
+        _, _, f = newest.get(s, (0, "", {}))
+        acc = report.get(s, "")
         info = kind.get(s, {})
         label, tick = class_name.get(c, ("", ""))
         name = series_name.get(s) or nice(f.get("name", "")) or nice(f.get("registrant", ""))

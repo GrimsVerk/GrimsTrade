@@ -7,6 +7,7 @@ import re
 from collections.abc import Container, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
+from statistics import pstdev
 
 import numpy as np
 
@@ -19,7 +20,7 @@ DRAWS = 2000
 FALSE_ALARM = 0.025  # for each of the two families, monthly and yearly: 5% together
 _COLS = (
     "id t n c fam idx closed rep cap v edge lo hi months mix basis need fee assets twin why tfee "
-    "te overlap drift real over price tprice none"
+    "te overlap drift real over price tprice skip"
 )
 COLUMNS = _COLS.split()
 
@@ -74,6 +75,12 @@ def like_cash(r: Record) -> bool:
     return bool(MONEY.search(r.name)) and not r.exchange_traded
 
 
+def steady(r: Record, cash: Record) -> bool:
+    """Monthly gap to a Treasury bill fund moves less than 0.12 points: savings-like."""
+    gaps = [v - cash.returns[m] for m, v in r.returns.items() if m in cash.returns]
+    return len(gaps) > 1 and pstdev(gaps) < 0.12
+
+
 def rate_all(
     records: Sequence[Record],
     sticks: Sequence[Record],
@@ -85,7 +92,12 @@ def rate_all(
     pool = [
         r
         for r in records
-        if r.per_year == 12 and r.public and len(r.returns) >= MIN_MONTHS and not like_cash(r)
+        if r.per_year == 12
+        and r.public
+        and not r.leveraged  # built for single days, not for years
+        and len(r.returns) >= MIN_MONTHS
+        and not like_cash(r)
+        and not steady(r, cash)
     ]
     first = min(min(r.returns) for r in pool)
     ids = {r.id: r.returns for r in [*pool, *sticks, cash]}
@@ -144,7 +156,9 @@ def add_years(
     for s, classes in years.items():
         if s in done or MONEY.search(known.get(s, ("",))[0]):
             continue
-        if kind.get(s, {}).get("is_money_market") == "Y":
+        info = kind.get(s, {})
+        geared = "leveraged or inverse" in near_miss(known.get(s, ("",))[0], "")
+        if geared or "Y" in (info.get("is_money_market"), info.get("is_multi_inverse_index")):
             continue
         c, r = annual.longest(classes)
         if annual.wobble(r, shelf[annual.CASH]) >= 0.35:  # else a savings-like fund
@@ -233,6 +247,47 @@ def find_twins(
     return out
 
 
+def same_group(
+    records: Sequence[Record], sticks: Sequence[Record], cut: int, rule: match.Rule | None = None
+) -> dict[str, str]:
+    """The rival method: the cheapest exchange-traded fund in the same group, where a fund's group
+    is the single yardstick it moves with most. Same size and fee-gap limits, nothing else."""
+    r = rule or match.Rule()
+    live = [
+        a
+        for a in records
+        if not a.closed and a.fee is not None and not a.leveraged and a.per_year == 12
+    ]
+    corr = prefilter(live, sticks, cut)
+    group = {a.id: int(np.argmax(c)) for a, c in zip(live, corr, strict=True) if c.max() > 0}
+    shop: dict[int, list[Record]] = {}
+    for b in live:
+        if b.exchange_traded and b.assets >= r.min_assets and b.id in group:
+            shop.setdefault(group[b.id], []).append(b)
+    out = {}
+    for a in live:
+        near = [b for b in shop.get(group.get(a.id, -1), []) if b.series != a.series]
+        if near:
+            b = min(near, key=lambda b: (round(b.fee or 0, 6), -b.assets, b.id))
+            if (a.fee or 0) - (b.fee or 0) >= r.min_gap - 1e-9:
+                out[a.id] = b.id
+    return out
+
+
+def unjudged(r: Record, cash: Record | None) -> str:
+    """Why a class has no verdict: h holds a metal or coin, g geared, p not sold to the public,
+    c savings-like, s too few months."""
+    if r.kind in ("metal", "coin"):
+        return "h"
+    if r.leveraged:
+        return "g"
+    if not r.public:
+        return "p"
+    if like_cash(r) or (cash is not None and steady(r, cash)):
+        return "c"
+    return "s"
+
+
 def representative(records: Sequence[Record], rated: Container[str] = ()) -> set[str]:
     """One class per fund for the counts: judged, then longest record, then lowest fee."""
 
@@ -287,6 +342,7 @@ def write(
     rated: Mapping[str, Rated],
     twins: Mapping[str, tuple[str, match.Verdict]],
     meta: Mapping[str, object],
+    cash: Record | None = None,
 ) -> None:
     by = {r.id: r for r in records}
     rep = representative(records, rated)
@@ -305,13 +361,17 @@ def write(
             "cap": "1" if r.captive else "",
             "v": "N", "fee": f(None if r.fee is None else r.fee * 100, 3),
             "assets": f(r.assets, 0) if r.assets else "", "price": f(r.price, 2),
+            "skip": "" if r.id in rated else unjudged(r, cash),
         }  # fmt: skip
         if r.id in rated:
             q = rated[r.id]
             e = q.edge
+            side = 1.99 * e.se
+            if q.yearly:
+                side = annual.reach(e.months // 12 - 1 - len(e.betas)) * e.se
             row |= {
-                "v": q.verdict, "edge": f(e.yearly, 2), "lo": f(e.yearly - 1.99 * e.se, 2),
-                "hi": f(e.yearly + 1.99 * e.se, 2), "months": str(e.months),
+                "v": q.verdict, "edge": f(e.yearly, 2), "lo": f(e.yearly - side, 2),
+                "hi": f(e.yearly + side, 2), "months": str(e.months),
                 "mix": ";".join(f"{k}:{b:.2f}" for k, b in q.mix if round(b, 2)),
                 "basis": "y" if q.yearly else "m",
                 "need": f(luck.years_needed(e.te), 0),

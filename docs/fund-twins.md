@@ -69,5 +69,21 @@ Every later change is listed here with its effect.
 7. The overpaid total leaves out funds held through insurance contracts, plans or other funds,
    whose owners cannot simply switch; their pairs are shown and scored all the same.
 
+8. The third run (1 skill, 11 worse, 109 funds overpaying $2.0 billion) named no copy for IWM, IWD,
+   IWB or SPY to VOO, so the reasons were read pair by pair. Faults found, all repaired:
+   - amended filings from after the cut-off hid the holdings of 779 living funds;
+   - filers put one company in different countries (run from, or registered in), which set off the
+     Canada rule between two funds on the same index: the commonest choice is now used for all;
+   - Treasury bills counted as cash, so bill funds seemed empty;
+   - "term Treasury" was read as a fixed end date.
+9. Of the funds whose months disagreed with their prospectus, about 370 classes list the three
+   months of each filing backwards and about 240 write fractions for percents. Both are put right
+   where the fund's own yardsticks or calendar years show it. Order does not change an edge.
+10. The one "skill" verdict left was a cash pool. Savings-like funds are now found by how they move
+    (less than 0.12 points a month around Treasury bills), not only by name, and funds that
+    multiply or reverse daily moves are not judged.
+11. Added a rival for the sealed check: the cheapest exchange-traded fund of the same group, where
+    the group is the one yardstick a fund moves with most. It is scored on the same funds.
+
 The sealed year is scored once, by the holder of the sealed folder, with
 `python -m fundtwins.sealed --data DIR --sealed DIR`. Its rule is at the top of that file.
