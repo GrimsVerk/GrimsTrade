@@ -36,6 +36,7 @@ class Strip:
     box: tuple[int, int, int, int]  # on the straightened page: left, top, right, bottom
     lines: tuple[int, ...]  # y of each line's middle on the straightened page
     size: tuple[int, int]  # of the strip image
+    slope: float = 0.0  # fall of this column's lines, taken out before cutting
 
     @property
     def tokens(self) -> int:
@@ -164,6 +165,32 @@ def find_columns(k: NDArray[np.bool_], want: int | None = None) -> list[tuple[in
     return [(a, b) for a, b in zip(cuts, cuts[1:], strict=False) if b - a > w * 0.06]
 
 
+def shear(g: Gray, slope: float) -> Gray:
+    """Slide each pixel column up or down so lines that fall by `slope` come out level. A page
+    bends on film, so each printed column needs its own small correction."""
+    if abs(slope) < 0.0005:
+        return g
+    w = g.shape[1]
+    out = np.empty_like(g)
+    for x in range(w):
+        out[:, x] = np.roll(g[:, x], -round(slope * (x - w / 2)))
+    return out
+
+
+def column_slope(k: NDArray[np.bool_], limit: float = 0.03) -> float:
+    """Slope that makes this column's row profile sharpest."""
+    n = 12
+    bands = [k[:, int(i * k.shape[1] / n) : int((i + 1) * k.shape[1] / n)] for i in range(n)]
+    profs = [ndimage.gaussian_filter1d(b.mean(axis=1).astype(float), 1.5) for b in bands]
+    mids = [(i + 0.5) / n * k.shape[1] - k.shape[1] / 2 for i in range(n)]
+
+    def sharp(sl: float) -> float:
+        tot = sum(np.roll(p, -round(sl * m)) for p, m in zip(profs, mids, strict=True))
+        return float(np.square(np.diff(tot)).sum())
+
+    return float(max(np.arange(-limit, limit + 1e-9, 0.001), key=lambda s: (sharp(s), -abs(s))))
+
+
 def line_pitch(prof: NDArray[np.float64], lo: int = 10, hi: int = 120) -> int:
     """Distance between printed lines, from how the row profile repeats."""
     x = prof - ndimage.uniform_filter1d(prof, 4 * hi)
@@ -202,11 +229,11 @@ MARGIN = 58
 
 
 def draw_strip(
-    page: Gray, box: tuple[int, int, int, int], ys: Sequence[int], first: int, scale: float
+    column: Gray, box: tuple[int, int, int, int], ys: Sequence[int], first: int, scale: float
 ) -> Image.Image:
     """One strip, enlarged, with every line's number in red in the margin."""
     x0, y0, x1, y1 = box
-    cut = np.clip(page[y0:y1, x0:x1], 0, 1)
+    cut = np.clip(column[y0:y1], 0, 1)
     im = Image.fromarray((cut * 255).astype(np.uint8))
     size = (max(1, round((x1 - x0) * scale)), max(1, round((y1 - y0) * scale)))
     im = im.resize(size, Image.Resampling.LANCZOS)
@@ -254,25 +281,30 @@ def cut(
     number = 1
     pitches = []
     for c, (a, b) in enumerate(find_columns(kk, columns), 1):
-        ys, p = find_lines(kk[:, a:b])
+        slope = column_slope(kk[:, a:b])
+        ys, p = find_lines(shear(kk[:, a:b].astype(np.float32), slope) > 0.5)
         pitches.append(p)
         if not ys:
             continue
+        x0, x1 = max(0, le + a - p // 2), min(page.shape[1], le + b + p // 2)
+        straight = shear(page[:, x0:x1], slope)
         starts = [0, *range(offset or per_strip, len(ys), per_strip)]
         for s, i in enumerate(starts, 1):
             j = min(len(ys), starts[s] if s < len(starts) else len(ys))
             part = [y + top for y in ys[i:j]]
             pad = round(p * 0.95)
             box = (
-                max(0, le + a - p // 2),
+                x0,
                 max(0, part[0] - pad),
-                min(page.shape[1], le + b + p // 2),
+                x1,
                 min(page.shape[0], part[-1] + pad),
             )
-            im = draw_strip(page, box, part, number + i, pitch_px / p)
+            im = draw_strip(straight, box, part, number + i, pitch_px / p)
             name = f"{tag}c{c}s{s}.png"
             im.save(out / name)
-            strips.append(Strip(name, c, number + i, number + j - 1, box, tuple(part), im.size))
+            strips.append(
+                Strip(name, c, number + i, number + j - 1, box, tuple(part), im.size, slope)
+            )
         number += len(ys)
     meta = {
         "page": path.name,
@@ -293,11 +325,12 @@ def dispute_sheet(path: Path, meta: Path, lines: Sequence[int], height: int = 60
     for s in json.loads(meta.read_text())["strips"]:
         ys = s["lines"]
         p = float(np.median(np.diff(ys))) if len(ys) > 1 else 30.0
+        straight = shear(page[:, s["box"][0] : s["box"][2]], s["slope"])
         for n in lines:
             if s["first"] <= n <= s["last"]:
                 y = ys[n - s["first"]]
-                box = (s["box"][0], max(0, round(y - p)), s["box"][2], round(y + p))
-                parts.append(draw_strip(page, box, [y], n, height / p))
+                box = (s["box"][0], max(0, round(y - p)), s["box"][2], min(len(page), round(y + p)))
+                parts.append(draw_strip(straight, box, [y], n, height / p))
     if not parts:
         raise KeyError(list(lines))
     out = Image.new("RGB", (max(i.width for i in parts), sum(i.height + 6 for i in parts)), "red")
