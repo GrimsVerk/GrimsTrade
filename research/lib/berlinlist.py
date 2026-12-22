@@ -50,7 +50,7 @@ NO_PRICE = {"", "-", "—", "–", "--", "...", "."}
 DITTO = re.compile(r"^(?:do\b\.?|dto\b\.?|desgl\b\.?|„|\"|,,)\s*", re.IGNORECASE)
 _FRAC = r"\d{1,2}/\d{1,3}"
 _ONE = re.compile(
-    rf"(?P<int>\d{{1,5}})?(?:[.,](?P<dec>\d{{1,3}})|\s*(?P<frac>{_FRAC}))?$",
+    rf"(?P<int>\d{{1,5}})?(?:[.,](?P<dec>\d{{1,4}})|\s*(?P<frac>{_FRAC}))?$",
 )
 
 
@@ -101,7 +101,8 @@ def parse_price(text: str) -> Price:
     pieces = re.split(r"\s*(à|a|–|—|-|u\.)\s*", s)
     parts = [("" if i == 0 else pieces[i - 1], pieces[i].strip()) for i in range(0, len(pieces), 2)]
     values: list[Fraction] = []
-    for sep, p in parts:
+    for sep, part in parts:
+        p = re.sub(r"(?<=\d)\s*e$", "", part)  # "37e": a mark ("etwas") inside a range
         if not p:
             continue
         m = _ONE.fullmatch(p)

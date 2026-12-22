@@ -244,6 +244,8 @@ def test_shortened_ranges_and_premiums(b: ModuleType) -> None:
         "161¾à60¾": [161.75, 160.75],
         "63½ à 4¼ à ⅛": [63.5, 64.25, 64.125],
         "n. 105,60": [105.6],
+        "137,50à37eà37,25": [137.5, 137, 137.25],
+        "4,1825": [4.1825],
     }
     for text, values in want.items():
         assert [float(v) for v in b.parse_price(text).values] == values, text

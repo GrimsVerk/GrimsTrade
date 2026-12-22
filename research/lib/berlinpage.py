@@ -328,8 +328,18 @@ def cut(
     return strips
 
 
-def dispute_sheet(path: Path, meta: Path, lines: Sequence[int], height: int = 60) -> Image.Image:
-    """Disputed lines under each other in one picture: one image to read instead of many."""
+def dispute_sheet(
+    path: Path,
+    meta: Path,
+    lines: Sequence[int],
+    height: int = 60,
+    part: tuple[float, float] = (0.0, 1.0),
+    across: int = 1,
+) -> Image.Image:
+    """Disputed lines in one picture: one image to read instead of many.
+
+    ``part`` keeps only a stretch of the column's width, such as the dividends, and
+    ``across`` sets several of them side by side."""
     page, _ = prepare(path)
     known = json.loads(meta.read_text())
     page = upright(page, *known["lean"])
@@ -337,19 +347,21 @@ def dispute_sheet(path: Path, meta: Path, lines: Sequence[int], height: int = 60
     for s in known["strips"]:
         ys = s["lines"]
         p = float(np.median(np.diff(ys))) if len(ys) > 1 else 30.0
-        straight = shear(page[:, s["box"][0] : s["box"][2]], s["slope"])
+        x0, x1 = s["box"][0], s["box"][2]
+        straight = shear(page[:, x0:x1], s["slope"])
+        left, right = (round(f * (x1 - x0)) for f in part)
         for n in lines:
             if s["first"] <= n <= s["last"]:
                 y = ys[n - s["first"]]
-                box = (s["box"][0], max(0, round(y - p)), s["box"][2], min(len(page), round(y + p)))
-                parts.append(draw_strip(straight, box, [y], n, height / p))
+                box = (x0 + left, max(0, round(y - p)), x0 + right, min(len(page), round(y + p)))
+                parts.append(draw_strip(straight[:, left:right], box, [y], n, height / p))
     if not parts:
         raise KeyError(list(lines))
-    out = Image.new("RGB", (max(i.width for i in parts), sum(i.height + 6 for i in parts)), "red")
-    y0 = 0
-    for im in parts:
-        out.paste(im, (0, y0))
-        y0 += im.height + 6
+    rows = -(-len(parts) // across)
+    wide, high = max(i.width for i in parts) + 6, max(i.height for i in parts) + 6
+    out = Image.new("RGB", (across * wide, rows * high), "red")
+    for k, im in enumerate(parts):
+        out.paste(im, (k // rows * wide, k % rows * high))
     return out
 
 
@@ -370,6 +382,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     z.add_argument("meta", type=Path)
     z.add_argument("out", type=Path)
     z.add_argument("lines", type=int, nargs="+")
+    z.add_argument("--height", type=int, default=60)
+    z.add_argument("--part", type=float, nargs=2, default=(0.0, 1.0), metavar=("L", "R"))
+    z.add_argument("--across", type=int, default=1)
     a = ap.parse_args(argv)
     if a.cmd == "cut":
         ss = cut(
@@ -386,7 +401,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(s.name, f"lines {s.first}-{s.last}", s.size, s.tokens)
         print("strips", len(ss), "tokens", sum(s.tokens for s in ss))
     else:
-        dispute_sheet(a.page, a.meta, a.lines).save(a.out)
+        part = (a.part[0], a.part[1])
+        dispute_sheet(a.page, a.meta, a.lines, a.height, part, a.across).save(a.out)
     return 0
 
 
