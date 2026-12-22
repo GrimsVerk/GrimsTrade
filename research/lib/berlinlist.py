@@ -8,8 +8,10 @@ A reading is plain text, one printed line per line, fields split by ``|``:
     R|14|do. do. Lit. B.|do.|-|               no price quoted: "-"
     R|15|Altona-Kiel|7 4 1/1|1?4,50|bz        "?" = a digit that cannot be read, never guessed
     N|16|(footnote or running text)
+    Q|17|do. 1908|4;1.4.10|96,10 G|96,50b B     lists with two price columns: today | before
 
-A sixth field, if present, is the list's own "previous price". Everything is kept as printed;
+A sixth field on an R line is what stands beside the price (a second class, a margin note);
+on a Q line the last field is the list's own "previous price". Everything is kept as printed;
 ditto marks, fractions and ranges are worked out here, so a rule can be fixed without
 reading a page again. Standard library only. No network.
 """
@@ -58,6 +60,7 @@ _ONE = re.compile(
 @dataclass(frozen=True)
 class Price:
     values: tuple[Fraction, ...]  # every number of a range, in printed order
+    premium: Fraction | None = None  # "102—1" in a list of option premiums: 102, premium 1
     unreadable: bool = False  # a "?" stands in the printed number
     problem: str = ""
 
@@ -78,16 +81,29 @@ def _plain(text: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _nearest(short: str, last: Fraction) -> Fraction:
+    """The full number behind a shortened one: 252 for "52" after 251,50."""
+    step = 10 ** len(short)
+    base = int(last) // step * step + int(short)
+    return min((Fraction(base + k * step) for k in (-1, 0, 1)), key=lambda v: abs(v - last))
+
+
 def parse_price(text: str) -> Price:
-    """``97½a98a¼`` -> 97.5, 98, 98.25. A part without an integer continues the last one."""
-    s = _plain(text)
+    """``97½a98a¼`` -> 97.5, 98, 98.25.
+
+    A range leaves out what stays the same: ``58,40à20`` ends at 58.20, ``206à5,75`` at
+    205.75 and ``251,50à52`` at 252, because hundredths are printed in steps of five."""
+    s = re.sub(r"^(?:[nj]\.|I{1,3}\.)\s*(?=\d)", "", _plain(text))
     if s in NO_PRICE:
         return Price(())
     if "?" in s:
         return Price((), unreadable=True)
-    parts = [p.strip() for p in re.split(r"\s*(?:à|a|–|—|-|u\.)\s*", s) if p.strip()]
+    pieces = re.split(r"\s*(à|a|–|—|-|u\.)\s*", s)
+    parts = [("" if i == 0 else pieces[i - 1], pieces[i].strip()) for i in range(0, len(pieces), 2)]
     values: list[Fraction] = []
-    for p in parts:
+    for sep, p in parts:
+        if not p:
+            continue
         m = _ONE.fullmatch(p)
         if not m or not any(m.groupdict().values()):
             return Price(tuple(values), problem=f"not a price: {p!r}")
@@ -101,6 +117,22 @@ def parse_price(text: str) -> Price:
             base = Fraction(int(values[-1]))
         else:
             base = Fraction(int(whole))
+            last = values[-1] if values else None
+            tail = (Fraction(*map(int, m["frac"].split("/"))) if m["frac"] else 0) + (
+                Fraction(int(m["dec"]), 10 ** len(m["dec"])) if m["dec"] else 0
+            )
+            if last is not None and sep in ("–", "—", "-") and 4 * (base + tail) < last:
+                return Price(tuple(values), premium=base + tail)
+            if last is not None and len(whole) < len(str(int(last))):
+                base = _nearest(whole, last)
+            if last is not None and len(whole) == 2 and not tail and whole[1] in "05":
+                cents = int(last) + Fraction(int(whole), 100)
+                if (
+                    last.denominator != 1
+                    and last != cents
+                    and abs(cents - last) <= abs(base - last)
+                ):
+                    base = cents
         if m["frac"]:
             n, d = (int(x) for x in m["frac"].split("/"))
             if d == 0 or n >= d:
@@ -128,6 +160,13 @@ def suffix_key(text: str) -> str:
     return " ".join(marks)
 
 
+def split_marks(cell: str) -> tuple[str, str]:
+    """``96,40b G`` -> ``96,40`` and ``b G``; marks inside a range are dropped."""
+    m = re.fullmatch(r"(.*?)\s*([ebzGB.\s]*)", cell.strip())
+    assert m is not None
+    return re.sub(r"\s*(?:e?bz?|G|B)(?=\s|$|à|—)", "", m[1]).strip(), m[2].strip()
+
+
 # ---------------------------------------------------------------- rows
 
 
@@ -139,6 +178,7 @@ class Row:
     price_raw: str
     suffix: str = ""
     prev_raw: str = ""
+    beside: str = ""  # anything printed next to the price: a second class, a margin note
     section: str = ""
     full: str = ""  # name with the ditto marks worked out
     levels: tuple[str, ...] = ()
@@ -217,7 +257,7 @@ def parse_reading(text: str, label: str = "") -> Reading:
         if not s or s.startswith("#"):
             continue
         f = [x.strip() for x in s.split("|")]
-        if f[0] not in ("R", "H", "N") or len(f) < 3 or not f[1].isdigit():
+        if f[0] not in ("R", "Q", "H", "N") or len(f) < 3 or not f[1].isdigit():
             rd.bad_lines.append(raw)
             continue
         line = int(f[1])
@@ -230,7 +270,11 @@ def parse_reading(text: str, label: str = "") -> Reading:
             rd.bad_lines.append(raw)
         else:
             f += [""] * (7 - len(f))
-            rd.rows.append(Row(line, f[2], f[3], f[4], f[5], f[6], section))
+            if f[0] == "Q":
+                price, marks = split_marks(f[4])
+                rd.rows.append(Row(line, f[2], f[3], price, marks, f[5], "", section))
+            else:
+                rd.rows.append(Row(line, f[2], f[3], f[4], f[5], "", f[6], section))
     expand_dittos(rd.rows)
     for r in rd.rows:
         p = r.price
@@ -379,11 +423,18 @@ class Agreement:
     price_same: int = 0
     name_same: int = 0
     suffix_same: int = 0
+    prev_priced: int = 0
+    prev_same: int = 0
+    mid_same: int = 0
     third_look: list[dict[str, object]] = field(default_factory=list)
 
     @property
     def price_rate(self) -> float:
         return self.price_same / self.both_priced if self.both_priced else float("nan")
+
+
+def _tight(text: str) -> str:
+    return re.sub(r"[\s.]+", "", _plain(text)).strip(";")
 
 
 def compare(a: Reading, b: Reading) -> tuple[Agreement, list[Row]]:
@@ -423,11 +474,23 @@ def compare(a: Reading, b: Reading) -> tuple[Agreement, list[Row]]:
             ag.both_priced += 1
             ag.price_same += same
             ag.suffix_same += suffix_key(x.suffix) == suffix_key(y.suffix)
-        if same and near >= SURE:
+        (ax, mx), (ay, my) = split_marks(x.prev_raw), split_marks(y.prev_raw)
+        qx, qy = parse_price(ax), parse_price(ay)
+        before = qx == qy and not (qx.unreadable or qx.problem)
+        if qx != Price(()) or qy != Price(()):
+            ag.prev_priced += 1
+            ag.prev_same += before
+        marks = suffix_key(x.suffix) == suffix_key(y.suffix) and suffix_key(mx) == suffix_key(my)
+        mid = _tight(x.mid) == _tight(y.mid)
+        ag.mid_same += mid
+        why = [w for w, ok in (("price", same), ("previous", before), ("name", near >= SURE),
+                               ("marks", marks), ("middle", mid)) if not ok]  # fmt: skip
+        if same and before and near >= SURE:
             agreed.append(x)
-        else:
-            ag.third_look.append({"line": x.line, "why": "price" if not same else "name",
-                                  "a": x.price_raw, "b": y.price_raw,
+        if why:
+            ag.third_look.append({"line": x.line, "why": ",".join(why), "mid": [x.mid, y.mid],
+                                  "a": [x.price_raw, x.suffix, x.prev_raw or x.beside],
+                                  "b": [y.price_raw, y.suffix, y.prev_raw or y.beside],
                                   "name": x.full, "name_b": y.full})  # fmt: skip
     return ag, agreed
 
@@ -440,7 +503,7 @@ def check_previous(old: Sequence[Row], new: Sequence[Row]) -> dict[str, object]:
     sure, doubts = link_issues(old, new)
     same, wrong = 0, []
     for j, i in sorted(sure.items()):
-        want, got = parse_price(new[j].prev_raw), old[i].price
+        want, got = parse_price(split_marks(new[j].prev_raw)[0]), old[i].price
         if not want.values or not got.values:
             continue
         if want.values == got.values or want.last == got.last:

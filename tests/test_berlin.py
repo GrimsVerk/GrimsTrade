@@ -88,7 +88,7 @@ def test_names(b: ModuleType) -> None:
 
 
 def _rows(b: ModuleType, items: list[tuple[str, str]], prev: str = "") -> list[object]:
-    text = "\n".join(f"R|{i}|{n}||{p}|bz|{prev}" for i, (n, p) in enumerate(items, 1))
+    text = "\n".join(f"Q|{i}|{n}||{p}bz|{prev}" for i, (n, p) in enumerate(items, 1))
     rows: list[object] = b.parse_reading(text).rows
     return rows
 
@@ -230,3 +230,32 @@ def test_exception_counts_to_ten_and_stops(tmp_path: Path, monkeypatch: pytest.M
     monkeypatch.setattr(f, "get", fake)
     with pytest.raises(SystemExit, match="refused earlier"):
         f.fetch_test_page(other, urls[1], pause=0)
+
+
+def test_shortened_ranges_and_premiums(b: ModuleType) -> None:
+    want = {
+        "58,40à20à30": [58.4, 58.2, 58.3],
+        "206à5,75à6,00": [206, 205.75, 206],
+        "251,50à52à50,50à52à1,50": [251.5, 252, 250.5, 252, 251.5],
+        "132,25à31,75à80": [132.25, 131.75, 131.8],
+        "90,10à89,90à90": [90.1, 89.9, 90],
+        "155,10à54": [155.1, 154],
+        "159,50à58,25à,50": [159.5, 158.25, 158.5],
+        "161¾à60¾": [161.75, 160.75],
+        "63½ à 4¼ à ⅛": [63.5, 64.25, 64.125],
+        "n. 105,60": [105.6],
+    }
+    for text, values in want.items():
+        assert [float(v) for v in b.parse_price(text).values] == values, text
+    p = b.parse_price("73,75à73,25à73½—0,60")
+    assert [float(v) for v in p.values] == [73.75, 73.25, 73.5]
+    assert p.premium is not None and float(p.premium) == 0.6
+
+
+def test_rows_with_two_price_columns(b: ModuleType) -> None:
+    a = b.parse_reading("Q|1|Aachen 1908|4;1.4.10|96,30b G|96,10 G\nQ|2|do. 1909|4|-|95,00eb B")
+    two = b.parse_reading("Q|1|Aachen 1908|4;1.4.10|96,30b G|96,10 G\nQ|2|do. 1909|4|-|95,60eb B")
+    assert (a.rows[0].price_raw, a.rows[0].suffix) == ("96,30", "b G")
+    ag, agreed = b.compare(a, two)
+    assert (ag.prev_priced, ag.prev_same, len(agreed)) == (2, 1, 1)
+    assert ag.third_look[0]["why"] == "previous"
