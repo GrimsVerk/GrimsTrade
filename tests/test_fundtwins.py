@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from fundtwins import annual, build, cost, fetch, luck, match, panel, tables, yardstick
+from fundtwins import annual, build, cost, fetch, luck, match, panel, sealed, tables, yardstick
 from fundtwins.index_names import find_index, key, near_miss
 
 cases = pytest.mark.parametrize
@@ -225,9 +225,8 @@ def test_newest_filing_wins_and_bad_months_go(tmp_path: Path) -> None:
     )
     got = panel.read([p])
     assert got == {"C1": {24296: 1.7}, "S2": {24295: 0.4}}
-    r = {1: 0.0, 2: 0.0, 3: 1.0, 4: 0.0, 5: 900.0, 6: 2.0, 7: 0.0}
-    assert panel.clean(r) == {3: 1.0, 4: 0.0, 6: 2.0}
-    assert panel.clean({1: 1.0, 2: 9.0}, {1: 1.1, 2: 0.9}) == {1: 1.0}
+    r = {0: 0.0, 1: 0.0, 2: 0.0, 3: 1.0, 4: 0.0, 5: 900.0, 6: 2.0, 7: 0.0}
+    assert panel.clean(r) == {3: 1.0, 4: 0.0, 6: 2.0, 7: 0.0}
     assert panel.longest_run({1: 0, 2: 0, 9: 0, 10: 0, 12: 0}) == [9, 10, 12]
 
 
@@ -280,10 +279,34 @@ def test_sealed_score_counts_missing_apart() -> None:
     a = {m: 1.0 for m in range(100, 112)}
     good = {m: 1.01 for m in a}
     bad = {m: 1.0 + (-1) ** m for m in a}
-    pairs = [{"id": "a", "twin": t, "name": t} for t in ("good", "bad", "gone")]
-    got = build.score_sealed(pairs, {"a": a, "good": good, "bad": bad}, 100)
-    assert (got["scored"], got["passed"], got["missing"]) == (2, 1, ["gone"])
+    pairs = [
+        {"id": "a", "twin": t, "name": t, "fee": "0.002", "twin_fee": "0.001"}
+        for t in ("good", "bad", "gone", "dear")
+    ]
+    returns = {"a": a, "good": good, "bad": bad, "dear": good}
+    got = sealed.score(pairs, returns, {"a": 0.002, "dear": 0.003}, 100)
+    assert (got["scored"], got["passed"], got["missing"]) == (3, 1, ["gone"])
+    assert got["fee_lost"] == ["dear"]
     assert got["verdict"] == "fail"
+
+
+def test_sealed_folder_is_read_like_the_open_one(tmp_path: Path) -> None:
+    data, shut = tmp_path / "data", tmp_path / "sealed"
+    for d in (data, shut / "nport", shut / "rr", shut / "trusts"):
+        d.mkdir(parents=True)
+    first = 24306
+    rows = ["acc,filed,series,class,month,ret"]
+    for i in range(12):
+        rows.append(f"1,01-SEP-2026,S1,C1,{first + i},{i % 3}")
+        rows.append(f"2,01-SEP-2026,S2,C2,{first + i},{i % 3}.01")
+    (shut / "nport" / "2026q3_return.csv").write_text("\n".join(rows) + "\n")
+    (data / "pairs.csv").write_text(
+        "id,twin,name,grade,fee,twin_fee,over,counted\n"
+        "C1,C2,one to two,same index,0.002,0.001,5,1\n"
+    )
+    got = sealed.run(data, shut)
+    assert got["counted pairs"]["passed"] == 1
+    assert got["counted pairs"]["verdict"] == "pass"
 
 
 def test_the_contact_goes_to_the_filings_site_only(tmp_path: Path) -> None:
@@ -317,3 +340,23 @@ def test_yearly_returns_are_judged_with_few_years() -> None:
     assert set(got) == {"bad"}
     e, mix, p = got["bad"]
     assert mix[0][0] == "M" and e.yearly == pytest.approx(-4, abs=1) and p < 0.001
+
+
+def test_entry_charges_taken_off_every_month_are_undone() -> None:
+    base = {m: float(v) for m, v in enumerate(np.random.default_rng(6).normal(1, 4, 40), 24240)}
+    classes = {
+        "I": base,
+        "C": {m: v - 0.08 for m, v in base.items()} | {24250: 99.0},
+        "A": {m: v - 5.75 for m, v in base.items()},
+    }
+    got, mended = panel.align(classes, {"I": 0.005, "C": 0.015, "A": 0.0075})
+    assert mended == {"A"}
+    assert got["I"] == base
+    assert 24250 not in got["C"] and len(got["C"]) == 39
+    assert got["A"][24241] == pytest.approx(base[24241] - 0.25 / 12)
+
+
+def test_months_are_checked_against_the_prospectus_year() -> None:
+    r = {2023 * 12 + m: 1.0 for m in range(12)}
+    assert panel.yearly_gap(r, {2023: 12.68, 2022: 5.0}) == pytest.approx(0, abs=0.01)
+    assert panel.yearly_gap(r, {2021: 3.0}) is None

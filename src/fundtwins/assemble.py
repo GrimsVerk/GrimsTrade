@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import csv
+import json
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from pathlib import Path
 
-from fundtwins import panel, tables
+from fundtwins import annual, panel, tables
 from fundtwins.build import Record
 from fundtwins.index_names import key, near_miss
 from fundtwins.pipeline import CUT, HOLDINGS_FROM
@@ -56,8 +57,23 @@ METALS: dict[str, tuple[str, str]] = {
     "EZET": ("Franklin Ethereum ETF", "ether"),
     "QETH": ("Invesco Galaxy Ethereum ETF", "ether"),
 }
+# These trusts do not tag their fee; read by hand from each one's 10-Q for June 2025.
+HAND_FEES = {
+    "BTCW": 0.0025, "GLTR": 0.0060, "PALL": 0.0060, "PPLT": 0.0060, "SGOL": 0.0017,
+    "SIVR": 0.0030, "HODL": 0.0020, "ETHV": 0.0020,
+}  # fmt: skip
 COINS = {"bitcoin", "ether"}
 DEBT = ("DBT", "ABS", "LON", "SN")
+NAV_TAGS = {"NetAssetValuePerShare", "TemporaryEquityRedemptionPricePerShare"}
+NET_TAGS = {"AssetsNet", "StockholdersEquity", "FairValueNetAssetLiability"}
+FEE_TAGS = {
+    "InvestmentCompanyExpenseRatioBeforeIncentiveAllocation",
+    "InvestmentCompanyExpenseRatioAfterIncentiveAllocation",
+    "InvestmentCompanyExpenseRatioIncludingIncentiveFee",
+    "InvestmentCompanyExpenseRatioIncludingVoluntaryFeeWaiver",
+    "RelatedPartyTransactionRate", "ManagementAndServiceFeesRate",
+    "ManagementAndServiceFeesBaseRate",
+}  # fmt: skip
 CASHLIKE = {"STIV", "RA"}
 Weights = dict[str, dict[str, float]]
 
@@ -235,38 +251,54 @@ def holdings(
     return dict(weights), dict(places), kind, price
 
 
+def quarterly(paths: list[Path]) -> dict[int, float]:
+    """Percent change of the value per share from one quarter-end to the next."""
+    nav: dict[int, tuple[str, float]] = {}
+    for p in paths:
+        if not p.exists():
+            continue
+        for r in _csv(p):
+            m, v = tables.month(r["end"]), tables.number(r["value"])
+            if r["tag"] in NAV_TAGS and m is not None and v is not None and v > 0:
+                nav[m] = max(nav.get(m, ("", 0.0)), (r["filed"], v))
+    out = {}
+    for m in nav:
+        if m - 3 in nav:
+            x = nav[m][1] / nav[m - 3][1] - 1
+            if -0.45 < x < 0.95:  # a share split shows as a halving or doubling
+                out[m] = x * 100
+    return out
+
+
 def trusts(data: Path) -> list[Record]:
     """Gold, silver and coin trusts: quarter-end value per share gives quarterly returns."""
     out = []
     cut = tables.month(CUT)
     for tick, (name, thing) in METALS.items():
-        nav: dict[int, tuple[str, float]] = {}
         net: dict[int, tuple[str, float]] = {}
         paid: dict[int, tuple[str, float]] = {}
+        said: dict[int, float] = {}
         for r in _csv(data / "trusts" / f"{tick}.csv"):
             m, v = tables.month(r["end"]), tables.number(r["value"])
             if m is None or v is None:
                 continue
             tag = r["tag"]
-            if tag == "NetAssetValuePerShare" and v > 0:
-                nav[m] = max(nav.get(m, ("", 0.0)), (r["filed"], v))
-            elif tag in ("AssetsNet", "StockholdersEquity") and v > 0:
+            if tag in NET_TAGS and v > 0:
                 net[m] = max(net.get(m, ("", 0.0)), (r["filed"], v))
+            elif tag in FEE_TAGS and 0 < v < 0.03:
+                said[m] = max(said.get(m, 0.0), v)  # before waivers, which end
             elif tag == "SponsorFees" and r["start"]:
                 s = tables.month(r["start"])
                 if s is not None and m - s == 2:
                     paid[m] = max(paid.get(m, ("", 0.0)), (r["filed"], v))
-        ret = {}
-        for m in nav:
-            if m - 3 in nav:
-                x = nav[m][1] / nav[m - 3][1] - 1
-                if -0.45 < x < 0.95:  # a share split shows as a halving or doubling
-                    ret[m] = x * 100
+        ret = quarterly([data / "trusts" / f"{tick}.csv"])
         months = [m for m in sorted(paid) if m in net and m - 3 in net][-2:]
         fee = None
         if months:
             base = sum((net[m][1] + net[m - 3][1]) / 2 for m in months)
-            fee = 4 * sum(paid[m][1] for m in months) / base
+            # paid over average size, to the nearest 0.01%: how these trusts state their fee
+            fee = round(4 * sum(paid[m][1] for m in months) / base, 4)
+        fee = HAND_FEES.get(tick) or (said[max(said)] if said else fee)
         what = f"price of {thing}"
         out.append(
             Record(
@@ -274,10 +306,27 @@ def trusts(data: Path) -> list[Record]:
                 assets=net[max(net)][1] if net else 0.0, index=thing, index_name=what,
                 kind="coin" if thing in COINS else "metal", follows=True, exchange_traded=True,
                 weights={thing: 1.0}, countries={}, returns=ret, per_year=4,
-                closed="" if nav and cut and max(nav) >= cut - 2 else "unknown",
+                closed="" if ret and cut and max(ret) >= cut - 2 else "unknown",
             )
         )  # fmt: skip
     return out
+
+
+def current_tickers(data: Path) -> dict[str, str]:
+    """class: today's ticker, so that a reader can find the fund. Only a label, never a result."""
+    p = data / "raw" / "tickers_mf.json"
+    if not p.exists():
+        return {}
+    return {row[2]: row[3].upper() for row in json.loads(p.read_text())["data"] if row[3]}
+
+
+# Sold to other funds of the same house only, so nobody can switch out of them.
+NOT_FOR_SALE = {"S000025158"}  # Vanguard Total Bond Market II
+
+
+def insurance(info: dict[str, str], tickers: bool) -> bool:
+    """Held inside an insurance contract or plan, so its owner cannot simply buy another fund."""
+    return info.get("is_underlying_fund") == "Y" or not tickers
 
 
 def records(data: Path) -> list[Record]:
@@ -300,21 +349,44 @@ def records(data: Path) -> list[Record]:
     weights, places, sort, price = holdings(
         data, {v[1] for s, v in newest.items() if s in alive and v[0] >= cut - 5}
     )
+    today = current_tickers(data)
+    listed = {
+        s for c, s in series_of.items() if today.get(c) or class_name.get(c, ("", ""))[1]
+    } | set(UNIT_TRUSTS)
     market = raw.get("C0000884394", {})
     fund_of: dict[str, list[str]] = defaultdict(list)
     for c, s in series_of.items():
         fund_of[s].append(c)
-    out = []
-    for c, r0 in raw.items():
-        s = series_of[c]
-        mates = [k for k in fund_of[s] if k != c]
-        peer = raw[max(mates, key=lambda k: len(raw[k]))] if mates else None
-        ret = panel.clean(r0, peer)
-        if not ret:
+    years = annual.read(sorted((data / "rr").glob("*_num.csv")))
+    tidy: dict[str, dict[int, float]] = {}
+    mended: set[str] = set()
+    checked = wrong = 0
+    for s, cs in fund_of.items():
+        group = {c: g for c in cs if (g := panel.clean(raw[c]))}
+        group = {
+            c: {m: v * 100 for m, v in g.items()} if panel.fractions(g, market) else g
+            for c, g in group.items()
+        }
+        if not group:
             continue
-        if panel.fractions(ret, market):
-            ret = {m: v * 100 for m, v in ret.items()}
-        ret = {m: ret[m] for m in panel.longest_run(ret)}
+        group, fixed = panel.align(group, fee)
+        mended |= fixed
+        gaps = [
+            gap
+            for c, bars in years.get(s, {}).items()
+            if c in group and (gap := panel.yearly_gap(group[c], bars)) is not None
+        ]
+        checked += bool(gaps)
+        if gaps and min(gaps) > 0.5:
+            wrong += 1  # the fund's own two reports disagree: its months are not used
+            group = {c: {} for c in group}
+        tidy |= group
+    print("months checked against prospectus years:", checked, "funds,", wrong, "set aside;",
+          len(mended), "classes had entry charges taken off every month", flush=True)  # fmt: skip
+    out = []
+    for c, r1 in tidy.items():
+        s = series_of[c]
+        ret = {m: r1[m] for m in panel.longest_run(r1)}
         _, acc, f = newest.get(s, (0, "", {}))
         info = kind.get(s, {})
         label, tick = class_name.get(c, ("", ""))
@@ -326,7 +398,12 @@ def records(data: Path) -> list[Record]:
         if s in UNIT_TRUSTS:
             tick, name, cost, idx = UNIT_TRUSTS[s]
             etf = follows = True
-        last = max(ret)
+        old = tick
+        if today.get(c, tick) != tick:
+            tick = today[c]
+            if old:
+                label = f"{label}, formerly {old}".strip(", ")
+        last = max(ret or raw[c])
         geared = info.get("is_multi_inverse_index") == "Y" or (
             "leveraged or inverse" in near_miss(name, "")
         )
@@ -338,7 +415,9 @@ def records(data: Path) -> list[Record]:
                 kind=sort.get(acc, "mixed"), index=key(idx), index_name=idx, follows=follows,
                 leveraged=geared, exchange_traded=exchange(tick, label, etf),
                 closed="" if last >= cut - 2 else tables.month_name(last),
-                price=price.get(tick) if exchange(tick, label, etf) else None,
+                price=(price.get(old) or price.get(tick)) if exchange(tick, label, etf) else None,
+                public=s in series_name or s in UNIT_TRUSTS,
+                captive=s in NOT_FOR_SALE or insurance(info, s in listed),
                 returns=ret, weights=weights.get(acc, {}), countries=places.get(acc, {}),
             )
         )  # fmt: skip

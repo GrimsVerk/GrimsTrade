@@ -12,7 +12,7 @@ import re
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from pathlib import Path
-from statistics import median
+from statistics import median, pstdev
 
 import numpy as np
 
@@ -54,6 +54,12 @@ def read(paths: Sequence[Path]) -> dict[str, dict[str, dict[int, float]]]:
 
 def longest(classes: Mapping[str, Mapping[int, float]]) -> tuple[str, Mapping[int, float]]:
     return max(classes.items(), key=lambda kv: (len(kv[1]), kv[0]))
+
+
+def wobble(r: Mapping[int, float], cash: Mapping[int, float]) -> float:
+    """How much the yearly gap to a money fund moves, in points."""
+    gaps = [v - cash[y] for y, v in r.items() if y in cash]
+    return pstdev(gaps) if len(gaps) >= 2 else 0.0
 
 
 def tail(t: float, dof: int) -> float:

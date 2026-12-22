@@ -10,43 +10,18 @@ from pathlib import Path
 
 import numpy as np
 
-from fundtwins import annual, cost, luck, match, panel, tables, yardstick
+from fundtwins import annual, cost, luck, match, panel, yardstick
 from fundtwins.index_names import near_miss
 from fundtwins.luck import F
 
 MIN_MONTHS = 60
 DRAWS = 2000
 FALSE_ALARM = 0.025  # for each of the two families, monthly and yearly: 5% together
-COLUMNS = [  # noqa: E501
-    "id",
-    "t",
-    "n",
-    "c",
-    "fam",
-    "idx",
-    "closed",
-    "rep",
-    "v",
-    "edge",
-    "lo",
-    "hi",
-    "months",
-    "mix",
-    "need",
-    "fee",
-    "assets",
-    "twin",
-    "why",
-    "tfee",
-    "te",
-    "overlap",
-    "drift",
-    "real",
-    "over",
-    "price",
-    "tprice",
-    "none",
-]
+_COLS = (
+    "id t n c fam idx closed rep cap v edge lo hi months mix basis need fee assets twin why tfee "
+    "te overlap drift real over price tprice none"
+)
+COLUMNS = _COLS.split()
 
 
 @dataclass
@@ -66,6 +41,8 @@ class Record:
     index_name: str = ""
     follows: bool = False  # an index fund, by its own filing
     leveraged: bool = False
+    public: bool = True  # has a prospectus the public can buy from
+    captive: bool = False  # held through insurance, a plan or another fund: no free switch
     exchange_traded: bool = False
     closed: str = ""
     price: float | None = None
@@ -84,6 +61,19 @@ class Rated:
     yearly: bool = False  # judged on calendar years
 
 
+MONEY = re.compile(
+    r"money market|money fund|cash (?:reserve|management|account|fund|portfolio)|liquid(?:ity)? "
+    r"(?:asset|fund|reserve|portfolio)|government obligations fund|treasury (?:cash|obligations|"
+    r"reserves|only)|daily (?:income|assets)|prime (?:obligations|cash|reserve)",
+    re.I,
+)
+
+
+def like_cash(r: Record) -> bool:
+    """Savings-like funds: there is no skill question, and tiny gaps to cash look like proof."""
+    return bool(MONEY.search(r.name)) and not r.exchange_traded
+
+
 def rate_all(
     records: Sequence[Record],
     sticks: Sequence[Record],
@@ -92,7 +82,11 @@ def rate_all(
     seed: int = 20261222,
 ) -> dict[str, Rated]:
     """Verdict for every class with five years of months; fees and luck both counted."""
-    pool = [r for r in records if r.per_year == 12 and len(r.returns) >= MIN_MONTHS]
+    pool = [
+        r
+        for r in records
+        if r.per_year == 12 and r.public and len(r.returns) >= MIN_MONTHS and not like_cash(r)
+    ]
     first = min(min(r.returns) for r in pool)
     ids = {r.id: r.returns for r in [*pool, *sticks, cash]}
     x = panel.matrix(ids, [s.id for s in sticks], first, cut)
@@ -148,8 +142,12 @@ def add_years(
     by: dict[str, Record] = {r.id: r for r in records}
     pool = {}
     for s, classes in years.items():
-        if s not in done:
-            c, r = annual.longest(classes)
+        if s in done or MONEY.search(known.get(s, ("",))[0]):
+            continue
+        if kind.get(s, {}).get("is_money_market") == "Y":
+            continue
+        c, r = annual.longest(classes)
+        if annual.wobble(r, shelf[annual.CASH]) >= 0.35:  # else a savings-like fund
             pool[c or s] = (s, r)
     got = annual.rate_all({c: r for c, (_, r) in pool.items()}, shelf, annual.CASH)
     order = list(got)
@@ -169,7 +167,7 @@ def add_years(
                 follows=info.get("is_index") == "Y" or bool(re.search(r"\bindex\b", name, re.I)),
                 leveraged=info.get("is_multi_inverse_index") == "Y"
                 or "leveraged or inverse" in near_miss(name, ""),
-                closed=str(max(r)) if max(r) < cut // 12 - 1 else "",
+                closed=str(max(r)) if max(r) < cut // 12 - 2 else "",
             )
             records.append(by[c])
         rec = by[c]
@@ -255,12 +253,13 @@ def overpaid(
     """Dollars a year per fund, once per fund: at its cheapest class, so a lower bound.
 
     Filings give assets per fund and not per class. A fund whose cheapest class has no cheaper
-    copy counts as zero, even if its other classes overpay.
+    copy counts as zero, even if its other classes overpay. Funds held through insurance or another
+    fund are left out: their owners cannot simply switch.
     """
     by = {r.id: r for r in records}
     cheap: dict[str, Record] = {}
     for r in records:
-        if r.fee is not None and not r.closed:
+        if r.fee is not None and not r.closed and not r.captive:
             b = cheap.get(r.series)
             if b is None or (r.fee, r.id) < (b.fee or 0, b.id):
                 cheap[r.series] = r
@@ -303,6 +302,7 @@ def write(
         row |= {
             "id": r.id, "t": r.ticker, "n": r.name, "c": r.label, "fam": r.family,
             "idx": r.index_name, "closed": r.closed, "rep": "1" if r.id in rep else "",
+            "cap": "1" if r.captive else "",
             "v": "N", "fee": f(None if r.fee is None else r.fee * 100, 3),
             "assets": f(r.assets, 0) if r.assets else "", "price": f(r.price, 2),
         }  # fmt: skip
@@ -332,38 +332,3 @@ def write(
     out.mkdir(parents=True, exist_ok=True)
     (out / "funds.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (out / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
-
-
-def score_sealed(
-    pairs: Sequence[Mapping[str, str]], sealed: Mapping[str, Mapping[int, float]], first: int
-) -> dict[str, object]:
-    """The one-time check: did every named copy follow its original for the next twelve months?
-
-    A pair passes when both have all twelve months, the copy wobbled at most 1.5% a year around
-    the original, and it returned at least the original minus 0.5 points. Missing data is
-    reported apart, never counted as a pass.
-    """
-    months = range(first, first + 12)
-    ok: list[str] = []
-    bad: list[str] = []
-    gone: list[str] = []
-    for p in pairs:
-        a, b = sealed.get(p["id"], {}), sealed.get(p["twin"], {})
-        if not all(m in a and m in b for m in months):
-            gone.append(p["name"])
-            continue
-        d = np.array([b[m] - a[m] for m in months])
-        te = float(d.std(ddof=1) * np.sqrt(12))
-        (ok if te <= 1.5 and d.sum() >= -0.5 else bad).append(
-            f"{p['name']}: wobble {te:.2f}, copy minus original {d.sum():+.2f}"
-        )
-    n = len(ok) + len(bad)
-    return {
-        "pairs": len(pairs),
-        "scored": n,
-        "passed": len(ok),
-        "failed": bad,
-        "missing": gone,
-        "verdict": "pass" if n and len(bad) <= n / 10 else "fail",
-        "first_month": tables.month_name(first),
-    }

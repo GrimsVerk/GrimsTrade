@@ -54,3 +54,20 @@ Every later change is listed here with its effect.
 3. Before any pair was formed: reading index names on real prospectuses led to better name rules,
    and words such as hedged, ESG or a fixed end date now rule a copy out even when both funds name
    the same index.
+4. After the first run (its verdicts were 6 skill, 247 worse; 240 funds with a copy): only 15 of
+   the 49 yardsticks had been used, because funds enter the monthly filings over the first two
+   months. The window now starts 2019-09, when all are there. Second run: 5 skill, 249 worse.
+5. Reading the second run's most extreme verdicts by hand: some fund houses report every month of
+   a class after taking off its whole entry charge (up to 5.75% a month), in about 700 classes, so
+   those funds seemed to lose 40 to 65% a year. Classes of one fund own the same portfolio, so a
+   class that strays gets the clean class's months less the difference in fee. Every fund's months
+   are now also checked against the calendar years in its own prospectus, and set aside when the
+   two disagree by more than half a point.
+6. All five "skill" verdicts were private credit funds priced by their own managers and cash pools
+   that are not sold to the public. Judged now: funds with a public prospectus. Closed-end and
+   interval funds are listed, not judged. Money market funds are left out: no skill question.
+7. The overpaid total leaves out funds held through insurance contracts, plans or other funds,
+   whose owners cannot simply switch; their pairs are shown and scored all the same.
+
+The sealed year is scored once, by the holder of the sealed folder, with
+`python -m fundtwins.sealed --data DIR --sealed DIR`. Its rule is at the top of that file.

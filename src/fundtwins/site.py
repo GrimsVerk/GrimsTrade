@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import pickle
 import sys
 from collections import Counter
 from collections.abc import Sequence
@@ -28,6 +29,7 @@ SHELF_GROUPS = (
 )
 SHELF = [t for group in SHELF_GROUPS for t in group.split()]
 CASH = "BIL"
+FIRST_FULL = 2019 * 12 + 8  # 2019-09: from here every fund's monthly filings are public
 FEATURED = ("SPY", "QQQ", "GLD")
 
 
@@ -53,6 +55,8 @@ def main(argv: list[str]) -> None:
     assert cut is not None
     rs = records(a.data)
     print("classes", len(rs), "funds", len({r.series for r in rs}), flush=True)
+    with (a.data / "records.pickle").open("wb") as f:
+        pickle.dump(rs, f)  # for looking into single pairs afterwards
     shelf = []
     for t in SHELF:
         try:
@@ -60,7 +64,7 @@ def main(argv: list[str]) -> None:
         except LookupError:
             print("yardstick missing:", t)
             continue
-        if len(r.returns) >= 72:
+        if set(range(FIRST_FULL, cut + 1)) <= set(r.returns):
             shelf.append(r)
         else:
             print("yardstick too short:", t, len(r.returns))
@@ -101,14 +105,18 @@ def main(argv: list[str]) -> None:
         "assets": round(held),
     }
     build.write(a.out, rs, rated, twins, meta)
-    with (a.data / "pairs.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["id", "twin", "name", "grade", "fee", "twin_fee", "over"])
+    cheapest: dict[str, str] = {}
+    for i in sorted(twins, key=lambda i: (by[i].fee or 0, i)):
+        if by[i].series in over:
+            cheapest.setdefault(by[i].series, i)
+    with (a.data / "pairs.csv").open("w", newline="", encoding="utf-8") as g:
+        w = csv.writer(g)
+        w.writerow(["id", "twin", "name", "grade", "fee", "twin_fee", "over", "counted"])
         for i, (j, v) in sorted(twins.items()):
             x, y = by[i], by[j]
             w.writerow(
                 [i, j, f"{x.ticker or x.name} {x.label} to {y.ticker}", v.grade, x.fee, y.fee,
-                 round(over.get(x.series, 0))]
+                 round(over.get(x.series, 0)), int(cheapest.get(x.series) == i)]
             )  # fmt: skip
 
 

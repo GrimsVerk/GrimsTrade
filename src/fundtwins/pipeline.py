@@ -235,7 +235,7 @@ NCEN_FUND = [
     "is_multi_inverse_index", "is_interval", "is_fund_of_fund", "is_master_feeder",
     "is_money_market", "is_target_date", "return_b4_fees_and_expenses",
     "return_aftr_fees_and_expenses", "stdv_b4_fees_and_expenses", "stdv_aftr_fees_and_expenses",
-    "nav_per_share", "monthly_avg_net_assets",
+    "nav_per_share", "monthly_avg_net_assets", "is_underlying_fund",
 ]  # fmt: skip
 NCEN_ETF = [
     "fund_id", "series_id", "fund_name", "annual_diff_b4_fee_expense",

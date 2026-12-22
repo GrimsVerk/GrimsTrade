@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 from collections.abc import Iterable, Mapping
 from pathlib import Path
+from statistics import median
 
 import numpy as np
 
@@ -38,21 +39,77 @@ def _day(text: str) -> str:
     return f"{m or 0:06d}{d}"
 
 
-def clean(r: Mapping[int, float], peers: Mapping[int, float] | None = None) -> dict[int, float]:
-    """Drops impossible months, and the zero months some filers put in before a class opened.
-
-    ``peers``: another class of the same fund. A month more than 3 points from it is a typing
-    error or a wrong unit in one of the two, and is dropped from this one.
-    """
+def clean(r: Mapping[int, float]) -> dict[int, float]:
+    """Drops impossible months, and runs of zeros (three or more) before a class opened or after
+    it emptied. One exact zero can be a real month."""
     months = sorted(r)
-    while months and r[months[0]] == 0.0:
-        months.pop(0)
-    while months and r[months[-1]] == 0.0:
-        months.pop()
-    out = {m: r[m] for m in months if -100 < r[m] < 300}
-    if peers:
-        out = {m: v for m, v in out.items() if m not in peers or abs(v - peers[m]) <= 3}
-    return out
+    for side in (1, -1):
+        run = 0
+        for m in months[::side]:
+            if r[m] != 0.0:
+                break
+            run += 1
+        if run >= 3:
+            months = months[run:] if side == 1 else months[: len(months) - run]
+    return {m: r[m] for m in months if -100 < r[m] < 300}
+
+
+def reference(classes: Mapping[str, Mapping[int, float]]) -> str:
+    """The class to trust: a long record and the highest middle month.
+
+    Some fund houses report every month of a class after taking its whole entry charge off, up to
+    5.75% a month, so the class without a charge is always the highest.
+    """
+    longest_ = max(len(r) for r in classes.values())
+    pool = {c: r for c, r in classes.items() if len(r) >= 0.9 * longest_}
+    common = set.intersection(*(set(r) for r in pool.values())) or None
+    return max(
+        pool,
+        key=lambda c: (median([v for m, v in pool[c].items() if not common or m in common]), c),
+    )
+
+
+def align(
+    classes: Mapping[str, Mapping[int, float]], fee: Mapping[str, float | None], limit: float = 0.4
+) -> tuple[dict[str, dict[int, float]], set[str]]:
+    """Share classes own the same portfolio, so they can differ by their fees only.
+
+    A class that strays more than ``limit`` points in more than one month in twenty gets the
+    reference class's months less the difference in fee, and is named in the second value. A
+    single stray month is dropped.
+    """
+    if len(classes) < 2:
+        return {c: dict(r) for c, r in classes.items()}, set()
+    ref = reference(classes)
+    base, mended = classes[ref], set()
+    out: dict[str, dict[int, float]] = {ref: dict(base)}
+    for c, r in classes.items():
+        if c == ref:
+            continue
+        both = [m for m in r if m in base]
+        stray = {m for m in both if abs(r[m] - base[m]) > limit}
+        if both and len(stray) > len(both) / 20:
+            gap = ((fee.get(c) or 0.0) - (fee.get(ref) or 0.0)) * 100 / 12
+            if fee.get(c) is None or fee.get(ref) is None:
+                gap = 0.0
+            out[c] = {m: base[m] - gap for m in both}
+            mended.add(c)
+        else:
+            out[c] = {m: v for m, v in r.items() if m not in stray}
+    return out, mended
+
+
+def yearly_gap(r: Mapping[int, float], years: Mapping[int, float]) -> float | None:
+    """Middle gap, in points, between compounded months and the prospectus's calendar years."""
+    gaps = []
+    for y, v in years.items():
+        months = [r.get(m) for m in range(y * 12, y * 12 + 12)]
+        if all(m is not None for m in months):
+            grown = 1.0
+            for m in months:
+                grown *= 1 + (m or 0.0) / 100
+            gaps.append(abs((grown - 1) * 100 - v))
+    return median(gaps) if gaps else None
 
 
 def fractions(r: Mapping[int, float], market: Mapping[int, float]) -> bool:
