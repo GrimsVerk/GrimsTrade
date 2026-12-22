@@ -15,18 +15,17 @@ import time
 import jax
 import jax.numpy as jnp
 import numpy as np
-import optax
 import pandas as pd
 
-from gridlib import DATA, QS, QW, dev_keys, log_try, provider
+from gridlib import DATA, QS, QW, dev_keys, key, log_try, provider
+from stack import has_zeroshot, hidden_on, load_tables, save_run, score_frame
 from stack import lean as lean_quantiles
-from stack import load_tables, save_run, score_frame
 from train import WIDE, features, ns
 
 TAU, QWJ = jnp.array(QS), jnp.array(QW)
 
 
-def init(key, f, st, width):
+def init(key, f, st, width, hid=0):
     ks = iter(jax.random.split(key, 40))
 
     def dense(a, b, scale=1.0):
@@ -43,6 +42,8 @@ def init(key, f, st, width):
         for _ in range(3)
     ]
     p["out"] = dense(width, 4 * len(QS), 0.0)
+    if hid:
+        p["hid"], p["hid2"] = dense(hid, width), dense(width, width, 0.3)
     return p
 
 
@@ -54,11 +55,21 @@ def norm(x):
     return (x - x.mean(-1, keepdims=True)) / jnp.sqrt(x.var(-1, keepdims=True) + 1e-5)
 
 
-def net(p, x, s, key, drop):
+PATCH = (np.arange(24) * 4 + 8) // 16  # patches of 16 steps start 8 steps before midnight
+
+
+def net(p, x, s, key, drop, hid=None):
     """24 hourly tokens of four quarter-hours each; layers mix hours, then channels."""
     n = x.shape[0]
     e = jnp.broadcast_to(p["emb"][s][:, None, :], (n, 24, 8))
     h = dn(p["in"], jnp.concatenate([x.reshape(n, 24, -1), e], -1))
+
+    if hid is not None:
+        u = hid
+        if key is not None:
+            key, k1, k2 = jax.random.split(key, 3)
+            u = u * jax.random.bernoulli(k1, 1 - drop, (n, 1, u.shape[-1])) / (1 - drop)
+        h = h + dn(p["hid2"], jax.nn.gelu(dn(p["hid"], u)))[:, PATCH]
 
     def keep(u, key):
         if key is None:
@@ -75,11 +86,21 @@ def net(p, x, s, key, drop):
     return dn(p["out"], norm(h)).reshape(n, 96, len(QS))
 
 
-def loss_fn(p, x, s, r, w, key, drop):
+def loss_fn(p, x, s, r, w, key, drop, hid):
     """r: (outcome - base quantile) / range, per quantile; w: the metric's sample weight."""
-    e = r - net(p, x, s, key, drop)
+    e = r - net(p, x, s, key, drop, hid)
     pin = jnp.maximum(TAU * e, (TAU - 1) * e) @ QWJ
     return (pin * w).sum() / (w.sum() + 1e-6)
+
+
+def adam(p, g, m, v, i, lr, wd):
+    norm_ = jnp.sqrt(sum((x**2).sum() for x in jax.tree.leaves(g)))
+    g = jax.tree.map(lambda x: x / jnp.maximum(1.0, norm_), g)
+    m = jax.tree.map(lambda a, x: 0.9 * a + 0.1 * x, m, g)
+    v = jax.tree.map(lambda a, x: 0.99 * a + 0.01 * x * x, v, g)
+    c1, c2 = 1 - 0.9 ** (i + 1.0), 1 - 0.99 ** (i + 1.0)
+    p = jax.tree.map(lambda q, a, b: q - lr * (a / c1 / (jnp.sqrt(b / c2) + 1e-8) + wd * q), p, m, v)
+    return p, m, v
 
 
 def main() -> None:
@@ -96,12 +117,19 @@ def main() -> None:
     a.add_argument("--first", type=int, default=1500, help="steps at the first fit")
     a.add_argument("--steps", type=int, default=600, help="steps at each later fit")
     a.add_argument("--seed", type=int, default=0)
+    a.add_argument("--batch", type=int, default=64)
+    a.add_argument("--hidden", help="also read the inner states saved with this zero-shot run")
+    a.add_argument("--ready", action="store_true", help="only stations whose zero-shot runs exist")
+    a.add_argument("--devtrain", action="store_true")
+    a.add_argument("--drop-features", nargs="*", default=[])
     a.add_argument("--note", default="")
     a = a.parse_args()
     dk = dev_keys(provider().get_targets())
-    df = load_tables()
+    use = {key(t) for t in provider().get_targets() if not a.ready or has_zeroshot(a.zs, key(t))}
+    df = load_tables(keys=use & dk if a.devtrain else use)
     df = df[df["issue"] >= df.loc[df["served"], "issue"].min()].reset_index(drop=True)
     X, z, rng = features(df, a.zs)
+    X = X.drop(columns=[c for c in X if any(c.startswith(d) for d in a.drop_features)])
     base = lean_quantiles(z, WIDE, df["s_abs"].to_numpy()) if a.lean else z[:, [2, 3, 5, 7, 9, 11, 12]]
     bad = ~np.isfinite(df["s_abs"].to_numpy())
     base[bad] = z[bad][:, [2, 3, 5, 7, 9, 11, 12]]
@@ -125,12 +153,24 @@ def main() -> None:
     A = A.reshape(n, 96, -1)
     out = base.reshape(n, 96, 7).copy()
 
-    params = init(jax.random.key(a.seed), A.shape[-1], int(st.max()) + 1, a.width)
+    H = None
+    if a.hidden:
+        days = ns(df["t"]).reshape(n, 96)[:, 0]
+        ks = df["key"].astype(str).to_numpy()[::96]
+        H = np.concatenate([hidden_on(days[ks == k], a.hidden, k) for k in pd.unique(ks)]).astype("f4")
+    params = init(jax.random.key(a.seed), A.shape[-1], len(df["key"].cat.categories), a.width,
+                  0 if H is None else H.shape[-1])  # fmt: skip
     npr = np.random.default_rng(a.seed)
     day = 86_400_000_000_000
     start = issue[has].min() + 21 * day
-    ema = None
-    apply = jax.jit(lambda p, x, s: net(p, x, s, None, 0.0))
+    apply = jax.jit(lambda p, x, s, h: net(p, x, s, None, 0.0, h))
+
+    @jax.jit
+    def step(p, m, v, e, x, s, r, w, k, h, i, lr):
+        val, g = jax.value_and_grad(loss_fn)(p, x, s, r, w, k, a.drop, h)
+        p, m, v = adam(p, g, m, v, i, lr, a.wd)
+        return p, m, v, jax.tree.map(lambda c, q: 0.99 * c + 0.01 * q, e, p), val
+
     fits = 0
     while start <= issue.max():
         t0 = time.time()
@@ -138,42 +178,36 @@ def main() -> None:
         te = np.flatnonzero((issue >= start) & (issue < start + a.every * day))
         flat = A[tr].reshape(-1, A.shape[-1])
         mu, sd = np.nanmean(flat, 0), np.nanstd(flat, 0) + 1e-3
+        hm, hs = (0, 1) if H is None else (H[tr].mean((0, 1)), H[tr].std((0, 1)) + 1e-3)
 
         def std(v, mu=mu, sd=sd):
             return np.nan_to_num(np.clip((v - mu) / sd, -5, 5)).astype("f4")
 
+        def hidden(i, hm=hm, hs=hs):
+            return None if H is None else np.clip((H[i] - hm) / hs, -5, 5)
+
         T = std(A[tr])
         steps = a.first if fits == 0 else a.steps
-        lr = a.lr if fits == 0 else a.lr * 0.6
-        opt = optax.chain(
-            optax.clip_by_global_norm(1.0),
-            optax.adamw(optax.cosine_decay_schedule(lr, steps, 0.02), weight_decay=a.wd),
-        )
-        os_ = opt.init(params)
-
-        @jax.jit
-        def step(p, os_, e, x, s, r, w, k, opt=opt):
-            v, g = jax.value_and_grad(loss_fn)(p, x, s, r, w, k, a.drop)
-            up, os_ = opt.update(g, os_, p)
-            p = optax.apply_updates(p, up)
-            return p, os_, jax.tree.map(lambda m, q: 0.995 * m + 0.005 * q, e, p), v
-
-        ema = params
+        top = a.lr if fits == 0 else a.lr * 0.6
+        zero = jax.tree.map(jnp.zeros_like, params)
+        m1, m2, ema, tot = zero, zero, params, 0.0
         Rt, wt, stt = R[tr], w[tr], s[tr]
         age = (start - issue[tr]) / day
         pr = 0.5 ** (age / 120) + 0.2  # recent days a little more often
         pr /= pr.sum()
         for i in range(steps):
-            b = npr.choice(len(tr), 128, p=pr)
-            params, os_, ema, v = step(
-                params, os_, ema, T[b], stt[b], Rt[b], wt[b], jax.random.key(i + 10_000 * fits)
-            )
+            b = npr.choice(len(tr), a.batch, p=pr)
+            lr = top * min(1, (i + 1) / 50) * (0.02 + 0.98 * 0.5 * (1 + np.cos(np.pi * i / steps)))
+            params, m1, m2, ema, v = step(
+                params, m1, m2, ema, T[b], stt[b], Rt[b], wt[b],
+                jax.random.key(i + 10_000 * fits), hidden(tr[b]), i, lr,
+            )  # fmt: skip
+            tot = 0.98 * tot + 0.02 * float(v)
         if len(te):
-            c = np.asarray(apply(ema, std(A[te]), s[te]))
+            c = np.asarray(apply(ema, std(A[te]), s[te], hidden(te)))
             out[te] += c * rng.reshape(n, 96)[te][:, :, None]
         print(
-            f"{pd.Timestamp(start).date()} days {len(tr)} loss {float(v):.4f} {time.time() - t0:.0f}s",
-            flush=True,
+            f"{pd.Timestamp(start).date()} days {len(tr)} loss {tot:.4f} {time.time() - t0:.0f}s", flush=True
         )
         start += a.every * day
         fits += 1

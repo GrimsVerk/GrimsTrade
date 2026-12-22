@@ -16,8 +16,46 @@ NS_DAY = 86_400_000_000_000
 
 
 def load_zeroshot(name: str, k: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    z = np.load(DATA / "zeroshot" / name / f"{k}.npz")
-    return z["issues"], z["q"], z["y"]
+    """One folder with every day, or parts NAME.0, NAME.1, ... that each hold every n-th day."""
+    found = [p / f"{k}.npz" for p in sorted((DATA / "zeroshot").glob(f"{name}*"))
+             if p.name == name or p.name.rsplit(".", 1)[0] == name]  # fmt: skip
+    z = [np.load(f) for f in found if f.exists()]
+    iss = np.concatenate([x["issues"] for x in z])
+    o = np.argsort(iss)
+    return iss[o], z[0]["q"], np.concatenate([x["y"] for x in z])[o]
+
+
+def hidden_on(days: np.ndarray, name: str, k: str) -> np.ndarray:
+    """(len(days), 7, width): the network's inner state for the seven 4-hour patches touching each day.
+
+    `days` are midnights in nanoseconds; rows are zero where the run saved nothing.
+    """
+    parts = [p / f"{k}.npz" for p in sorted((DATA / "zeroshot").glob(f"{name}*"))
+             if p.name == name or p.name.rsplit(".", 1)[0] == name]  # fmt: skip
+    out = None
+    for f in parts:
+        if not f.exists():
+            continue
+        z = np.load(f)
+        if "h" not in z:
+            continue
+        h = z["h"]
+        if out is None:
+            out = np.zeros((len(days), *h.shape[1:]), "f2")
+        at = {d: i for i, d in enumerate(z["issues"] + 18 * 3_600_000_000_000)}
+        for i, d in enumerate(days):
+            if d in at:
+                out[i] = h[at[d]]
+    if out is None:
+        raise ValueError(f"no inner states saved for {name}")
+    return out
+
+
+def has_zeroshot(names: list[str], k: str) -> bool:
+    try:
+        return all(len(load_zeroshot(n, k)[0]) > 0 for n in names)
+    except (ValueError, IndexError):
+        return False
 
 
 def zeroshot_on(index: pd.DatetimeIndex, name: str, k: str, taus=QS) -> np.ndarray:

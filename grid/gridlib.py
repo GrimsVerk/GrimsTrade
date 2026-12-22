@@ -68,10 +68,14 @@ def wcrps_rows(y: np.ndarray, q: np.ndarray) -> np.ndarray:
     return 2.0 * (np.maximum(tau * e, (tau - 1.0) * e) @ QW)
 
 
-def fast_scores(y: np.ndarray, q: np.ndarray) -> dict[str, float]:
-    """The three published metrics for one target. Checked against the official pipeline."""
-    rng = np.quantile(y, 0.99) - np.quantile(y, 0.01)
-    w = np.clip(np.abs(y / np.quantile(np.abs(y), 0.99)), 0.1, 1.0)
+def fast_scores(y: np.ndarray, q: np.ndarray, full: np.ndarray | None = None) -> dict[str, float]:
+    """The three published metrics for one target. Checked against the official pipeline.
+
+    `full` is the whole year's load, for the range, when `y` holds only some of the days.
+    """
+    full = y if full is None else full
+    rng = np.quantile(full, 0.99) - np.quantile(full, 0.01)
+    w = np.clip(np.abs(y / np.quantile(np.abs(full), 0.99)), 0.1, 1.0)
     c = wcrps_rows(y, q)
     return {
         "w": float(np.average(c, weights=w) / rng),

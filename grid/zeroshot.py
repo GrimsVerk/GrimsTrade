@@ -25,6 +25,50 @@ KEEP = [0.005, 0.01, 0.02, *[round(0.05 * i, 2) for i in range(1, 20)], 0.98, 0.
 BASE = ["shortwave_radiation", "wind_speed_80m", "temperature_2m"]
 
 
+HEAD = "/model/output_patch_embedding/hidden_layer/MatMul"
+
+
+def ir_file(core, path: str) -> str:
+    """The same network in OpenVINO's own file format, which loads without copying the weights."""
+    import openvino as ov
+
+    ir = Path(path).with_suffix(".xml")
+    if not ir.exists():
+        tmp = ir.with_name(f"tmp-{ir.name}")
+        ov.save_model(core.read_model(path), tmp, compress_to_fp16=False)
+        tmp.with_suffix(".bin").rename(ir.with_suffix(".bin"))
+        tmp.rename(ir)
+    return str(ir)
+
+
+def keep_full_precision(model, kind: str) -> None:
+    """Allow half precision only in the encoder's large matrix products; keep the rest exact.
+
+    Half precision everywhere costs 6% error; OpenVINO has no Python call for marking layers, so
+    this uses its exported C++ function.
+    """
+    import ctypes
+    import glob
+
+    import openvino as ov
+
+    lib = ctypes.CDLL(glob.glob(str(Path(ov.__file__).parent / "libs" / "libopenvino.so.*"))[0])
+    f = lib["_ZN2ov18disable_conversionERKSt10shared_ptrINS_4NodeEERKNS_7element4TypeE"]
+    f.restype, f.argtypes = None, [ctypes.c_void_p] * 2
+    bf16 = ctypes.c_void_p.from_address(id(ov.Type.bf16) + 16).value
+    half = [
+        o.get_friendly_name() for o in model.get_ordered_ops()
+        if o.get_type_name() == "MatMul" and "/encoder/block" in o.get_friendly_name()
+    ]  # fmt: skip
+    if kind == "mixmlp":
+        half = [n for n in half if "attention" not in n]
+    if kind == "mixatt":
+        half = [n for n in half if "attention" in n]
+    for o in model.get_ordered_ops():
+        if o.get_type_name() not in ("Constant", "Parameter", "Result") and o.get_friendly_name() not in half:
+            f(id(o) + 24, bf16)
+
+
 class Engine:
     """ONNX Runtime (as published) or OpenVINO (faster on this processor), same graph."""
 
@@ -57,10 +101,16 @@ class Engine:
             return self.s.run([self.meta["output_name"]], feed)[0]
         shape = tuple(sorted((k, v.shape) for k, v in inputs.items()))
         if shape not in self.compiled:
-            model = self.core.read_model(self.path)
+            model = self.core.read_model(ir_file(self.core, self.path))
             model.reshape({k: list(v) for k, v in shape})
+            head = next(o for o in model.get_ordered_ops() if o.get_friendly_name() == HEAD)
+            model.add_outputs(head.input(0).get_source_output())
+            if self.kind.startswith("mix"):
+                keep_full_precision(model, self.kind)
             self.compiled[shape] = self.core.compile_model(model, "CPU", self.cfg)
-        return np.array(self.compiled[shape](inputs)[self.meta["output_name"]])
+        r = self.compiled[shape](inputs)
+        self.hidden = np.array(r[1])  # what the network knows about each future patch, before its last layer
+        return np.array(r[0])
 
 
 def calendar_rows(idx: pd.DatetimeIndex) -> np.ndarray:
@@ -153,17 +203,19 @@ def main() -> None:
     p.add_argument("--size", default="small")
     p.add_argument("--cov", default="base")
     p.add_argument("--out", required=True)
-    p.add_argument("--engine", default="ov32")
+    p.add_argument("--engine", default="mix")
     p.add_argument("--days", type=int, default=3, help="horizon in days (published: 3)")
     p.add_argument("--context", type=int, default=0)
-    p.add_argument("--batch", type=int, default=4)
+    p.add_argument("--batch", type=int, default=0)
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--flip", action="store_true", help="forecast minus the load instead")
     p.add_argument("--only", nargs="*")
     p.add_argument("--dev", action="store_true")
     p.add_argument("--part", default="0/1")
+    p.add_argument("--days-part", default="0/1", help="k/n: every n-th day from the k-th; saved as OUT.k")
     p.add_argument("--minutes", type=float, default=11, help="start no new station after this")
     a = p.parse_args()
+    a.batch = a.batch or (4 if a.size == "tiny" else 1)  # keeps the small model under 3 GB
     tp = provider()
     ts = tp.get_targets()
     if a.dev:
@@ -180,15 +232,16 @@ def main() -> None:
     ctx -= ctx % patch
     hor = (a.days * 96 // patch + 1) * patch
     gl = group_loader(tp)
-    out = DATA / "zeroshot" / a.out
+    out = DATA / "zeroshot" / (a.out + ("" if a.days_part == "0/1" else "." + a.days_part.split("/")[0]))
     begin = time.time()
-    if a.dev:  # two stations of every group first, so early scores cover all groups
-        seen: dict[str, int] = {}
-        order = []
-        for t in ts:
-            seen[t.group_name] = seen.get(t.group_name, 0) + 1
-            order.append((seen[t.group_name] > 2, len(order)))
-        ts = [ts[j] for _, j in sorted(order)]
+    # development stations first, two of every group at the front, so early scores cover all groups
+    dk = dev_keys(tp.get_targets())
+    seen: dict[str, int] = {}
+    order = []
+    for j, t in enumerate(ts):
+        seen[t.group_name] = seen.get(t.group_name, 0) + (key(t) in dk)
+        order.append((key(t) not in dk, seen[t.group_name] > 2, j))
+    ts = [ts[j] for *_, j in sorted(order)]
     ts = ts[i::n]
     for t in ts:
         f = out / t.group_name / f"{t.name}.npz"
@@ -196,20 +249,24 @@ def main() -> None:
             continue
         if time.time() - begin > a.minutes * 60:
             raise SystemExit(75)  # not finished: the queue puts the job back
-        t0 = time.time()
+        t0, c0 = time.time(), time.process_time()
         first = pd.Timestamp(t.benchmark_start).ceil("D") - pd.Timedelta(hours=18)
         issues = pd.date_range(first, pd.Timestamp(t.benchmark_end), freq="24h")
         issues = issues[issues >= pd.Timestamp(t.benchmark_start)]
+        k, every = map(int, a.days_part.split("/"))
+        issues = issues[k::every]
         if a.limit:
             issues = issues[60 : 60 + a.limit]
-        done_iss, preds, buf, biss = [], [], [], []
+        done_iss, preds, hid, buf, biss = [], [], [], [], []
 
-        def flush(buf=buf, biss=biss, preds=preds, done_iss=done_iss):
+        def flush(buf=buf, biss=biss, preds=preds, done_iss=done_iss, hid=hid):
             if not buf:
                 return
             d, first_row = pack(buf, ctx, e.meta.get("text_embed_dim"))
             y = e.run(d)[first_row]  # (batch, native quantiles, horizon)
             preds.append(y[:, keep, 72 : 72 + 96].astype("f4"))  # day D only: 18 h to 42 h ahead
+            if hasattr(e, "hidden"):
+                hid.append(e.hidden[first_row][:, 72 // patch : -(-(72 + 96) // patch)].astype("f2"))
             done_iss.extend(biss)
             buf.clear()
             biss.clear()
@@ -232,10 +289,12 @@ def main() -> None:
             issues=np.array([x.value for x in done_iss]),
             q=lv[keep],
             y=y,
+            **({"h": np.concatenate(hid)} if hid else {}),
         )
         Path(tmp).rename(f)
         dt = time.time() - t0
-        print(f"{key(t)}: {len(y)} days, {dt:.0f} s, {dt / len(y):.2f} s/day", flush=True)
+        cpu = (time.process_time() - c0) / len(y)
+        print(f"{key(t)}: {len(y)} days, {dt:.0f} s, {dt / len(y):.2f} s/day, cpu {cpu:.2f}", flush=True)
 
 
 if __name__ == "__main__":

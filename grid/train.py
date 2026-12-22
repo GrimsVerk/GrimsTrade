@@ -14,9 +14,9 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from gridlib import DATA, QS, dev_keys, log_try, provider
+from gridlib import DATA, QS, dev_keys, key, log_try, provider
+from stack import has_zeroshot, load_tables, save_run, score_frame, zeroshot_on
 from stack import lean as lean_quantiles
-from stack import load_tables, save_run, score_frame, zeroshot_on
 
 LOADLIKE = [
     "h_last", "h_2", "h_7", "h_14", "h_m3", "h_m7", "h_m28", "h_wd4", "h_min14", "h_max14", "h_day2",
@@ -74,7 +74,7 @@ def ns(s: pd.Series) -> np.ndarray:
     return pd.DatetimeIndex(s).as_unit("ns").asi8
 
 
-def walk(df, X, z, rng, lean, every, params, rounds, seeds=1, min_days=21, verbose=True):
+def walk(df, X, z, rng, lean, every, params, rounds, seeds=1, min_days=21, verbose=True, step=30):
     base = lean_quantiles(z, WIDE, df["s_abs"].to_numpy()) if lean else z[:, [2, 3, 5, 7, 9, 11, 12]].copy()
     bad = ~np.isfinite(df["s_abs"].to_numpy()) & np.isfinite(z[:, 7])
     base[bad] = z[bad][:, [2, 3, 5, 7, 9, 11, 12]]
@@ -95,7 +95,9 @@ def walk(df, X, z, rng, lean, every, params, rounds, seeds=1, min_days=21, verbo
     R = (y[:, None] - base) / rng[:, None]
     iss = ns(issue)
     xv = X.to_numpy("f4")
-    even = (df["t"].dt.minute.to_numpy() % 30) == 0
+    since = (ns(df["t"]) // 60_000_000_000) % 1440  # minutes since midnight
+    shift = (ns(df["t"]) // 86_400_000_000_000) % max(1, step // 15) * 15
+    even = (since + shift) % step == 0  # every step minutes, starting later each day
     while start <= hi:
         end = start + pd.Timedelta(days=every)
         tr = np.flatnonzero(good & even & (known <= start.value))
@@ -133,7 +135,9 @@ def main() -> None:
     p.add_argument("--name", required=True)
     p.add_argument("--dev", action="store_true")
     p.add_argument("--devtrain", action="store_true", help="train on development stations only")
+    p.add_argument("--ready", action="store_true", help="only stations whose zero-shot runs exist")
     p.add_argument("--lean", type=int, default=1)
+    p.add_argument("--step", type=int, default=30, help="minutes between training rows")
     p.add_argument("--every", type=int, default=14)
     p.add_argument("--rounds", type=int, default=ROUNDS)
     p.add_argument("--seeds", type=int, default=1)
@@ -142,7 +146,8 @@ def main() -> None:
     p.add_argument("--note", default="")
     a = p.parse_args()
     dk = dev_keys(provider().get_targets())
-    df = load_tables(keys=dk if a.devtrain else None)
+    use = {key(t) for t in provider().get_targets() if not a.ready or has_zeroshot(a.zs, key(t))}
+    df = load_tables(keys=use & dk if a.devtrain else use)
     df = df[df["issue"] >= df.loc[df["served"], "issue"].min()].reset_index(drop=True)
     X, z, rng = features(df, a.zs)
     X = X.drop(columns=[c for c in X if any(c.startswith(d) for d in a.drop)])
@@ -150,7 +155,7 @@ def main() -> None:
         **PARAMS,
         **{k: float(v) if "." in v else int(v) for k, v in (s.split("=") for s in a.set)},
     }
-    base, out = walk(df, X, z, rng, a.lean, a.every, params, a.rounds, a.seeds)
+    base, out = walk(df, X, z, rng, a.lean, a.every, params, a.rounds, a.seeds, step=a.step)
     np.save(DATA / "cache" / f"walk-{a.name}.npy", out)
     save_run(a.name, df, out)
     who = "dev" if a.dev else "all"
