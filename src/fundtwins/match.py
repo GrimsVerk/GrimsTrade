@@ -21,6 +21,7 @@ class Rule:
     other_index_overlap: float = 0.90  # different index, nearly the same holdings
     country_gap: float = 0.02  # the Canada rule
     months: int = 36
+    metal_quarters: int = 4  # holding the same metal is certain; returns only confirm it
     max_te: float = 1.0  # percent a year
     beta: tuple[float, float] = (0.97, 1.03)
     max_drift: float = 0.30  # percent a year left after both fees are added back
@@ -39,6 +40,7 @@ class Fund:
     countries: Mapping[str, float] = field(default_factory=dict)
     returns: Mapping[int, float] = field(default_factory=dict)  # month number: percent
     exchange_traded: bool = False
+    per_year: int = 12
 
 
 @dataclass(frozen=True)
@@ -63,11 +65,13 @@ def country_gap(a: Mapping[str, float], b: Mapping[str, float]) -> float:
     return max((abs(a.get(k, 0.0) - b.get(k, 0.0)) for k in {*a, *b}), default=0.0)
 
 
-def tracking(a: Fund, b: Fund, last: int) -> Tracking | None:
-    """How ``b`` followed ``a`` over their newest ``last`` common months."""
+def tracking(a: Fund, b: Fund, last: int, least: int = 12) -> Tracking | None:
+    """How ``b`` followed ``a`` over their newest ``last`` common periods."""
+    if a.per_year != b.per_year:
+        return None
     common = sorted(a.returns.keys() & b.returns.keys())[-last:]
     n = len(common)
-    if n < 12:
+    if n < least:
         return None
     x = [a.returns[m] for m in common]
     y = [b.returns[m] for m in common]
@@ -79,14 +83,14 @@ def tracking(a: Fund, b: Fund, last: int) -> Tracking | None:
         return None
     diff = [w - v for v, w in zip(x, y, strict=True)]
     md = sum(diff) / n
-    te = math.sqrt(sum((d - md) ** 2 for d in diff) / (n - 1) * 12)
+    te = math.sqrt(sum((d - md) ** 2 for d in diff) / (n - 1) * a.per_year)
     return Tracking(
-        months=n,
+        months=n * 12 // a.per_year,
         te=te,
         beta=sxy / sxx,
         corr=sxy / math.sqrt(sxx * syy),
-        drift=md * 12 - (a.fee - b.fee) * 100,
-        realised=md * 12,
+        drift=md * a.per_year - (a.fee - b.fee) * 100,
+        realised=md * a.per_year,
     )
 
 
@@ -127,8 +131,11 @@ def judge(a: Fund, b: Fund, rule: Rule | None = None) -> Verdict:
             why.append("not the same metal or coin")
     elif not same and share < r.other_index_overlap:
         why.append("bonds: no shared index and too few shared holdings")
-    t = tracking(a, b, r.months)
-    if t is None or t.months < r.months:
+    if a.kind in ("metal", "coin"):
+        t = tracking(a, b, r.months // 3, r.metal_quarters)
+    else:
+        t = tracking(a, b, r.months)
+    if t is None or (t.months < r.months and a.kind not in ("metal", "coin")):
         why.append("too few common months of returns")
     if t is not None:
         if t.te > (r.max_te_same if same else r.max_te):

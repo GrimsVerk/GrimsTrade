@@ -66,6 +66,7 @@ class Record:
     exchange_traded: bool = False
     closed: str = ""
     price: float | None = None
+    per_year: int = 12  # returns a year: monthly funds, quarterly metal and coin trusts
     returns: dict[int, float] = field(default_factory=dict)
     weights: dict[str, float] = field(default_factory=dict)
     countries: dict[str, float] = field(default_factory=dict)
@@ -87,7 +88,7 @@ def rate_all(
     seed: int = 20261222,
 ) -> dict[str, Rated]:
     """Verdict for every class with five years of months; fees and luck both counted."""
-    pool = [r for r in records if len(r.returns) >= MIN_MONTHS]
+    pool = [r for r in records if r.per_year == 12 and len(r.returns) >= MIN_MONTHS]
     first = min(min(r.returns) for r in pool)
     ids = {r.id: r.returns for r in [*pool, *sticks, cash]}
     x = panel.matrix(ids, [s.id for s in sticks], first, cut)
@@ -136,6 +137,7 @@ def as_fund(r: Record) -> match.Fund:
         countries=r.countries,
         returns=r.returns,
         exchange_traded=r.exchange_traded,
+        per_year=r.per_year,
     )
 
 
@@ -165,7 +167,9 @@ def find_twins(
     targets = [
         b for b in live if b.exchange_traded and b.assets >= r.min_assets and b.fee is not None
     ]
-    corr = prefilter(live, targets, cut)
+    monthly = prefilter(live, targets, cut)
+    kinds = np.array([[a.per_year != 12 and a.index == b.index for b in targets] for a in live])
+    corr: F = np.where(kinds, 1.0, monthly)
     funds = [as_fund(b) for b in targets]
     fees = np.array([b.fee for b in targets], dtype=float)
     out: dict[str, tuple[str, match.Verdict]] = {}

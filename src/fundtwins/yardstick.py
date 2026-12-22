@@ -13,7 +13,8 @@ from fundtwins.luck import Edge, F, edge
 
 
 def choose(y: F, x: F, most: int = 4) -> list[int]:
-    """Columns of ``x`` picked forward while the Bayesian criterion still improves."""
+    """Columns of ``x`` picked forward while the Bayesian criterion still improves,
+    by enough that the length of the shelf (every fund on it is a try) is paid for."""
     ok = np.isfinite(y)
     y = y[ok]
     x = x[ok]
@@ -34,7 +35,7 @@ def choose(y: F, x: F, most: int = 4) -> list[int]:
             s = n * np.log(max(float(u @ u), 1e-12) / n) + np.log(n) * (len(picked) + 1)
             if best is None or s < best[0]:
                 best = (float(s), j)
-        if best is None or best[0] >= score - 2:
+        if best is None or best[0] >= score - 2 * np.log(max(len(usable), 2)):
             break
         score = best[0]
         picked.append(best[1])

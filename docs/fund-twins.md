@@ -6,7 +6,10 @@ General information for the public, never personal advice.
 ## Rules fixed before any filing was read (2026-12-22)
 
 **Sources.** Only sources whose terms and robots.txt allow programs, and whose results may be
-published. Yahoo is out. Core: the US filings site (public filings, US government work). One
+published. Yahoo is out. Core: the US filings site: "Information
+presented on sec.gov is considered public information and may be copied or further distributed by
+users of the web site without the SEC's permission" (privacy page, read 2026-12-22; its robots.txt
+allows the data folders). One
 request at a time, about one a second, a generic client name with no personal detail; a refusal
 stops the run and goes to the owner.
 
@@ -37,4 +40,10 @@ per share class, so a fund with several classes is counted at its cheapest class
 
 ## Changes after seeing data
 
-None yet. Every later change is listed here with its effect.
+Every later change is listed here with its effect.
+
+1. Before any return, holding or fee was looked at (only file headers): the shelf of 49 yardstick
+   funds was written down (`site.SHELF`), at most four per fund, chosen on ups and downs only, with
+   a penalty for the length of the shelf. Gold, silver and coin trusts report values per quarter,
+   so they are confirmed on quarters, at least four of them, instead of 36 months: holding the same
+   metal is certain without returns.
