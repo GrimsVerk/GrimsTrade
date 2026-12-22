@@ -1,11 +1,15 @@
 """Polite, resumable downloads from the US filings site.
 
+The site asks programs to name a contact. The owner's line for that is read from a private file
+outside the repository and goes to ``CONTACT_HOSTS`` only, redirects included.
+
 One request at a time, at least ``MIN_GAP`` seconds apart (the site allows ten a second), robots.txt
 checked first, and any refusal (401, 403, 429) stops the whole run: we never retry around it.
 """
 
 from __future__ import annotations
 
+import fcntl
 import struct
 import time
 import urllib.error
@@ -14,7 +18,9 @@ import urllib.robotparser
 import zlib
 from collections.abc import Iterator
 from dataclasses import dataclass
+from http.client import HTTPMessage
 from pathlib import Path
+from typing import IO
 from urllib.parse import urlsplit
 
 AGENT = "fund-research-client/0.1"
@@ -22,29 +28,72 @@ MIN_GAP = 1.0
 CHUNK = 1 << 20
 
 
+CONTACT_HOSTS = {"www.sec.gov", "data.sec.gov"}
+
+
+class SameHost(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only within the host that was asked, so no header reaches another."""
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: IO[bytes],
+        code: int,
+        msg: str,
+        headers: HTTPMessage,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        if urlsplit(newurl).netloc != urlsplit(req.full_url).netloc:
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_open = urllib.request.build_opener(SameHost).open
+
+
 class Refused(RuntimeError):
     """The site said no. Stop and tell the owner."""
 
 
 class Client:
-    def __init__(self, agent: str = AGENT, gap: float = MIN_GAP) -> None:
-        self.agent = agent
+    def __init__(self, contact: Path | None = None, gap: float = MIN_GAP) -> None:
+        self.contact = contact.read_text(encoding="utf-8").strip() if contact else ""
         self.gap = gap
+        # Shared by every program that uses this contact file, so together they keep to the gap.
+        self.clock = contact.with_suffix(".clock") if contact else None
         self.last = 0.0
         self.requests = 0
         self.bytes = 0
         self.robots: dict[str, urllib.robotparser.RobotFileParser] = {}
 
+    def agent(self, url: str) -> str:
+        if self.contact and url.startswith("https://") and urlsplit(url).netloc in CONTACT_HOSTS:
+            return self.contact
+        return AGENT
+
+    def pause(self) -> None:
+        """Waits for this request's turn."""
+        self.requests += 1
+        if self.clock is None:
+            time.sleep(max(0.0, self.last + self.gap - time.time()))
+            self.last = time.time()
+            return
+        with self.clock.open("a+") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            f.seek(0)
+            last = float(f.read() or 0)
+            time.sleep(min(self.gap, max(0.0, last + self.gap - time.time())))
+            f.truncate(0)
+            f.write(str(time.time()))
+
     def _open(self, url: str, headers: dict[str, str] | None = None, tries: int = 4) -> bytes:
         for attempt in range(tries):
-            wait = self.last + self.gap - time.monotonic()
-            if wait > 0:
-                time.sleep(wait)
-            self.last = time.monotonic()
-            self.requests += 1
-            req = urllib.request.Request(url, headers={"User-Agent": self.agent, **(headers or {})})
+            self.pause()
+            req = urllib.request.Request(
+                url, headers={"User-Agent": self.agent(url), **(headers or {})}
+            )
             try:
-                with urllib.request.urlopen(req, timeout=120) as r:
+                with _open(req, timeout=120) as r:
                     data: bytes = r.read()
                 self.bytes += len(data)
                 return data
@@ -71,7 +120,7 @@ class Client:
                 text = ""
             rp.parse(text.splitlines())
             self.robots[host] = rp
-        return self.robots[host].can_fetch(self.agent, url)
+        return self.robots[host].can_fetch(AGENT, url)
 
     def get(self, url: str, headers: dict[str, str] | None = None) -> bytes:
         if not self.allowed(url):
@@ -177,14 +226,12 @@ def size_of(client: Client, url: str) -> int:
     """Total size from a one-byte range request."""
     if not client.allowed(url):
         raise Refused(f"robots.txt disallows {url}")
-    wait = client.last + client.gap - time.monotonic()
-    if wait > 0:
-        time.sleep(wait)
-    client.last = time.monotonic()
-    client.requests += 1
-    req = urllib.request.Request(url, headers={"User-Agent": client.agent, "Range": "bytes=0-0"})
+    client.pause()
+    req = urllib.request.Request(
+        url, headers={"User-Agent": client.agent(url), "Range": "bytes=0-0"}
+    )
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with _open(req, timeout=120) as r:
             rng = r.headers.get("Content-Range")
             if rng:
                 return int(rng.split("/")[1])

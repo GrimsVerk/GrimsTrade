@@ -91,17 +91,18 @@ def bh(p: F, level: float = 0.10) -> npt.NDArray[np.bool_]:
     return out
 
 
-def null_t(resid: F, draws: int, seed: int, block: int = 3) -> F:
+def null_t(resid: F, draws: int, seed: int, block: int = 3, lags: int = 3, used: int = 3) -> F:
     """t values of the intercept when the true edge is zero, months redrawn in blocks.
 
     ``resid`` is months x funds, NaN where a fund did not exist. Every draw uses the same months
-    for every fund.
+    for every fund, and the same kind of standard error as ``edge``: ``lags`` as there, ``used``
+    the typical number of yardsticks plus one.
     """
     rng = np.random.default_rng(seed)
     months, funds = resid.shape
     out = np.zeros((draws, funds))
     have = np.isfinite(resid)
-    zero = np.where(have, resid, 0.0)
+    zero = np.where(have, resid - np.nanmean(np.where(have.any(axis=0), resid, 0.0), axis=0), 0.0)
     for d in range(draws):
         starts = rng.integers(0, months, size=months // block + 1)
         idx = ((starts[:, None] + np.arange(block)) % months).ravel()[:months]
@@ -109,9 +110,12 @@ def null_t(resid: F, draws: int, seed: int, block: int = 3) -> F:
         n = h.sum(axis=0)
         with np.errstate(invalid="ignore", divide="ignore"):
             mean = r.sum(axis=0) / n
-            sd = np.sqrt((h * (r - mean) ** 2).sum(axis=0) / (n - 1))
-            v = mean / (sd / np.sqrt(n))
-        out[d] = np.where(n >= 12, v, 0.0)
+            u = np.where(h, r - mean, 0.0)
+            v = (u**2).sum(axis=0)
+            for lag in range(1, lags + 1):
+                v += 2 * (1 - lag / (lags + 1)) * (u[lag:] * u[:-lag]).sum(axis=0)
+            v = v / n**2 * n / np.maximum(n - used, 1)
+            out[d] = np.where((n >= 12) & (v > 0), mean / np.sqrt(v), 0.0)
     return np.nan_to_num(out)
 
 

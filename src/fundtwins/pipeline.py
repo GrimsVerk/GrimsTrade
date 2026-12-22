@@ -1,7 +1,7 @@
 """Download and reduce the filing data sets, one table at a time, sealed months set apart.
 
 Usage: python -m fundtwins.pipeline STEP --data DIR --sealed DIR
-Steps: terms, nport, holdings, rr, ncen. Every step can be stopped and started again.
+Steps: nport, holdings, rr, ncen. Every step can be stopped and started again.
 """
 
 from __future__ import annotations
@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -18,17 +19,8 @@ from fundtwins.index_names import clean, find_index
 
 BASE = "https://www.sec.gov"
 CUT = "2025-06-30"
-FIRST = (2019, 4)
-LAST = (2026, 4)
-
-
-def quarters(first: tuple[int, int], last: tuple[int, int]) -> list[str]:
-    return [
-        f"{y}q{q}"
-        for y in range(first[0], last[0] + 1)
-        for q in range(1, 5)
-        if first <= (y, q) <= last
-    ]
+HOLDINGS_FROM = ("2025q3", "2025q2", "2025q1")  # reports dated up to the cut-off are in these
+TEXT_FROM = ("2023", "2024", "2025q1", "2025q2")  # prospectuses in force at the cut-off
 
 
 def nport_url(q: str) -> str:
@@ -166,7 +158,7 @@ def rr_url(q: str) -> str:
     )
 
 
-def rr(client: Client, data: Path, sealed: Path, q: str, url: str) -> str:
+def rr(client: Client, data: Path, sealed: Path, q: str, url: str, text: bool = True) -> str:
     """Fees, yearly returns and the index named, from one quarter of prospectuses."""
     done = data / "rr" / f"{q}.done"
     if done.exists():
@@ -193,6 +185,19 @@ def rr(client: Client, data: Path, sealed: Path, q: str, url: str) -> str:
             when, cik, _ = filed[acc]
             out.write(when, [acc, when, cik, series, cls, tag, ddate, measure, dims, value])
     out.close()
+    names = (data / "rr" / f"{q}_names.csv").open("w", newline="", encoding="utf-8")
+    with names:
+        w = csv.writer(names)
+        w.writerow(["filed", "series", "name", "class", "label", "ticker"])
+        for acc, *rest in tables.rows(
+            z.stream("scn.tsv"),
+            ["adsh", "seriesid", "seriesname", "classid", "classname", "ticker"],
+        ):
+            if acc in filed and filed[acc][0] <= cut:
+                w.writerow([filed[acc][0], *rest])
+    if not text:
+        done.write_text(json.dumps({"num": out.counts[0]}))
+        return done.read_text()
     txt = tables.Split(
         data / "rr" / f"{q}_index.csv",
         sealed / "rr" / f"{q}_index.csv",
@@ -204,23 +209,118 @@ def rr(client: Client, data: Path, sealed: Path, q: str, url: str) -> str:
     ):
         if acc in filed and tag.lower() in TEXT_TAGS:
             when = filed[acc][0]
-            text = clean(value)
-            txt.write(when, [acc, when, series, cls, tag, find_index(text) or "", text[:1500]])
+            words = clean(value)
+            row_ = [acc, when, series, cls, tag, find_index(words) or "", words[:1500]]
+            txt.write(when, row_)
     txt.close()
     done.write_text(json.dumps({"num": out.counts[0], "text": txt.counts[0]}))
     return done.read_text()
 
 
+NCEN_FUND = [
+    "fund_id", "accession_number", "fund_name", "series_id", "is_etf", "is_index",
+    "is_multi_inverse_index", "is_interval", "is_fund_of_fund", "is_master_feeder",
+    "is_money_market", "is_target_date", "return_b4_fees_and_expenses",
+    "return_aftr_fees_and_expenses", "stdv_b4_fees_and_expenses", "stdv_aftr_fees_and_expenses",
+    "nav_per_share", "monthly_avg_net_assets",
+]  # fmt: skip
+NCEN_ETF = [
+    "fund_id", "series_id", "fund_name", "annual_diff_b4_fee_expense",
+    "annual_diff_after_fee_expense", "annual_stdv_b4_fee_expense",
+    "annual_stdv_after_fee_expense",
+]  # fmt: skip
+
+
+def ncen(client: Client, data: Path, sealed: Path, q: str, url: str) -> str:
+    """What kind of fund each one is, by its own yearly report."""
+    done = data / "ncen" / f"{q}.done"
+    if done.exists():
+        return "had"
+    cut = tables.month(CUT)
+    assert cut is not None
+    z = open_zip(client, url)
+    when: dict[str, tuple[int, str, str]] = {}
+    for acc, cik, period, filed in tables.rows(
+        z.stream("submission.tsv"),
+        ["accession_number", "cik", "report_ending_period", "filing_date"],
+    ):
+        m = tables.month(period)
+        if m is not None:
+            when[acc] = (m, cik, filed)
+    family = {
+        r[0]: r[1:]
+        for r in tables.rows(
+            z.stream("registrant.tsv"),
+            ["accession_number", "registrant_name", "family_investment_company_name",
+             "investment_company_type", "is_last_filing"],
+        )
+    }  # fmt: skip
+    counts = []
+    for table, cols in (("fund_reported_info", NCEN_FUND), ("etf", NCEN_ETF)):
+        out = tables.Split(
+            data / "ncen" / f"{q}_{table}.csv",
+            sealed / "ncen" / f"{q}_{table}.csv",
+            ["period", "cik", "filed", "registrant", "family", "type", "last", *cols],
+            cut,
+        )
+        for r in tables.rows(z.stream(f"{table}.tsv"), cols):
+            acc = r[1] if table == "fund_reported_info" else r[0].split("_")[0]
+            if acc in when:
+                m, cik, filed = when[acc]
+                out.write(m, [m, cik, filed, *family.get(acc, [""] * 4), *r])
+        out.close()
+        counts.append(out.counts[0])
+    done.write_text(json.dumps(counts))
+    return done.read_text()
+
+
+def links(client: Client, data: Path, page: str, name: str) -> list[str]:
+    """Data-set addresses listed on one of the site's own index pages."""
+    html = client.save(page, data / "raw" / name).read_text(encoding="utf-8", errors="replace")
+    return sorted({BASE + m for m in re.findall(r'href="(/files/dera/data/[^"]+\.zip)"', html)})
+
+
 def main(argv: list[str]) -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("step", choices=["terms", "nport", "holdings"])
+    ap.add_argument("step", choices=["nport", "holdings", "rr", "ncen"])
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--sealed", type=Path, required=True)
     a = ap.parse_args(argv)
-    client = Client()
+    client = Client(a.data / "contact.txt")
+
+    def say(q: str, what: str) -> None:
+        print(q, what, client.requests, "requests", client.bytes >> 20, "MB", flush=True)
+
+    index = f"{BASE}/data-research/sec-markets-data"
     if a.step == "nport":
-        for q in quarters(FIRST, LAST):
-            print(q, nport(client, a.data, a.sealed, q), client.bytes >> 20, "MB", flush=True)
+        for u in links(client, a.data, f"{index}/form-n-port-data-sets", "nport.htm"):
+            q = u.split("/")[-1].split("_")[0]
+            say(q, nport(client, a.data, a.sealed, q))
+    elif a.step == "ncen":
+        for u in links(client, a.data, f"{index}/form-n-cen-data-sets", "ncen.htm"):
+            q = u.split("/")[-1].split("_")[0]
+            say(q, ncen(client, a.data, a.sealed, q, u))
+    elif a.step == "rr":
+        page = f"{index}/mutual-fund-prospectus-riskreturn-summary-data-sets"
+        for u in links(client, a.data, page, "rr.htm"):
+            q = u.split("/")[-1].split("_")[0]
+            say(q, rr(client, a.data, a.sealed, q, u, text=q in TEXT_FROM))
+    else:
+        for q in HOLDINGS_FROM:
+            say(q, holdings(client, a.data, q, newest(a.data)))
+
+
+def newest(data: Path) -> set[str]:
+    """The last holdings report of every fund up to the cut-off."""
+    best: dict[str, tuple[int, str]] = {}
+    for p in sorted((data / "nport").glob("*_fund.csv")):
+        with p.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                m = tables.month(r["report"])
+                k = r["series"]
+                if m is not None and (k not in best or (m, r["acc"]) > best[k]):
+                    best[k] = (m, r["acc"])
+    return {acc for _, acc in best.values()}
 
 
 if __name__ == "__main__":

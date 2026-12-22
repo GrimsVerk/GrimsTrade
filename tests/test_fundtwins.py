@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import io
 import math
+import urllib.request
 import zipfile
+from http.client import HTTPMessage
 from pathlib import Path
 
 import numpy as np
@@ -283,3 +285,17 @@ def test_sealed_score_counts_missing_apart() -> None:
     got = build.score_sealed(pairs, {"a": a, "good": good, "bad": bad}, 100)
     assert (got["scored"], got["passed"], got["missing"]) == (2, 1, ["gone"])
     assert got["verdict"] == "fail"
+
+
+def test_the_contact_goes_to_the_filings_site_only(tmp_path: Path) -> None:
+    p = tmp_path / "contact.txt"
+    p.write_text("Somebody contact@example.org\n")
+    c = fetch.Client(p)
+    assert c.agent("https://www.sec.gov/x") == "Somebody contact@example.org"
+    for other in ("https://example.com/x", "http://www.sec.gov/x", "https://www.sec.gov.evil.org/"):
+        assert c.agent(other) == fetch.AGENT
+    ask = urllib.request.Request("https://www.sec.gov/a")
+    move = fetch.SameHost().redirect_request
+    none = HTTPMessage()
+    assert move(ask, io.BytesIO(), 302, "", none, "https://example.com/a") is None
+    assert move(ask, io.BytesIO(), 302, "", none, "https://www.sec.gov/b") is not None
