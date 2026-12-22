@@ -9,8 +9,9 @@ pages in bulk needs the owner's separate yes and is not something this file can 
 
 Found 2026-12-22: digi.bib.uni-mannheim.de publishes its page images only under paths its
 robots.txt closes to every program (/reichsanzeiger.fcgi, /viewer*, /periodika/fileadmin/),
-although the images carry the Public Domain Mark. So this file refuses them there: scans have
-to come from the owner's own browser or with the library's permission.
+although the images carry the Public Domain Mark. So `fetch` refuses them there. The one way
+past that is `fetch_test_page`: the owner's one-time exception for the accuracy test, at most 10
+images ever (docs/DECISIONS.md, 2026-12-22). In bulk they need the library's permission.
 """
 
 from __future__ import annotations
@@ -139,11 +140,61 @@ def fetch(store: Path, urls: Sequence[str], pause: float = PAUSE) -> list[Path]:
     return out
 
 
+# The owner's one-time exception of 2026-12-22. Do not raise the number or reuse it for another job.
+EXCEPTION_CAP = 10
+EXCEPTION_PAUSE = 12.0
+EXCEPTION_PATH = re.compile(
+    r"https://digi\.bib\.uni-mannheim\.de/periodika/fileadmin/data/"
+    r"DeutReunP_\d+_\d{8}/default/\d+_\d{4}_\d{3}_\d{2}\.jpg"
+)
+
+
+def fetch_test_page(store: Path, url: str, pause: float = EXCEPTION_PAUSE) -> Path:
+    """One page image for the accuracy test, from the address the library publishes for it.
+
+    Every request is written down before it is sent and counts, whatever comes back, so
+    nothing can slip past the cap. Anything but an image ends the use of the exception."""
+    if not EXCEPTION_PATH.fullmatch(url):
+        raise SystemExit(f"not a published page image, no exception for it: {url}")
+    store.mkdir(parents=True, exist_ok=True)
+    path = store / url.rsplit("/", 1)[1]
+    if path.exists():
+        return path
+    log, stop = store / "exception.jsonl", store / "exception.stopped"
+    used = len(log.read_text().splitlines()) if log.exists() else 0
+    if stop.exists():
+        raise SystemExit(f"the site refused earlier: {stop.read_text()}")
+    if used >= EXCEPTION_CAP:
+        raise SystemExit(f"all {EXCEPTION_CAP} exceptional page images are used")
+    if len({scan_id(x["url"]) for x in taken(store) if x["kind"] == "scan"}) >= CAP:
+        raise SystemExit(f"{CAP} page scans taken: the cap is reached")
+    row = {"url": url, "kind": "scan", "at": datetime.now(UTC).isoformat(timespec="seconds")}
+    for name in (log, store / "fetched.jsonl"):
+        with name.open("a") as fh:
+            fh.write(json.dumps(row) + "\n")
+    try:
+        body = get(url)
+    except urllib.error.HTTPError as e:
+        stop.write_text(f"{e.code} for {url}")
+        raise SystemExit(f"refused ({e.code}): stop") from e
+    if not body.startswith(b"\xff\xd8"):
+        stop.write_text(f"no image for {url}")
+        raise SystemExit("the answer is not an image: stop")
+    path.write_bytes(body)
+    time.sleep(pause)
+    return path
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("store", type=Path)
     ap.add_argument("urls", nargs="+")
+    ap.add_argument("--test-page", action="store_true", help="owner's exception, 10 images ever")
     a = ap.parse_args(argv)
+    if a.test_page:
+        for url in a.urls:
+            print(fetch_test_page(a.store, url))
+        return 0
     for p in fetch(a.store, a.urls):
         print(p)
     return 0

@@ -2,6 +2,14 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-22 (owner; Berlin price lists, branch `claude/berlin`): **a one-time exception allows up to
+  10 page images from digi.bib.uni-mannheim.de for the reading-accuracy test**, although its
+  robots.txt closes the image paths to programs. Why: the images carry the Public Domain Mark, and
+  the official API of the Deutsche Digitale Bibliothek serves the text of every page but the image
+  of page 1 only. One image at a time, at least 10 seconds apart, from the published address, with
+  an honest client name; a refusal by the site ends it. `berlinfetch.fetch_test_page` counts to 10
+  and then refuses. The rule itself stands: robots.txt is obeyed everywhere else, and any bulk
+  download still needs the library's permission.
 - 2026-12-15 (CoS ruling on lead 4's Q3 recommendation; records #614 `r1-persistence-map-1`
   sections 3-4, #618): **R1's guard keeps "the lower of two readings", and reading (ii), the direct
   Sharpe annualised by the square root of 12, is replaced by the HAC Sharpe reading.** Why: the map

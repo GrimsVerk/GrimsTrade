@@ -201,3 +201,32 @@ Allow: /en/open/
            "/")}  # fmt: skip
     assert ok == {"/viewer/x": False, "/en/service/": False, "/en/open/1": True,
                   "/aktienführer": False, "/scan/1.jpg": True, "/": True}  # fmt: skip
+
+
+def test_exception_counts_to_ten_and_stops(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    f = _load("berlinfetch")
+    base = "https://digi.bib.uni-mannheim.de/periodika/fileadmin/data/DeutReunP_1_18800508/"
+    urls = [f"{base}default/1_1880_107_{i:02d}.jpg" for i in range(1, 13)]
+    sent: list[str] = []
+
+    def fake(url: str, limit: int = 0) -> bytes:
+        sent.append(url)
+        return b"\xff\xd8 picture"
+
+    monkeypatch.setattr(f, "get", fake)
+    for bad in (base + "DeutReunP_1_18800508.pdf", "https://h.example/1.jpg"):
+        with pytest.raises(SystemExit, match="no exception"):
+            f.fetch_test_page(tmp_path, bad, pause=0)
+    for u in [*urls[:10], urls[0]]:  # the page asked for twice is served from disk
+        f.fetch_test_page(tmp_path, u, pause=0)
+    with pytest.raises(SystemExit, match="all 10"):
+        f.fetch_test_page(tmp_path, urls[10], pause=0)
+    assert sent == urls[:10]
+
+    other = tmp_path / "refused"
+    monkeypatch.setattr(f, "get", lambda url, limit=0: b"<html>are you a bot?")
+    with pytest.raises(SystemExit, match="not an image"):
+        f.fetch_test_page(other, urls[0], pause=0)
+    monkeypatch.setattr(f, "get", fake)
+    with pytest.raises(SystemExit, match="refused earlier"):
+        f.fetch_test_page(other, urls[1], pause=0)
