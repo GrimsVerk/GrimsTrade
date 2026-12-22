@@ -40,6 +40,9 @@ packages = ["src/grimstrade"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# Byte-for-byte copies of the power desk's frozen files (scripts/sync-power.sh, DECISIONS
+# 2026-12-22): a formatter would break their fingerprints.
+extend-exclude = ["power/*.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]

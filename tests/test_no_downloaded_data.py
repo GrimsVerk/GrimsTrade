@@ -115,6 +115,8 @@ OWN_PATHS = {
 # and hold no downloaded values. Allowed by path; the price-bar header check still applies, and a
 # CSV here must carry a sha256 column (`test_metadata_csvs_are_manifests`).
 METADATA_PATHS = {
+    # fingerprints of the power desk's frozen files (scripts/sync-power.sh); no values.
+    "power/FROZEN.json": "code fingerprints",
     # paper-trail provenance log: source, first/last day and row count per run (no values).
     data.SOURCES_LOG.as_posix(): "sources log",
     # digests of the private-mode state files (publish.allowed_paths; hashes only).
