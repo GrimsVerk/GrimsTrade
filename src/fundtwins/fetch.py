@@ -207,19 +207,41 @@ class RemoteZip:
             for m in members(client.span(url, offset, offset + length - 1))
         }
 
-    def stream(self, name: str, piece: int = 16 * CHUNK) -> Iterator[bytes]:
-        m = self.members[name.lower()]
+    def _pieces(self, m: Member, piece: int) -> Iterator[bytes]:
         head = self.client.span(self.url, m.offset, m.offset + 29)
         n, k = struct.unpack("<HH", head[26:30])
         pos, end = m.offset + 30 + n + k, m.offset + 30 + n + k + m.packed
-        inflate = zlib.decompressobj(-15) if m.method == 8 else None
         while pos < end:
             stop = min(end, pos + piece)
-            data = self.client.span(self.url, pos, stop - 1)
-            yield inflate.decompress(data) if inflate else data
+            yield self.client.span(self.url, pos, stop - 1)
             pos = stop
+
+    def keep(self, name: str, path: Path) -> None:
+        """Saves one table still packed, so it can be read later without the network."""
+        if path.exists():
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        part = path.with_suffix(".part")
+        with part.open("wb") as f:
+            for data in self._pieces(self.members[name.lower()], 16 * CHUNK):
+                f.write(data)
+        part.rename(path)
+
+    def stream(
+        self, name: str, piece: int = 16 * CHUNK, kept: Path | None = None
+    ) -> Iterator[bytes]:
+        m = self.members[name.lower()]
+        inflate = zlib.decompressobj(-15) if m.method == 8 else None
+        for data in _read(kept) if kept and kept.exists() else self._pieces(m, piece):
+            yield inflate.decompress(data) if inflate else data
         if inflate:
             yield inflate.flush()
+
+
+def _read(path: Path) -> Iterator[bytes]:
+    with path.open("rb") as f:
+        while data := f.read(CHUNK):
+            yield data
 
 
 def size_of(client: Client, url: str) -> int:

@@ -95,6 +95,14 @@ def nport(client: Client, data: Path, sealed: Path, q: str) -> str:
     return done.read_text()
 
 
+def fetch_holdings(client: Client, data: Path, q: str) -> str:
+    """The two large tables of one quarter, still packed: hardly any work but the network."""
+    z = open_zip(client, nport_url(q))
+    for t in ("fund_reported_holding", "identifiers"):
+        z.keep(f"{t}.tsv", data / "raw" / f"{q}_{t}.packed")
+    return "fetched"
+
+
 def holdings(client: Client, data: Path, q: str, keep: set[str]) -> str:
     """Holdings of the filings in ``keep`` only (all dated up to the cut-off)."""
     done = data / "holdings" / f"{q}.done"
@@ -102,6 +110,7 @@ def holdings(client: Client, data: Path, q: str, keep: set[str]) -> str:
         return "had"
     done.parent.mkdir(parents=True, exist_ok=True)
     z = open_zip(client, nport_url(q))
+    kept = [data / "raw" / f"{q}_{t}.packed" for t in ("fund_reported_holding", "identifiers")]
     wanted: set[str] = set()
     n = 0
     with (data / "holdings" / f"{q}.csv").open("w", newline="", encoding="utf-8") as f:
@@ -112,7 +121,8 @@ def holdings(client: Client, data: Path, q: str, keep: set[str]) -> str:
             "payoff_profile", "asset_cat", "issuer_type", "investment_country", "derivative_cat",
         ]  # fmt: skip
         w.writerow(cols)
-        for r in tables.rows(z.stream("fund_reported_holding.tsv"), cols):
+        table = z.stream("fund_reported_holding.tsv", kept=kept[0])
+        for r in tables.rows(table, cols):
             if r[0] in keep:
                 w.writerow(r)
                 n += 1
@@ -122,11 +132,14 @@ def holdings(client: Client, data: Path, q: str, keep: set[str]) -> str:
         w = csv.writer(f)
         w.writerow(["holding_id", "isin", "ticker"])
         for hid, isin, tick in tables.rows(
-            z.stream("identifiers.tsv"), ["holding_id", "identifier_isin", "identifier_ticker"]
+            z.stream("identifiers.tsv", kept=kept[1]),
+            ["holding_id", "identifier_isin", "identifier_ticker"],
         ):
             if hid in wanted and (isin or tick):
                 w.writerow([hid, isin, tick])
     done.write_text(json.dumps({"holdings": n}))
+    for p in kept:
+        p.unlink(missing_ok=True)
     return done.read_text()
 
 
@@ -321,9 +334,10 @@ def links(client: Client, data: Path, page: str, name: str) -> list[str]:
 
 def main(argv: list[str]) -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("step", choices=["nport", "holdings", "rr", "ncen", "trusts"])
+    ap.add_argument("step", choices=["nport", "holdings", "rr", "ncen", "trusts", "fetch"])
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--sealed", type=Path, required=True)
+    ap.add_argument("--only", default="", help="one quarter, such as 2025q2")
     a = ap.parse_args(argv)
     client = Client(a.data / "contact.txt")
 
@@ -347,8 +361,11 @@ def main(argv: list[str]) -> None:
         for u in links(client, a.data, page, "rr.htm"):
             q = u.split("/")[-1].split("_")[0]
             say(q, rr(client, a.data, a.sealed, q, u, text=q in TEXT_FROM))
-    else:
+    elif a.step == "fetch":
         for q in HOLDINGS_FROM:
+            say(q, fetch_holdings(client, a.data, q))
+    else:
+        for q in [a.only] if a.only else HOLDINGS_FROM:
             say(q, holdings(client, a.data, q, newest(a.data)))
 
 
