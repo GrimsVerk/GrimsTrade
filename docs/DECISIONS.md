@@ -46,6 +46,14 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   - **Practice score, on Ember's prices** (2024-12-21 to 2025-12-20, a year the design could be adjusted on): error 17%
     below the best published method per country on average, at least 5% in all 27 live countries.
     The sealed year (2025-12-21 to 2026-12-20) has not been opened.
+  - **Changes to the models since, all judged on practice prices** (Ember's, 30 countries, so not yet
+    on zones): weather weighted by people and wind farms instead of plain country averages (the
+    wide linear model's error 0.8% to 7.2% lower in the four countries tried, the trees' 0.4% to
+    5.1% in three); neighbours, nearby hours and older misses as inputs of the correcting model (lead
+    over the best published method 17.8% against 16.5%, one seed each); history before a neighbour's
+    first price filled in (Greece 1.6% lower, no effect on countries without such a neighbour).
+    A larger correcting model did worse than the plain one (17.4%) and was dropped. The practice
+    year has now been looked at more often, so its score flatters; the sealed year decides.
   - **Tries, not registered yet** (`ledger/tries.jsonl` is on `paper-trail`, which this branch does
     not touch). To register with `ledger.register_try` when it goes live, one line each:
     `power_desk` (the mix), its own models `power_learx`, `power_gbm`, `power_pool`, and the

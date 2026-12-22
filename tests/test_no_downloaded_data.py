@@ -109,6 +109,9 @@ OWN_PATHS = {
     "research/results/news-pessimism-day-counts.csv",  # our own yearly word counts (statistics)
     "tests/fixtures/golden_simulate.json",  # our own simulator output
     ".claude/settings.json",  # tool config
+    # the power desk's own weights: which weather grid cells speak for which price zone, computed by
+    # power/masks.py from open map shapes and hand-typed city sizes. No prices, no weather.
+    "power/masks.json",
 }
 
 # Metadata, not data: these files describe downloads (where from, when, how many rows, digests)

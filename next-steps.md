@@ -100,7 +100,8 @@ offline; `power.yml` has never run. Waiting for the ENTSO-E key. Then, in this o
    trains, scores the practice year, runs the peeking tests, freezes. Look at its data report first:
    the loader has only seen hand-made replies.
 2. **Sealed test**: `sealed.py run`, once. No change to the models after it. Copy `FROZEN.json` and
-   `SEALED.json` here with `scripts/sync-power.sh`.
+   `SEALED.json` here with `scripts/sync-power.sh`. `SEALED.json` (our own scores) then needs its
+   line in `OWN_PATHS` of `tests/test_no_downloaded_data.py`.
 3. **Seed** `power-trail` (`power/README.md`, "Start the record"), after the owner's yes; set the
    secret `ENTSOE_TOKEN`; merge.
 4. **Watch the first night.** Expected: prices fetched by 04:00 UTC, weather complete at 07:34, push
