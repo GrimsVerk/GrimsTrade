@@ -6,7 +6,8 @@
 
 `score` reads worlds from files (research/machine-format.md), opens the answers only when every
 world is done, and goes on where it stopped when the same command is given again. `dev` makes the
-worlds itself: a kind of machinesim2, or "old:KIND" for one of machinesim1.
+worlds itself: a kind of machinesim2, "old:KIND" for one of machinesim1, or "case:CASE"
+for one of machinecheck1 (blanks written as _).
 
 What is reported, under both meanings of "unused":
 - today_best, today_run, machine: as in machinescore1, to the last digit.
@@ -27,6 +28,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+import machinecheck1 as mc
 import machinerules1 as mr
 import machinerules2 as m2
 import machinescore1 as sc
@@ -79,6 +81,9 @@ def make(how: Any) -> tuple[ms.World, ms.Truth]:
         return ms.load_world(how), ms.Truth(np.zeros(0), np.zeros(0))
     kind, seed, i = how
     rng, des = np.random.default_rng([seed, i]), ms.designs()
+    if kind.startswith("case:"):
+        k = {**ms.KINDS["sparse"], "pi": 0.08, **mc.CASES[kind[5:].replace("_", " ")], "_des": des}
+        return ms.make_world(rng, k)
     if kind.startswith("old:"):
         return ms.make_world(rng, {**ms.KINDS[kind[4:]], "_des": des})
     return mw.make_world(rng, {**mw.KINDS[kind], "_des": des})

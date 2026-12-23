@@ -70,3 +70,9 @@ Design runs finished before 04:03 lack no. 24; read their own-setting shares as 
 51-61 claim lines on the repaired evidence: average chance 0.05/0.10/0.15/0.20, single chance 0.15 to 0.5, evidence lines
    3.2 and 1.65, 2.6 and 1.3, 2.0 and 1.0, none [1404]. Kept: 0.10, 0.40, 2.0 and 1.0. Bolder ones reached 9% to 12%
    false where data was searched and nobody knows it
+62 noise model with a third slow memory, 0.995 a month [1603]. Kept: straight lines in time 4.7% to 0.3% over 2.5 in very
+   long swings, steps 2.4% to 0.3%, nothing lost on real effects
+63-65 filter of 120 months; a straight line in time taken out of input and outcomes, with and without 62 [1603]. Not kept:
+   no better than 62, or 3 to 6 points of winners lost where the input is slow
+66-68 outcomes divided more fully by their volatility (0.95; 0.9 with a faster one; twice) [1604]. Not kept: inputs that
+   measure past volatility stay at 1% to 3% over 2.5

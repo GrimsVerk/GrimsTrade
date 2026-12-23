@@ -37,7 +37,7 @@ CLIP = 3.0  # outcomes beyond this many robust spreads are cut to it
 _SLOW = np.array([0.0, 0.02, 0.05, 0.10, 0.20, 0.35, 0.50])  # share of slow noise
 _P_SLOW = np.array([0.2, 0.2, 0.2, 0.2, 0.1, 0.06, 0.04])
 _ECHO = np.array([0.0, 0.1, 0.2, 0.3, 0.4, 0.46])  # part of a move that shows a month late
-_PHI = np.array([0.90, 0.97])  # monthly memory of the slow noise
+_PHI = np.array([0.90, 0.97, 0.995])  # monthly memory of the slow noise
 
 
 def _models() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
