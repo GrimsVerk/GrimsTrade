@@ -23,6 +23,7 @@ from fundtwins import (
     outcome,
     panel,
     sealed,
+    sweden,
     tables,
     yardstick,
 )
@@ -465,3 +466,83 @@ def test_later_check_scores_only_what_was_missing(tmp_path: Path) -> None:
     assert state["new"] == ("wait", "")
     assert state["old"][0] == "fail" and state["old"][1].count(" and ") == 2
     assert outcome.standing([before, got], later.EVERY).keys() == {"old"}
+
+
+def swedish(fund: str, fees: dict[str, str], prices: dict[str, float], w: float = 100.0) -> str:
+    """One made-up report in the regulator's format."""
+    classes = "".join(
+        f"<Förvaltningsavgift><Andelsklass_namn>{k}</Andelsklass_namn><Förvaltningsavgift_Typ>"
+        f"<Förvaltningsavgift_fast>{v}</Förvaltningsavgift_fast></Förvaltningsavgift_Typ>"
+        "</Förvaltningsavgift>"
+        for k, v in fees.items()
+    )
+    held = "".join(
+        "<FinansielltInstrument><Tillgångsslag_enligt_LVF_5_kap>ÖverlåtbartVärdepapper"
+        f"</Tillgångsslag_enligt_LVF_5_kap><ISIN-kod_instrument>{k}</ISIN-kod_instrument>"
+        "<Landkod_Emittent>SE</Landkod_Emittent><Nominellt_belopp />"
+        f"<Kurs_som_använts_vid_värdering_av_instrumentet>{p}"
+        "</Kurs_som_använts_vid_värdering_av_instrumentet>"
+        "<Valutakurs_instrument>1.</Valutakurs_instrument><Andel_av_fondförmögenhet_instrument>"
+        f"{w / len(prices)}</Andel_av_fondförmögenhet_instrument></FinansielltInstrument>"
+        for k, p in prices.items()
+    )
+    return (
+        '<?xml version="1.0" encoding="utf-8"?><VärdepappersfondInnehav xmlns="http://x/1">'
+        "<Bolagsinformation><Fondbolag_namn>House</Fondbolag_namn></Bolagsinformation>"
+        f"<Fondinformation><Fond_institutnummer>{fund}</Fond_institutnummer>"
+        f"<Fond_namn>Fund {fund}</Fond_namn><Förvaltningsavgift><MedAndelsklasser>{classes}"
+        "</MedAndelsklasser></Förvaltningsavgift><Fondförmögenhet>900000000</Fondförmögenhet>"
+        "<Standardavvikelse_24_månader>12.5</Standardavvikelse_24_månader><Jämförelseindex>"
+        "<Jämförelseindex>SIX Portfolio Return Index</Jämförelseindex></Jämförelseindex>"
+        f"<FinansiellaInstrument>{held}</FinansiellaInstrument></Fondinformation>"
+        "</VärdepappersfondInnehav>"
+    )
+
+
+def test_swedish_funds_from_file_to_score(tmp_path: Path) -> None:
+    rng = np.random.default_rng(3)
+    data, shut = tmp_path / "data", tmp_path / "sealed"
+    (data / "se").mkdir(parents=True)
+    shut.mkdir()
+    codes = [f"SE000000{k}000" for k in range(10)]
+    level = np.full(10, 100.0)
+    quarters = [f"{y}Q{q}" for y in range(2022, 2027) for q in range(1, 5)]
+    for q in [q for q in quarters if "2022Q3" <= q <= "2026Q3"]:
+        level *= 1 + rng.normal(0.02, 0.08, 10)
+        price = {c: round(float(p), 4) for c, p in zip(codes, level, strict=True)}
+        some = dict(list(price.items())[:5])
+        with zipfile.ZipFile((data / "se" if q <= "2025Q3" else shut) / f"{q}.zip", "w") as z:
+            z.writestr(
+                "a_1_X_2026-01-01 10.00.xml", swedish("1", {"A": "1,40", "B": "0.90"}, price)
+            )
+            z.writestr(
+                "b_2_X_2026-01-01 10.00.xml", swedish("2", {"A": "0.30", "B": "0.20"}, price)
+            )
+            z.writestr("c_3_X_2026-01-01 10.00.xml", swedish("3", {"A": "0.10"}, some))
+    sweden.pairs(data)
+    found = (data / "se_candidates.csv").read_text().splitlines()
+    assert [r.split(",")[:2] for r in found[1:]] == [["1", "2"]]
+    got = sweden.score(data, shut)
+    ours, rival = got["pairs"], got[sweden.RIVAL]
+    assert isinstance(ours, dict) and isinstance(rival, dict)
+    assert (ours["scored"], ours["passed"], ours["verdict"]) == (1, 1, "pass")
+    assert (rival["scored"], rival["passed"]) == (1, 0)
+
+
+def test_swedish_prices_that_jump_are_a_split() -> None:
+    r = sweden.Report("1", "", "", "", {"": 1.0}, False, 1e9, 10.0, "", {"X": 0.95, "Y": 0.05})
+    assert sweden.implied(r, {"X": 10, "Y": 10}, {"X": 11, "Y": 1}) == pytest.approx(10)
+    assert sweden.implied(r, {"X": 10, "Y": 10}, {"X": 1, "Y": 11}) is None
+
+
+def test_swedish_benchmarks_and_names_are_read_in_plain_words() -> None:
+    assert sweden.index_key("Jämförelseindex saknas") == ""
+    assert sweden.index_key("SIXPRX") == sweden.index_key("SIX Portfolio Return Index")
+    assert "values screen" in near_miss(sweden.english("OMXSBESGGI"), "OMX Stockholm Benchmark")
+    assert "size" in near_miss(sweden.english("Sverige Småbolag"), "Sverige")
+    assert "growth" not in near_miss(sweden.english("Tillväxtmarknad"), "")
+
+
+def test_swedish_screen_is_read_from_the_holdings() -> None:
+    assert sweden.one_sided({"A": 0.9, "ARMS": 0.027}, {"A": 0.95}) == pytest.approx(0.027)
+    assert sweden.one_sided({"A": 0.9}, {"A": 0.8}) == 0

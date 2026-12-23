@@ -57,3 +57,72 @@ fails when more than one scored pair in ten fails. The rival is scored on the sa
 cheapest fund, by the same fee, of the same kind (shares, bonds, mixed) and main country.
 
 **No luck verdict.** Without reported returns, skill or luck cannot be judged for these funds.
+
+## Changes made on practice data, before the sealed year was opened
+
+Four versions of the list were seen: 7, 5, 3 and then 2 originals with a copy.
+
+1. **Shared holdings are needed for bond and mixed funds too.** The US rule lets those pass on one
+   benchmark alone. That let in two pairs with 19% and 57% of holdings shared.
+2. **"No benchmark" is not a benchmark.** 85 funds report the words "Jämförelseindex saknas" (no
+   benchmark). They had counted as following the same one. Codes such as SIXPRX and OMXSBESGGI are
+   now spelled out, and Swedish words in names are read as their English ones.
+3. **A fund that gives to charity is not a copy of one that does not.** One fund gives 1% a year.
+4. **Funds named for institutions or pension plans are not originals either.** The question is
+   about ordinary savers.
+5. **An ethical screen is read from the holdings.** Words were wrong both ways: some funds screen
+   without saying so in name or benchmark. Now a pair fails when one fund lacks a holding that is
+   1% or more of the other. This took out two pairs whose copy holds a weapons maker the original
+   leaves out, and let in one pair where both funds screen. One of the two that went out had failed
+   the practice run below, so this change also made practice look better.
+
+## Result on practice data (30 September 2025)
+
+663 active funds, 435 with three full years of worked-out returns. **Two have a cheaper near-copy:**
+
+| Fund | Fee | Near-copy | Fee | Shared | Wobble | Fund size |
+|---|---|---|---|---|---|---|
+| Handelsbanken Sverige Index Criteria | 0.65% (0.20% in class A9) | SEB Sverige Indexfond | 0.25% | 99% | 0.28% | 61 bn kr |
+| Storebrand Sverige | 0.20% (0.10% in class C) | Nordnet Sverige Index | 0.00% | 97% | 0.31% | 27 bn kr |
+
+**Money.** At least 27 million kronor a year, from Storebrand Sverige alone. At most about 300
+million, if every krona sat in the dearest classes. The files do not say how much sits in each.
+
+**Can an ordinary buyer get them?** Looked up by web search on 2026-12-23. Avanza, a broker for
+private savers, has a buying page for SEB Sverige Indexfond, class B. Nordnet sells Nordnet Sverige
+Index to private savers, with a limit of 100,000 kronor per order and day. No minimum purchase was
+found for either; that is not proof there is none. Handelsbanken's 0.65% classes have no minimum,
+while its 0.20% classes have one or are kept for certain buyers, so ordinary savers do pay 0.65%.
+The search also showed that SEB lowered the fee of its fund again on 2026-03-01, which lies inside
+the sealed year. Nothing was changed because of it.
+
+**Practice run of the pass rule**, on the four quarters to 2025Q3. The pairs were chosen on the
+same data, so a pass says little. Both pairs held up. The rival, Avanza Zero for both, failed both.
+
+| Pair | Shared | Volatility gap | Wobble | Copy minus original |
+|---|---|---|---|---|
+| Storebrand Sverige to Nordnet Sverige Index | 98% | 0.13 | 0.42% | +0.26 |
+| Handelsbanken Sverige Index Criteria to SEB Sverige Indexfond | 99% | 0.05 | 0.20% | +0.48 |
+
+**What this does not say.**
+- Only funds registered in Sweden are covered. Many funds sold there are registered in Luxembourg
+  or Ireland. A fund with no copy here may well have one among those.
+- "No copy" often means "could not be judged": 228 funds lack three full years of returns.
+- Two pairs cannot prove a method. The sealed check tests these two names, not the rule at large.
+- Returns are worked out from holdings, not reported by the funds.
+
+## The sealed check
+
+Frozen lists, first 16 characters of their SHA-256: pairs 8b4a11e3a99ea42d, rival 5ca9d63d2544b432. The scorer
+prints both. With two pairs, a single failure means the claim fails.
+
+    python -m fundtwins.sweden score --data DIR --sealed DIR
+
+## Spain, looked at and parked
+
+The Spanish regulator, CNMV, publishes total cost, returns, daily values and holdings for every
+Spanish-registered share class (3,119 in June 2025). Its legal notice allows free private use, and
+other use when copied faithfully with the source named: "La distribución o reproducción de la
+información que se difunde en el sitio Web de la Comisión Nacional del Mercado de Valores debe ser
+realizada fielmente, sin manipular ni alterar los contenidos." It allows publishing calculations
+and does not mention programs. Foreign funds and buying conditions are missing there too.
