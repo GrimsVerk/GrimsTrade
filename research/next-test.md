@@ -179,8 +179,8 @@ Six forms were tried: four of today's rules, and `machine` with and without the 
 markets, all six ran the same tests in the same order and named the same finds. Scores differ by rounding only
 (at most 0.00004).
 
-`machine2` was taken through 60 markets of the same 8 kinds, 134 tests each, with the same result: the same tests in the same order and
-the same finds in all 60. That was one step before the freeze. Since then only data sets that say nothing and the mark for past prices
+`machine2` was taken through 64 markets of the same 8 kinds, 134 tests each, with the same result: the same tests in the same order and
+the same finds in all 64. That was one step before the freeze. Since then only data sets that say nothing and the mark for past prices
 were added. The tests repeat the comparison for all seven forms on small markets.
 
 ## The record
