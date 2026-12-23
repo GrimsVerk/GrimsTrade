@@ -21,6 +21,7 @@ import machinescore2 as s2  # type: ignore[import-not-found]  # noqa: E402
 import machinesim1 as ms  # type: ignore[import-not-found]  # noqa: E402
 import machinesim2 as mw  # type: ignore[import-not-found]  # noqa: E402
 import machinestudy2 as st  # type: ignore[import-not-found]  # noqa: E402
+import nexttest1 as nt  # type: ignore[import-not-found]  # noqa: E402
 
 TAB = mr.own_bar_table()
 
@@ -152,3 +153,27 @@ def test_score_command_stops_goes_on_and_agrees(tmp_path: Path, capsys: Any) -> 
     assert "0 of 2" in capsys.readouterr().out
     s2.main(["score", str(d), "--boot", "5"])
     assert "machine2" in capsys.readouterr().out
+
+
+def test_an_input_made_of_past_outcomes_alone_holds_no_evidence() -> None:
+    rng = np.random.default_rng(8)
+    y = rng.standard_normal(400)
+    for x in (-st.later(y, 1), np.ones(400), st.later(np.convolve(y, np.ones(3))[:400], 1)):
+        x = x - x.mean()
+        z, d, vec = m2.clean_z(x, y)
+        assert abs(z) < 4 and 0 < d < 2.5 and np.isfinite(vec).all()
+
+
+def test_no_is_cannot_tell_when_the_input_is_made_of_past_outcomes() -> None:
+    y = np.random.default_rng(9).standard_normal((2, 480))
+    past = ms.unit(np.convolve(y[0], np.arange(9, 0, -1))[:480])
+    legs = [ms.Leg(ms.unit(st.later(past, 1)), y[0], 0, 0, True),
+            ms.Leg(ms.ar1(np.random.default_rng(10), 0.9, 480), y[1], 1, 0, True)]  # fmt: skip
+    ideas = [ms.Idea(-1, i, 0.0, 1, [g]) for i, g in enumerate(legs)]
+    ev = [[m2.read2(TAB, d, 0)] for d in ideas]
+    t = m2.tabulate2(ms.World(ideas, 2), TAB)
+    lab = mr.Lab(mr.Table(2, t.parent, t.family, t.open_t, t.plans, ev, {}, t.spans), "project")
+    lab.test(0, 0)
+    lab.test(1, 0)
+    out = nt.judge_machine2(lab)
+    assert out.finds == [] and out.note[0].startswith("cannot tell") and 1 not in out.note

@@ -30,7 +30,6 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
-from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -137,7 +136,23 @@ class Stat:
 FIRST = Stat("machine-1")
 
 # The repaired rules: `machine` picks, on the repaired evidence; the claim lines are machine-2's.
-judge_machine2 = partial(judge_machine, lam=m2.ALONE, one=m2.ONE, unused=m2.UNUSED)
+HALF = 0.5  # with less of its planned evidence left, a test of machine2 decides nothing
+
+
+def judge_machine2(lab: mr.Lab) -> Judged:
+    """machine2's verdict. An idea that is no find, and whose inputs are mostly made of the past
+    outcomes that machine2 takes out, gets "cannot tell" and not "no"."""
+    out = judge_machine(lab, lam=m2.ALONE, one=m2.ONE, unused=m2.UNUSED)
+    held: dict[int, list[float]] = {}
+    for (i, j), e in lab.seen.items():
+        v = held.setdefault(i, [0.0, 0.0])
+        v[0] += e.d**2
+        v[1] += lab.plans(i)[j].d ** 2
+    for i, (got, planned) in held.items():
+        if i not in out.finds and i not in out.note and got < HALF**2 * planned:
+            out.note[i] = (f"cannot tell: {100 * (got / planned) ** 0.5:.0f}% of the evidence is "
+                           "left without what past outcomes made of the input")  # fmt: skip
+    return out
 
 
 def run_machine2(lab: mr.Lab) -> Judged:

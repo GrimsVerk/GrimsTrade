@@ -135,6 +135,8 @@ def clean_z(x: np.ndarray, y: np.ndarray) -> tuple[float, float, np.ndarray]:
     r = v - m @ b
     vec = m @ g[0]  # how much each month moves the slope
     size = float(vec @ vec)
+    if not (np.ptp(x) > 0 and float(x0.std()) > 1e-6 * float(x.std()) and size > 0):
+        return 0.0, 1e-3, np.zeros(n)  # nothing of the input is its own: no evidence either way
     plain = float(r @ r) / (n - 2) * size
     hat = np.minimum(np.einsum("ij,jk,ik->i", m, g, m), 0.9)
     robust = float((vec**2 * r**2 / (1 - hat)).sum())  # wild months may fall where x is large

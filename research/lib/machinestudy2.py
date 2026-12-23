@@ -3,6 +3,7 @@
     uv run python research/lib/machinestudy2.py grid N SEED [--json OUT]     # every mixture
     uv run python research/lib/machinestudy2.py odd N SEED [--json OUT]      # reactions left out
     uv run python research/lib/machinestudy2.py strange N SEED [--json OUT]  # outcomes left out
+    uv run python research/lib/machinestudy2.py past N SEED [--json OUT]     # made of past prices
     uv run python research/lib/machinestudy2.py power N SEED [--json OUT]    # cost to real effects
 
 For each cell: mean, spread and tails of z without effect, old statistic and new. A good one has
@@ -18,6 +19,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import machinerules1 as mr
 import machinerules2 as m2
 import machinesim1 as ms
 import numpy as np
@@ -216,6 +218,63 @@ def power(n: int, seed: int, ir: float = 0.4) -> dict[str, Any]:
     return out
 
 
+# Inputs made from the market's own past: weights on its last outcomes, how much of the input is
+# something else, and that part's monthly memory.
+PAST: dict[str, tuple[np.ndarray, float, float]] = {
+    "nothing from past prices": (np.zeros(1), 1.0, 0.95),
+    "last month, turned": (-np.ones(1), 0.0, 0.0),
+    "last 12 months": (np.ones(12), 0.0, 0.0),
+    "last 12 months without the last one": (np.r_[0.0, np.ones(11)], 0.0, 0.0),
+    "price over its 10-month average": (np.arange(9, 0, -1) / 10, 0.0, 0.0),
+    "months 13 to 60, turned": (np.r_[np.zeros(12), -np.ones(48)], 0.0, 0.0),
+    "valuation, 9/10 price": (-(0.98 ** np.arange(240)), 0.1, 0.98),
+    "valuation, half price": (-(0.98 ** np.arange(240)), 0.5, 0.98),
+    "last 12 months of a market 0.6 alike": (np.ones(12), 0.64, -1.0),
+}
+
+
+def past(n: int, seed: int) -> dict[str, Any]:
+    """What is left of real ideas (IR 0.5 and 1) whose input is made from past prices. `kept`: the
+    evidence a test holds over the evidence planned from the input alone."""
+    out: dict[str, Any] = {}
+    tab = mr.own_bar_table()
+    for no, (name, (w, part, phi)) in enumerate(PAST.items()):
+        for ir in (0.0, 0.5, 1.0):
+            rng, des, rows = np.random.default_rng([seed, no]), ms.designs(), []
+            for _ in range(n):
+                m, slow = draw_n_phi(rng, des)
+                e, _, _ = outcome(rng, m + len(w), rng.choice([0.0, 0.3]), 0.05, True)
+                own = np.convolve(e, w)[: len(e)]
+                if phi < 0:  # the same sum of what the other market does by itself
+                    other = np.convolve(rng.standard_normal(len(e)) * e.std(), w)[: len(e)]
+                else:
+                    other = ms.ar1(rng, slow if name.startswith("nothing") else phi, len(e))
+                a, b = math.sqrt(1 - part) / (own.std() or 1.0), math.sqrt(part) / other.std()
+                y, x = e.copy(), np.zeros(len(e))
+                push = ir / math.sqrt(12) * float(e[-m:].std())
+                for t in range(len(w), len(e)):
+                    x[t] = a * (w @ y[t - len(w) : t][::-1]) + b * other[t - 1]
+                    y[t] = e[t] + push * x[t]
+                x, y = ms.unit(x[-m:]), y[-m:]
+                idea = ms.Idea(-1, 0, 0.0, 1, [ms.Leg(x, y, 0, 0, True)])
+                old, new = mr.read_leg(tab, idea, 0), m2.read2(tab, idea, 0)
+                plan = mr.plan_leg(x, True).d
+                rows.append((new.d / plan, old.d / plan, new.z, old.z, old.t / old.bar))
+            q = np.array(rows)
+            out[f"{name}, IR {ir}"] = c = {
+                "kept": float(np.median(q[:, 0])), "kept_low": float(np.quantile(q[:, 0], 0.1)),
+                "kept_high": float(np.quantile(q[:, 0], 0.9)),
+                "kept_old": float(np.median(q[:, 1])),
+                "under_half": float((q[:, 0] < 0.5).mean()),
+                "z": float(q[:, 2].mean()), "z_old": float(q[:, 3].mean()),
+                "over_2": float((q[:, 2] > 2).mean()), "over_2_old": float((q[:, 3] > 2).mean()),
+                "today": float((q[:, 4] >= 1).mean()),
+            }  # fmt: skip
+            print(f"{name:38s} IR {ir}  " + "  ".join(f"{k} {v:.2f}" for k, v in c.items()),
+                  flush=True)  # fmt: skip
+    return out
+
+
 def summary(res: dict[str, Any]) -> None:
     for w in ("old", "new"):
         q = {k: np.array([c[w][k] for c in res.values()]) for k in next(iter(res.values()))[w]}
@@ -226,12 +285,13 @@ def summary(res: dict[str, Any]) -> None:
                           for k in q if k.startswith("over")))  # fmt: skip
 
 
+STUDIES = {"grid": grid, "odd": odd, "strange": strange, "power": power, "past": past}
+
+
 def main(argv: list[str]) -> None:
-    if len(argv) < 3 or argv[0] not in ("grid", "odd", "strange", "power"):
+    if len(argv) < 3 or argv[0] not in STUDIES:
         raise SystemExit(__doc__)
-    res = {"grid": grid, "odd": odd, "strange": strange, "power": power}[argv[0]](
-        int(argv[1]), int(argv[2])
-    )
+    res = STUDIES[argv[0]](int(argv[1]), int(argv[2]))
     if argv[0] == "grid":
         summary(res)
         for k, c in sorted(res.items(), key=lambda a: -a[1]["new"]["over_1.645"])[:8]:

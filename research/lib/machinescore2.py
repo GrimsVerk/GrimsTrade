@@ -36,6 +36,7 @@ import machinesim1 as ms
 import machinesim2 as mw
 import numpy as np
 from nexttest1 import judge_today
+from scipy.signal import lfilter
 
 
 def run(table: m2.Table2, unused: str) -> dict[str, mr.Result]:
@@ -82,6 +83,16 @@ def make(how: Any) -> tuple[ms.World, ms.Truth]:
         return ms.load_world(how), ms.Truth(np.zeros(0), np.zeros(0))
     kind, seed, i = how
     rng, des = np.random.default_rng([seed, i]), ms.designs()
+    if kind.startswith("vol"):  # "vol30:KIND": 30% of the ideas without effect measure volatility
+        share, kind = kind[3:].split(":", 1)
+        w, truth = make((kind, seed, i))
+        r2 = np.random.default_rng([seed, i, 7])
+        for k, d in enumerate(w.ideas):
+            if not truth.real[k] and r2.random() < int(share) / 100:
+                for g in d.legs:
+                    v = lfilter([0.1], [1.0, -0.9], np.abs(g.y - g.y.mean()) - np.abs(g.y).mean())
+                    g.x = ms.unit(r2.choice([-1.0, 1.0]) * np.r_[0.0, v[:-1]])
+        return w, truth
     if kind.startswith("case:"):
         k = {**ms.KINDS["sparse"], "pi": 0.08, **mc.CASES[kind[5:].replace("_", " ")], "_des": des}
         return ms.make_world(rng, k)
