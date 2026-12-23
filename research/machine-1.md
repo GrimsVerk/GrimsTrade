@@ -16,7 +16,9 @@ ledger are not edited.
 4. **The numbers are small.** One programme of 134 tests ends with about 0.9 real winners, against 0.5 for today's rules.
 5. No past gate becomes a candidate. The least unlikely has a 92% chance of being false.
 
-**A repaired version exists**, beside this one and not yet through a hidden test: [`machine-2.md`](machine-2.md).
+**Later the same day, a second hidden test** (1,800 new worlds, run once): these rules **with their check** had 1% to 3% false finds in all three deciding groups, also the rougher one, and 4.2 / 4.7 times the winners of
+today's rules at 10% false in worlds like our record (1.3 / 1.4 times at own settings). They lead new tests, with the check always on. A repaired version without a check failed:
+[`machine-2.md`](machine-2.md). How to use it: [`next-test.md`](next-test.md).
 
 What the owner has to choose, in plain words: [`machine-1-choice.md`](machine-1-choice.md).
 
@@ -93,7 +95,7 @@ Under the looser meaning no case is above 4.5% with the check. In worlds set lik
 
 A first check asked for a reaction **and** an echo. It left 15% false (seed 606) when inputs react within a month, so it was dropped.
 
-This was measured in our own worlds only. The hidden worlds were not used for it, so it is not shown that the check repairs the rougher group there.
+This was measured in our own worlds only. The first hidden worlds were not used for it. The second hidden test did use it: 3% false in the rougher group.
 
 **A possible repair, not made.** Adding last month's outcome as a separate control brings the average z without effect from 0.87 to -0.14
 when inputs react three months late, and from 1.21 to 0.17 with everything on, at no cost where a real effect is present. When they react within one

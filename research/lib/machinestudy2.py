@@ -4,6 +4,7 @@
     uv run python research/lib/machinestudy2.py odd N SEED [--json OUT]      # reactions left out
     uv run python research/lib/machinestudy2.py strange N SEED [--json OUT]  # outcomes left out
     uv run python research/lib/machinestudy2.py past N SEED [--json OUT]     # made of past prices
+    uv run python research/lib/machinestudy2.py part N SEED [--json OUT]     # why it failed
     uv run python research/lib/machinestudy2.py power N SEED [--json OUT]    # cost to real effects
 
 For each cell: mean, spread and tails of z without effect, old statistic and new. A good one has
@@ -285,7 +286,41 @@ def summary(res: dict[str, Any]) -> None:
                           for k in q if k.startswith("over")))  # fmt: skip
 
 
-STUDIES = {"grid": grid, "odd": odd, "strange": strange, "power": power, "past": past}
+def part(n: int, seed: int) -> dict[str, Any]:
+    """Why machine2 failed its hidden test. The input falls (or rises) at once after gains and has a
+    slow life of its own. It foretells nothing. It answers either the whole outcome or only the part
+    of it that is new, not the part priced one or two months late, or the slow drift."""
+    out: dict[str, Any] = {}
+    for no, (way, share) in enumerate(
+        (("nothing late", 0.0), ("priced late", 0.55), ("drift", 0.1))
+    ):
+        for whole in (True, False):
+            for w in (-0.75, 0.75):
+                rng, q = np.random.default_rng([seed, no, whole, int(w > 0)]), []
+                for _ in range(n):
+                    new, other, own = rng.standard_normal((3, 780))
+                    if way == "drift":
+                        other = ms.ar1(rng, 0.96, 780)
+                    else:
+                        other = np.asarray(lfilter([0.4, 0.35, 0.25], [1.0], other)) / 0.5874
+                    y = math.sqrt(1 - share) * new + math.sqrt(share) * other
+                    answer = lfilter(
+                        [math.sqrt(1 - 0.09)], [1, -0.3], later(y if whole else new, 1)
+                    )
+                    slow = lfilter([math.sqrt(1 - 0.94**2)], [1, -0.94], own)
+                    x = ms.unit((math.sqrt(1 - w * w) * slow + w * answer)[-480:])
+                    y = y[-480:] - y[-480:].mean()
+                    q.append((float(x @ y) / y.std() / math.sqrt(480), m2.clean_z(x, y)[0]))
+                a = np.array(q)
+                name = f"{way}, answers {'the whole' if whole else 'the new part'}, {w:+.2f}"
+                out[name] = c = {"plain t": float(a[:, 0].mean()), "repaired": line(a[:, 1])}
+                print(f"{name:46s} plain t {c['plain t']:5.2f}  repaired z {a[:, 1].mean():5.2f}, "
+                      f"over 2.5 {100 * float((a[:, 1] > 2.5).mean()):5.1f}%",
+                      flush=True)  # fmt: skip
+    return out
+
+
+STUDIES = {"grid": grid, "odd": odd, "strange": strange, "power": power, "past": past, "part": part}
 
 
 def main(argv: list[str]) -> None:

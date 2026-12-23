@@ -1,5 +1,8 @@
 # The new testing rules: what you can choose
 
+> **Closed.** The owner chose B. The repaired rules failed their hidden test on 23 December 2026. The rules with their check passed it (1% to 3% false finds) and lead new tests. See
+> [`next-test.md`](next-test.md) and [`machine-2.md`](machine-2.md). The page below is as it was at the choice.
+
 One page in plain words. Numbers and limits: [`machine-1.md`](machine-1.md). Everything was tried in simulated markets, never on
 real money or real prices.
 

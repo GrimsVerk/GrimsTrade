@@ -6,24 +6,27 @@ simulated markets.
 
 ## Which verdict counts
 
-One rule **leads**. It picks the tests, and only its "yes" makes an idea a candidate. The other two are
-there to compare. Their "yes" never turns a "no" into a candidate. A candidate must still pass the
-strategy bar (`BAR.md`).
+**`machine` with its check leads.** Only its "yes" makes an idea a candidate. The other two verdicts are there to compare. Their "yes"
+never turns a "no" into a candidate. A candidate must still pass the strategy bar (`BAR.md`).
 
-The leading rule is one setting: `round --lead RULE`. It can change between rounds, never inside one.
-A round is six tests.
+| Column | Rule | Hidden test of 23 December 2026: false finds | Counts? |
+|---|---|---|---|
+| **`machine`** | the new rules of [`machine-1.md`](machine-1.md), on data that pass the reaction check | 1% to 3% | **yes** |
+| `today` | one test over its own pass line, or two weaker passes, the second on unused data | 15% to 22% | no |
+| `machine2` | the repaired rules of [`machine-2.md`](machine-2.md), on all data except ideas made from past prices | **11% to 37%: failed** | no |
 
-| Column | Rule | Used on |
-|---|---|---|
-| `today` | one test over its own pass line, or two weaker passes, the second on unused data | all data |
-| `machine` | the new rules of [`machine-1.md`](machine-1.md) | data that pass the reaction check |
-| `machine2` | the repaired rules of [`machine-2.md`](machine-2.md); they still have to pass a hidden test | all data, except ideas made from past prices |
+The false shares are those in the three groups that decided: worlds like our record, rougher ones, and ones where most inputs answer prices. The line was 10%, fixed before.
+In worlds like our record `machine` with its check found 0.9 real winners per 134 tests, 1.3 to 1.4 times as many as today's rules. With both held to 10% false it is 4.2 to 4.7
+times. Those 1,800 worlds have been opened since, so nothing tuned on them can be called tested.
+
+`machine` also picks the tests, unless `round --pick RULE` says otherwise. Who picks can change between rounds, never inside one. Who picks changes nothing about
+which verdict counts. A round is six tests.
 
 ## How to use it
 
     uv run python research/lib/nexttest1.py add IDEA.json --data DIR
     uv run python research/lib/nexttest1.py check --data DIR
-    uv run python research/lib/nexttest1.py round --lead machine --tests 134 --data DIR
+    uv run python research/lib/nexttest1.py round --tests 134 --data DIR
     uv run python research/lib/nexttest1.py next
     uv run python research/lib/nexttest1.py result IDEA/SET --data DIR
     uv run python research/lib/nexttest1.py report
@@ -59,77 +62,74 @@ than this:
 
 | Rule | Knows before a test | Reads outcomes early? |
 |---|---|---|
+| `machine` | length, dates, tests left, and two numbers of the input: how slowly it moves and how much a test on it could show | **yes, through the check** |
+| `machine2` | the same as `machine` | no |
 | `today` | the order of the ideas, which data sets they have, which are unused | no |
-| `machine2` | also: length, dates, tests left, and two numbers of the input: how slowly it moves and how much a test on it could show | no |
-| `machine` | the same as `machine2` | **yes, through the check** |
 
-**The check is the one exception.** `machine` plans over the whole list, so it must know at the start
-which data sets it may use. The check therefore reads the outcomes of every listed data set before the first
-test. We allow this, for four reasons:
+## The check: what it reads, and when
 
-- It compares the input with outcomes that came **before** it. The test uses those that come after.
-- Only "reacts" or "does not react" and the strength leave the check. The direction does not.
+**What.** The full outcome file of every data set you list, for every idea, also those that will never be tested.
+
+**When.** When you run `check`, which `machine` demands before it names its first test, and again for each idea added later. It must know at the start which data
+sets it may use, because it plans over the whole list.
+
+**What it does with them.** It takes the input's surprise in each month and compares it with the outcomes of the six months BEFORE. It never compares the input with the outcome
+that follows, which is what the test does.
+
+**What comes out.** "Reacts" or "does not react", and one number for the strength, without its direction. Both are stored. Only yes or no reaches `machine`. A data set
+that reacts is not used.
+
+**Does it use the data up? We say no, and the data stay "unused" for the later test.** The reasons:
+
 - The answer can only take data away from `machine`. It never helps an idea.
 - It does not tell which way the test will go. Over 490,000 simulated data sets without an effect, the
   correlation between the check's number and the test's score stayed between -0.02 and 0.01.
+- The hidden test was run exactly like this, with the check on every data set first. The 1% to 3% false finds include whatever the check gives away.
 
-It does tell something else: where inputs react, test scores are wilder in both directions. That is what the
-check is for.
+**What is still true:** the outcomes have been opened. If anyone looks at the files, plots them or tries the tested link while they are open, the data are used, and then the label
+must say so. The command cannot stop that. Nobody should do it.
 
-So a check does not count as a read, and the data stay "unused". Each data set is checked once, and its input
-cannot be swapped afterwards: a changed input is a new idea. When `today` or `machine2`
-leads, nothing is read early: the check runs together with the test.
+The check does tell one thing: where inputs react, test scores are wilder in both directions. That is what it is for.
 
-The command cannot stop a person from opening the files. Nobody should.
+Each data set is checked once, and its input cannot be swapped afterwards: a changed input is a new idea. In a round picked by `today` or `machine2` no check is needed first. It runs together
+with the test.
 
-## Ideas made from past prices: `machine2` cannot tell
+**The price.** The check throws data away: about 4 in 10 data sets in our worlds like the record, most of them where many inputs answer prices. An idea with no data set left cannot
+become a candidate here. The report lists such ideas. No other verdict takes the place of the missing one.
 
-`machine2` takes out of the input what past outcomes of the same market made of it. That is how it avoids false
-finds. If the input is made of those outcomes, little or nothing is left to judge. The planner cannot see this by
-itself: it knows the input alone, and would have to read outcomes to find out. So the person says it.
+## Ideas made from past prices
 
-**`past_prices` is a required field.** Say `true` if the input is built from past prices of the market it is to
+`past_prices` stays a required field. Say `true` if the input is built from past prices of the market it is to
 predict, or from their volatility: momentum, trend, reversal, price over an average, valuation ratios, past volatility,
 memory of a crash. Prices of another market do not count. Decide it from how the input is built, before any
 result, and not from the data.
 
-With `true`:
+What it does now that `machine` leads:
 
-- `machine2` plans no test on the idea and its verdict is "cannot tell: made from past prices".
-- The idea waits for a round led by `today`. The report lists such ideas.
-- A "yes" of `today` on them is weak. It often says yes to inputs that react to past prices when nothing is there. The report says so
-  beside each one.
+- **It does not stop `machine`.** The check measures the same thing directly, and the hidden test was passed without this mark.
+- **It adds a warning to a candidate.** The check looks back six months only. An input made from older prices, or from volatility, can pass it.
+- **It still stops `machine2`,** which cannot judge such ideas. Its verdict is "cannot tell: made from past prices".
+- **It warns beside a "yes" of `today`,** which often says yes to such inputs when nothing is there.
 
-What is left of a real idea with a Sharpe ratio of 0.5, 400 simulated tests per row. "Kept" is the evidence left, as a share of what the
-rule had planned with. "Finds" is the share of tests over 2 for `machine2`, and over its own pass line for `today`.
+How many data sets of each kind pass the check (300 simulated each, seeds 1902 and 1903):
 
-| Input | Kept | `machine2` finds | `today` finds | `today` finds when nothing is real |
-|---|---|---|---|---|
-| nothing from past prices | 103% | 70% | 8% | 0% |
-| last month, turned (reversal) | 4% | 1% | 2% | 0% |
-| price over its 10-month average | 7% | 1% | 25% | 7% |
-| last 12 months (momentum) | 34% | 14% | 13% | 3% |
-| last 12 months without the last one | 36% | 9% | 6% | 0% |
-| valuation, 9/10 of its news is price | 56% | 6% | 0% | 0% |
-| valuation, half of its news is price | 95% | 35% | 1% | 0% |
-| months 13 to 60, turned (five-year reversal) | 101% | 49% | 0% | 0% |
-| last 12 months of another market, 0.6 alike | 77% | 63% | 18% | 1% |
+| Input | Passes the check |
+|---|---|
+| nothing from past prices | 99% |
+| last month; last 12 months; the same without the last month; price over its 10-month average | 0% |
+| valuation, half or more of its news is price | 0% to 1% |
+| months 13 to 60, turned (five-year reversal) | 95% |
+| past volatility | 44% |
 
-An outside critic measured other forms on other worlds: 3% to 5% kept for one to three months, 31% for valuation, 48% for five-year
-reversal, 52% for twelve-month momentum. So how much is left of a slow input depends on its form. The field treats them all alike, which costs `machine2` some
-five-year and valuation ideas it could have judged.
+So with these rules **momentum, trend, short reversal and valuation ideas can hardly ever become candidates.** That is a gap, not a verdict on them.
 
-**A second net.** After a test, `machine2` knows how much evidence was left. If it is less than half and the idea is no find, the
-report says "cannot tell" with the share, instead of "no". This reads no outcome early. It catches a forgotten `true` for reversal and price
-over an average nearly always, for momentum 9 times in 10, for valuation less than half the time. It also catches an input that reacts strongly to
-past outcomes without being made from them. It does not save the test.
-
-**Not in the hidden test.** The hidden worlds have no such label. There `machine2` is scored without it, and spends tests on these ideas.
+After a test `machine2` says "cannot tell" instead of "no" when less than half of the planned evidence was left. The numbers for each kind of input are in
+`results/machine-2-statistic.json`.
 
 ## What the other two verdicts mean
 
 They judge tests they did not choose. Their verdict says "on these tests, this rule would say yes". It
-does not say what the rule would have found if it had led.
+does not say what the rule would have found if it had picked the tests.
 
 - `today` takes the first and the second test that were run on an idea as its two tests.
 - `machine` judges all tests on data that pass the check, whoever picked them.
@@ -137,7 +137,7 @@ does not say what the rule would have found if it had led.
 Real finds per programme of 134 tests, with the share of false finds in brackets. 200 simulated programmes per
 row:
 
-| Market | Leads | Verdict of `today` | Verdict of `machine` | If any yes counted |
+| Market | Picks the tests | Verdict of `today` | Verdict of `machine` | If any yes counted |
 |---|---|---|---|---|
 | like our record | `today` | **0.6 (26%)** | 0.4 (3%) | 0.7 (24%) |
 | like our record | `machine` | 0.8 (5%) | **1.4 (2%)** | 1.5 (4%) |
@@ -146,26 +146,15 @@ row:
 | stale prices, half the inputs react | `today` | **0.8 (76%)** | 0.2 (3%) | 0.8 (75%) |
 | stale prices, half the inputs react | `machine` | 0.5 (7%) | **0.8 (4%)** | 0.8 (8%) |
 
-With `machine2` in the lead (100 to 200 programmes per row, seed 1701, "unused" as the project means it):
+A "yes" of `machine2` beside a "no" of `machine` is most often worth nothing when the input falls after gains: that is where 87% of its false finds in the hidden test came from.
 
-| Market | Verdict of `machine2` | Verdict of `today` | Verdict of `machine` | If any yes counted |
-|---|---|---|---|---|
-| like our record | **1.7 (3%)** | 1.0 (16%) | 1.1 (2%) | 1.9 (12%) |
-| like our record, inputs react one month late | **1.7 (2%)** | 1.0 (50%) | 1.1 (2%) | 1.9 (36%) |
-| rougher | **1.8 (3%)** | 1.2 (28%) | 1.1 (0%) | 2.1 (19%) |
-| every input reacts | **1.2 (1%)** | 0.9 (41%) | 0.3 (0%) | 1.6 (30%) |
-| more real ideas | **5.2 (3%)** | 2.5 (3%) | 4.2 (1%) | 5.5 (4%) |
-
-With nothing real to find, `machine2` named something in 0 of 150 programmes, and "any yes" in 29%.
-
-- Who leads matters more than who judges. `machine` finds two to four times as many when it also picks the tests.
-- `today` looks better when `machine` leads, because it then gets better tests on checked data. That is not
+- Who picks matters more than who judges. `machine` finds two to four times as many when it also picks the tests.
+- `today` looks better when `machine` picks, because it then gets better tests on checked data. That is not
   what today's rule achieves alone.
 - Counting any yes adds few real finds. It raises the false share of `machine` by 1 to 4 points.
-- With nothing real to find, `machine` named something in 0 of 200 programmes when it led, and `today` in 12.
+- With nothing real to find, `machine` named something in 0 of 200 programmes when it picked, and `today` in 12.
 
-These are our own simulated markets, which were too kind before. In the hidden test `machine` had 10% false finds,
-and 33% in rougher markets without the check. Read the differences, not the levels.
+These are our own simulated markets, which were too kind twice before. Read the differences, not the levels. The levels to trust are those of the hidden test above.
 
 **Wait for the end.** If every find named after some round counted, 6% would be false in the first market, not
 2%. A find of an early round can disappear when later tests come in. The verdicts after the last planned test
@@ -180,8 +169,7 @@ markets, all six ran the same tests in the same order and named the same finds. 
 (at most 0.00004).
 
 `machine2` was taken through 64 markets of the same 8 kinds, 134 tests each, with the same result: the same tests in the same order and
-the same finds in all 64. That was one step before the freeze. Since then only data sets that say nothing and the mark for past prices
-were added. The tests repeat the comparison for all seven forms on small markets.
+the same finds in all 64. The tests repeat the comparison for all seven forms on small markets.
 
 ## The record
 
@@ -193,8 +181,8 @@ before it. `verify` finds a changed, removed or swapped line. A cut at the end s
 
 - Each data set of an idea must be listed before the first test. One added later is a new idea.
 - Spell a market the same way every time. Otherwise the command does not see that two tests share outcomes.
-- A rule that takes the lead later gets old results only as it asks for them. It does not start from them.
-- With `machine` in the lead, data that fail the check wait for a round led by `today` or `machine2`. The report names those ideas.
+- A rule that starts to pick later gets old results only as it asks for them. It does not start from them.
+- Data that fail the check cannot make a candidate. The report names ideas that have no other data.
 - While a round runs, no code of the rules may change, and `nexttest1.py` is part of it. Even a new wording there stops the round.
 
 ## Adding a rule

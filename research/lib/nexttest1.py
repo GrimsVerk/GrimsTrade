@@ -1,12 +1,13 @@
 """Lane machine-1: the command that names the next test and writes the verdicts of several rules
-side by side. One of them leads: it picks the tests, and only its verdict counts. In plain words:
+side by side. One leads: `machine` with its check. It picks the tests
+unless told otherwise, and only its verdict counts, whoever picked them. In plain words:
 research/next-test.md. Rehearsals on made-up worlds: tests/test_nexttest1.py.
 
     uv run python research/lib/nexttest1.py [--record FILE] [--data DIR] COMMAND
       add IDEA.json                       an idea with all data sets it can be tested on
       check [IDEA/SET]                    does the input react to past outcomes? (default: all)
-      round [--lead RULE] [--tests N]     start a round of six tests; N is the whole plan's size
-      next                                name the next test, by the leading rule
+      round [--pick RULE] [--tests N]     start a round of six tests; N is the whole plan's size
+      next                                name the next test, by the rule that picks
       result IDEA/SET                     read this test's outcomes and store the result
       report                              the verdicts, once a round is over
       verify [FINGERPRINT]                has an earlier line been changed?
@@ -42,6 +43,7 @@ import numpy as np
 from grimstrade.ledger import LedgerTampered, check_append_only, iso
 
 ROUND = 6  # tests judged together (one wave of `machine`)
+LEAD = "machine"  # with its check it passed the second hidden test: only its yes counts
 RECORD = Path(__file__).resolve().parents[1] / "next-test.jsonl"
 Line = dict[str, Any]
 
@@ -545,7 +547,7 @@ class Book:
         """The round that runs or has just run, and how many of its tests are done."""
         at = max((n for n, g in enumerate(self.lines) if g["kind"] == "round"), default=-1)
         if at < 0:
-            raise Refused("no round has started: `round --lead RULE --tests N`")
+            raise Refused("no round has started: `round --tests N`")
         return self.lines[at], sum(g["kind"] == "result" for g in self.lines[at:])
 
     def waiting(self) -> Line | None:
@@ -554,7 +556,7 @@ class Book:
         return g if g and g["kind"] == "next" else None
 
     def over(self) -> bool:
-        """A round ends with six tests, or when the leading rule has nothing left to run."""
+        """A round ends with six tests, or when the rule that picks has nothing left to run."""
         r, done = self.state()
         return done >= ROUND or (not self.waiting() and self._choose(r["lead"]) is None)
 
@@ -563,11 +565,12 @@ class Book:
         if old and not self.over():
             r, done = self.state()
             raise Refused(f"round {r['round']} is running ({done} of {ROUND} tests done): the "
-                          "leading rule and the plan cannot change now")  # fmt: skip
+                          "rule that picks and the plan cannot change now")  # fmt: skip
         if old:
             lead, tests = lead or old[-1]["lead"], tests or old[-1]["tests"]
-        if not lead or not tests or tests < len(self.of("result")):
-            raise Refused("say --lead RULE and --tests N, the tests already run included")
+        lead = lead or LEAD
+        if not tests or tests < len(self.of("result")):
+            raise Refused("say --tests N, the tests already run included")
         code = ready(lead).code()
         for stat in {r.stat for r in RULES.values() if r}:
             self._fill(stat)
@@ -604,7 +607,7 @@ class Book:
         return None
 
     def next(self) -> Line | None:
-        """The next test, or None if the leading rule has nothing left to run. A test stays named
+        """The next test, or None if the rule that picks has nothing left to run. A test stays named
         until a result is stored."""
         r, done = self.state()
         if done >= ROUND:
@@ -652,9 +655,10 @@ class Book:
                           "are written when it is over")  # fmt: skip
         ideas = list(dict.fromkeys(g["idea"] for g in self.of("result")))
         cells = {k: verdicts(self.lines, k, ideas) for k in RULES}
-        finds = [i for i in ideas if cells[r["lead"]][i].startswith("yes")]
-        door = Door(self.lines, r["lead"], judging=True)  # ideas the lead has no data set for
-        out = [i for i, s in zip(door.ids, door.sets, strict=True) if not s and i not in ideas]
+        finds = [i for i in ideas if cells[LEAD][i].startswith("yes")]
+        use = {g["leg"]: g["use"] for g in self.of("check")}  # ideas LEAD has no data set for
+        out = [g["idea"] for g in self.of("idea")
+               if not any(use.get(f"{g['idea']}/{s['set']}", True) for s in g["legs"])]  # fmt: skip
         return self.write(kind="verdict", round=r["round"], lead=r["lead"], tests=r["tests"],
                           done=len(self.of("result")), finds=finds, cells=cells,
                           left_out=out)  # fmt: skip
@@ -691,27 +695,29 @@ def verdicts(lines: list[Line], name: str, ideas: list[str]) -> dict[str, str]:
 
 
 def table(g: Line, lines: list[Line]) -> str:
-    """The report as a page: the leading rule first."""
-    lead, rest = g["lead"], [k for k in g["cells"] if k != g["lead"]]
+    """The report as a page: the rule whose verdict counts first."""
+    rest = [k for k in g["cells"] if k != LEAD]
     runs = [k for k in lines if k["kind"] == "result"][: g["done"]]
     n, off = Counter(k["idea"] for k in runs), Counter(k["idea"] for k in runs if not k["named"])
-    out = [f"Round {g['round']}: {g['done']} of {g['tests']} planned tests done. **{lead} leads: "
-           "only its verdict counts.** The others never make a candidate.", "",
-           f"| Idea | Tests | **{lead} (counts)** | {' | '.join(rest)} |",
+    out = [f"Round {g['round']}: {g['done']} of {g['tests']} planned tests done, this round picked "
+           f"by {g['lead']}. **Only the verdict of {LEAD} counts.** The others never make a "
+           "candidate; machine2 failed its hidden test.", "",
+           f"| Idea | Tests | **{LEAD} (counts)** | {' | '.join(rest)} |",
            "|---" * (3 + len(rest)) + "|"]  # fmt: skip
-    for i, cell in g["cells"][lead].items():
+    for i, cell in g["cells"][LEAD].items():
         cell = f"**{cell.replace('yes', 'candidate', 1)}**" if i in g["finds"] else cell
         tests = f"{n[i]}" + (f" ({off[i]} not the one named)" if off[i] else "")
         out.append(f"| {i} | {tests} | {cell} | {' | '.join(g['cells'][k][i] for k in rest)} |")
     if g["done"] < g["tests"]:
         out += ["", "Verdicts so far. The ones after the last planned test count."]
     past = {k["idea"] for k in lines if k["kind"] == "idea" and k["past_prices"]}
+    today = g["cells"].get("today", {})
     for names, why in (
-        ([i for i in g["left_out"] if i in past],
-         "Only a round led by `today` tests these, because they are made from past prices"),
-        ([i for i in g["left_out"] if i not in past],
-         "Only a round led by `today` or `machine2` tests these, because their inputs react"),
-        ([i for i, c in g["cells"].get("today", {}).items() if i in past and c.startswith("yes")],
+        (g["left_out"], f"{LEAD} cannot judge these, because their inputs react to past outcomes. "
+         "No other verdict takes its place"),
+        ([i for i in g["finds"] if i in past], "Candidates made from past prices. The check looks "
+         "back six months only, so ask what older prices do in the input"),
+        ([i for i, c in today.items() if i in past and c.startswith("yes")],
          "`today` often says yes to inputs made from past prices when nothing is there. Doubt"),
     ):  # fmt: skip
         if names:
@@ -723,7 +729,7 @@ def main(argv: list[str]) -> None:
     p = argparse.ArgumentParser(usage=__doc__, add_help=False)
     p.add_argument("--record", type=Path, default=RECORD)
     p.add_argument("--data", type=Path)
-    p.add_argument("--lead")
+    p.add_argument("--pick")
     p.add_argument("--tests", type=int)
     commands = "add check round next result report verify"
     p.add_argument("command", choices=commands.split())
@@ -755,8 +761,8 @@ def act(book: Book, o: argparse.Namespace) -> str:
             + ("does not react." if g["use"] else "reacts: `machine` will not see this data set.")
             for g in done) or "every data set has been checked"  # fmt: skip
     if o.command == "round":
-        g = book.round(o.lead, o.tests)
-        return f"round {g['round']} has started: {g['lead']} leads, {g['tests']} tests planned"
+        g = book.round(o.pick, o.tests)
+        return f"round {g['round']} has started: {g['lead']} picks, {g['tests']} tests planned"
     if o.command == "next":
         n = book.next()
         return f"Next test: {n['leg']}. {n['why']}" if n else "Nothing is left to test: `report`."

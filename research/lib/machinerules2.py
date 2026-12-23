@@ -1,13 +1,16 @@
-"""Lane machine-2: the repaired rules. Nothing in machine-1 changes; this file adds beside it.
+"""Lane machine-2: the repaired rules. They FAILED their hidden test (11% to 37% false finds): their
+verdict stands beside the leading one and never counts. Why: research/machine-2.md. Nothing in
+machine-1 changes; this file adds beside it.
 
 What was wrong. An input that reacts to past outcomes made the machine-1 statistic claim too much,
 most of all where prices are stale (machine-1.md, "Where the rules must not be used").
 
 The repair, `clean_z`. The input is split in two. One part is what past outcomes made of it: that is
-estimated from the data and thrown away. The rest has nothing to do with any outcome, earlier or
-later, if the idea is false. Whatever the outcomes look like (slow drift, stale prices, wild
-months), the rest cannot go with them except by luck, so the evidence is centred on nothing. The
-price: an input that reacts strongly loses that part of its evidence.
+estimated from the data and thrown away. The rest was to have nothing to do with any outcome,
+earlier or later, if the idea is false. That holds when the input answers the whole outcome. It is
+wrong when the input answers only the new part of it and not the late or slow part: the rest then
+holds a trace of that part, which goes on next month. The price even where it holds: an input that
+reacts strongly loses that part of its evidence.
 
 `machine2` lets the machine-1 code choose the tests on this evidence, and has its own claim lines.
 It needs a table from `tabulate2`, which also carries what the older rules read:

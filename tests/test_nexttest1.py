@@ -453,7 +453,7 @@ def test_a_test_that_was_not_named_is_kept_marked_and_paid_for(begun: tuple[Any,
     )
 
 
-def test_the_lead_changes_between_rounds_only(begun: tuple[Any, Any]) -> None:
+def test_who_picks_changes_between_rounds_only(begun: tuple[Any, Any]) -> None:
     book, w = begun
     with pytest.raises(nt.Refused, match="cannot change now"):
         book.round("machine")
@@ -470,26 +470,45 @@ def test_the_lead_changes_between_rounds_only(begun: tuple[Any, Any]) -> None:
     for leg in book.unchecked():
         put(book.data, w, leg, "y")
         book.check(leg)
-    run_named(book, w, 6)  # the new lead builds on the tests it did not pick
+    run_named(book, w, 6)  # machine builds on the tests it did not pick
     assert [g["by"] for g in book.of("next")] == ["today"] * 12 + ["machine"] * 6
     assert book.report()["lead"] == "machine"
 
 
-def test_only_the_leading_rule_makes_a_candidate(
-    begun: tuple[Any, Any], rules: dict[str, Any]
+def test_machine_leads_unless_told_otherwise(tmp_path: Path) -> None:
+    assert nt.LEAD == "machine" and nt.RULES[nt.LEAD].check
+    assert nt.RULES[nt.LEAD].stat.name == "machine-1"
+    w, _ = make("ordinary", 21, 0, **SMALL)
+    book = nt.Book(tmp_path / "r.jsonl", tmp_path)
+    add(book, tmp_path, w, 0, True)
+    assert book.round(tests=5)["lead"] == "machine"
+
+
+@pytest.mark.parametrize("others, lead", [("yes", "no"), ("no", "yes")])
+def test_only_machine_makes_a_candidate_whoever_picked(
+    begun: tuple[Any, Any], rules: dict[str, Any], others: str, lead: str
 ) -> None:
+    """`today` picked these tests. Its yes, and that of machine2, never turn a no into a find."""
     book, w = begun
     none = replace(TODAY, judge=lambda lab: mr.Result([], {i: 0.0 for i, _ in lab.seen}))
     every = replace(
         TODAY, judge=lambda lab: mr.Result([i for i, _ in lab.seen], {i: 9.0 for i, _ in lab.seen})
     )
     run_named(book, w, 4)
-    rules.update(today=none, machine=every, machine2=None)
+    said = {"yes": every, "no": none}
+    rules.update(today=said[others], machine2=said[others], machine=said[lead])
     g = book.report()
     text = nt.table(g, book.lines)
-    assert g["finds"] == [] and "yes" in text and "candidate," not in text
-    assert "| Idea | Tests | **today (counts)** | machine | machine2 |" in text
-    assert set(g["cells"]["machine2"].values()) == {"not ready"}
+    assert (g["finds"] != []) == (lead == "yes") == ("| **candidate" in text)
+    assert "| yes" in text or lead == "yes"
+    assert "| Idea | Tests | **machine (counts)** | today | machine2 |" in text
+
+
+def test_a_rule_that_is_not_ready_says_so(begun: tuple[Any, Any], rules: dict[str, Any]) -> None:
+    book, w = begun
+    run_named(book, w, 4)
+    rules["machine2"] = None
+    assert set(book.report()["cells"]["machine2"].values()) == {"not ready"}
 
 
 def test_a_rule_can_join_later(begun: tuple[Any, Any], rules: dict[str, Any]) -> None:
@@ -512,9 +531,9 @@ def test_a_rule_can_join_later(begun: tuple[Any, Any], rules: dict[str, Any]) ->
     assert "not ready" not in book.report()["cells"]["late"].values()
 
 
-def test_ideas_made_from_past_prices_are_left_to_today(tmp_path: Path) -> None:
-    """The person says so when the idea is added. machine2 plans no test on
-    them and judges none."""
+def test_ideas_made_from_past_prices(tmp_path: Path) -> None:
+    """The person says so when the idea is added. machine2 plans no test on them and judges none.
+    `machine` does: its check has looked at how the input goes with past outcomes."""
     w, _ = make("ordinary", 21, 0, **SMALL)
     book = nt.Book(tmp_path / "r.jsonl", tmp_path)
     for i in range(6):
@@ -530,11 +549,14 @@ def test_ideas_made_from_past_prices_are_left_to_today(tmp_path: Path) -> None:
             assert named["leg"].split("/")[0] not in ("i0", "i2")
             put(tmp_path, w, named["leg"], "y")
             book.result(named["leg"])
-    g = book.report()
-    assert g["left_out"] == ["i0", "i2"]
-    assert "Only a round led by `today` tests these, because they are made from past" in nt.table(
-        g, book.lines
-    )
+    for leg in ("i0/s0", "i2/s0"):
+        put(tmp_path, w, leg, "y")
+        book.check(leg)
+    ok = {g["leg"]: g["use"] for g in book.of("check")}
+    door = nt.Door(book.lines, "machine")
+    assert [bool(door.sets[i]) for i in (0, 2)] == [ok["i0/s0"], ok["i2/s0"]]
+    assert ok["i0/s0"] and door.leg(0, 0) == "i0/s0"
+    book.report()
     book.round("today", 200)
     leg = next(k for k in book.legs if k.startswith("i0/"))
     put(tmp_path, w, leg, "y")
@@ -623,7 +645,7 @@ def test_from_the_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str
         (tmp_path / "idea.json").write_text(json.dumps(as_idea(w, i)))
         nt.main([*where_, "add", str(tmp_path / "idea.json")])
     nt.main([*where_, "check"])
-    nt.main([*where_, "round", "--lead", "machine", "--tests", "2"])
+    nt.main([*where_, "round", "--tests", "2"])
     for _ in range(2):
         capsys.readouterr()
         nt.main([*where_, "next"])
@@ -631,7 +653,7 @@ def test_from_the_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str
         nt.main([*where_, "result", leg])
     nt.main([*where_, "report"])
     out = capsys.readouterr().out
-    assert "**machine leads: only its verdict counts.**" in out
+    assert "**Only the verdict of machine counts.**" in out
     with pytest.raises(SystemExit, match="Refused"):
         nt.main([*where_, "result", "i0/s9"])
 
