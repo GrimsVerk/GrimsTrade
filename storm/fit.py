@@ -21,10 +21,9 @@ def build(cut, train_from, test_to, assets, fmts=("1h", "24h")):
     def state(a):
         px = Px(a, end=end)
         sea = Season(px, c)
-        sec = sec_load(a, px.t0, px.n)
         with open(f"{W}/sea_{cut}_{a}.pkl", "wb") as h:
             pickle.dump(sea, h)
-        return State(px, sea, sec if np.isfinite(sec[-1000:, 0]).any() else None, max(0, px.cols(lo)))
+        return State(px, sea, None, max(0, px.cols(lo)))
 
     cs = {a: state(a) for a in ("BTC", "ETH")}  # both leaders first: every table uses both
     for a in assets:
@@ -37,23 +36,32 @@ def build(cut, train_from, test_to, assets, fmts=("1h", "24h")):
             g = prompts(px, fmt, max(minute(train_from), px.t0 + 45 * 1440), minute(test_to), EV[fmt], zlib.crc32(a.encode()) % 1000)
             f = FMT[fmt]
             g = g[(g + f["steps"] * f["inc"] + 5 < c) | (g >= c)]  # no path straddles the cut
-            X, y, V, now = table(a, st, fmt, g)
-            K, A = design(a, X, V, now, fmt, g, st, cs, bv)
+            K, A, Z, U, R = examples(a, st, fmt, g, cs, bv)
             n = len(g)
-            rng = np.random.default_rng(4)
-            Z = np.zeros((len(B) * n, ND), "f4")
-            U = Z.copy()
-            for j, (p, q) in enumerate(B):
-                ix = np.arange(p, q) if q - p <= ND else p + ((np.arange(ND) + rng.random((n, 1))) * (q - p) / ND).astype(int)
-                yy = y[:, ix] if ix.ndim == 1 else np.take_along_axis(y, ix, 1)
-                vv = V[:, ix] if ix.ndim == 1 else np.take_along_axis(V, ix, 1)
-                k = yy.shape[1]
-                Z[j * n : (j + 1) * n, :k] = np.abs(yy) / vv
-                U[j * n : (j + 1) * n, :k] = vv * (q - p) / k
-            np.savez(
-                f"{W}/{fmt}_{cut}_{a}.npz", K=np.array(K), A=A, Z=Z, U=U, g=np.tile(g, len(B)), b=np.repeat(np.arange(len(B)), n), R=np.tile(X["R"], len(B))
-            )
+            np.savez(f"{W}/{fmt}_{cut}_{a}.npz", K=np.array(K), A=A, Z=Z, U=U, g=np.tile(g, len(B)), b=np.repeat(np.arange(len(B)), n), R=np.tile(R, len(B)))
             print(fmt, cut, a, A.shape, f"{time.time() - t:.0f}s", flush=True)
+
+
+def examples(a, st, fmt, g, cs, bv):
+    """inputs and outcomes of the windows starting at g; the fit is a fixed function of these"""
+    X, y, V, now = table(a, st, fmt, g)
+    K, A = design(a, X, V, now, fmt, g, st, cs, bv)
+    return K, A, *pieces(y, V, BUCK[fmt]), X["R"]
+
+
+def pieces(y, V, B):
+    """per stretch (rows: stretch by stretch, all windows), up to ND of its steps: |move| / usual size, and the usual size with the weight of the steps it stands for"""
+    n = len(y)
+    rng = np.random.default_rng(4)
+    Z = np.zeros((len(B) * n, ND), "f4")
+    U = Z.copy()
+    for j, (p, q) in enumerate(B):
+        ix = np.tile(np.arange(p, q), (n, 1)) if q - p <= ND else p + ((np.arange(ND) + rng.random((n, 1))) * (q - p) / ND).astype(int)
+        yy, vv = np.take_along_axis(y, ix, 1), np.take_along_axis(V, ix, 1)
+        k = yy.shape[1]
+        Z[j * n : (j + 1) * n, :k] = np.abs(yy) / vv
+        U[j * n : (j + 1) * n, :k] = vv * (q - p) / k
+    return Z, U
 
 
 def group(k):
@@ -104,7 +112,7 @@ def lin_x(K, A, mu=None, sd=None, na=1):
     return np.c_[X, np.stack(D, 1)], mu, sd
 
 
-def fit(fmt, cut, assets, kappa=0.5, ridge=3e-4, tau0=0.5, drop=(), trees=250, leaves=24, lr=0.04, minleaf=1500, seed=0, half=400.0, save=True, tag=""):
+def fit(fmt, cut, assets, kappa=0.5, ridge=3e-4, tau0=0.5, drop=("sec",), trees=0, leaves=24, lr=0.04, minleaf=1500, seed=0, half=400.0, save=True, tag=""):
     import lightgbm as lgb
 
     t = time.time()
@@ -148,10 +156,7 @@ def fit(fmt, cut, assets, kappa=0.5, ridge=3e-4, tau0=0.5, drop=(), trees=250, l
                     s = tr & (b == j) & (aid == i) & (sT == q)
                     if s.sum() < 500:
                         s = tr & (b == j) & (aid == i)
-                    T = np.linspace(0, 1.2, 13)
-                    v = [shape.loss_grad(l[s], np.full(s.sum(), x), Z[s], U[s], wt[s], *C)[0].mean() for x in T]
-                    o = np.polyfit(T[max(0, np.argmin(v) - 1) :][:3], v[max(0, np.argmin(v) - 1) :][:3], 2)
-                    M["tau"][j, i, q] = np.clip(-o[1] / (2 * o[0]) if o[0] > 0 else T[np.argmin(v)], 0, 1.2)
+                    M["tau"][j, i, q] = shape.best_tail(l[s], Z[s], U[s], wt[s])
         tau = M["tau"][b, aid, sT]
     rep = lambda q, s: shape.loss_grad(q[s], tau[s], Z[s], U[s], np.ones(s.sum()), *C)[0]
     lin = l.copy()
@@ -221,6 +226,6 @@ if __name__ == "__main__":
     else:
         kw = dict(x.split("=") for x in sys.argv[4:])
         a = kw.pop("assets", "BTC,ETH").split(",")
-        d = tuple(x for x in kw.pop("drop", "").split(",") if x)
+        d = tuple(x for x in kw.pop("drop", "sec").split(",") if x)
         tag = kw.pop("tag", "")
         fit(sys.argv[2], sys.argv[3], a, drop=d, tag=tag, **{k: float(v) if "." in v or "e" in v else int(v) for k, v in kw.items()})

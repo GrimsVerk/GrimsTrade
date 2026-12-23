@@ -1,10 +1,16 @@
 """Do better forecasts of wildness make better bet sizes? The same trading rule, the same costs (the robot's own gym), only the size differs.
-Rules: 'hold' (always want the coin) and 'trend' (want it while its 12-month return is positive, decided daily). Size = min(1, target / expected volatility) of an equal slot.
-Sizes compared: 'full' (no sizing), 'month' (21 daily returns, as in strategies/vol_target.py; a coin's year has 365 days), 'year' (52 weeks, the measure own_vol.py uses),
-'har' (hour-day-week-month volatility of 5-minute moves), 'storm' (our forecast of the day ahead).
+
+Fixed on 23 December 2026, before any sizing result was seen. Practice, because the forecaster's design was shaped on 2026 data; 2023 to November 2026, Bitcoin and Ethereum.
+Rules: 'trend' (want a coin while its 12-month return is positive, checked daily) and 'hold' (always). Size = min(1, 50% / expected yearly volatility) of an equal slot.
+MAIN COMPARISON: rule 'trend', sizes changed only when they move by 10 points, our forecast ('storm') against the standard multi-day model ('har'), yearly return
+divided by yearly volatility after costs. Better sizing is shown only if the 90% range (blocks of 20 days) lies above zero. All else is a side result.
+Sizes: 'full' (none), 'month' (21 daily returns up to last midnight, as strategies/vol_target.py; a coin's year has 365 days), 'month_now' (the same with 24-hour returns
+up to the decision, so fresher prices cannot pass for a better model), 'year' (52 weeks, the measure own_vol.py uses), 'har' (hour, day, week and month volatility of
+5-minute moves, refitted every year on earlier data) and 'storm'. All are the root of an expected variance, so they share one scale.
+A cautious size holds less, so the main comparison is repeated with every size's target moved until all hold the same on average. Cash earns nothing here.
 usage: sizing.py forecast CUT END    then    sizing.py test"""
 
-import sys, os, json
+import glob, sys, os, json
 from datetime import UTC, date, datetime, timedelta
 import numpy as np, pandas as pd
 from base import *
@@ -18,7 +24,7 @@ LEAD = 3
 
 def forecast(cut, end):
     """expected daily volatility for the 24 hours after each 22:30 UTC decision, model learned before `cut`"""
-    from calib import states
+    from states import states
     from storm import Storm
     from feats import bvol_state
 
@@ -42,7 +48,6 @@ def forecast(cut, end):
 
 def daily(px):
     """UTC day bars from the minutes: the robot's bar format"""
-    n = px.n // 1440
     a = (-px.t0) % 1440
     n = (px.n - a) // 1440
     c = (
@@ -62,138 +67,157 @@ def daily(px):
     return [stamp(px.t0 + a + i * 1440).date() for i in range(n)], c
 
 
-def test(target=0.5, seed=0):
-    from grimstrade.data import Bar, CRYPTO as KIND, close_time
+TARGET, BAND = 0.5, 0.1
+SIZES = ("full", "month", "month_now", "year", "har", "storm")
+
+
+def measures(a):
+    """expected yearly volatility by each method at every decision, the trend signal, and what then happened"""
+    px = Px(a, end=minute(T1))
+    ds, c = daily(px)
+    cl = pd.Series(c.c.to_numpy(), index=pd.DatetimeIndex(ds))
+    r = np.log(cl).diff()
+    at = pd.date_range(T0, T1, freq="D", inclusive="left")
+    prev = at - pd.Timedelta(days=1)  # at 22:30 the day's own bar is still open: daily measures end the day before
+    lp = np.log(pd.Series(px.c)).ffill(limit=30).to_numpy()
+    R = (lp[5:] - lp[:-5])[4::5]  # 5-minute moves; move k ends with minute px.t0 + 9 + 5k
+    tt = px.t0 + 9 + 5 * np.arange(len(R))
+    q = np.r_[0, np.cumsum(np.nan_to_num(R) ** 2)]
+    n = len(q) - 1
+
+    def parts(g):
+        i = np.searchsorted(tt, g - LEAD, "right")
+        X = np.stack([np.sqrt((q[i] - q[i - k]) / k * 288) for k in (12, 288, 2016, 8640)] + [np.ones(len(g))], 1)
+        X[:, :4] = np.log(np.maximum(X[:, :4], 1e-6))
+        return X, np.sqrt(np.maximum(q[np.minimum(i + 288, n)] - q[i], 1e-12))
+
+    g = np.array([minute(d) for d in at]) + AT
+    X, real = parts(g)
+    h = np.arange(minute("2021-03-01") + AT, g[-1], 1440)
+    Xh, yh = parts(h)
+    har = np.full(len(at), np.nan)
+    for y in range(2023, 2027):
+        s = h + 1440 < minute(f"{y}-01-01")
+        w, *_ = np.linalg.lstsq(Xh[s], np.log(yh[s]), rcond=None)
+        k = at.year == y
+        har[k] = np.exp(X[k] @ w + (np.log(yh[s]) - Xh[s] @ w).var())  # root of the expected variance, not the average volatility
+    f = [np.load(x) for x in sorted(glob.glob(f"{OUT}/f_{a}_*.npz"))]
+    storm = pd.Series(np.concatenate([x["v"] for x in f]), pd.DatetimeIndex([stamp(m).date() for x in f for m in x["g"]])).sort_index()
+    e = g - LEAD - px.t0
+    day = np.stack([lp[e - 1440 * k] - lp[e - 1440 * (k + 1)] for k in range(21)], 1)
+    ahead = lp[np.minimum(e + 1440, len(lp) - 1)] - lp[e]
+    wk = r.rolling(7).sum().iloc[6::7].rolling(52).std() / np.sqrt(7)
+    V = pd.DataFrame(
+        dict(
+            full=0.0,
+            month=r.rolling(21).std().reindex(prev).to_numpy(),
+            month_now=day.std(1, ddof=1),
+            year=wk.reindex(cl.index, method="ffill").reindex(prev).to_numpy(),
+            har=har,
+            storm=storm.reindex(at).to_numpy(),
+        ),
+        at,
+    ) * np.sqrt(365)
+    up = pd.Series((cl / cl.shift(365) - 1).reindex(prev).to_numpy() > 0, at)
+    return dict(V=V, up=up, real=real * np.sqrt(365), ahead=np.abs(ahead) * np.sqrt(365), bars=(ds, c))
+
+
+def weights(M, rule, size, target, band):
+    """each day's share of each coin. No forecast: keep the size, but leave when the rule says so"""
+    out = {}
+    for a in COINS:
+        v = M[a]["V"][size].to_numpy()
+        on = M[a]["up"].to_numpy() if rule == "trend" else np.ones(len(v), bool)
+        w = np.zeros(len(v))
+        last = 0.0
+        for i in range(len(v)):
+            s = 1.0 if v[i] == 0 else min(1.0, target / v[i]) if v[i] == v[i] else None
+            x = 0.0 if not on[i] else last if s is None else 0.5 * s
+            if abs(x - last) >= band * 0.5 or (x == 0) != (last == 0):
+                last = x
+            w[i] = last
+        out[a] = w
+    return pd.DataFrame(out, M["BTC"]["V"].index)
+
+
+def play(M, w):
+    """daily account returns after the robot's costs, and its trades"""
+    from grimstrade.data import Bar, CRYPTO as KIND
     from grimstrade.gym import Decision, simulate
 
-    uni = {a: KIND for a in COINS}
-    hist = {}
-    vol = {}
-    mom = {}
-    real = {}
-    D0, D1 = date.fromisoformat(T0), date.fromisoformat(T1)
-    for a in COINS:
-        px = Px(a, end=minute(T1))
-        ds, c = daily(px)
-        hist[a] = [Bar(d, *map(float, r[["o", "h", "l", "c", "v"]])) for d, (_, r) in zip(ds, c.iterrows())]
-        cl = pd.Series(c.c.to_numpy(), index=pd.DatetimeIndex(ds))
-        r = np.log(cl).diff()
-        r5 = np.log(pd.Series(px.c)).ffill(limit=30)
-        at = pd.date_range(T0, T1, freq="D", inclusive="left")
-        g = np.array([minute(d) for d in at]) + AT
-        R = r5.diff(5).to_numpy()[4::5]
-        tt = px.t0 + 4 + 5 * np.arange(len(R))
-        q = np.r_[0, np.cumsum(np.nan_to_num(R) ** 2)]
-        i = np.searchsorted(tt, g - LEAD, "right")
-        win = lambda k: np.sqrt((q[i] - q[i - k]) / k * 288)
-        real[a] = pd.Series(np.sqrt(q[np.minimum(i + 288, len(q) - 1)] - q[i]), at)
-        L = np.log(np.stack([win(12), win(288), win(2016), win(8640)], 1))
-        y = np.log(np.maximum(real[a].to_numpy(), 1e-6))
-        H = np.full(len(at), np.nan)
-        gh = np.arange(px.t0 + 60 * 1440 + AT, minute(T1) - 1441, 1440)
-        gh -= (gh - AT) % 1440
-        ih = np.searchsorted(tt, gh - LEAD, "right")
-        wh = lambda k: np.sqrt((q[ih] - q[ih - k]) / k * 288)
-        LH = np.log(np.maximum(np.stack([wh(12), wh(288), wh(2016), wh(8640)], 1), 1e-6))
-        yh = 0.5 * np.log(np.maximum(q[np.minimum(ih + 288, len(q) - 1)] - q[ih], 1e-12))
-        for yr in range(2023, 2027):
-            s = gh + 1440 < minute(f"{yr}-01-01")
-            w, *_ = np.linalg.lstsq(np.c_[LH[s], np.ones(s.sum())], yh[s], rcond=None)
-            e = np.exp((yh[s] - np.c_[LH[s], np.ones(s.sum())] @ w).var())
-            k = at.year == yr
-            H[k] = np.exp(np.c_[L[k], np.ones(k.sum())] @ w) * np.sqrt(e)
-        wk = r.rolling(7).sum()
-        F = (
-            pd.concat(
-                [
-                    pd.Series((d := np.load(f))["v"], pd.DatetimeIndex([stamp(x).date() for x in d["g"]]))
-                    for f in sorted(__import__("glob").glob(f"{OUT}/f_{a}_*.npz"))
-                ]
-            ).sort_index()
-            if os.path.exists(OUT)
-            else None
-        )
-        prev = at - pd.Timedelta(days=1)  # at 22:30 the day's own bar is still open: daily measures end the day before
-        vol[a] = pd.DataFrame(
-            dict(
-                month=r.rolling(21).std().reindex(prev).to_numpy(),
-                year=wk.iloc[6::7].rolling(52).std().reindex(cl.index, method="ffill").reindex(prev).to_numpy() / np.sqrt(7),
-                har=H,
-                storm=F.reindex(at).to_numpy() if F is not None else np.nan,
-            ),
-            at,
-        ) * np.sqrt(365)
-        mom[a] = pd.Series((cl / cl.shift(365) - 1).reindex(prev).to_numpy() > 0, at)
-    out = {}
-    days = pd.date_range(T0, T1, freq="D", inclusive="left")
-    V = vol
-    miss = {a: V[a].isna().sum().to_dict() for a in COINS}
-    ec = {}
-    for rule in ("hold", "trend"):
-        for size in ("full", "month", "year", "har", "storm"):
-            for band in (0.0, 0.1):  # 10-point no-trade band: change the size only when it moved enough
-                dec = []
-                w0 = {a: 0.0 for a in COINS}
-                for d in days:
-                    for a in COINS:
-                        v = 0.0 if size == "full" else V[a][size].get(d)
-                        s = 1.0 if size == "full" else (min(1.0, target / v) if v == v and v else None)
-                        on = rule == "hold" or bool(mom[a].get(d))
-                        w = w0[a] if s is None else (0.5 * s if on else 0.0)
-                        if abs(w - w0[a]) >= band * 0.5 or (w == 0) != (w0[a] == 0):
-                            w0[a] = w
-                    dec.append(Decision(datetime(d.year, d.month, d.day, 22, 30, tzinfo=UTC), dict(w0)))
-                res = simulate(dec, hist, universe=uni)
-                e = pd.Series({t: v for t, v in res.equity}) if hasattr(res, "equity") else None
-                e.index = pd.to_datetime(e.index, utc=True)
-                e = e.groupby(e.index.floor("D")).last()
-                x = e.pct_change().dropna()
-                ec[f"{rule}|{size}|{band}"] = x
-                mv = x.rolling(30).std() * np.sqrt(365)
-                out[f"{rule}|{size}|{band}"] = dict(
-                    sharpe=x.mean() / x.std() * np.sqrt(365),
-                    ret=(e.iloc[-1] / e.iloc[0]) ** (365 / len(x)) - 1,
+    hist = {a: [Bar(d, *map(float, r)) for d, r in zip(M[a]["bars"][0], M[a]["bars"][1][["o", "h", "l", "c", "v"]].to_numpy())] for a in COINS}
+    dec = [Decision(datetime(d.year, d.month, d.day, 22, 30, tzinfo=UTC), dict(r)) for d, r in zip(w.index, w.to_dict("records"))]
+    res = simulate(dec, hist, universe={a: KIND for a in COINS})
+    e = pd.Series(dict(res.equity))
+    return e.pct_change().dropna(), res
+
+
+def ratio(x):
+    return x.mean(0) / x.std(0) * np.sqrt(365)
+
+
+def gap(x, y, seed=0, bl=20):
+    A = pd.concat([x, y], axis=1).dropna().to_numpy()
+    n = len(A)
+    rng = np.random.default_rng(seed)
+    s = []
+    for _ in range(4000):
+        q = ratio(A[(rng.integers(0, n, (n // bl + 1, 1)) + np.arange(bl)).ravel()[:n] % n])
+        s.append(q[0] - q[1])
+    q = ratio(A)
+    return [round(float(v), 3) for v in (q[0] - q[1], *np.percentile(s, [5, 95]))]
+
+
+def test():
+    M = {a: measures(a) for a in COINS}
+    out, X = {}, {}
+    for rule in ("trend", "hold"):
+        for band in (BAND, 0.0):
+            for size in SIZES:
+                w = weights(M, rule, size, TARGET, band)
+                x, res = play(M, w)
+                e = (1 + x).cumprod()
+                k = f"{rule}|{size}|{band}"
+                X[k] = x
+                out[k] = dict(
+                    ratio=ratio(x),
+                    yearly=e.iloc[-1] ** (365 / len(x)) - 1,
                     vol=x.std() * np.sqrt(365),
-                    worst_fall=float((e / e.cummax() - 1).min()),
+                    worst_fall=(e / np.maximum(e.cummax(), 1) - 1).min(),
+                    held=w.sum(1).mean(),
                     trades=len(res.fills),
-                    wobble=float(mv.std()),
-                    fees=float(sum(f.fee for f in res.fills)),
-                    worst_day=float(x.min()),
+                    fees=sum(f.fee for f in res.fills),
                 )
-    # accuracy of each size's volatility, on the realised volatility of the day it sized
     acc = {}
     for a in COINS:
-        y = real[a].iloc[:-1] * np.sqrt(365)
-        for k in ("month", "year", "har", "storm"):
-            f = V[a][k].reindex(y.index)
-            o = f.notna() & (y > 0)
-            z = (y / f)[o]
-            acc[f"{a}|{k}"] = dict(miss=float(np.sqrt((np.log(z) ** 2).mean())), qlike=float((z**2 - 2 * np.log(z) - 1).mean()), n=int(o.sum()))
-    rng = np.random.default_rng(seed)
-    dif = {}
-    for rule in ("hold", "trend"):
-        for band in (0.0, 0.1):
-            for b in ("full", "month", "year", "har"):
-                A = pd.concat([ec[f"{rule}|storm|{band}"], ec[f"{rule}|{b}|{band}"]], axis=1).dropna().to_numpy()
-                n = len(A)
-                bl = 20
-                sh = lambda q: q.mean(0) / q.std(0) * np.sqrt(365)
-                s = []
-                for _ in range(2000):
-                    i = (rng.integers(0, n, (n // bl + 1, 1)) + np.arange(bl)).ravel()[:n] % n
-                    q = sh(A[i])
-                    s.append(q[0] - q[1])
-                q = sh(A)
-                dif[f"{rule}|storm-{b}|{band}"] = [float(q[0] - q[1]), *map(float, np.percentile(s, [5, 95]))]
-    json.dump(dict(target=target, out=out, acc=acc, dif=dif, missing=miss, days=len(days)), open(f"{OUT}/result_{target}.json", "w"), indent=1, default=float)
-    print(pd.DataFrame(out).T.round(3).to_string())
-    print(pd.DataFrame(acc).T.round(3).to_string())
-    print(json.dumps({k: [round(x, 2) for x in v] for k, v in dif.items()}, indent=0))
-    print(miss)
+        for k in SIZES[1:]:
+            f = M[a]["V"][k].to_numpy()[:-1]
+            for name, y in (("5-minute moves", M[a]["real"][:-1]), ("daily move", M[a]["ahead"][:-1])):
+                o = np.isfinite(f) & np.isfinite(y)
+                acc[f"{a}|{k}|{name}"] = float((y[o] ** 2 / f[o] ** 2 + np.log(f[o] ** 2)).mean())  # standard loss for variance forecasts, lower is better
+    main = gap(X[f"trend|storm|{BAND}"], X[f"trend|har|{BAND}"])
+    side = {f"{r}|{b}|storm minus {k}": gap(X[f"{r}|storm|{b}"], X[f"{r}|{k}|{b}"]) for r in ("trend", "hold") for b in (BAND, 0.0) for k in SIZES[:-1]}
+    want = weights(M, "trend", "storm", TARGET, BAND).sum(1).mean()
+    level = {}
+    for k in SIZES[1:-1]:
+        lo, hi = 0.05, 5.0
+        for _ in range(30):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if weights(M, "trend", k, mid, BAND).sum(1).mean() < want else (lo, mid)
+        level[k] = dict(target=round(mid, 3), gap=gap(X[f"trend|storm|{BAND}"], play(M, weights(M, "trend", k, mid, BAND))[0]))
+    miss = {a: M[a]["V"].isna().sum().to_dict() for a in COINS}
+    with open(f"{OUT}/result.json", "w") as h:
+        json.dump(dict(main=main, side=side, same_exposure=level, out=out, accuracy=acc, missing=miss), h, indent=1, default=float)
+    print("MAIN (trend, 10-point band, storm minus har):", main)
+    print("same average holding:", json.dumps(level))
+    print(pd.DataFrame(out).T.astype(float).round(3).to_string())
+    print(json.dumps(side, indent=0))
+    print(pd.Series(acc).round(4).to_string())
+    print("days without a forecast", miss)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "forecast":
         forecast(sys.argv[2], sys.argv[3])
     else:
-        test(float(sys.argv[2]) if len(sys.argv) > 2 else 0.5)
+        test()

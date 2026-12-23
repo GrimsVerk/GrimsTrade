@@ -1,12 +1,13 @@
-"""The standard rivals. Each gives every step's expected size; all but the contest's sample entry share our path maker,
-so they get the same fat tails and evenly spread samples and lose only on what they know about wildness."""
+"""The standard rivals. Each gives every step's expected size and tail number; all but the contest's sample entry then use exactly our own path maker
+(storm.fan), so they can lose only on what they know about wildness."""
 
 import ast, os
 import numpy as np
 from scipy.optimize import minimize
 from base import *
-import paths, shape
-from feats import State, HL
+import shape
+from feats import BUCK
+from storm import fan, spread, tick
 
 NAME = {"SPY": "SP500", "NVDA": "NVDAX", "TSLA": "TSLAX", "AAPL": "AAPLX", "GOOGL": "GOOGLX", "CL": "WTIOIL", "PAXG": "XAU", "QQQ": "SP500"}
 
@@ -44,65 +45,81 @@ def flat_season(px, cut):
 class Standard:
     """kind: 'fixed' (one trailing window), 'ewma' (moving average), 'har' (hour, day, week, month volatilities + time of day),
     'har2' (the recipe the contest's toolkit entries describe, rebuilt here: moving averages of move sizes and ranges over seven memories, minute habits, scheduled news).
-    Everything tunable is tuned with the contest's score on data before `cut`."""
+    Fitted like our own model: a separate level for every stretch of the window and a separate tail number for every stretch and session, on the contest's score
+    of data before `cut`; the best of several memory settings is kept. Differences that remain: fewer inputs, and one coin at a time."""
 
     def __init__(self, kind, px, fmt, cut, train_from, every=None, seed=5):
         from feats import prompts
+        from fit import pieces
 
-        F = FMT[fmt]
-        self.kind, self.fmt = kind, fmt
+        F, B = FMT[fmt], BUCK[fmt]
+        self.kind, self.fmt, self.asset = kind, fmt, px.asset
         self.sea = flat_season(px, cut) if kind == "har" else Season(px, cut) if kind == "har2" else None
-        self.cap = float(60 * np.nanmean(np.abs(px.r[: px.cols(cut)]) / (self.sea.scale(px.m[: px.cols(cut)]) if self.sea is not None else 1.0)))
+        old = slice(0, px.cols(cut))
+        self.cap = float(60 * np.nanmean(np.abs(px.r[old]) / (self.sea.scale(px.m[old]) if self.sea is not None else 1.0)))
         self.st = _Roll(px, self.sea, self.cap)
         g = prompts(px, fmt, minute(train_from), cut, every or (45 if fmt == "1h" else 120), seed)
+        n = len(g)
         k = (g - px.t0)[:, None] + F["inc"] * np.arange(F["steps"] + 1)[None]
-        y = np.abs(np.diff(np.log(px.c[k]), axis=1))
-        V = self.st.steps(k)
-        sub = np.unique(np.linspace(0, F["steps"] - 1, 24).astype(int))
-        y, V = y[:, sub], V[:, sub]
+        Z, U = pieces(np.diff(np.log(px.c[k]), axis=1), self.st.steps(k), B)
+        U = U * (1e4 / F["steps"])
+        w1 = np.ones(n)
+        ses = [ses_of(px.asset, g + F["inc"] * (p + q) // 2) for p, q in B]
         self.best = None
         for spec in self.st.specs(kind):
             X = self.st.x(spec, g - F["lag"])
-
-            Z, U, w1 = y / V, V, np.full(len(g), 1e4 / V.shape[1])
             mu, sd = X.mean(0), X.std(0)
             mu[-1], sd[-1] = 0.0, 1.0
             Xs = (X - mu) / sd  # well-scaled inputs, so the search ends at the optimum and not where it started
+            total, W, T = 0.0, [], np.empty((len(B), 4))
+            for j in range(len(B)):
+                z, u = Z[j * n : (j + 1) * n], U[j * n : (j + 1) * n]
+                tau = np.full(n, 0.5)
+                w = np.r_[sd[:-1] / max(1, X.shape[1] - 1), (mu[:-1] / max(1, X.shape[1] - 1)).sum()]
 
-            def f(w, tau):
-                L, G1, _ = shape.loss_grad(np.clip(Xs @ w, -14, 0), np.full(len(g), tau), Z, U, w1, shape.G, shape.DG, shape.YG)
-                return L.mean(), Xs.T @ G1 / len(g)
+                def f(w):
+                    L, G1, _ = shape.loss_grad(np.clip(Xs @ w, -14, 0), tau, z, u, w1, shape.G, shape.DG, shape.YG)
+                    return L.mean(), Xs.T @ G1 / n
 
-            w0 = np.r_[sd[:-1] / max(1, X.shape[1] - 1), 0.0]
-            w0[-1] = (mu[:-1] / max(1, X.shape[1] - 1)).sum()
-            for tau in (0.0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0):
-                r = minimize(f, w0, args=(tau,), jac=True, method="L-BFGS-B", options=dict(maxiter=500, ftol=1e-11, gtol=1e-7))
-                w0 = r.x
-                p = r.x / sd
-                p[-1] = r.x[-1] - (r.x[:-1] * mu[:-1] / sd[:-1]).sum()
-                if self.best is None or r.fun < self.best[0]:
-                    self.best = (float(r.fun), spec, np.r_[p, tau])
+                for _ in range(2):  # widths, tails, widths again
+                    w = minimize(f, w, jac=True, method="L-BFGS-B", options=dict(maxiter=500, ftol=1e-11, gtol=1e-7)).x
+                    l = np.clip(Xs @ w, -14, 0)
+                    for q in range(4):
+                        s = ses[j] == q
+                        s = s if s.sum() >= 500 else np.ones(n, bool)
+                        T[j, q] = shape.best_tail(l[s], z[s], u[s], w1[s])
+                    tau = T[j][ses[j]]
+                total += shape.loss_grad(l, tau, z, u, w1, shape.G, shape.DG, shape.YG)[0].mean()
+                p = w / sd
+                p[-1] = w[-1] - (w[:-1] * mu[:-1] / sd[:-1]).sum()
+                W.append(p)
+            if self.best is None or total < self.best[0]:
+                self.best = (float(total), spec, np.array(W), T.copy())
         self.tried = len(self.st.specs(kind))
 
     def __getstate__(self):
-        return dict(kind=self.kind, fmt=self.fmt, best=self.best, sea=self.sea, tried=self.tried, cap=self.cap)
+        return {k: v for k, v in self.__dict__.items() if k != "st"}
 
     def attach(self, px):
         self.st = _Roll(px, self.sea, self.cap)
         return self
 
-    def scale(self, px, g):
+    def sizes(self, px, g):
+        """each step's expected size and tail number"""
         F = FMT[self.fmt]
-        _, spec, p = self.best
-        k = np.array([g - px.t0])[:, None] + F["inc"] * np.arange(F["steps"] + 1)[None]
-        return (np.exp(self.st.x(spec, np.array([g - F["lag"]])) @ p[:-1])[:, None] * self.st.steps(k))[0]
+        _, spec, W, T = self.best
+        i, S, inc = g - px.t0, F["steps"], F["inc"]
+        l = np.clip(self.st.x(spec, np.array([g - F["lag"]])) @ W.T, -14, 0)
+        b = np.zeros(S, int)
+        for j, (p, q) in enumerate(BUCK[self.fmt]):
+            b[p:q] = j
+        ses = ses_of(px.asset, g + 1 + inc * np.arange(S) + inc // 2)
+        return self.st.steps(i + inc * np.arange(S + 1)[None])[0] * np.exp(spread(l, self.fmt)[0]), T[b, ses]
 
     def __call__(self, px, fmt, g):
-        F = FMT[fmt]
-        t = min(max(self.best[2][-1], 0), 1.25)
-        rng = np.random.default_rng([3, g])
-        r, _ = paths.simulate(self.scale(px, g), rng, tp=t * 0.6, tb=t * 0.4, tw=t * np.sqrt(1 - 0.52), inc=F["inc"])
-        return paths.to_prices(px.c[g - F["lag"] - px.t0], r)
+        s, tau = self.sizes(px, g)
+        e = g - FMT[fmt]["lag"] - px.t0
+        return fan(px.c[e], s, tau, tick(px.c, np.array([e]))[0], fmt, g)
 
 
 class _Roll:

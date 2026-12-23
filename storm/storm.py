@@ -60,16 +60,6 @@ class Storm:
             import lightgbm as lgb
 
             self.gb = lgb.Booster(model_str=self.M["gbm"])
-        try:
-            with open(f"{W}/calib_{fmt}_{cut}{tag}.pkl", "rb") as h:
-                self.C = pickle.load(h)
-        except FileNotFoundError:
-            one = np.array([0.0, 0.0, 1.0, 0.0])  # no extra calibration: every interval gets the width and tails the steps imply, evenly sampled
-            self.C = dict(
-                b={(i, k): one for i in range(len(self.M["assets"])) for k in LV[fmt]},
-                g={(i, k): one for i in range(len(self.M["assets"])) for k in GAPS[fmt]},
-                mix=dict(p=0.45, pg=0.0, b=0.45, half=60.0),
-            )
 
     def season(self, a):
         if a not in self.sea:
@@ -120,80 +110,54 @@ class Storm:
             g=g, s=V * np.exp(spread(l, fmt)), tau=self.M["tau"][b[None], a, ses], p0=np.exp(st.logc[e - px.t0 - st.i0]), a=a, tick=tick(px.c, e - px.t0)
         )
 
-    def fn(self, P, matched=True, snap=True):
+    def fn(self, P):
         at = {int(x): i for i, x in enumerate(P["g"])}
-        fmt = self.fmt
-        inc = FMT[fmt]["inc"]
-        C = self.C
 
-        def f(px, fmt_, g):
+        def f(px, fmt, g):
             i = at[int(g)]
-            s, tau = P["s"][i], P["tau"][i]
-            rng = np.random.default_rng([self.seed, int(g) % 2**31])
-            S = len(s)
-            h = np.arange(S) * inc
-            v = C["mix"] if C else dict(p=0.45, pg=0.0, b=0.45, half=60.0, cap=0.95)
-            fp = np.clip(v["p"] + v["pg"] * np.log1p(h / 60.0), 0, 0.95)
-            fb = np.minimum(v["b"], 1 - fp)
-            r, sd = paths.simulate(s, rng, tp=tau * np.sqrt(fp), tb=tau * np.sqrt(fb), tw=tau * np.sqrt(np.maximum(1 - fp - fb, 0)), half=v["half"], inc=inc)
-            if matched and C:
-                r = C_match(r, sd, s, tau, C, P["a"], fmt)
-            p = paths.to_prices(P["p0"][i], r)
-            if snap and P["tick"][i] > 0:
-                p = np.maximum(np.round(p / P["tick"][i]), 1) * P["tick"][i]
-            return p
+            return fan(P["p0"][i], P["s"][i], P["tau"][i], P["tick"][i], fmt, int(g), self.seed)
 
         return f
 
 
+def fan(p0, s, tau, step, fmt, g, seed=0):
+    """1,000 price paths from each step's expected size and tail number. The rivals use exactly this too, so they can only lose on what they know about wildness.
+    Part of the uncertainty about size is shared by a whole path (45%), part comes in bursts of about an hour (45%), the rest is noise; then the moves of every
+    interval length the contest scores are set to evenly spread quantiles, and prices are rounded to the market's price step."""
+    rng = np.random.default_rng([seed, int(g) % 2**31])
+    r, sd = paths.simulate(s, rng, tp=tau * np.sqrt(0.45), tb=tau * np.sqrt(0.45), tw=tau * np.sqrt(0.1), half=60.0, inc=FMT[fmt]["inc"])
+    p = paths.to_prices(p0, even(r, sd, s, tau, fmt))
+    return np.maximum(np.round(p / step), 1) * step if step > 0 else p
+
+
 def tick(c, i):
-    """smallest price step seen in the last 3,000 closes"""
+    """price step at each bar i: the smallest power of ten that fits all of the last 3,000 closes"""
     o = np.zeros(len(i))
-    last = {}
     for k, j in enumerate(i):
-        d = j // 10080
-        if d not in last:
-            x = c[max(0, j - 3000) : j + 1]
-            x = x[np.isfinite(x)]
-            last[d] = next((10.0**-q for q in range(9) if np.all(np.abs(x * 10.0**q - np.round(x * 10.0**q)) < 1e-6 * np.maximum(1, x * 10.0**q))), 0.0)
-        o[k] = last[d]
+        x = c[max(0, j - 3000) : j + 1]
+        x = x[np.isfinite(x)]
+        for q in range(9):
+            y = x * 10.0**q
+            if np.all(np.abs(y - np.round(y)) < 1e-6 * np.maximum(1, y)):
+                o[k] = 10.0**-q
+                break
     return o
 
 
-def part(C, a, k, n, kind):
-    """extra width and tail number of block j of length k"""
-    return C[kind][(a, k)]
-
-
-def C_match(r, sd, s, tau, C, a, fmt):
-    S = len(s)
-    v2 = s * s
-    cs = np.r_[0, np.cumsum(v2)]
-    t2 = np.r_[0, np.cumsum(v2 * tau)]
-    done = [(k, "b") for k in LV[fmt]] + [(k, "g") for k in GAPS[fmt] if k not in LV[fmt]]
+def even(r, sd, s, tau, fmt):
+    """rank by rank, move each interval's moves onto evenly spread quantiles of the width and tails its steps imply; short intervals first"""
     n = len(r)
-    for k, kind in done:
-        if kind == "b":
-            nb = S // k
-            e = np.arange(nb + 1) * k
-            ss = np.sqrt(np.diff(cs[e]))
-            tt = np.diff(t2[e]) / np.diff(cs[e])
-            c0, c1, t0, t1 = C["b"][(a, k)]
-            x = np.log1p((e[:-1] + k / 2) / 12.0)
-            q = quant(ss * np.exp(c0 + c1 * x), np.clip(tt * t0 + t1, 0, 1.25), n)
-            cur = r[:, : nb * k].reshape(n, nb, k).sum(2)
-        else:
-            nb = 1
-            ss = np.sqrt(cs[k])
-            tt = t2[k] / cs[k]
-            c0, _, t0, t1 = C["g"][(a, k)]
-            q = quant(np.array([ss * np.exp(c0)]), np.array([np.clip(tt * t0 + t1, 0, 1.25)]), n)
-            cur = r[:, :k].sum(1)[:, None]
+    cs, ct = np.r_[0, np.cumsum(s * s)], np.r_[0, np.cumsum(s * s * tau)]
+    for k, whole in [(k, False) for k in LV[fmt]] + [(k, True) for k in GAPS[fmt] if k not in LV[fmt]]:
+        nb = 1 if whole else len(s) // k
+        e = np.arange(nb + 1) * k
+        v = np.diff(cs[e])
+        q = quant(np.sqrt(v), np.clip(np.diff(ct[e]) / v, 0, 1.25), n)
+        cur = r[:, : nb * k].reshape(n, nb, k).sum(2)
         o = np.argsort(cur, 0, kind="stable")
         d = np.empty_like(cur)
         np.put_along_axis(d, o, q, 0)
         d -= cur
         w = sd[:, : nb * k].reshape(n, nb, k) ** 2
-        w = w / w.sum(2, keepdims=True)
-        r[:, : nb * k] += (d[:, :, None] * w).reshape(n, nb * k)
+        r[:, : nb * k] += (d[:, :, None] * (w / w.sum(2, keepdims=True))).reshape(n, nb * k)
     return r

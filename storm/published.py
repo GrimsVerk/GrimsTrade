@@ -4,7 +4,7 @@ usage: published.py VERDICTS.json MODEL_CUT START END ASSETS"""
 
 import json
 import sys
-from calib import *
+from states import *
 from board import run
 import rivals
 

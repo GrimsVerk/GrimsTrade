@@ -2,7 +2,7 @@
 usage: runstorm.py NAME FMT ASSETS CUTS(comma) END [thin] [tag]"""
 
 import sys
-from calib import *
+from states import *
 from board import board, run, PARTS
 
 if __name__ == "__main__":

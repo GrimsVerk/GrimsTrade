@@ -50,21 +50,6 @@ class Px:
         return m - self.t0
 
 
-def sec_load(asset, t0, n):
-    """per-minute summaries of 1-second bars on the asset's grid (missing before they start)"""
-    import glob
-
-    out = np.full((n, 9), np.nan, "f4")
-    for f in sorted(glob.glob(f"{DATA}/px/sec/{asset}-*.npz")):
-        d = np.load(f)
-        a = int(d["t0"]) - t0
-        X = d["X"]
-        i0, i1 = max(a, 0), min(a + len(X), n)
-        if i1 > i0:
-            out[i0:i1] = X[i0 - a : i1 - a]
-    return out
-
-
 # ---------------------------------------------------------------- clocks
 @functools.lru_cache(8)
 def _clock(m0, n, stock):
@@ -125,7 +110,6 @@ def smooth(x, w, k):
 
 EDGE = {"FOMC": [0, 1, 2, 5, 10, 20, 30, 35, 45, 60, 90, 150]}
 EDGE0 = [0, 1, 2, 3, 5, 10, 15, 30, 60, 90]
-EDGE["EARN"] = [0, 5, 15, 30, 60, 120, 240]
 
 
 class Season:
@@ -232,9 +216,14 @@ class Season:
         return self.P[dow, mod] * self._ev(m, self.E) * s
 
     def ses(self, m):
-        ny = cal.ny_minutes(m)
-        day = ny // 1440
-        dow = (day + 3) % 7
-        if self.asset in STOCK:
-            dow = np.where(np.isin(day, cal.closed_days()[0]), 5, dow)
-        return session(self.asset, dow.astype("i2"), (ny % 1440).astype("i2"))
+        return ses_of(self.asset, m)
+
+
+def ses_of(asset, m):
+    """session of each minute (0 US day, 1 around it, 2 night, 3 weekend); needs only the clock"""
+    ny = cal.ny_minutes(m)
+    day = ny // 1440
+    dow = (day + 3) % 7
+    if asset in STOCK:
+        dow = np.where(np.isin(day, cal.closed_days()[0]), 5, dow)
+    return session(asset, dow.astype("i2"), (ny % 1440).astype("i2"))

@@ -9,10 +9,22 @@ from typing import Any
 import pytest
 
 np: Any = pytest.importorskip("numpy")
-for lib in ("scipy", "numba", "pandas", "lightgbm"):
+for lib in ("scipy", "numba", "pandas"):
     pytest.importorskip(lib)
 
-NAMES = ("base", "shape", "paths", "feats", "peek", "calendar_us", "storm", "rivals")
+NAMES = (
+    "base",
+    "shape",
+    "paths",
+    "feats",
+    "peek",
+    "calendar_us",
+    "storm",
+    "rivals",
+    "report",
+    "terms",
+    "bars",
+)
 
 
 @pytest.fixture(scope="module")
@@ -78,17 +90,51 @@ def test_the_future_cannot_change_what_was_learned_or_measured(
     assert np.array_equal(one.P, two.P)
     assert one.cap == two.cap
     end = cut + 5000
+    later = p.scramble(px, end, rng)
     m = np.array([end - 100, end])
-    u = f.State(px, one).at(m)
-    v = f.State(p.scramble(px, end, rng), two).at(m)
+    u, v = f.State(px, one).at(m), f.State(later, two).at(m)
     assert all(np.array_equal(u[k], v[k], equal_nan=True) for k in u)
-    r, q = (
-        mods["rivals"].Standard("har", x, "1h", cut, "2026-03-01", every=600) for x in (px, bad)
-    )
+    make = mods["rivals"].Standard
+    r, q = (make("har", x, "1h", cut, "2026-03-01", every=600) for x in (px, bad))
     assert np.array_equal(r.best[2], q.best[2])
+    g = end + 2
+    before = r(px, "1h", g)
+    assert np.isfinite(before).all()
+    assert np.array_equal(before, q.attach(later)(later, "1h", g))
+
+
+def test_rivals_use_our_path_maker(mods: dict[str, Any], px: Any) -> None:
+    s, tau = np.full(60, 4e-4), np.full(60, 0.4)
+    x = mods["storm"].fan(100.0, s, tau, 0.01, "1h", 123)
+    assert x.shape == (1000, 61)
+    assert np.allclose(x * 100, np.round(x * 100))
+    assert mods["rivals"].fan is mods["storm"].fan
+
+
+def test_a_missing_rival_stops_the_report(
+    mods: dict[str, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    report = mods["report"]
+    monkeypatch.setattr(report, "DATA", str(tmp_path))
+    (tmp_path / "scores").mkdir()
+    g = np.arange(5) * 60
+    for k in ("storm", "sample"):
+        np.savez(tmp_path / "scores" / f"{k}_BTC_1h.npz", g=g, S=np.ones((5, 9)))
+    with pytest.raises(FileNotFoundError):
+        report.paired("BTC", "1h")
+
+
+def test_the_locked_test_is_100_days_inside_the_news_calendar(mods: dict[str, Any]) -> None:
+    t, bars = mods["terms"], mods["bars"]
+    assert len(bars.day_list(t.FIRST, t.LAST)) == 100
+    assert t.LAST < mods["calendar_us"].END
+    assert len(bars.missing("/nowhere", ["BTC"], t.FIRST, t.LAST)) == 100
 
 
 def test_news_calendar_is_plausible(mods: dict[str, Any]) -> None:
-    ev = mods["calendar_us"].events("NVDA")
-    assert {"CPI", "NFP", "FOMC", "EARN"} <= set(ev)
+    ev = mods["calendar_us"].events()
+    assert {"CPI", "NFP", "FOMC", "PPI", "PCE", "RETAIL"} == set(ev)
+    assert all(
+        t.max() >= mods["base"].minute("2027-02-17") - 1440 or k == "FOMC" for k, t in ev.items()
+    )
     assert all((np.diff(t) > 0).all() for t in ev.values())
