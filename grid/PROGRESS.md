@@ -99,3 +99,14 @@ only if the untrained model gives the same forecasts there as on the processor.
 
 **Private-name check (asked 04:05 UTC):** `claude/crypto` fc3687df: 22 passed, 1 failed, 0 skipped.
 `claude/twins` 8ccd7dc4: 22 passed, 1 failed, 0 skipped. Details went to the owner, not here.
+
+**The graphics card works (05:08 to 05:14 UTC).** `same_forecast.py` ends in PASS for tiny and for small (four
+development stations, six days each). Small on all 19 stations, every day, took 4 minutes; against the
+processor's forecasts the average difference is 0.002% to 0.004% of the range, the largest 0.18%. Two stations
+forecast again right after gave exactly the same numbers. These forecasts are `c3s-gpu`; the scores in the
+tables come from the processor's.
+
+**Try 3, before its first run:** the untrained model in `finetune.py` equals the processor's forecasts (two
+stations, whole year, largest difference 2 in a million). The first training test ran out of graphics memory
+at 8 station-days a step. It now computes each step in parts of two; the gradient is the same (checked), so
+the settings above stand. No score has been looked at.
