@@ -86,7 +86,8 @@ def bvol_state(asset, t0, n):
     a = int(d["t0"]) - t0
     X = d["X"]
     i0, i1 = max(a, 0), min(a + len(X), n)
-    x[i0:i1] = X[i0 - a : i1 - a]
+    if i1 > i0:  # the index starts in June 2024
+        x[i0:i1] = X[i0 - a : i1 - a]
     x = pd.Series(x).ffill(limit=30).to_numpy()
     l = np.log(x)
     lag = lambda k: np.r_[np.full(k, np.nan), l[:-k]]
