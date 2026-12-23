@@ -63,3 +63,9 @@
 {"at": "2026-12-23T09:53:09+00:00", "name": "m4-trees-lean", "stations": "dev", "n": 19, "w": 0.04666, "u": 0.04601, "mae": 0.06535, "note": "zs=['c3s-base', 'c3s-wide', 'c3s-c120', 'c3s-nb'] lean=1 [] "}
 {"at": "2026-12-23T09:59:40+00:00", "name": "m3-trees-lean", "stations": "dev", "n": 19, "w": 0.04666, "u": 0.04593, "mae": 0.06532, "note": "zs=['c3s-base', 'c3s-wide', 'c3s-c120'] lean=1 [] no-neighbours"}
 {"at": "2026-12-23T10:02:08+00:00", "name": "m3-trees-flat", "stations": "dev", "n": 19, "w": 0.04999, "u": 0.04287, "mae": 0.06118, "note": "zs=['c3s-base', 'c3s-wide', 'c3s-c120'] lean=0 [] no-neighbours"}
+{"at": "2026-12-23T14:04:31+00:00", "name": "final-lean", "stations": "dev", "n": 19, "w": 0.04654, "u": 0.04576, "mae": 0.06503, "note": "zs=['c3s-gpu', 'c3s-wide', 'c3s-c120', 'c3s-nb'] lean=1 [] frozen design, trained on all 55"}
+{"at": "2026-12-23T14:12:28+00:00", "name": "final-flat", "stations": "dev", "n": 19, "w": 0.05004, "u": 0.04275, "mae": 0.06098, "note": "zs=['c3s-gpu', 'c3s-wide', 'c3s-c120', 'c3s-nb'] lean=0 [] frozen design, trained on all 55"}
+{"at": "2026-12-23T14:12:29+00:00", "name": "zs-c3s-gpu", "stations": "dev", "n": 19, "w": 0.05036, "u": 0.04435, "mae": 0.06271, "note": "final table, development"}
+{"at": "2026-12-23T14:12:29+00:00", "name": "zs-c3s-gpu-lean", "stations": "dev", "n": 19, "w": 0.04805, "u": 0.04783, "mae": 0.06715, "note": "final table, development"}
+{"at": "2026-12-23T14:12:29+00:00", "name": "final-flat", "stations": "dev", "n": 19, "w": 0.05004, "u": 0.04275, "mae": 0.06098, "note": "final table, development"}
+{"at": "2026-12-23T14:12:29+00:00", "name": "final-lean", "stations": "dev", "n": 19, "w": 0.04654, "u": 0.04576, "mae": 0.06503, "note": "final table, development"}

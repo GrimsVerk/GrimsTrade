@@ -89,6 +89,9 @@ def lean(qv: np.ndarray, levels: np.ndarray, scale: np.ndarray, taus=QS) -> np.n
     `scale` is the station's past 99th percentile of |load|; no outcome is used.
     """
     n, m = qv.shape
+    if n > 50_000:  # in blocks: every row stands alone, and all 55 stations at once take over 10 GB
+        blocks = (slice(i, i + 50_000) for i in range(0, n, 50_000))
+        return np.concatenate([lean(qv[b], levels, scale[b], taus) for b in blocks])
     u = np.linspace(0.0025, 0.9975, 200)
     lv = np.asarray(levels)
     i = np.clip(np.searchsorted(lv, u), 1, m - 1)
