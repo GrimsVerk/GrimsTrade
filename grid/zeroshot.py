@@ -28,6 +28,21 @@ BASE = ["shortwave_radiation", "wind_speed_80m", "temperature_2m"]
 HEAD = "/model/output_patch_embedding/hidden_layer/MatMul"
 
 
+def with_hidden(path: Path) -> Path:
+    """A copy of the network file that also returns the inner state before its last layer."""
+    new = path.with_name(path.stem + "-hidden.onnx")
+    if not new.exists():
+        import onnx
+
+        m = onnx.load(str(path))
+        name = next(n.input[0] for n in m.graph.node if n.name == HEAD)
+        m.graph.output.append(onnx.helper.make_tensor_value_info(name, onnx.TensorProto.FLOAT, None))
+        tmp = new.with_name(f"tmp-{new.name}")
+        onnx.save(m, str(tmp))
+        tmp.rename(new)
+    return new
+
+
 def ir_file(core, path: str) -> str:
     """The same network in OpenVINO's own file format, which loads without copying the weights."""
     import openvino as ov
@@ -70,35 +85,56 @@ def keep_full_precision(model, kind: str) -> None:
 
 
 class Engine:
-    """ONNX Runtime (as published) or OpenVINO (faster on this processor), same graph."""
+    """The same network, run by ONNX Runtime or OpenVINO.
 
-    def __init__(self, size: str, kind: str) -> None:
+    asis   ONNX Runtime on the processor with the published file, untouched
+    ort    the same, with the inner state as an extra output
+    cuda   ONNX Runtime on an NVIDIA card, full precision
+    ov32   OpenVINO on the processor, full precision
+    mix    OpenVINO, large matrix products in half precision; only faster with AMX or AVX512-BF16
+    """
+
+    def __init__(self, size: str, kind: str, threads: int = 1) -> None:
         folder = DATA / "models" / f"chronos-3-{size}"
         path = folder / f"chronos-3-{size}.onnx"
         self.meta = json.loads(path.with_suffix(".metadata.json").read_text())
         self.kind = kind
-        if kind == "ort":
+        if kind in ("asis", "ort", "cuda"):
             import onnxruntime as ort
 
             so = ort.SessionOptions()
-            so.intra_op_num_threads = 1
-            self.s = ort.InferenceSession(str(path), so, providers=["CPUExecutionProvider"])
+            so.intra_op_num_threads = threads
+            where = ["CPUExecutionProvider"]
+            if kind == "cuda":
+                if hasattr(ort, "preload_dlls"):
+                    ort.preload_dlls()
+                where = [("CUDAExecutionProvider", {"arena_extend_strategy": "kSameAsRequested"}), *where]
+            self.s = ort.InferenceSession(
+                str(path if kind == "asis" else with_hidden(path)), so, providers=where
+            )
+            if kind == "cuda" and "CUDAExecutionProvider" not in self.s.get_providers():
+                raise SystemExit("the card is not in use: ONNX Runtime fell back to the processor")
             self.names = [i.name for i in self.s.get_inputs()]
+            self.want = [self.meta["output_name"]]
+            self.want += [o.name for o in self.s.get_outputs() if o.name not in self.want]
         else:
             # Fixed input sizes: twice as fast here, and the free-size graph comes out empty.
             import openvino as ov
 
             self.core, self.path, self.compiled = ov.Core(), str(path), {}
             self.cfg = {
-                "INFERENCE_NUM_THREADS": 1,
+                "INFERENCE_NUM_THREADS": threads,
                 "NUM_STREAMS": 1,
                 "INFERENCE_PRECISION_HINT": "f32" if kind == "ov32" else "bf16",
             }
 
     def run(self, inputs: dict[str, np.ndarray]) -> np.ndarray:
-        if self.kind == "ort":
+        if self.kind in ("asis", "ort", "cuda"):
             feed = {k: v for k, v in inputs.items() if k in self.names}
-            return self.s.run([self.meta["output_name"]], feed)[0]
+            y, *inner = self.s.run(self.want, feed)
+            if inner:
+                self.hidden = inner[0]
+            return y
         shape = tuple(sorted((k, v.shape) for k, v in inputs.items()))
         if shape not in self.compiled:
             model = self.core.read_model(ir_file(self.core, self.path))
@@ -204,6 +240,7 @@ def main() -> None:
     p.add_argument("--cov", default="base")
     p.add_argument("--out", required=True)
     p.add_argument("--engine", default="mix")
+    p.add_argument("--threads", type=int, default=1)
     p.add_argument("--days", type=int, default=3, help="horizon in days (published: 3)")
     p.add_argument("--context", type=int, default=0)
     p.add_argument("--batch", type=int, default=0)
@@ -215,7 +252,7 @@ def main() -> None:
     p.add_argument("--days-part", default="0/1", help="k/n: every n-th day from the k-th; saved as OUT.k")
     p.add_argument("--minutes", type=float, default=11, help="start no new station after this")
     a = p.parse_args()
-    a.batch = a.batch or (4 if a.size == "tiny" else 1)  # keeps the small model under 3 GB
+    a.batch = a.batch or (16 if a.engine == "cuda" else 4 if a.size == "tiny" else 1)
     tp = provider()
     ts = tp.get_targets()
     if a.dev:
@@ -224,7 +261,7 @@ def main() -> None:
     if a.only:
         ts = [t for t in ts if any(o in key(t) for o in a.only)]
     i, n = map(int, a.part.split("/"))
-    e = Engine(a.size, a.engine)
+    e = Engine(a.size, a.engine, a.threads)
     lv = np.array(e.meta["native_quantiles"])
     keep = np.array([int(np.argmin(np.abs(lv - k))) for k in KEEP])
     patch = e.meta["output_patch_size"]
@@ -262,7 +299,12 @@ def main() -> None:
         def flush(buf=buf, biss=biss, preds=preds, done_iss=done_iss, hid=hid):
             if not buf:
                 return
+            # A short last batch is filled up with copies: compiling a second input size in one program
+            # silently loses the full-precision marks of `mix` (6% error instead of 0.1%).
+            real = len(buf)
+            buf += [buf[-1]] * (a.batch - real)
             d, first_row = pack(buf, ctx, e.meta.get("text_embed_dim"))
+            first_row = first_row[:real]
             y = e.run(d)[first_row]  # (batch, native quantiles, horizon)
             preds.append(y[:, keep, 72 : 72 + 96].astype("f4"))  # day D only: 18 h to 42 h ahead
             if hasattr(e, "hidden"):

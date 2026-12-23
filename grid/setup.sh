@@ -8,7 +8,7 @@ mkdir -p src
 git -C src/openstef checkout -q 14c1cf453684cade18d060bbda092f7fa11a32e1
 [ -d venv ] || uv venv -q --python 3.12 venv
 (cd src/openstef && UV_PROJECT_ENVIRONMENT=$GRID_DATA/venv uv sync -q --frozen --no-default-groups --group features-cpu)
-uv pip install -q --python venv/bin/python openvino==2026.5.1 jax==0.12.2 pytest
+uv pip install -q --python venv/bin/python openvino==2026.5.1 jax==0.12.2 onnx pytest
 export PYTHONPATH=$here; p=venv/bin/python
 $p "$here/fetch.py" data
 for s in tiny small; do $p "$here/fetch.py" model $s; done

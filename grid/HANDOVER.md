@@ -134,7 +134,7 @@ own model's runs are written by `train.py` and `nn.py` under the `--name` you gi
 
 - **The speed-up is not bit-identical.** `--engine mix` (the default) runs the large matrix products in half
   precision. Against full precision the output moved by 0.1% of a station's range or less, and the error by
-  0.0001 or less, on four stations. Half precision everywhere (`--engine ov`) ruins the forecast: never
+  about 0.0001 (0.00015 at most), on four stations. Half precision everywhere (`--engine ov`) ruins the forecast: never
   use it. `--engine ov32` is exact and twice as slow. For the claim of reproducing 0.054, run a few
   stations with `ov32` or `official.py chronos-3-small` too.
 - **Memory.** Small needs about 3.6 GB at batch 1 and passed 6 GB at batch 2. On 16 GB run at most 3
@@ -169,4 +169,52 @@ own model's runs are written by `train.py` and `nn.py` under the `--name` you gi
 
 `mean_shift.py ZS TAG [CONFIG ...]`, `blend.py RUN RUN+RUN ...` (both development stations only),
 `where_errors.py RUN` (prints every station that has forecasts, so only use it on a run made with `--dev`),
-`half_precision.py SIZE ov32 mix ...`.
+`same_forecast.py SIZE asis ENGINE ...` (do two engines give the same forecasts?).
+
+## Running on a graphics card, or on a processor without AMX
+
+For a machine with 20 free threads, 10 GB of memory and a graphics card with about 15 GB.
+
+**What the speed-up means there.** `mix`, the default engine, gains only from half-precision matrix units (AMX;
+AVX512-BF16 may help a little, not measured). Look for `amx_bf16` or `avx512_bf16` in `/proc/cpuinfo`. Without
+either, pass `--engine ov32 --threads N`. The core-hour figures above were measured with AMX and do not hold.
+Memory is the limit on the processor, not threads: at full precision small also peaks near 3.6 GB, so run one
+or two at a time with more `--threads` each. `queue.sh` runs four jobs at once by default: pass a lower
+number for lists that run Chronos-3. The job lists carry no engine: add `--engine ...` to their lines.
+
+**The card.** `--engine cuda` runs the same network file in ONNX Runtime at full precision. It needs an NVIDIA
+card with a driver new enough for CUDA 13 (`nvidia-smi` shows the version). It has NOT been run: there was no
+card here. On another make of card it will not work as it is. The scripts are for Linux; on Windows use WSL2.
+
+```
+uv pip uninstall --python $GRID_DATA/venv/bin/python onnxruntime     # both packages fill the same folder
+uv pip install --python $GRID_DATA/venv/bin/python "onnxruntime-gpu[cuda,cudnn]" onnx
+python grid/trials/same_forecast.py tiny asis cuda --batch 16        # quick look first
+python grid/trials/same_forecast.py small asis cuda --batch 16       # must end in PASS
+python grid/zeroshot.py --size small --engine cuda --dev --out c3s-base --minutes 600
+```
+
+- `asis` is ONNX Runtime with the published file on the processor. That is the yardstick, not `ov32`.
+- `same_forecast.py` compares six days on four development stations. PASS allows an average difference of
+  0.15% of the station's range and 0.00015 in the error. Full precision on the card should be far inside
+  that: expect a largest difference around 0.00001, and find out why if it is much more.
+- Measured on the processor with tiny, against `asis`: the extra output (`ort`) changes nothing, also with
+  batches of 7 and two threads; `ov32` differs by 0.000002 at most; `mix` by 0.1% of the range on average and
+  1.6% at worst, and **`mix` fails** on one of the four (the wind park: its error moves by 0.00015, just over
+  the line). So use `cuda` or `ov32` for any score that is published. The same comparison for small was
+  still running when this was pushed; the coordinator has the outcome.
+- PASS shows that the engines agree. It does not show that our inputs equal the benchmark's own. For that,
+  run `official.py chronos-3-tiny` on a feeder, a transformer and a wind park (`2-check.txt` has the feeder).
+- The program stops if ONNX Runtime falls back to the processor at the start. Still watch `nvidia-smi`.
+- One job at a time on the card. Start at `--batch 16` (64 rows), then double while memory allows; repeat the
+  test with the batch size you settle on.
+- A later `uv sync` or `setup.sh` puts the processor package back: repeat the first two lines.
+
+**Bug found and fixed in this commit.** With `mix`, a last batch shorter than the others was computed in half
+precision throughout, with errors of several percent. It touched the last two days (30 and 31 December) of
+stations run in batches of 4, so only the tiny runs behind the scores above, by a hair. Small ran in batches
+of 1 and was not touched. Short batches are now filled up. Delete tiny forecasts made with older code.
+
+**Files used so far.** Repository `OpenSTEF/chronos-3-onnx`, commit `7b654706722285d2df1b00eed64c39b310157d31`.
+SHA-256: tiny `c9bb5cf2c8e47f9190b5a7c0e17dcee6f2f7cf1a1555f640f32529845df3b8bd`, small
+`31303573c6c8cc82416bb007ba42b4210c3f0cfa4c56a3714f6dab328fe6b514`..
