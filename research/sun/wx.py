@@ -15,41 +15,14 @@ from concurrent.futures import ThreadPoolExecutor
 import eccodes as ec
 import numcodecs
 import numpy as np
-import requests
-from urllib3.util.retry import Retry
 
 from loc import HOME, LOC, ij, sun
+from net import get
 
 O = HOME + "/wx/"
 HR = "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/"
 HZ = "https://hrrrzarr.s3.amazonaws.com/"
 GE = "https://noaa-gefs-pds.s3.amazonaws.com/"
-s = requests.Session()
-s.mount(
-    "https://",
-    requests.adapters.HTTPAdapter(
-        pool_maxsize=128,
-        max_retries=Retry(
-            total=6,
-            backoff_factor=0.3,
-            status_forcelist=[429, 500, 502, 503, 504],
-            raise_on_status=False,
-        ),
-    ),
-)
-
-
-def get(u, a=None, b=None):
-    r = s.get(
-        u,
-        headers={"Range": f"bytes={a}-{'' if b is None else b}"} if a is not None else {},
-        timeout=90,
-    )
-    if r.status_code == 404:
-        return None
-    r.raise_for_status()
-    return r.content
-
 
 IJ = {k: tuple(int(round(float(x))) for x in ij(*v[:2])) for k, v in LOC.items()}
 

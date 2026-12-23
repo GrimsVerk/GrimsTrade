@@ -64,6 +64,10 @@ def raw(i, d):
 
 
 def special(i, d):
+    if i == 1283:
+        return kw(d[cols(d, "ac_power_metered_kw")[0]], CAP[i])
+    if i == 1332:
+        return kw(d[cols(d, "metered_ac_power")[0]], CAP[i])
     if i == 9069:  # 40 inverters; the two farm meters cover only parts of the time
         q = d[cols(d, "inverter_")]
         return (q.mean(axis=1) * q.shape[1]).where(q.notna().sum(axis=1) >= 0.7 * q.shape[1])
@@ -101,6 +105,8 @@ CLOCK = {
     14200: (0, 0),
     14201: (0, 0),
     1403: (-5, -5),
+    1283: (-7, -7),
+    1332: (-7, -7),
 }
 
 

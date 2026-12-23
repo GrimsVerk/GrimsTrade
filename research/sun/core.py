@@ -73,7 +73,8 @@ def data(kind="da", d=None, shapes=True):
     R = dict(t=c("t"), y=c("y"), G=c("G"), pc=c("pc"), site=c("site"))
     names = list(P[0]["names"])
     assert all(list(p["names"]) == names for p in P), "input lists differ"
-    X = c("X")
+    X = np.concatenate([c("X"), R["G"][:, None]], 1)
+    names = [*names, "level"]
     if kind == "id":
         nj = sorted({n for p in P for n in p["nj"]})
         Z = []
@@ -89,7 +90,13 @@ def data(kind="da", d=None, shapes=True):
                 )
             )
         X = np.concatenate([X, np.concatenate(Z)], 1)
-        names += nj
+        names = names + nj
+    if shapes and os.path.isdir(d + "/../virt"):
+        import virtual
+
+        v = virtual.columns(R["site"], R["t"])[:, : 3 if kind == "id" else 1]
+        X = np.concatenate([X, v], 1)
+        names = [*names, "a_far", "a_near", "a_now"][: X.shape[1]]
     if shapes:
         X = np.concatenate([X, c("XD")], 1)
         names = names + [f"a_d{i}" for i in range(24)]

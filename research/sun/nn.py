@@ -27,6 +27,8 @@ DEF = dict(
     noise=0.05,
     q=0,
     feats="all",
+    lvl=0,  # 1: the farm level is an input instead of a divisor
+    full=6,  # every how many refits the net is trained from its start again
 )
 
 
@@ -117,7 +119,7 @@ def run(kind, name, **kw):
     R = data(kind)
     X0 = prep(R, o)
     t = time.time()
-    den = np.maximum(R["pc"], 0.02) * R["G"]
+    den = np.maximum(R["pc"], 0.02) * (0.8 if o["lvl"] else R["G"])
     ids = np.unique(R["site"])
     s = np.searchsorted(ids, R["site"])
     y = np.clip(R["y"] / den, 0, 2.5).astype("f4")
@@ -147,7 +149,7 @@ def run(kind, name, **kw):
         B = Z(te)
         q = 0
         for e in range(len(P)):
-            new = P[e] is None
+            new = P[e] is None or f % int(o["full"]) == 0
             p = init(jax.random.PRNGKey(e), A.shape[1], len(ids), o) if new else P[e]
             P[e] = p = fit(
                 p,
@@ -156,8 +158,8 @@ def run(kind, name, **kw):
                 y[tr],
                 w,
                 o,
-                o["ep"] if new or f % 6 == 0 else o["ep2"],
-                o["lr"] if new or f % 6 == 0 else o["lr"] * 0.4,
+                o["ep"] if new or f % int(o["full"]) == 0 else o["ep2"],
+                o["lr"] if new or f % int(o["full"]) == 0 else o["lr"] * 0.4,
                 e * 100 + f,
             )
             q = q + np.concatenate(

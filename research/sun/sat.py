@@ -12,26 +12,11 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
-import requests
-from urllib3.util.retry import Retry
 
 from loc import HOME, LOC, sun
+from net import get
 
 O = HOME + "/wx/sa/"
-s = requests.Session()
-s.trust_env = True
-s.mount(
-    "https://",
-    requests.adapters.HTTPAdapter(
-        pool_maxsize=128,
-        max_retries=Retry(
-            total=6,
-            backoff_factor=0.3,
-            status_forcelist=[429, 500, 502, 503, 504],
-            raise_on_status=False,
-        ),
-    ),
-)
 
 
 def bucket(t):
@@ -70,12 +55,6 @@ def pix(k, c):
 
 
 PX = {(k, c): pix(k, c) for k in LOC for c in G}
-
-
-def get(u, a, b):
-    r = s.get(u, headers={"Range": f"bytes={a}-{b}"}, timeout=60)
-    r.raise_for_status()
-    return r.content
 
 
 def tree(b):  # HDF5 v1 chunk index node -> level, [(row,col,size,addr)]
@@ -184,10 +163,9 @@ BAD = []
 def ls(t):
     k = t.strftime("%Y/%j/%H")
     if k not in LS:
-        r = s.get(bucket(t), params={"list-type": 2, "prefix": f"ABI-L2-CMIPC/{k}/"}, timeout=60)
-        r.raise_for_status()
+        r = get(bucket(t) + f"?list-type=2&prefix=ABI-L2-CMIPC/{k}/").decode()
         o = []
-        for f in re.findall("<Key>([^<]*)</Key>", r.text):
+        for f in re.findall("<Key>([^<]*)</Key>", r):
             q = re.search(r"(C\d\d)_G\d\d_s(\d{13})\d_e(\d{13})\d_c(\d{13})", f)
             if q and q[1] in G:
                 o.append(
