@@ -80,7 +80,7 @@ def load() -> tuple[dict[str, dict[str, Any]], list[str]]:
             got[g] = {"t": r["t"] * r["sign"], "years": r["years"], "null_sd": s, "sd_own": g in sd}
     for g, (t, y) in BY_HAND.items():
         got.setdefault(g, {"t": t, "years": y, "null_sd": mid, "sd_own": False})
-    names = set(re.findall(r"^\| ((?:W|R)\d+[bn]?) [`(,]", (RESULTS.parent / "gate-null.md")
+    names = set(re.findall(r"^\| ((?:W|R)\d+[bn]?)\b", (RESULTS.parent / "gate-null.md")
                            .read_text(), flags=re.M))  # fmt: skip
     return got, sorted(names - set(got))
 

@@ -33,7 +33,7 @@ LINE = 3.2093829  # z of 0.10 / 150, the line R1 uses (powercalib1.Z)
 # ideas ("sparse") shows what the record shows (machine-1.md, "Does it look like our record?").
 # Knobs of a world. A kind is a set of changes to these defaults ("ordinary" = no change).
 BASE: dict[str, Any] = {
-    "roots": 150,  # mechanisms in the queue (150 recorded)
+    "roots": 150,  # ideas waiting at the start, siblings included (150 mechanisms recorded)
     "budget": 134,  # leg tests that may be run (134 recorded gates)
     "pi": 0.20,  # share of mechanisms that are real
     "ir": 0.30,  # size of a real effect (mean when ir_dist is "exp")
