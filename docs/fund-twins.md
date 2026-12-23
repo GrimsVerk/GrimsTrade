@@ -151,3 +151,46 @@ marked on the page and not replaced.
 The rest is scored by `fundtwins.later` when the next file of monthly filings is out. It calls the
 same `sealed.py`, untouched, on nothing but the pairs listed as missing. Nothing in the rule, the
 pairs or the rivals has changed since. Prospectus fees stay those of the first check.
+
+## Data faults put right after the sealed year was scored (2026-12-23)
+
+Reading the last 78 of 202 randomly drawn funds by hand settled all of them: 56 agree, 17 differ for
+a known reason (15 of these are entry charges), 5 were our error. All 50 fees that could be compared
+agree. The five errors led to four faults. Each repair was judged by the funds' own yearly figures.
+
+1. **Months written as fractions** (0.13 for 13%). The old repair worked on calendar quarters, on
+   one share class at a time and on whole years only. It missed filings that end in, say, April;
+   classes whose years appear under a sister class; and 2019, where filings start in July or later.
+   Now a fund's filings are read together, across classes (`panel.percent`). 549 funds had such
+   months, up to 2025; for 10 funds they were all in 2019. A check it never saw: the rest of 2019
+   worked out from year-to-date figures in prospectuses. It was right for all 27 classes it touched,
+   18 of them wrong as filed.
+2. **Years under the wrong label.** 1,453 filings, many from one ETF house, label yearly returns up
+   to several years too early. They are moved when the fund's other filings show the right year.
+3. **Filings that disagree about a year.** The reading that fits the fund's own 5-year average wins.
+4. **Part years.** The first listed year is dropped when a filing shows the fund opened during it.
+
+**What changed.** About 570 of 14,090 judged funds have other figures. Funds set aside because their
+own reports disagree fell from 370 to 228. Of the calendar years 2020 to 2024 that can be checked
+against a class's own figure, 286 that were wrong are now right, 575 that could not be used now can
+and are right, and 7 that were right are now wrong. 472 still differ by more than half a point, 0.8%
+of those checked. Their cause is not known.
+
+| Funds, each counted once | Before | After |
+|---|---|---|
+| Judged | 14,108 | 14,090 |
+| Skill | 0 | 0 |
+| Worse than bad luck | 4 | 4 |
+| Cannot tell | 12,050 | 12,036 |
+| Index funds | 2,054 | 2,050 |
+| Looser list, better and worse | 44 and 232 | 42 and 260 |
+
+No fund moved between skill, bad luck and cannot tell. 18 are no longer judged, because fewer than
+five whole years are left. Among side classes, which are not counted, 13 moved from cannot tell to
+worse than bad luck. Their own figures did not change: the bar depends on the whole list, and the
+faulty months had raised it.
+
+**The sealed check is not affected.** Its rule, code and three files are unchanged. All 116 pairs
+keep the same copy. For one, WINDX to VTI, three months in 2019 changed. No fund in the pairs or
+among the counted rivals still wrote fractions in 2025. Two more copies turned up, WFIOX to SPYM and
+SPXE to BBUS. They are marked as found later and not tested, and are in no total.

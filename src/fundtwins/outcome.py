@@ -69,7 +69,8 @@ def words(
     how.append(
         ["The test", "The copies were named with filings up to 30 June 2025. The year after that "
          "was kept aside unread and scored once. Many rules had been changed after seeing earlier "
-         "results, and every change is listed with the code, but none after this test. The luck "
+         "results, and every change is listed with the code. None was changed after this test, but "
+         "faults in the returns were put right after it; the tested list stayed as it was. The luck "
          "verdicts are not part of it: they have not been tested on later years."]
     )  # fmt: skip
     return {
