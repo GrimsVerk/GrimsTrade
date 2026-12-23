@@ -7,7 +7,8 @@ scoring command reads them. Made-up data only.
 
 `DIR` holds two files per world. The part of the name before the last `-` is the group: worlds of
 one kind are reported together (`calm-0000`, `calm-0001`, ...). About 200 worlds per group give a
-gain to within roughly a fifth; a world takes about two seconds.
+gain to within roughly a fifth; a world takes one to two seconds and under 1 GB. A long run can be
+stopped, resumed (same command) and split: `--part 1/3 --minutes 18`.
 
 ## `NAME.npz`: what the rules may see
 
@@ -23,7 +24,8 @@ gain to within roughly a fifth; a world takes about two seconds.
   its parent gave a house t of at least `open_t`. This is how ideas depend on earlier results.
 - `family`: one number per mechanism. Siblings and follow-ups share it. Finds are counted once per
   family.
-- `hold`: 1, or 12 for a gate that judged overlapping yearly outcomes.
+- `hold`: 1, or 12 for a gate that judged overlapping yearly outcomes. `y` is monthly either way; the
+  scorer adds up the months itself.
 - `leg`: 0, 1, 2 ... in order. Leg 0 is the test today's rules run first; leg 1 is today's
   replication.
 - `fresh`: the label at the start of the programme. 1 if no study behind the idea used these
@@ -42,8 +44,10 @@ gain to within roughly a fifth; a world takes about two seconds.
 
 ## `NAME.truth.npz`: the answers
 
-`real` (one per idea, 0 or 1) and `ir` (yearly information ratio of holding `x`, 0 for a false
-idea). The command opens these only after every rule has run on every world.
+`real`, one per idea: 1 if the idea has any effect at all, however faint, else 0. `ir`, one per idea: the
+yearly information ratio of holding `x`, averaged over the idea's own legs after any fading, 0 for a
+false idea. Scoring uses `real` only. The command opens these files only after every rule has run on
+every world.
 
 ## Making worlds with the generator here
 

@@ -1,10 +1,14 @@
 """Lane machine-1: score any folder of worlds with the frozen rules, in one command.
 
     uv run python research/lib/machinescore1.py score DIR [--json OUT] [--boot 1000]
+        [--work FOLDER] [--part 1/3] [--minutes 18]
 
 DIR holds NAME.npz (what the rules may see) and NAME.truth.npz (the answers), written by any
 program that follows research/machine-format.md. Worlds are grouped by the part of NAME before the
-last "-". The rules are run first, on the public files only; the answers are opened after.
+last "-". The rules are run first, on the public files only; the answers are opened after. The work
+folder (DIR-scored) keeps one small file per finished world, so a stopped run goes on where it was:
+give the same command again. `--part` splits the worlds over several runs side by side; whichever
+call finds every world done prints the report.
 
 For every group: true winners found per world and the share of finds that are false (all finds of
 the group pooled, and the average over worlds), at each rule's own setting and at equal shares.
@@ -20,6 +24,7 @@ from __future__ import annotations
 import json
 import pickle
 import sys
+import time
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
@@ -145,39 +150,58 @@ def show(name: str, r: Mapping[str, Any]) -> str:
     return "\n".join(out)
 
 
-def score(folder: Path, boot: int = 1000, only: Sequence[str] = ()) -> dict[str, Any]:
-    tab = mr.own_bar_table()
-    rules = {k: v for k, v in mr.RULES.items() if not only or k in only}
+def score(
+    folder: Path, work: Path, boot: int = 1000, part: tuple[int, int] = (1, 1), minutes: float = 1e9
+) -> dict[str, Any] | None:
+    """Run every rule on every world not yet in `work`, one small file per world, then report. Stops
+    after `minutes`; the same call goes on where it stopped. Returns None while worlds are left. The
+    answers are opened only when every world of the folder is done."""
+    tab, end = mr.own_bar_table(), time.monotonic() + 60 * minutes
     names = sorted(p for p in folder.glob("*.npz") if not p.name.endswith(".truth.npz"))
     if not names:
         raise SystemExit(f"no worlds in {folder}")
-    got: dict[tuple[str, str], dict[str, Any]] = {}
-    fam: dict[str, list[int]] = {}
-    for n, p in enumerate(names, 1):
+    work.mkdir(parents=True, exist_ok=True)
+    for p in names[part[0] - 1 :: part[1]]:
+        out = work / f"{p.stem}.json"
+        if out.exists():
+            continue
+        if time.monotonic() > end:
+            break
         table = mr.tabulate(ms.load_world(p), tab)
-        fam[p.stem] = table.family
+        got: dict[str, Any] = {"family": table.family}
         for unused in UNUSED:
-            got[(p.stem, unused)] = run_rules(table, rules, unused)
-        if n % 20 == 0:
-            print(f"{n} of {len(names)}", file=sys.stderr, flush=True)
+            res = run_rules(table, mr.RULES, unused)
+            got[unused] = {k: [r.finds, list(r.score.items()), r.tests] for k, r in res.items()}
+        half = out.with_suffix(f".part{part[0]}")
+        half.write_text(json.dumps(got))
+        half.replace(out)
+    left = sum(not (work / f"{p.stem}.json").exists() for p in names)
+    if left:
+        print(f"{len(names) - left} of {len(names)} worlds done; run the same command again")
+        return None
     groups: dict[str, dict[str, list[Row]]] = {}
-    for p in names:  # answers are opened only now
+    for p in names:  # the answers are opened only now
         real = ms.load_truth(p.with_name(p.stem + ".truth.npz")).real
+        done = json.loads((work / f"{p.stem}.json").read_text())
         for unused in UNUSED:
             name = f"{p.stem.rsplit('-', 1)[0]} | unused by {WORDS[unused]}"
-            g = groups.setdefault(name, {k: [] for k in rules})
-            for k, res in got[(p.stem, unused)].items():
-                g[k].append(mark(res, real, fam[p.stem]))
+            g = groups.setdefault(name, {k: [] for k in mr.RULES})
+            for k, (finds, scores, tests) in done[unused].items():
+                g[k].append(mark(mr.Result(finds, dict(scores), tests), real, done["family"]))
     return {k: report(v, boot) for k, v in groups.items()}
 
 
 def main(argv: list[str]) -> None:
     if len(argv) >= 2 and argv[0] == "score":
-        boot = int(argv[argv.index("--boot") + 1]) if "--boot" in argv else 1000
-        res = score(Path(argv[1]), boot)
-        print("\n".join(show(k, v) for k, v in res.items()))
-        if "--json" in argv:
-            Path(argv[argv.index("--json") + 1]).write_text(json.dumps(res, indent=1) + "\n")
+        opt = dict(zip(argv[2::2], argv[3::2], strict=True))
+        k, n = (int(v) for v in opt.get("--part", "1/1").split("/"))
+        work = Path(opt.get("--work", argv[1].rstrip("/") + "-scored"))
+        res = score(Path(argv[1]), work, int(opt.get("--boot", 1000)), (k, n),
+                    float(opt.get("--minutes", 1e9)))  # fmt: skip
+        if res is not None:
+            print("\n".join(show(k, v) for k, v in res.items()))
+            if "--json" in opt:
+                Path(opt["--json"]).write_text(json.dumps(res, indent=1) + "\n")
     elif len(argv) >= 5 and argv[0] == "dev":
         kind, n, seed = argv[1], int(argv[2]), int(argv[3])
         tab = mr.own_bar_table()

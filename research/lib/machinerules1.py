@@ -508,7 +508,7 @@ def machine(lab: Lab, q: float = 0.10, lam: float = 0.25, wave: int = 6) -> Resu
     left: dict[int, list[int]] = {}
     sound: set[int] = set()  # ideas with a test on unused data, or one past R1's line
     alone: dict[int, list[tuple[float, float]]] = {}  # their (d, z) on unused data
-    strong: set[int] = set()
+    best: dict[int, float] = {}  # their best single z
     while True:
         bel = believe(fams) if fams else None
         rows, single = [], []
@@ -562,8 +562,7 @@ def machine(lab: Lab, q: float = 0.10, lam: float = 0.25, wave: int = 6) -> Resu
             e, _ = lab.test(i, j)
             if fresh or e.z >= LINE:
                 sound.add(i)
-            if e.z >= LINE:
-                strong.add(i)
+            best[i] = max(best.get(i, -9.0), e.z)
             if fresh:
                 alone.setdefault(i, []).append((e.d, e.z))
             fams.setdefault(f, Family()).add(lab, i, j, e, fresh)
@@ -572,17 +571,22 @@ def machine(lab: Lab, q: float = 0.10, lam: float = 0.25, wave: int = 6) -> Resu
     if not fams:
         return Result([], {}, 0)
     bel = believe(fams)
+    # how near each idea is to a claim line: 1 is on the line of either route
+    near = {i: best[i] / LINE for i in best}
     for i, v in alone.items():
-        if sum(d * z for d, z in v) >= SHIFT_RANK * math.sqrt(sum(d * d for d, _ in v)):
-            strong.add(i)
-    order = sorted(strong, key=lambda i: bel.p0[i])
+        z = sum(d * z for d, z in v) / math.sqrt(sum(d * d for d, _ in v))
+        near[i] = max(near[i], z / SHIFT_RANK)
+    order = sorted((i for i in near if near[i] >= 1), key=lambda i: bel.p0[i])
     finds, tot = [], 0.0
     for n, i in enumerate(order, 1):
         tot += bel.p0[i]
         if tot / n > q:
             break
         finds.append(i)
-    return Result(finds, {i: -math.log(bel.p0[i]) for i in order}, len(lab.seen))
+    # The dial for comparisons loosens every line at once, as it does for today's rules: an idea
+    # short of a claim line ranks lower, by one unit of log chance for each quarter it is short.
+    score = {i: -math.log(bel.p0[i]) + 4 * min(0.0, near[i] - 1) for i in near}
+    return Result(finds, score, len(lab.seen))
 
 
 RULES: dict[str, Any] = {
