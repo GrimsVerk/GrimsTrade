@@ -58,7 +58,7 @@ follow-ups wait at the back of the queue. "As run": follow-ups go straight after
 | ideal-10-50 | 2.76 (1%) | 2.76 (1%) | 4.88 (1% [0, 1]) | 1.7 [1.3, 1.8] | 1.1 [1.1, 1.2] | 1.1 [1.1, 1.2] |
 | ideal-30-30 | 1.83 (1%) | 1.83 (1%) | 1.08 (0% [0, 1]) | 1.3 [0.3, 1.7] | 1.0 [0.9, 1.1] | 1.0 [0.9, 1.1] |
 | ideal-10-30 | 0.60 (2%) | 0.60 (2%) | 0.53 (0% [0, 0]) | 1.4 [0.7, 1.9] | 1.2 [1.1, 1.4] | 1.2 [1.1, 1.4] |
-| empty | 0, claims in 12% of worlds | 0, claims in 8% of worlds | 0, claims in 0% of worlds | - | - | - |
+| empty | 0, claims in 24 of 200 worlds | 0, claims in 17 of 200 | 0, claims in 1 of 200 | - | - | - |
 
 ### Unused by this mechanism (looser)
 
@@ -83,7 +83,7 @@ follow-ups wait at the back of the queue. "As run": follow-ups go straight after
 | ideal-10-50 | 2.76 (1%) | 2.76 (1%) | 5.45 (3% [2, 3]) | 1.6 [1.3, 1.7] | 1.2 [1.1, 1.2] | 1.2 [1.1, 1.2] |
 | ideal-30-30 | 1.83 (1%) | 1.83 (1%) | 0.69 (1% [0, 2]) | 0.5 [0.2, 1.0] | 0.9 [0.8, 1.0] | 0.9 [0.8, 1.0] |
 | ideal-10-30 | 0.60 (2%) | 0.60 (2%) | 0.58 (1% [0, 2]) | 1.6 [0.8, 2.2] | 1.1 [0.9, 1.3] | 1.1 [0.9, 1.3] |
-| empty | 0, claims in 28% of worlds | 0, claims in 25% of worlds | 0, claims in 0% of worlds | - | - | - |
+| empty | 0, claims in 57 of 200 worlds | 0, claims in 50 of 200 | 0, claims in 1 of 200 | - | - | - |
 
 Three harder cases with the frozen rules, on the design seed (101, 100 worlds, so practice):
 
@@ -181,7 +181,7 @@ most a 25% chance of being false, while the average chance is at most 10%.
 
 The promise is an average. Each claim should be shown with its own chance of being false.
 
-The by-hand version (`simple`) goes over 10% false in 15 of 19 kinds of world under the project's reading (15% in the
+The by-hand version (`simple`) goes over 10% false in 16 of 19 kinds of world under the project's reading (15% in the
 ordinary one). Do not use it.
 
 ## What the comparison leaves out
