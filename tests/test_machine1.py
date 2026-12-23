@@ -104,6 +104,21 @@ def test_machine_rarely_finds_anything_in_empty_worlds() -> None:
     assert hits <= 4
 
 
+def test_first_legs_wrongly_called_unused_are_found_out() -> None:
+    """The rules learn that first legs flatter, though every one of them is labelled fresh."""
+    w, _ = world(
+        11, roots=60, budget=60, pi=0.0, hack=1.0, hack_k=4, mislabel=True, kids=0, p_sib=0.0
+    )
+    lab = mr.Lab(mr.tabulate(w, mr.own_bar_table()))
+    fams: dict[int, mr.Family] = {}
+    for i in list(lab.queue):
+        assert lab.plans(i)[0].fresh
+        e, _ = lab.test(i, 0)
+        fams.setdefault(lab.family(i), mr.Family()).add(lab, i, 0, e, True)
+    hyper = mr.believe(fams).hyper.sum(axis=(0, 1, 3))
+    assert hyper @ mr.BIAS[:, 1] > 2 * (mr.P_BIAS @ mr.BIAS[:, 1])
+
+
 def test_one_mechanism_counts_once() -> None:
     res = mr.Result([0, 1, 2], {0: 5.0, 1: 4.0, 2: 3.0}, 3)
     pairs, finds, true, _ = sc.mark(res, np.array([True, False, False]), [7, 7, 8])

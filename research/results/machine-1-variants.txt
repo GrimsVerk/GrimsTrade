@@ -17,3 +17,23 @@ v3 n60 lam.5 || ordinary: 5.78 f0.067 m0.048 @5 5.98 @10 6.83 | sparse: 1.33 f0.
 v3 n60 wave3 || ordinary: 5.48 f0.073 m0.052 @5 6.13 @10 6.78 | sparse: 1.37 f0.000 m0.000 @5 1.55 @10 1.68 | leaky: 3.03 f0.052 m0.033 @5 3.42 @10 3.68 | live-size: 2.00 f0.032 m0.015 @5 2.98 @10 4.22
 v3 n60 TAU.6 || ordinary: 5.30 f0.054 m0.037 @5 6.02 @10 6.57 | sparse: 1.38 f0.024 m0.012 @5 1.58 @10 1.68 | leaky: 2.87 f0.039 m0.026 @5 3.23 @10 3.52 | live-size: 1.83 f0.035 m0.014 @5 3.17 @10 4.13
 v3 n60 MATE.5 || ordinary: 5.47 f0.060 m0.042 @5 6.03 @10 6.68 | sparse: 1.38 f0.012 m0.003 @5 1.58 @10 1.62 | leaky: 2.83 f0.034 m0.021 @5 3.25 @10 3.60 | live-size: 1.75 f0.028 m0.009 @5 3.08 @10 4.32
+v4 n100 frozen1 || sparse.bl: 1.26 f0.053 m0.015 @5 1.46 @10 1.54
+v4 n100 learned-first-bias || sparse.bl: 1.15 f0.034 m0.008 @5 1.43 @10 1.62
+v4 n100 frozen1 || fickle.bl: 7.97 f0.158 m0.152 @5 6.81 @10 7.58
+v4 n100 learned-first-bias || fickle.bl: 6.43 f0.042 m0.034 @5 6.85 @10 7.56
+v4 n100 frozen1 || leaky.bli: 3.00 f0.091 m0.073 @5 2.87 @10 3.24
+v4 n100 learned-first-bias || leaky.bli: 2.80 f0.067 m0.053 @5 2.92 @10 3.28
+v4 n100 frozen1 || ordinary.: 6.53 f0.087 m0.072 @5 6.36 @10 7.20
+v4 n100 learned-first-bias || ordinary.: 5.86 f0.053 m0.044 @5 6.48 @10 7.05
+v4 n100 frozen1 || sparse: 1.15 f0.009 m0.002 @5 1.36 @10 1.48
+v4 n100 learned-first-bias || sparse: 1.14 f0.009 m0.002 @5 1.38 @10 1.51
+v4 n100 frozen1 || ordinary: 5.70 f0.079 m0.063 @5 5.89 @10 6.67
+v4 n100 learned-first-bias || ordinary: 5.42 f0.070 m0.054 @5 5.97 @10 6.54
+v4 n100 frozen1 || live-size: 2.07 f0.033 m0.012 @5 3.02 @10 3.88
+v4 n100 learned-first-bias || live-size: 1.76 f0.028 m0.009 @5 2.99 @10 4.01
+v4 n100 frozen1 || fickle: 5.96 f0.054 m0.042 @5 6.33 @10 6.70
+v4 n100 learned-first-bias || fickle: 5.84 f0.050 m0.040 @5 6.28 @10 6.63
+v4 n100 frozen1 || worst: 1.39 f0.028 m0.012 @5 1.49 @10 1.53
+v4 n100 learned-first-bias || worst: 1.36 f0.022 m0.009 @5 1.52 @10 1.55
+v4 n100 frozen1 || scarce: 3.56 f0.061 m0.036 @5 3.83 @10 5.01
+v4 n100 learned-first-bias || scarce: 3.09 f0.034 m0.020 @5 3.89 @10 4.97

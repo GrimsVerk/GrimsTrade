@@ -46,6 +46,7 @@ BASE: dict[str, Any] = {
     "kid_open": 1.0,  # they appear only if the parent's first t is at least this
     "hack": 0.3,  # share of first legs already picked over (best of `hack_k` inputs)
     "hack_k": 2,
+    "mislabel": False,  # call every first leg fresh, picked over or not
     "leak": 0.0,  # share of later legs called fresh that were in truth picked over as well
     "w_slow": 0.10,  # share of outcome variance in a slow AR(1) part
     "phi_slow": 0.944,  # its monthly coefficient (0.5 a year: the house slow cell)
@@ -77,6 +78,7 @@ KINDS: dict[str, dict[str, Any]] = {
               "vol_sd": 0.5},
     "scarce": {"legs": (0.3, 0.1), "rep_x": 0.5},
     "leaky": {"leak": 0.3, "pi": 0.10},
+    "mislabelled": {"mislabel": True, "tau": 0.8, "hack": 0.9, "hack_k": 4},
     "strange": {"units": "risk", "df": 3.0, "phi_slow": 0.99, "w_slow": 0.2, "vol_sd": 0.7,
                 "ir_dist": "fixed", "ir": 0.35, "pi": 0.12, "tau": 1.0},
     "empty": {"pi": 0.0},
@@ -200,8 +202,8 @@ def make_world(rng: np.random.Generator, knobs: dict[str, Any]) -> tuple[World, 
             assert bx is not None
             size = ir * (max(0.0, 1 + k["tau"] * rng.standard_normal()) if j else 1.0)
             scale = vol[m, s : s + n] if k["units"] == "risk" else e.std()
-            legs.append(Leg(bx, e + size / math.sqrt(12) * scale * bx, m, s,
-                            bool(j > 0 or (not hacked and parent < 0))))  # fmt: skip
+            fresh = j > 0 or (parent < 0 and bool(k["mislabel"] or not hacked))
+            legs.append(Leg(bx, e + size / math.sqrt(12) * scale * bx, m, s, fresh))
             used.append(bx)
         ideas.append(Idea(parent, fam, open_t, hold, legs))
         real.append(ir > 0)

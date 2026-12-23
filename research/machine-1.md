@@ -53,6 +53,22 @@ The rules strictly in force since December (a new card needs 70% power at a pool
 155 years of data) allow no test at all in these worlds, so they find nothing. The comparison uses
 the more generous earlier practice.
 
+## Second freeze: what the first one let through
+
+The first freeze (b0f58fa1) trusted the label "nobody has used this data". A stress test after it
+(seed 303) called every first data set unused, picked over or not. False finds then passed 1 in 10
+where most first data sets were picked over: 16% [14%, 17%] in `fickle` worlds (9 in 10 picked over), 11%
+[8%, 13%] in `leaky`, 7% in `sparse`. The table above belongs to the first freeze.
+
+The fix: the rules now also learn, from all tests together, how much first data sets flatter ideas even
+when they are called unused (`BIAS`, second column). It was designed on design worlds only (seed 101,
+100 worlds a kind). There, false finds in the mislabelled `fickle` worlds fall from 15.8% to 4.2%, and
+winners at 10% false change by -2% to +5% over ten kinds of world. At its own setting the rule claims a
+little less: 5.4 winners against 5.7 in the ordinary world.
+
+This was one variant, taken as first written. All settings tried before and after are in
+`results/machine-1-variants.txt`. The case is now a kind of its own, `mislabelled`.
+
 ## Where the gain comes from (ordinary world, winners per world at 10% false, seed 202)
 
 | Step (each adds to the last) | Winners at 10% false |

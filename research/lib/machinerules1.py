@@ -309,8 +309,10 @@ W_SCALE = np.array([[0.62, 0.26, 0.09, 0.03, 0.0, 0.0], [0.33, 0.27, 0.19, 0.13,
 P_SCALE = np.array([0.35, 0.40, 0.25])
 PI = np.array([0.01, 0.03, 0.08, 0.16, 0.28, 0.45])
 P_PI = np.array([0.15, 0.25, 0.25, 0.20, 0.10, 0.05])
-BIAS = np.array([0.0, 0.5, 1.0, 1.5])  # how much legs used before flatter an idea
-P_BIAS = np.array([0.1, 0.3, 0.3, 0.3])
+# How much a leg flatters an idea: (a leg known to be used before, a first leg said to be unused).
+# The second is learned too, because "nobody has looked at it" can be wrong.
+BIAS = np.array([(a, a * s) for a in (0.0, 0.5, 1.0, 1.5) for s in (0.0, 0.35, 0.8)])
+P_BIAS = np.outer([0.1, 0.3, 0.3, 0.3], [0.5, 0.3, 0.2]).ravel()
 WIDE = np.array([1.0, 1.12, 1.25])  # the real spread of z under no effect
 P_WIDE = np.array([0.45, 0.35, 0.20])
 MATE = 0.65  # chance that a relative of a real idea is real
@@ -333,7 +335,7 @@ class Family:
         n, m = len(self.legs), len(self.ids)
         z = np.array([g[2].z for g in self.legs])
         d = np.array([g[2].d for g in self.legs])
-        old = np.array([not g[3] for g in self.legs], dtype=float)
+        old = np.array([[not g[3], g[3] and g[1] == 0] for g in self.legs], dtype=float)
         own = np.array([self.ids.index(g[0]) for g in self.legs])
         c = np.eye(n)
         for a in range(n):
@@ -349,7 +351,7 @@ class Family:
         )
         inv = np.linalg.inv(cov)
         ld = np.linalg.slogdet(cov)[1]
-        r = z - mean[None] - (BIAS[:, None] * old)[:, None, None, :]  # (bias, config, V, leg)
+        r = z - mean[None] - (BIAS @ old.T)[:, None, None, :]  # (bias, config, V, leg)
         quad = np.einsum("bcvi,wcvij,bcvj->bwcv", r, inv, r)
         self.like = np.exp(np.clip(-0.5 * (quad + ld[None]), -600, 600)) + 1e-290
 

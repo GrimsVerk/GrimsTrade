@@ -131,7 +131,7 @@ def main() -> None:
         "estimated_share_of_real_mechanisms": round(pi, 3),
         "share_prior": round(float(mr.PI @ mr.P_PI), 3),
         "estimated_flattery_of_first_gates_z": round(
-            float((bel.hyper.sum(axis=(0, 1, 3)) * mr.BIAS).sum()), 2),
+            float((bel.hyper.sum(axis=(0, 1, 3)) * mr.BIAS[:, 0]).sum()), 2),
         "finds_at_the_frozen_dial": [r["mechanism"] for r in rows if r["chance_false"] <= 0.10],
         "mechanisms": rows,
     }  # fmt: skip
