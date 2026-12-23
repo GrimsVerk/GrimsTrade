@@ -58,6 +58,7 @@ svg{display:block;width:100%;height:120px;overflow:visible}svg text{font:13px In
 <div class="band top"><div class="in">
 <h1>Is your fund skill or luck, and is there a cheaper copy?</h1>
 <p id="lead">US funds with five or more years of results, closed ones too, judged from their own public filings.</p>
+<p id="fix" class="sm"><b>Corrected on 23 December 2026:</b> some months, mostly in 2019 and 2020, had been read 100 times too small, and a few yearly figures were wrong. That touched @N@ of the @T@ judged funds. @R@</p>
 <form id="find" autocomplete="off"><label for="q">Fund name or ticker</label><input id="q" type="search" placeholder="Try SPY, Magellan or gold" role="combobox" aria-expanded="false" aria-controls="hits"><div id="hits" role="listbox" hidden></div></form>
 <div class="chips" id="chips"></div>
 <p class="sm" id="load">Loading the fund list.</p>
@@ -68,13 +69,20 @@ svg{display:block;width:100%;height:120px;overflow:visible}svg text{font:13px In
 <table class="stack"><thead><tr><th>Fund</th><th>Cheaper near-copy</th><th class="n">Fee</th><th class="n">Copy's fee</th><th class="n">Overpaid a year</th><th>Test year</th></tr></thead><tbody id="top"></tbody></table><p><button class="more" id="more">Show 25 more</button></p></div></div>
 <div class="band" style="border-top:2px solid var(--ink)"><div class="in"><h2 id="testh">The test year</h2><p id="testp"></p>
 <table class="stack"><thead><tr><th>Method</th><th class="n">Scored</th><th class="n">Held up</th><th class="n">Failed</th><th class="n">Still waiting</th></tr></thead><tbody id="test"></tbody></table><p id="testf"></p></div></div>
+<div class="band" style="border-top:2px solid var(--ink)"><div class="in"><h2>Sweden: a first, narrow answer</h2>
+<p>Two funds registered in Sweden have a cheaper near-copy that private savers there can buy. Neither is tested yet: the year from October 2025 is kept aside unread.</p>
+<table class="stack"><thead><tr><th>Fund</th><th>Cheaper near-copy</th><th class="n">Fee</th><th class="n">Copy's fee</th><th class="n">Holdings shared</th><th>Where to buy the copy</th></tr></thead><tbody>
+<tr><td><b>Handelsbanken Sverige Index Criteria</b></td><td><b>SEB Sverige Indexfond</b></td><td class="n">0.65%</td><td class="n">0.25%</td><td class="n">99%</td><td>Avanza</td></tr>
+<tr><td><b>Storebrand Sverige</b></td><td><b>Nordnet Sverige Index</b></td><td class="n">0.20%</td><td class="n">0.00%</td><td class="n">97%</td><td>Nordnet, at most 100,000 kronor a day</td></tr></tbody></table>
+<p>Fees are for the dearest share class. Some owners already pay less: 0.20% at Handelsbanken, 0.10% at Storebrand. If your fund is not here, that does not mean it has no copy. Funds from Luxembourg and Ireland are sold in Sweden too, and these files leave them out. They also give no returns, so there is no skill or luck verdict for Swedish funds.</p>
+<p class="sm">Source: Finansinspektionen (FI), fund holdings as of 30 September 2025. Buying pages looked up on 23 December 2026.</p></div></div>
 <div class="band" style="border-top:2px solid var(--ink)"><div class="in"><h2>How this works, and what it cannot tell you</h2><div class="cols" id="how"></div>
 <p class="note">General information from public filings, not personal advice. It does not know your taxes, your plans or your other holdings. Past returns do not tell you what comes next.</p></div></div>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const V={S:['Skill','It beat a mix of cheap index funds by more than luck can explain, even after counting every fund we tested.'],W:['Costs more than it gives','It fell behind a mix of cheap index funds by more than bad luck can explain.'],C:['Cannot tell','Its results fit luck as well as skill. That is the honest answer for most funds.'],I:['No skill needed','It follows an index. The only question is what it charges.'],N:['Not judged','']};
-const Test={pass:['Held up','It held up in the test year, July 2025 to June 2026.'],wait:['Waiting','Not tested yet: some filings for the test year are not out.'],fail:['Did not hold up','']};
+const Test={pass:['Held up','It held up in the test year, July 2025 to June 2026.'],wait:['Waiting','Not tested yet: some filings for the test year are not out.'],fail:['Did not hold up',''],new:['Found later','Found after the test year was scored, once a data fault was put right. It has not been tested.']};
 const Skip={s:['Too short to judge','The filings hold less than five years of usable results.'],g:['Not judged','It is built to multiply or reverse daily moves, so a yearly comparison says little.'],p:['Not judged','It is not sold to the public through a prospectus, or its managers price what it owns themselves.'],c:['Not judged','It works like a savings account, so there is no skill to test. Compare its fee and yield instead.'],h:['No skill needed','It only holds the metal or coin. The only question is what it charges.']};
 let F=[],by={},M={},cur,shown=25;
 const pct=(x,d=2)=>(x<0?'−':'')+Math.abs(x).toFixed(d)+'%',usd=x=>x>=1e9?'$'+(x/1e9).toFixed(x<1e10?2:1)+' billion':x>=1e6?'$'+(x/1e6).toFixed(x<1e7?1:0)+' million':'$'+Math.round(x).toLocaleString('en-US');

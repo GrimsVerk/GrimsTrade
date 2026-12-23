@@ -464,6 +464,19 @@ def test_the_reading_that_fits_the_five_year_average_wins(tmp_path: Path) -> Non
 AVG5 = "AverageAnnualReturnYear05"
 
 
+def test_years_filed_under_the_wrong_label_are_moved(tmp_path: Path) -> None:
+    true = {2016: 0.1053, 2017: 0.2326, 2018: -0.0375, 2019: 0.3213, 2020: 0.2040}
+    text = "acc,filed,cik,series,class,tag,ddate,measure,dims,value\n"
+    for y, v in true.items():
+        text += f"1,20210901,1,S1,C1,AnnualReturn{y},,,,{v}\n"
+    for y, v in (true | {2021: 0.2771}).items():  # filed in 2022, labelled a year early
+        text += f"2,20220901,1,S1,C1,AnnualReturn{y - 1},,,,{v}\n"
+    p = tmp_path / "x_num.csv"
+    p.write_text(text)
+    want = {y: 100 * v for y, v in (true | {2021: 0.2771}).items()}
+    assert annual.read([p])["S1"]["C1"] == pytest.approx(want)
+
+
 def test_a_year_the_fund_opened_in_is_not_a_whole_year(tmp_path: Path) -> None:
     rows = [(1, f"AnnualReturn{y}", 0.1) for y in range(2012, 2017)]
     rows += [(1, "AverageAnnualReturnYear01", 0.1), (1, "AverageAnnualReturnSinceInception", 0.1)]
@@ -471,6 +484,10 @@ def test_a_year_the_fund_opened_in_is_not_a_whole_year(tmp_path: Path) -> None:
     assert sorted(got["S1"]["C1"]) == [2013, 2014, 2015, 2016]
     got = annual.read([prospectus(tmp_path / "m.csv", [*rows, (1, AVG5, 0.1)])])
     assert sorted(got["S1"]["C1"]) == [2012, 2013, 2014, 2015, 2016]
+    # an old fund that leaves the 5-year figure out once did not open again
+    old = [(1, "AnnualReturn2011", 0.1), *rows]
+    got = annual.read([prospectus(tmp_path / "o.csv", old)])
+    assert sorted(got["S1"]["C1"]) == [2011, 2012, 2013, 2014, 2015, 2016]
 
 
 def test_range_is_wider_when_years_are_few() -> None:

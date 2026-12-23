@@ -47,6 +47,43 @@ def five(years: Mapping[int, float], last: int) -> float | None:
     return float(100 * grown**0.2 - 100)
 
 
+def redate(seen: Seen, filed: Mapping[int, int]) -> tuple[Seen, int]:
+    """Yearly returns moved to their own year where a filing labels them some years too early.
+
+    A prospectus runs to the year before it was filed. One that stops earlier is moved forward
+    when that makes at least two of its figures equal those of the fund's well-dated filings, and
+    more of them than its own labels do. The second value counts the filings moved.
+    """
+    by: dict[int, dict[int, float]] = defaultdict(dict)
+    for y, vs in seen.items():
+        for acc, v in vs.items():
+            by[acc][y] = v
+    sound: dict[int, set[float]] = defaultdict(set)
+    late = []
+    for acc, years in by.items():
+        if max(years) >= filed[acc] - 1:
+            for y, v in years.items():
+                sound[y].add(round(v, 2))
+        else:
+            late.append(acc)
+    moved = 0
+    for acc in late:
+        years = by[acc]
+        same = [
+            sum(round(v, 2) in sound.get(y + k, ()) for y, v in years.items())
+            for k in range(filed[acc] - max(years))
+        ]
+        k = max(range(len(same)), key=lambda k: same[k])
+        if same[k] >= 2 and same[k] > same[0]:
+            by[acc] = {y + k: v for y, v in years.items()}
+            moved += 1
+    out: Seen = {}
+    for acc, years in by.items():
+        for y, v in years.items():
+            out.setdefault(y, {})[acc] = v
+    return out, moved
+
+
 def settle(seen: Seen, said: Mapping[int, tuple[int, float]]) -> dict[int, float]:
     """One figure a year: the middle one, unless another reading fits the 5-year averages in the
     fund's own filings and the middle one does not. ``said`` is filing: last year, average."""
@@ -75,6 +112,7 @@ def read(paths: Sequence[Path]) -> dict[str, dict[str, dict[int, float]]]:
     said: dict[Class, dict[int, dict[str, float]]] = defaultdict(lambda: defaultdict(dict))
     load: dict[Class, float] = defaultdict(float)
     number_of: dict[str, int] = {}
+    filed: dict[int, int] = {}
     for p in paths:
         with p.open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
@@ -91,6 +129,7 @@ def read(paths: Sequence[Path]) -> dict[str, dict[str, dict[int, float]]]:
                     continue
                 who = tables.owner(r)
                 acc = number_of.setdefault(r["acc"], len(number_of))
+                filed[acc] = int(r["filed"][:4])
                 if tag == LOAD:
                     load[who] = max(load[who], v)
                 elif span:
@@ -98,7 +137,8 @@ def read(paths: Sequence[Path]) -> dict[str, dict[str, dict[int, float]]]:
                 elif v != 0:  # zeros are filed for years before the fund existed
                     seen[who][year][acc] = v * 100
     out: dict[str, dict[str, dict[int, float]]] = defaultdict(dict)
-    for who, years in seen.items():
+    for who, dated in seen.items():
+        years, _ = redate(dated, filed)
         last: dict[int, int] = {}
         for y, vs in years.items():
             for acc in vs:
@@ -116,19 +156,15 @@ def read(paths: Sequence[Path]) -> dict[str, dict[str, dict[int, float]]]:
 
 
 def part_year(first: int, last: Mapping[int, int], said: Mapping[int, Mapping[str, float]]) -> int:
-    """The newest year that was not whole, 0 if none.
+    """``first``, the oldest year listed, if the fund opened during it; else 0.
 
-    A filing that lists five years but gives an average since inception, and none over five years,
-    says that the fund opened during the oldest of the five.
+    A filing made after exactly five listed years that gives an average since inception, and none
+    over five years, says so. A filing that does give a 5-year average from then says it did not.
     """
-    young, old = 0, 9999
-    for acc, end in last.items():
-        x = said.get(acc, {})
-        if "year05" in x:
-            old = min(old, end - 4)
-        elif "sinceinception" in x and "year01" in x and first <= end - 4:
-            young = max(young, end - 4)
-    return young if young < old else 0
+    ends = [said.get(acc, {}) for acc, end in last.items() if end == first + 4]
+    if any("year05" in x for x in ends):
+        return 0
+    return first if any("sinceinception" in x and "year01" in x for x in ends) else 0
 
 
 def longest(classes: Mapping[str, Mapping[int, float]]) -> tuple[str, Mapping[int, float]]:

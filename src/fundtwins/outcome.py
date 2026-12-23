@@ -106,12 +106,16 @@ def main(argv: list[str]) -> None:
         pairs = list(csv.DictReader(f))
     state = standing(results, EVERY)
     of = {p["id"]: state.get(p["name"], ("pass", "")) for p in pairs}
+    meta = json.loads((a.out / "meta.json").read_text(encoding="utf-8"))
     rows = [x.split("\t") for x in (a.out / "funds.csv").read_text("utf-8").splitlines()]
     head = [c for c in rows[0] if c not in ("test", "tnote")]
     lines = ["\t".join([*head, "test", "tnote"])]
-    lines += ["\t".join([*r[: len(head)], *of.get(r[0], ("", ""))]) for r in rows[1:]]
+    twin = head.index("twin")
+    for r in rows[1:]:
+        # a copy named only since the test was never in it
+        mark = of.get(r[0], ("new", "") if r[twin] else ("", ""))
+        lines.append("\t".join([*r[: len(head)], *mark]))
     (a.out / "funds.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    meta = json.loads((a.out / "meta.json").read_text(encoding="utf-8"))
     meta |= words(results, pairs, meta)
     (a.out / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     print(meta["top"], meta["topnote"], meta["testh"], meta["testnote"], meta["testfail"], sep="\n")
