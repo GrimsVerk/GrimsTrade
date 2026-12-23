@@ -532,7 +532,7 @@ def test_a_number_belongs_to_the_fund_in_its_own_label() -> None:
 
 
 def test_waiting_file_holds_what_the_first_check_could_not_score(tmp_path: Path) -> None:
-    path = Path(__file__).parents[1] / "docs/fund-twins-waiting.json"
+    path = Path(__file__).parents[1] / "research/results/fund-twins-waiting.json"
     first = later.unpack(path, tmp_path)
     counted = later.waiting([first], later.COUNTED)
     assert len(counted) == 43 and first[later.COUNTED]["passed"] == 67

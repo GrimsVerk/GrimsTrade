@@ -29,7 +29,7 @@ The SEC asks programs to name a contact. Write the owner's line for that, one li
 uv run python -m fundtwins.pipeline nport --since 2025q2 --data "$DATA" --sealed "$SEALED"
 uv run python -m fundtwins.pipeline rr --since 2024 --data "$DATA" --sealed "$SEALED"
 uv run python -m fundtwins.pipeline trusts --data "$DATA" --sealed "$SEALED"
-uv run python -m fundtwins.later --waiting docs/fund-twins-waiting.json --data "$DATA" --sealed "$SEALED"
+uv run python -m fundtwins.later --waiting research/results/fund-twins-waiting.json --data "$DATA" --sealed "$SEALED"
 ```
 
 The first three took five minutes and 450 MB when tried from empty folders on 2026-12-23, and gave
@@ -57,7 +57,7 @@ real 2026q4 file does not exist yet, so it has not been tried on that.
 
 ## What is kept here
 
-`docs/fund-twins-waiting.json`: the result of the first check as printed, the frozen rows of the
+`research/results/fund-twins-waiting.json`: the result of the first check as printed, the frozen rows of the
 pairs still to be scored, and the funds that list their months backwards. The code checks its
 fingerprint, `8662df51d839eaa3` (first 16 characters of SHA-256), and refuses it if one character differs.
 
@@ -107,5 +107,5 @@ Fees that would be saved, in millions of dollars a year: 706 in all.
 To list them from the file:
 
 ```sh
-python3 -c "import json; print(*json.load(open('docs/fund-twins-waiting.json'))['first_result']['counted pairs']['missing'], sep='\\n')"
+python3 -c "import json; print(*json.load(open('research/results/fund-twins-waiting.json'))['first_result']['counted pairs']['missing'], sep='\\n')"
 ```

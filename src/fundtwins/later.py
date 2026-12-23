@@ -6,7 +6,7 @@ The rule and the code are those of ``sealed`` untouched. That code is shown a fo
 pair lists hold only names that every earlier result lists as missing. A pair scored before is
 never looked at again. Only the holder of the sealed folder runs this.
 
-On a fresh machine the frozen lists are gone. ``--waiting docs/fund-twins-waiting.json`` then stands
+On a fresh machine the frozen lists are gone. ``--waiting research/results/fund-twins-waiting.json`` then stands
 in for them and for the first result: it holds the rows still to be scored, copied from them.
 """
 
@@ -30,7 +30,7 @@ FROZEN = {
     "rivals.csv": "6022f8ad1515d462",
     "backwards.json": "e59bc2dd73c33c7c",
 }
-WAITING = "8662df51d839eaa3"  # the same for docs/fund-twins-waiting.json
+WAITING = "8662df51d839eaa3"  # the same for research/results/fund-twins-waiting.json
 COUNTED = "counted pairs"
 EVERY = "every share class"
 RIVAL = "rival, same funds: cheapest in the group"
