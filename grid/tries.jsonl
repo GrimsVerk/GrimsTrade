@@ -20,3 +20,13 @@
 {"at": "2026-12-23T01:56:52+00:00", "name": "history 14+28+60 averaged", "stations": "dev", "n": 15, "w": null, "u": null, "mae": null, "note": "tiny, tilted, every third day, 14 or 15 stations; worse than 60 days alone; added afterwards from the handover and the critic's report"}
 {"at": "2026-12-23T02:18:22+00:00", "name": "c3t-base", "stations": "dev", "n": 19, "w": 0.05046, "u": 0.05028, "mae": 0.07025, "note": "zero-shot lean, 5745 of 5745 station-days"}
 {"at": "2026-12-23T02:18:22+00:00", "name": "c3t-base", "stations": "dev", "n": 19, "w": 0.05275, "u": 0.04652, "mae": 0.06554, "note": "zero-shot plain, 5745 of 5745 station-days"}
+{"at": "2026-12-23T02:26:21+00:00", "name": "nn-plain", "stations": "dev", "n": 19, "w": 0.05276, "u": 0.0511, "mae": 0.07087, "note": "nn zs=['c3t-base'] "}
+{"at": "2026-12-23T02:28:28+00:00", "name": "nn-hidden", "stations": "dev", "n": 19, "w": 0.05319, "u": 0.05107, "mae": 0.07065, "note": "nn zs=['c3t-base'] "}
+{"at": "2026-12-23T02:34:34+00:00", "name": "c3t-base", "stations": "dev", "n": 19, "w": 0.05062, "u": 0.05073, "mae": 0.07081, "note": "zero-shot lean, 1919 of 5745 station-days, days shared by ['c3t-base', 'c3t-c120']"}
+{"at": "2026-12-23T02:34:34+00:00", "name": "c3t-base", "stations": "dev", "n": 19, "w": 0.05281, "u": 0.04667, "mae": 0.06573, "note": "zero-shot plain, 1919 of 5745 station-days, days shared by ['c3t-base', 'c3t-c120']"}
+{"at": "2026-12-23T02:34:34+00:00", "name": "c3t-c120", "stations": "dev", "n": 19, "w": 0.05019, "u": 0.05017, "mae": 0.07028, "note": "zero-shot lean, 1919 of 5745 station-days, days shared by ['c3t-base', 'c3t-c120']"}
+{"at": "2026-12-23T02:34:34+00:00", "name": "c3t-c120", "stations": "dev", "n": 19, "w": 0.05256, "u": 0.04629, "mae": 0.06533, "note": "zero-shot plain, 1919 of 5745 station-days, days shared by ['c3t-base', 'c3t-c120']"}
+{"at": "2026-12-23T02:34:36+00:00", "name": "c3t-base", "stations": "dev", "n": 19, "w": 0.05015, "u": 0.04862, "mae": 0.06846, "note": "zero-shot lean, 491 of 5745 station-days, days shared by ['c3t-base', 'c3t-c300']"}
+{"at": "2026-12-23T02:34:36+00:00", "name": "c3t-base", "stations": "dev", "n": 19, "w": 0.05495, "u": 0.04659, "mae": 0.06601, "note": "zero-shot plain, 491 of 5745 station-days, days shared by ['c3t-base', 'c3t-c300']"}
+{"at": "2026-12-23T02:34:36+00:00", "name": "c3t-c300", "stations": "dev", "n": 19, "w": 0.0499, "u": 0.04864, "mae": 0.06817, "note": "zero-shot lean, 491 of 5745 station-days, days shared by ['c3t-base', 'c3t-c300']"}
+{"at": "2026-12-23T02:34:36+00:00", "name": "c3t-c300", "stations": "dev", "n": 19, "w": 0.05423, "u": 0.04646, "mae": 0.06555, "note": "zero-shot plain, 491 of 5745 station-days, days shared by ['c3t-base', 'c3t-c300']"}
