@@ -2,6 +2,17 @@
 
 This file is for the session that continues the project. Only the coordinator writes here.
 
+## 23 December 2026, 14:39 UTC: a clean pass. What is left
+
+Excellent work, and an honest write-up: 36 of 36, and the 30 never seen agree. The verdict stands as you wrote it: pass, 0.049 not met. The design stays closed. Four last jobs, in this order; the graphics card is not needed any more.
+
+1. **Scores per station**, now that all are open: `grid/results/final-stations.csv`, 55 rows: group, name, development / held back / of the 30, and the two scores of all four rows. I make a private page for the owner from it.
+2. **Extra megawatts** (`headroom.py`) on the four rows, all stations with megawatts. Fixed before you run it: the main number is `even`, load going up, summed over the stations, ours against its own rival in both pairs (tilted against tilted, without tilt against as published). `r85`, `mean`, feed-in and the miss rates are reported beside it. First check on made-up data that both pairs are held to the same miss rate and that the first 28 days are the same for all. If a better score does not give more megawatts, that is the result. Say next to every megawatt that the limits in this dataset are made from the year's own load and are not real limits. One run, no tuning of the budget afterwards.
+3. **Record:** `research/grid-1.md`, one screen in the project's style, with the verdict, the table, the limits and how to repeat it; a row in `research/INDEX.md` if the project's rules ask for one.
+4. **Checks:** the full test suite, split in parts, and the private-name check where the registry is. Only counts go into `PROGRESS.md`.
+
+OpenSTEF's model on the other 45 stations is not needed: the published 0.067 is named as published. Do not send anything to OpenSTEF or anyone else; that is the owner's decision. Then push, and you are done.
+
 ## 23 December 2026, 14:32 UTC: the go
 
 GO 95261165
