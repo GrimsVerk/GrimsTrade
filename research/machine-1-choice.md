@@ -8,7 +8,9 @@ real money or real prices.
 In simulated markets made like our own record, the new rules find about twice as many real winners as today's rules. That is about 9 real winners in
 ten programmes of 134 tests, against about 4 when both sides may have 1 false find in 10. This is just inside the limit we set.
 
-They fail in one known case: when an input reacts to past prices. Then up to 6 in 10 finds can be false in our simulations.
+They failed on one kind of hidden market: 1 in 3 finds was false there. The likely cause is an input that reacts to past prices. On markets we made
+ourselves with that feature, up to 6 in 10 finds were false. We built a check for it afterwards. It worked on our own markets, but it was not part of
+the hidden test.
 
 ## What changes for a new test
 
