@@ -59,7 +59,8 @@ lifts everything. The averages with extra inputs (`wide`, `neighbour`) are not s
 
 **Our forecasts equal the official ones.** After the fix, tiny was compared with the official code over the
 whole year: feeder Ureterp (29,277 quarter-hours) and wind park Opmeer (28,407, reports two days late).
-No difference to six decimals of the range. The transformer and small are still running.
+No difference to six decimals of the range. The same holds for transformer OS Apeldoorn (29,277) and for
+Chronos-3 small on feeder OS Edam (29,277).
 
 **The four rows, 19 development stations, every day, practice**
 
@@ -71,7 +72,11 @@ No difference to six decimals of the range. The transformer and small are still 
 | ours tilted (trees on small) | **0.04761** | 0.04686 |
 
 - Ours tilted beats small tilted by 0.9% (peak-weighted). Ours without tilt beats plain small by 1.5%
-  (unweighted). Both point the right way; no range around them has been computed.
+  (unweighted). Ranges (`gain.py`, 90%, weeks and stations redrawn together, 19 stations, practice):
+  tilted, peak-weighted +0.3% to +1.5%, better on 18 of 19; without tilt, unweighted +1.0% to +2.2%, better
+  on 17 of 19. So the gain is real on these stations, and even the top of the first range is below 2%.
+- On the other score of each pair: tilted, unweighted +2.0% (+1.4% to +2.7%); without tilt, peak-weighted
+  -0.8% (-1.7% to 0.0%).
 - **Go or stop: the bar was 2%, so lists 4 and 5 do not start.** At most five more tries.
 - The critic's guesses for the bar (0.050 plain, 0.048 tilted) were right.
 
@@ -86,3 +91,11 @@ No difference to six decimals of the range. The transformer and small are still 
 
 The measure for each: ours tilted against small tilted on the same station-days, with the unweighted score
 without tilt beside it. If none reaches 2%, the project stops there and says so.
+
+**Order of the tries, after the coordinator's answer of 03:50 UTC:** try 3 goes first on the graphics card. Its
+settings were fixed before any score: 28 days between refits, 400 steps at the first and 200 at each later
+one, learning rate 1e-5, 8 station-days a step, 19 stations together (`finetune.py` as committed). It starts
+only if the untrained model gives the same forecasts there as on the processor.
+
+**Private-name check (asked 04:05 UTC):** `claude/crypto` fc3687df: 22 passed, 1 failed, 0 skipped.
+`claude/twins` 8ccd7dc4: 22 passed, 1 failed, 0 skipped. Details went to the owner, not here.
