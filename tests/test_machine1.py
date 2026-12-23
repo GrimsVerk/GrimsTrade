@@ -5,12 +5,14 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 np = pytest.importorskip("numpy")
 pytest.importorskip("scipy")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
+import machinecheck1 as mc  # type: ignore[import-not-found]  # noqa: E402
 import machinerules1 as mr  # type: ignore[import-not-found]  # noqa: E402
 import machinescore1 as sc  # type: ignore[import-not-found]  # noqa: E402
 import machinesim1 as ms  # type: ignore[import-not-found]  # noqa: E402
@@ -187,3 +189,34 @@ def test_curve_at_share_by_hand() -> None:
     assert c.at_share(0.0, one) == 1.0
     assert c.at_share(0.34, one) == 2.0
     assert c.own(one) == (1.0, 0.0)
+
+
+def _rough(**knobs: Any) -> list[ms.Leg]:
+    k = {
+        **ms.KINDS["sparse"],
+        "pi": 0.0,
+        "hack": 0.0,
+        "kids": 0,
+        "p_sib": 0.0,
+        "roots": 60,
+        **knobs,
+    }
+    w, _ = ms.make_world(np.random.default_rng(12), {**k, "_des": ms.designs()})
+    return [g for d in w.ideas for g in d.legs]
+
+
+def test_the_check_flags_inputs_that_react_and_no_others() -> None:
+    cases: dict[str, dict[str, Any]] = {
+        "clean": {},
+        "stale": {"stale": 1.0, "stale_w": (0.3, 0.3)},
+        "react": {"react": 1.0},
+    }
+    share = {n: np.mean([not mc.look(g.x, g.y).use for g in _rough(**k)]) for n, k in cases.items()}
+    assert share["react"] > 0.9
+    assert share["clean"] < 0.05 and share["stale"] < 0.08
+
+
+def test_stale_prices_and_a_reacting_input_do_fool_the_statistic() -> None:
+    """The known weakness of the frozen rules: a repair has to change this test."""
+    k = {"stale": 1.0, "stale_w": (0.3, 0.3), "react": 1.0, "react_lag": 2}
+    assert np.mean([ms.sharp_z(g.x, g.y)[0] for g in _rough(**k)]) > 0.6

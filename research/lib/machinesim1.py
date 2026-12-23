@@ -59,6 +59,11 @@ BASE: dict[str, Any] = {
     "react": 0.0,  # share of ideas whose input reacts to the last outcome, as a valuation ratio
     "react_r": -0.7,  # correlation of the input's surprise with last month's outcome
     "react_two": False,  # react in either direction
+    "react_lag": 1,  # months between an outcome and the input's reaction to it
+    "stale": 0.0,  # share of markets with stale prices: part of a move shows a month late
+    "stale_w": (0.1, 0.4),  # that part, drawn per market
+    "vol_phi": 0.95,  # monthly coefficient of log volatility
+    "phi_up": 1.0,  # power on every input's persistence: 0.5 makes inputs twice as slow
     "units": "return",  # effect constant in "return" units, or in "risk" units
     "tau": 0.3,  # sd of the effect's size between legs, as a share of it
     "rep_x": 1.0,  # multiplies the length of second and third legs
@@ -150,9 +155,11 @@ def ar1(rng: np.random.Generator, phi: float, n: int) -> np.ndarray:
     return np.asarray(lfilter([1.0], [1.0, -phi], e))
 
 
-def reacting(rng: np.random.Generator, phi: float, e: np.ndarray, pull: float) -> np.ndarray:
-    """An AR(1) input whose surprises lean on last month's outcome."""
-    last = np.concatenate([[0.0], e[:-1]]) / e.std()
+def reacting(
+    rng: np.random.Generator, phi: float, e: np.ndarray, pull: float, lag: int = 1
+) -> np.ndarray:
+    """An AR(1) input whose surprises lean on the outcome of `lag` months ago."""
+    last = np.concatenate([np.zeros(lag), e[:-lag]]) / e.std()
     s = pull * last + math.sqrt(1 - pull * pull) * rng.standard_normal(len(e))
     s = s * math.sqrt(1 - phi * phi)
     s[0] = rng.standard_normal()
@@ -176,15 +183,19 @@ def make_world(rng: np.random.Generator, knobs: dict[str, Any]) -> tuple[World, 
         fast = fast / np.sqrt(chi) * math.sqrt((k["df"] - 2) / k["df"])
     vol = np.ones((nm, H))
     if k["vol_sd"]:
-        c = ar1(rng, 0.95, H)
+        vp = k["vol_phi"]
+        c = ar1(rng, vp, H)
         for i in range(nm):
-            lv = math.sqrt(0.7) * c + math.sqrt(0.3) * ar1(rng, 0.95, H)
+            lv = math.sqrt(0.7) * c + math.sqrt(0.3) * ar1(rng, vp, H)
             vol[i] = np.exp(k["vol_sd"] * lv - k["vol_sd"] ** 2)
     slow = np.stack([ar1(rng, k["phi_slow"], H) for _ in range(nm)]) if k["w_slow"] else 0.0
     if k["slow_rho"]:
         slow = math.sqrt(1 - k["slow_rho"]) * slow
         slow = slow + math.sqrt(k["slow_rho"]) * ar1(rng, k["phi_slow"], H)
     noise = vol * (math.sqrt(1 - k["w_slow"]) * fast + math.sqrt(k["w_slow"]) * slow)
+    if k["stale"]:
+        late = np.where(rng.random(nm) < k["stale"], rng.uniform(*k["stale_w"], nm), 0.0)[:, None]
+        noise[:, 1:] = (1 - late) * noise[:, 1:] + late * noise[:, :-1]
     pm = np.full(nm, (1 - k["mk_top"]) / (nm - 1))
     pm[0] = k["mk_top"]
 
@@ -216,7 +227,7 @@ def make_world(rng: np.random.Generator, knobs: dict[str, Any]) -> tuple[World, 
             e = noise[m, s : s + n]
             best, bx = -np.inf, None
             for _ in range(tries):
-                x = reacting(rng, phi, e, pull) if pull else ar1(rng, phi, n)
+                x = reacting(rng, phi, e, pull, k["react_lag"]) if pull else ar1(rng, phi, n)
                 if world is not None:
                     x = k["x_mk"] * world[s : s + n] + math.sqrt(1 - k["x_mk"] ** 2) * x
                 if base is not None:
@@ -240,6 +251,7 @@ def make_world(rng: np.random.Generator, knobs: dict[str, Any]) -> tuple[World, 
     later: list[tuple[Any, ...]] = []
     while len(ideas) < k["roots"]:
         yrs, phi, hold = des[rng.integers(len(des))]
+        phi = phi ** k["phi_up"]
         m = int(rng.choice(nm, p=pm))
         spans = [window(yrs, m, True, H)]
         if rng.random() < k["legs"][0]:

@@ -414,10 +414,13 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
 
 ## Choosing tests, and when to stop (added 2026-12-23, machine-1; PROPOSED, for later tests only)
 
-Not in force until the owner or the lead accepts it, and not before the rules pass hidden worlds
-made by someone else. No past gate is re-scored and no recorded verdict changes. Evidence and
-limits: [`machine-1.md`](machine-1.md) (made-up worlds only).
+Not in force until the owner accepts it. The rules passed hidden worlds made by someone else, narrowly
+(9.5% false finds, 10% allowed). No past gate is re-scored and no recorded verdict changes. Evidence
+and limits: [`machine-1.md`](machine-1.md) (made-up worlds only). The choice in plain words:
+[`machine-1-choice.md`](machine-1-choice.md).
 
+- **First, the check:** `research/lib/machinecheck1.py`, `look(x, y).use`, on every data set. If the input
+  reacts to past outcomes these rules are not used on it; today's rule is.
 - **"Unused" keeps its meaning** (`docs/DECISIONS.md`, 2026-12-15): a data set is unused only if no
   gate of ours read its outcomes, for any idea and in either direction. The looser meaning, "unused
   for this mechanism", would be a change of that rule. `machine-1.md` shows both; this section does not

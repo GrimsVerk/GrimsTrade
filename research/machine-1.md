@@ -6,30 +6,110 @@ ledger are not edited.
 
 ## Answer
 
-1. **Against today's rules at their strongest, the new rules find 2.1 times [2.0, 2.3] the real winners in the
-   ordinary world at 10% false finds**, with "unused data" read as the project reads it (no gate of ours has
-   seen the outcomes). With the looser reading (no test of the same mechanism has) it is 1.8 times [1.6, 2.0].
-   So the gain needs no change of that rule. In the world most like our record (`sparse`) it is 3.7 and 2.6.
-2. **The range is wide:** 1.2 times where strong ideas are plentiful (`rich`), about 1.9 with little spare data,
-   and 0.9 to 1.2 in the trial's four simple cells, where the new rules are no better.
-3. **At their own setting the new rules stay under 10% false in every kind of world that has winners**: 0% to 4%,
-   and 9% [5%, 12%] where most data is spoiled and nobody knows it.
-4. **That setting is cautious.** The gains "at 10% false" loosen the claim lines of both sides until each reaches 10%.
-   As frozen, without loosening, the new rules find 1.4 times what today's strongest rules find at 10% false in the
-   ordinary world (1.3 with the looser reading), and fewer in `rich` and the simple cells.
-5. **The looser pass line of the early trial finds nothing extra.** At the same share of false finds,
-   Benjamini-Hochberg finds 0.95 to 0.98 times what the fixed line finds.
-6. **Old gates:** no past gate becomes a candidate. The least unlikely has a 92% chance of being false.
+1. **The rules passed the hidden test.** In 300 simulated programmes made like our record by someone who had not seen the
+   rules, they find 2.4 times [1.8, 4.4] the real winners of today's rules at their strongest, at 10% false finds, under the project's
+   meaning of "unused" (no gate of ours has seen the outcomes). Under the looser one it is 2.3 [1.6, 4.1]. Needed: 2.0 for both.
+2. **The pass is narrow.** At their own setting 9.5% [6.9, 12.3] and 9.3% [6.6, 12.0] of the finds are false. Allowed: 10%.
+   Both ranges reach past the lines.
+3. **It does not hold everywhere.** With rougher noise a third of the finds are false (33.5% and 31.8%). **Do not use the rules
+   when the input reacts to past outcomes, least of all where prices are stale.** `research/lib/machinecheck1.py` tests a data set for that first.
+4. **The numbers are small.** One programme of 134 tests ends with about 0.9 real winners, against 0.5 for today's rules.
+5. No past gate becomes a candidate. The least unlikely has a 92% chance of being false.
 
-These are our own worlds. The test on hidden worlds, made by someone else, is not in this note.
+What the owner has to choose, in plain words: [`machine-1-choice.md`](machine-1-choice.md).
+
+## The hidden test
+
+1,300 worlds from a separate generator, written from the public record. Its builder had not seen the rules, and the pass line was
+fixed in writing first. Run once on commit b27cf5ea. Numbers: `results/machine-1-hidden.json`. Gains are over `today_best`
+at 10% false; "own" is the new rules' false share at their own setting. Project's meaning first, looser meaning second.
+
+| Group | Gain at 10% false | Own false share | Today's own false share |
+|---|---|---|---|
+| **like our record (300 worlds, decides)** | 2.4 [1.8, 4.4] / 2.3 [1.6, 4.1] | 9.5% / 9.3% | 18% |
+| **rougher noise** | 3.5 [1.1, 5.9] / 3.3 [1.0, 5.9] | **33.5% / 31.8%** | 17% |
+| little unused data | **1.8** [1.1, 4.1] / **1.5** [1.0, 3.9] | 9.0% / 9.5% | 12% |
+| nothing real (worlds with a claim) | - | 5% / 4.5% of worlds | 9.5% of worlds |
+| more real ideas, smaller effects | 4.7 [1.2, 54] / 4.2 [1.3, 51] | 8.4% / 8.3% | 17% |
+| heavier picking | 2.3 [0.7, 12] / **1.0** [0.5, 12] | **10.8%** / 9.9% | 32% |
+
+- **The late change of the dial does not decide the main group.** At the frozen setting, without any dial for the new rules, they find 0.93 and 0.95
+  winners a world. `today_best` finds 0.41 when tuned to 10% false. That is 2.2 and 2.3 times. No range was computed for this ratio.
+- In the rougher group the gain at 10% false is not a reason to use the rules: nobody can turn that dial without knowing the
+  answers. At today's own false share the gain there is 1.2 [0.8, 1.8], so none is shown.
+- Where little data is unused the rules are safe enough but find less than twice as much.
+- The rules' own false share was 1% to 3% in most of our worlds and is 9.5% here. Our worlds were too kind: they had
+  no stale prices, and only one kind had reacting inputs.
+
+## Where the rules must not be used
+
+**Likely cause.** The hidden worlds are spent as a test, so this was looked for in our own. We turned on the differences of the rougher group one at a time in our own worlds (few real ideas, seed 505, 200 worlds each,
+sizes are our guesses). False share of the frozen rules at their own setting:
+
+| Change | Project's meaning | Looser meaning |
+|---|---|---|
+| none (few real ideas, 8% real) | 2% | 3% |
+| slow noise three times larger | 2% | 4% |
+| stale prices in 7 of 10 markets | 5% | 3% |
+| fatter tails | 1% | 2% |
+| wilder volatility | 2% | 2% |
+| slower inputs | 3% | 3% |
+| half the inputs react to past outcomes | 3% | 4% |
+| **stale prices and reacting inputs** | 65% | 58% |
+| everything except stale prices | 10% | 13% |
+| everything | 60% | 48% |
+
+No single change does it in this table. The common cause is an **input that reacts to past outcomes**, in two ways:
+
+- **With stale prices**, where part of a month's move shows up a month late, whatever the delay of the reaction. The statistic removes an
+  outcome's own past with one smooth average. A one-month echo does not fit that average, so it takes too much out, and the reacting input
+  looks like a predictor. With no effect present its z then averages up to 1.6 instead of 0, and more on longer records.
+- **When it reacts within one month**, as a valuation ratio does, even without stale prices: 14% [10, 16] false (next table). Inputs that move with the
+  outcome ride its slow drift. The table above used a delay of three months and did not show this.
+
+**The check** is `look(x, y).use` in `research/lib/machinecheck1.py`. It needs only the data and does not look at the link under test. It takes
+the input's surprises (its change, less what its own last value explains) and correlates them with each of the last six outcomes. **If the strongest
+correlation, times the square root of the number of months, is over 3, the input reacts: do not use the new rules on that data set.** Use today's
+rule there, knowing that it also claims too much on such inputs, or find other data. The tool shows the one-month echo as well, for information.
+
+How often it catches a single data set (seed 808): 91% to 94% when the reaction has a correlation of 0.3, all when it is 0.7, but only **43% to 49% when it is 0.15**.
+With stale prices such a weak reaction still moves z by up to 0.5. It flags 1% to 2% of data sets whose input does not react.
+
+Frozen rules on whole programmes, flagged data left out (seed 808, 200 worlds each, run once; project's meaning; winners per world, false share in brackets):
+
+| World | Data sets flagged | Without the check | With the check |
+|---|---|---|---|
+| neither | 2% | 1.85 (1% [1, 2]) | 1.78 (1% [0, 2]) |
+| set like the record: 1 market in 3 stale, 27% of inputs react, two months late | 40% | 1.69 (6% [4, 8]) | 1.48 (3% [1, 4]) |
+| the same, one month late | 40% | 1.71 (28% [24, 31]) | 1.48 (3% [1, 4]) |
+| half the inputs react one month late, no stale prices | 64% | 1.48 (13% [10, 16]) | 0.94 (2% [0, 3]) |
+| stale prices in 7 of 10 markets, half the inputs react three months late | 65% | 1.97 (66% [63, 69]) | 0.91 (2% [1, 4]) |
+| the same, one month late | 65% | 1.71 (64% [60, 67]) | 0.91 (2% [0, 3]) |
+| everything rougher | 64% | 1.65 (63% [59, 66]) | 0.82 (4% [1, 6]) |
+
+Under the looser meaning no case is above 4.5% with the check. In worlds set like the record it costs about one winner in eight.
+
+A first check asked for a reaction **and** an echo. It left 15% false (seed 606) when inputs react within a month, so it was dropped.
+
+This was measured in our own worlds only. The hidden worlds were not used for it, so it is not shown that the check repairs the rougher group there.
+
+**A possible repair, not made.** Adding last month's outcome as a separate control brings the average z without effect from 0.87 to -0.14
+when inputs react three months late, and from 1.21 to 0.17 with everything on, at no cost where a real effect is present. When they react within one
+month a bias of -1.0 stays, so that case needs something more. It would be a new version of the rules, and needs new hidden worlds.
 
 - Code: `research/lib/machinesim1.py` (worlds), `machinerules1.py` (rules), `machinescore1.py` (one scoring command),
   `machinebar1.py`, `machinebrief1.py`, `machinereread1.py`; tests `tests/test_machine1.py`; world files:
   [`machine-format.md`](machine-format.md).
 - Numbers: `results/machine-1-check2.json` (seed 404, the table below), `-stress.json` (hard cases), `-reread.json`,
-  `-brief.json`, `-own-bar.json`, `-variants.txt`. About the first version only: `-check.json` (seed 202), `-design.json`.
+  `-brief.json`, `-own-bar.json`, `-variants.txt`, `-hidden.json` (hidden test), `-rough.json` (rougher noise and the check). About the first version only: `-check.json` (seed 202), `-design.json`.
 
-## The one check of the second freeze (commit b27cf5ea, seed 404, 200 worlds a kind, 134 tests a world)
+## Our own check of the second freeze (commit b27cf5ea, seed 404, 200 worlds a kind, 134 tests a world)
+
+In the ordinary world the gain at 10% false is 2.1 [2.0, 2.3] under the project's meaning and 1.8 [1.6, 2.0] under the looser one. It is 1.2 where
+strong ideas are plentiful (`rich`) and 0.9 to 1.2 in the trial's four simple cells. At their own setting the new rules stay between 0% and 4% false,
+and at 9% [5%, 12%] where most data is spoiled and nobody knows it. As frozen, without loosening their claim lines, they find 1.4 times
+what today's strongest rules find at 10% false in the ordinary world, and fewer in `rich` and the simple cells. The early trial's looser pass line
+finds nothing extra: 0.95 to 0.98 times today's winners at the same share of false finds.
 
 Run once, after the freeze. Winners per world, false share of all finds in brackets, each rule at its own setting. Gains are
 the new rules over today's, with 90% ranges over worlds. "Strongest": a find by either of today's routes counts, and
@@ -120,10 +200,10 @@ version was not safe:
 
 **One choice of measure was also made after seeing results.** The dial that brings both sides to 10% false now loosens the
 new rules' claim lines too, as it always did for today's. On design worlds that moved the project-reading gain in
-`ordinary` from 1.97 to 2.74 (2.1 on the fresh seed) and left the looser one at 1.83. Point 4 above does not depend on it.
+`ordinary` from 1.97 to 2.74 (2.1 on the fresh seed) and left the looser one at 1.83. The figures at the frozen setting do not depend on it.
 
 **Count.** 24 variants of the rules and this one of the measure: `results/machine-1-variants.txt`. Seeds: 101 design, 202 and
-303 first version, 404 this check. All four are used up.
+303 first version, 404 this check, 505, 606 and 808 the rougher noise. All are used up, and so are the hidden worlds.
 
 ## When reuse of data by an unrelated idea does harm
 
@@ -138,7 +218,7 @@ always have unrelated inputs here. Ideas crowded on the same markets (`crowded`)
   makes the new idea a follow-up of the old result, whatever its family number says. The worlds model it only for
   follow-ups that are declared.
 
-The project's rule guards against all three, and costs few winners (4.6 against 4.9 a world). Our advice is to keep it.
+The project's rule guards against all three, and costs few winners (4.6 against 4.9 a world). The hidden test agrees: 0.93 against 0.95. Our advice is to keep it.
 
 ## The limit of the 1 in 10 promise
 
@@ -193,11 +273,15 @@ ordinary one). Do not use it.
   whether the others have one was not checked.
 - An input that rides the outcome's own trend counts as a false find here. Compare such an idea with a plain trend rule.
 - In `worst`, `searched` and `live-size` the ratios are large because today's rules find almost nothing. Read the winners.
-- The new rules and these worlds share ideas about what noise looks like. A fresh seed does not test that; hidden worlds do.
+- The hidden generator is one person's picture of our record. How many ideas are real and how much data is unused are its biggest guesses.
+- No real outcome was tested. The gain is shown in simulated markets only.
 
 ## Score any set of worlds
 
     uv run python research/lib/machinescore1.py score DIR --json OUT.json
+
+After the freeze only the world maker changed: new switches, off unless asked for. The 20 kinds come out byte for byte the same,
+and the statistic, the rules and the scorer are untouched.
 
 One table a kind is made again with `machinesim1.py make DIR KIND 200 404`, then the command above.
 

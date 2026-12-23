@@ -51,3 +51,9 @@ v4 n100 learned-first-bias || scarce: 3.09 f0.034 m0.020 @5 3.89 @10 4.97
    rules. In "ordinary", project meaning, it moved the gain at 10% false from 1.97 to 2.74; under the
    mechanism meaning it stayed 1.83
 Design runs finished before 04:03 lack no. 24; read their own-setting shares as the version before it.
+--- after the hidden test; the frozen rules did not change
+26 diagnosis only: last month's outcome as a further control in the statistic (not adopted)
+27 limits of the pre-test check: six pairs looked at on seed 505, one kept (echo 0.10, lean 3)
+28-29 two stricter pre-test checks compared on seed 505 (echo limit 0.05; reaction alone). Reaction alone kept and
+   measured once on seed 808. The first check had been measured on seed 606: 15% false was left when inputs react
+   one month late, so it was dropped
