@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's, 443 after summary-35's, 448 after summary-36's, 450 after summary-37's, 451 after summary-38's, 454 after summary-39's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's, 402 after held-rows-rebuild-2's, 403 after ci-speed-3's, 433 after index-rows-1's, 443 after summary-35's, 448 after summary-36's, 450 after summary-37's, 451 after summary-38's, 454 after summary-39's, 455 after grid-1's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,7 +24,7 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 157 data, 150 fail, 87 tool, 32 killed, 12 pass, 10 open, 6 parked.
+Counts in this index: 157 data, 150 fail, 87 tool, 32 killed, 13 pass, 10 open, 6 parked.
 
 ## Themes
 
@@ -34,7 +34,7 @@ Counts in this index: 157 data, 150 fail, 87 tool, 32 killed, 12 pass, 10 open, 
 - [Text and news](#text-and-news) (8)
 - [Old and historical markets](#old-and-historical-markets) (35)
 - [Data surveys](#data-surveys) (41)
-- [Engineering and rules](#engineering-and-rules) (144)
+- [Engineering and rules](#engineering-and-rules) (145)
 
 ## Trend and timing
 
@@ -538,3 +538,4 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [pass-size-check-1](pass-size-check-1.md) | 2026-12-15 | Do the five recorded PASS rules gate-size-persist-1 did not check hold their size under null noise with a slow or short-memory part? | Three simulated, all flagged by the card's rule on the stale cell: breadth-1 (IC t >= 3 condition, 7.8-10.7% against 0.135%), reentry-lean-1 test A (89%; its Gaussian size about twice nominal, at the flag line) and p1-bonds-1 (14.4%, a point estimate); p1-joint-null-1 and p1-railway-issuer-1 not simulated (time). Upper bounds on the full rules on the synthetic worlds, not measurements; the stale cell not measured against the real data (second review, #638: the gates' full rules held in the same cell because their nulls are drawn on the same outcome; these rules have no such null). Flags only: no verdict or count change (CoS ruling 2026-12-15). | data | - | #625 |
 | [pass-size-check-2](pass-size-check-2.md) | 2026-12-15 | Do p1-joint-null-1 and p1-railway-issuer-1, the two rows #625 did not simulate, hold their size under the same noise cells? | Both flagged by #625's card rule: p1-joint-null-1 on stale as a point estimate at the line (10.4%, 5 of 48); p1-railway-issuer-1 on Gaussian and t(4) at the line (12.5%, 3 of 24 each) and on stale (41.7%, 10 of 24). Upper bounds on the full rules on the synthetic worlds; the stale cell (monthly lag-1 autocorrelation 0.30) is not measured against the real quotes (plausible for 1870-1926 by the record). Flags only: no verdict or count change. | data | - | #629 |
 | [gate-size-deeper-1](gate-size-deeper-1.md) | 2026-12-15 | What is the size of the FULL kill-only rule (t >= 2, calendar rank, dose surrogates, #284 joint null) under gate-size-persist-1's four noise cells on the gates' own designs? | 46 of 50 rows run (W64, R64 not modelled; W121, W126 not run, time). Median full-rule size Gaussian 2.21%, t(4) 2.23%, slow20 3.48%, stale 2.99% (nominal 2.275%). One flag, W84 (stale; about 4.8% on 10 fresh seeds in the second review, #636), a failed gate; none of the six kill-only passes simulated flagged in a non-stress cell (W53, W73, W99, W123 not simulated); slow20 stress notes on 18 rows, among them W32 and W111; the eight #284 rows are upper bounds. Nothing standing changes. | data | - | #628 |
+| [grid-1](grid-1.md) | 2026-12-23 | Can the public benchmark of 55 Dutch grid stations be forecast better than anyone has published? | Yes: 3.7% better than the strongest rival on 36 stations kept closed until the end (90% range +2.6 to +4.9), 36 of 36; all 55 score 0.0498, so the goal of 0.049 was missed. Extra megawatts about +10%, not proven. No market and no strategy. | pass | - | - |

@@ -290,3 +290,43 @@ that is the tilt alone (0.0516, 4.7%), which serves this metric: it makes the un
 - The trees learn from the published past of all 55 stations, also the held-back ones, as they would in use.
 
 The design does not change after this, and no changed one is scored on the 36.
+
+## 23 December 2026, seventh stage: the coordinator's last four jobs
+
+**1. Scores per station:** made, 55 rows, from the benchmark's own scorer. The table is not in the repository yet.
+
+**2. Extra megawatts** (`headroom.py`), one run on the four rows, nothing tuned afterwards. The limits in this dataset
+are made from the year's own load and are not real limits, so no megawatt below is real spare capacity. Before the run
+the script got the miss rate behind `even` and a 90% range (weeks and stations redrawn together, the miss rate set
+anew in every draw). `test_headroom.py` checks on made-up data: the same hours and the same miss rate for every
+forecast, the same start for all, no look ahead, and that a constant tilt alone gives no megawatts.
+
+| Main number: `even`, load going up, 42 stations | ours | rival | gain (90% range) | more on |
+|---|---|---|---|---|
+| tilted against tilted | 202.9 MW | 183.1 MW | +10.7% (-0.5 to +30.2) | 30 of 42 |
+| without tilt against as published | 200.9 MW | 182.1 MW | +10.1% (-0.7 to +23.4) | 26 of 42 |
+
+So about 10% more, but both ranges just include zero: **not proven**. The allowed misses are few and come together:
+in the run looked at (ours, tilted) they fall on 34 to 41 days per station type, and one station causes a third to
+a half of them.
+
+| Beside it, MW summed | up: `mean` | up: `r85` | up: miss, `even` / offer | down: `even` | down: `mean` | down: `r85` | down: miss, `even` / offer |
+|---|---|---|---|---|---|---|---|
+| ours, tilted | 203.2 | 0.0 | 0.090% / 0.095% | 184.3 | 177.4 | 3.6 | 0.097% / 0.096% |
+| small, tilted | 188.3 | 0.0 | 0.094% / 0.107% | 169.5 | 153.2 | 1.5 | 0.099% / 0.101% |
+| ours, without tilt | 198.9 | 0.0 | 0.091% / 0.095% | 182.4 | 169.4 | 2.8 | 0.099% / 0.093% |
+| small, as published | 192.4 | 0.0 | 0.093% / 0.105% | 181.9 | 156.5 | 0.2 | 0.098% / 0.100% |
+
+- Feed-in (44 stations): +8.8% (+1.8 to +92.5) tilted, +0.3% (-5.7 to +57.5) without tilt. The ranges are too wide to use.
+- `r85` is zero for load going up, for every forecast and station: with 9 hours of misses a year allowed, each station has
+  nothing to offer in at least a quarter of the hours (ours, tilted). A promise for 85% of the time needs another budget.
+- All four rows cover the same 1,079,694 quarter-hours going up and 1,131,528 going down, from 26 April: the first weeks
+  only set the margin.
+
+**3. Record:** `research/grid-1.md` and its row in `research/INDEX.md`.
+
+**4. Checks:** the full test suite on a clean copy, in parts: 3,486 passed, 7 expected failures, 3 skipped (two of them
+grid tests that need OpenSTEF; in the project's own environment all 14 pass). The private-name check with the
+registry: 23 passed, no private name found. One guard test failed at first: it asks that every data-like file is either not
+in the repository or listed as our own result. `tries.jsonl` and `results/tiny-dev.json` hold
+only our own scores and are now on that list in `tests/test_no_downloaded_data.py`, by exact path. The rule itself is unchanged.
