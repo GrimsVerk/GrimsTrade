@@ -11,15 +11,16 @@ import pytest
 np = pytest.importorskip("numpy")
 pytest.importorskip("scipy")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import machinerules1 as mr  # noqa: E402
-import machinescore1 as sc  # noqa: E402
-import machinesim1 as ms  # noqa: E402
+import machinerules1 as mr  # type: ignore[import-not-found]  # noqa: E402
+import machinescore1 as sc  # type: ignore[import-not-found]  # noqa: E402
+import machinesim1 as ms  # type: ignore[import-not-found]  # noqa: E402
 
 SMALL = {"roots": 30, "budget": 25}
 
 
 def world(seed: int, **knobs: object) -> tuple[ms.World, ms.Truth]:
-    return ms.make_world(np.random.default_rng(seed), {**SMALL, **knobs})
+    made: tuple[ms.World, ms.Truth] = ms.make_world(np.random.default_rng(seed), {**SMALL, **knobs})
+    return made
 
 
 @pytest.fixture(scope="module")
