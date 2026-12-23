@@ -96,7 +96,7 @@ def data(kind="da", d=None, shapes=True):
 
         v = virtual.columns(R["site"], R["t"])[:, : 3 if kind == "id" else 1]
         X = np.concatenate([X, v], 1)
-        names = [*names, "a_far", "a_near", "a_now"][: X.shape[1]]
+        names = [*names, *["a_far", "a_near", "a_now"][: v.shape[1]]]
     if shapes:
         X = np.concatenate([X, c("XD")], 1)
         names = names + [f"a_d{i}" for i in range(24)]

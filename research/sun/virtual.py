@@ -279,7 +279,6 @@ def fit(cap=500000):
     ]  # fmt: skip
     last = max(p.days[-1] for p in PL)
     lo = np.datetime64("2018-07-01")
-    first = np.arange(lo, FOLDS[0], np.timedelta64(7, "D"))
     J = []  # (test from, test to, blocks of days that may be learned from)
     for w in range(
         5
