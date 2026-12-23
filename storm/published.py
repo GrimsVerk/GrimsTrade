@@ -3,7 +3,6 @@ their start times and price feed differ slightly from ours, so the contest's sam
 usage: published.py VERDICTS.json MODEL_CUT START END ASSETS"""
 
 import json
-import pickle
 import sys
 from calib import *
 from board import run
@@ -13,7 +12,7 @@ if __name__ == "__main__":
     pub = json.load(open(sys.argv[1]))
     cut, a0, a1 = sys.argv[2:5]
     assets = sys.argv[5].split(",")
-    for fmt, comp, every in (("24h", "crypto-24h", 60), ("1h", "crypto-1h", 10)):
+    for fmt, comp, every in (("24h", "crypto-24h", 60), ("1h", "crypto-1h", 20)):
         m = Storm(fmt, cut)
         P, S = states(assets, m.season, minute(a1) + 1440, minute(a0) - 75 * 1440)
         for a in assets:
@@ -25,10 +24,7 @@ if __name__ == "__main__":
             bad = np.r_[0, np.cumsum(~np.isfinite(px.c))]
             g = g[(bad[i + H + 1] - bad[i - 5]) == 0]
             bv = {b: bvol_state(b, px.t0, px.n) for b in ("BTC", "ETH")}
-            with open(f"{W}/rival_har2_{a}_{fmt}_{cut}.pkl", "rb") as h:
-                q = pickle.load(h).attach(px)
             r = {"storm": run("storm", a, fmt, m.fn(m.prepare(a, g, S, bv, px)), px, g, out=False)[:, 0].mean()}
-            r["har2"] = run("har2", a, fmt, q, px, g, out=False)[:, 0].mean()
             r["sample"] = run("sample", a, fmt, rivals.sample_entry(a), px, g, out=False)[:, 0].mean()
             w = [x for x in pub if (x["start"], x["end"], x["comp"], x["asset"]) == (a0, a1, comp, a) and x["crps"]]
             base = [x["crps"] for x in w if "baseline" in x["run"]]

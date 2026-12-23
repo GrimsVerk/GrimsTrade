@@ -34,6 +34,8 @@ if __name__ == "__main__":
     R = {}
     for fmt in ("1h", "24h"):
         for tag, As in groups:
+            if tag == "_eq" and fmt == "1h":
+                continue  # the contest has no one-hour round for these
             m = Storm(fmt, cut, tag)
             P, S = states(As, m.season, end, minute(first) - 75 * 1440)
             for a in As:
@@ -43,6 +45,8 @@ if __name__ == "__main__":
                 sc = {"storm": run("storm", a, fmt, m.fn(m.prepare(a, g, S, bv, px)), px, g)}
                 sc["sample"] = run("sample", a, fmt, rivals.sample_entry(a), px, g)
                 for k in ("fixed", "ewma", "har", "har2"):
+                    if not os.path.exists(f"{W}/rival_{k}_{a}_{fmt}_{cut}.pkl"):
+                        continue
                     with open(f"{W}/rival_{k}_{a}_{fmt}_{cut}.pkl", "rb") as h:
                         q = pickle.load(h)
                     sc[k] = run(k, a, fmt, q.attach(px), px, g)
