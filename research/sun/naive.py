@@ -21,6 +21,6 @@ if __name__ == "__main__":
     R = data("id")
     p = forecast(R)
     save(R, "id", "naive", p)
-    s = float(np.mean(list(cost(R, p, R["fold"] >= 0).values())))
+    s = float(np.mean(list(cost(R, p, R["ok"] & (R["fold"] >= 0)).values())))
     tried("naive", "id", s, "last quarter hour carried forward under a clear sky")
     print("id naive cost", round(s, 4))
