@@ -30,11 +30,13 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from typing import Any
 
 import machinecheck1 as mc
 import machinerules1 as mr
+import machinerules2 as m2
 import machinesim1 as ms
 import numpy as np
 
@@ -134,6 +136,14 @@ class Stat:
 
 FIRST = Stat("machine-1")
 
+# The repaired rules: `machine` picks, on the repaired evidence; the claim lines are machine-2's.
+judge_machine2 = partial(judge_machine, lam=m2.ALONE, one=m2.ONE, unused=m2.UNUSED)
+
+
+def run_machine2(lab: mr.Lab) -> Judged:
+    mr.machine(lab, lam=m2.ALONE)
+    return judge_machine2(lab)
+
 
 @dataclass(frozen=True)
 class Rule:
@@ -157,7 +167,9 @@ RULES: dict[str, Rule | None] = {
                   "and tries a first pass again on the second data set."),
     "machine": Rule(mr.machine, judge_machine, "Of all waiting tests this one is the likeliest to "
                     "end in a real find.", check=True),
-    "machine2": None,
+    "machine2": Rule(run_machine2, judge_machine2, "Of all waiting tests this one is the likeliest "
+                     "to end in a real find. What past outcomes made of the input does not count.",
+                     stat=Stat("machine-2", read=m2.read2)),
 }  # fmt: skip
 
 
@@ -672,7 +684,10 @@ def table(g: Line, lines: list[Line]) -> str:
         out += ["", "Verdicts so far. The ones after the last planned test count."]
     if g["left_out"]:
         names = ", ".join(g["left_out"])
-        out += ["", f"Only a round led by `today` tests these: {names}. Their inputs react."]
+        out += [
+            "",
+            f"Only a round led by `today` or `machine2` tests these: {names}. Their inputs react.",
+        ]
     return "\n".join([*out, "", "A candidate must still pass the strategy bar (`BAR.md`)."])
 
 

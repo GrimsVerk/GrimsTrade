@@ -19,13 +19,13 @@ It needs a table from `tabulate2`, which also carries what the older rules read:
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 import machinerules1 as mr
 import numpy as np
 from machinecheck1 import look
-from machinesim1 import World
+from machinesim1 import Idea, World
 from scipy.linalg import solve_toeplitz
 from scipy.signal import lfilter
 from scipy.special import ndtri, stdtr
@@ -144,6 +144,13 @@ def clean_z(x: np.ndarray, y: np.ndarray) -> tuple[float, float, np.ndarray]:
     few = max(0.5 * size**2 / float((vec**4).sum()), 4.0)
     z = math.copysign(float(-ndtri(max(float(stdtr(few, -abs(t))), 1e-300))), t)
     return z, 1 / (se * math.sqrt(12.0)), vec / math.sqrt(size)
+
+
+def read2(tab: dict[str, Any], idea: Idea, j: int) -> mr.Evidence:
+    """One test's numbers for the command that names the next test: `mr.read_leg` with the repaired
+    evidence in the place of the old."""
+    z, d, vec = clean_z(idea.legs[j].x, idea.legs[j].y)
+    return replace(mr.read_leg(tab, idea, j), z=z, d=d, vec=vec)
 
 
 # ------------------------------------------------------------------ the table and the rule
@@ -277,20 +284,6 @@ def judge(lab: mr.Lab, new: bool, q: float = 0.10, lam: float | None = None) -> 
         finds.append(i)
     score = {i: -math.log(p0[i]) + 4 * min(0.0, near[i] - 1) for i in near}
     return mr.Result(finds, score, len(lab.seen))
-
-
-def judge_today(lab: mr.Lab) -> mr.Result:
-    """Today's verdict on tests that are already done: one test over its own pass line, or two that
-    pass the kill-only gate, the second on data unused when it was tested."""
-    sc: dict[int, float] = {}
-    first: dict[int, float] = {}
-    for (i, j), e in lab.seen.items():
-        k = min(e.t / 2, e.z_real / mr.SHIFT_RANK)
-        sc[i] = max(sc.get(i, -9.0), min(e.t / e.bar, 9.0))
-        if first.get(i, -9.0) >= 1 and lab.fresh(i, j):
-            sc[i] = max(sc[i], k)
-        first[i] = max(first.get(i, -9.0), k)
-    return mr.Result([i for i, s in sc.items() if s >= 1], sc, len(lab.seen))
 
 
 def votes(rs: list[mr.Result], need: int, lead: mr.Result) -> mr.Result:

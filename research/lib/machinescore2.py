@@ -35,6 +35,7 @@ import machinescore1 as sc
 import machinesim1 as ms
 import machinesim2 as mw
 import numpy as np
+from nexttest1 import judge_today
 
 
 def run(table: m2.Table2, unused: str) -> dict[str, mr.Result]:
@@ -44,7 +45,7 @@ def run(table: m2.Table2, unused: str) -> dict[str, mr.Result]:
     lead = out["machine2"] = m2.machine2(lab)
     three = [out["today_best"], out["checked"], lead]
     out["any"], out["all"] = m2.votes(three, 1, lead), m2.votes(three, 3, lead)
-    out["side_today"], out["side_checked"] = m2.judge_today(lab), m2.judge(lab, new=False)
+    out["side_today"], out["side_checked"] = judge_today(lab), m2.judge(lab, new=False)
     side = [out["side_today"], out["side_checked"], lead]
     out["side_any"], out["side_all"] = m2.votes(side, 1, lead), m2.votes(side, 3, lead)
     return out

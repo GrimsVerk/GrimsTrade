@@ -23,6 +23,7 @@ pytest.importorskip("scipy")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 import machinecheck1 as mc  # type: ignore[import-not-found]  # noqa: E402
 import machinerules1 as mr  # type: ignore[import-not-found]  # noqa: E402
+import machinerules2 as m2  # type: ignore[import-not-found]  # noqa: E402
 import machinesim1 as ms  # type: ignore[import-not-found]  # noqa: E402
 import nexttest1 as nt  # type: ignore[import-not-found]  # noqa: E402
 
@@ -33,12 +34,13 @@ TODAY = nt.RULES["today"]
 LEADS = {
     "today": TODAY,
     "machine": nt.RULES["machine"],
+    "machine2": nt.RULES["machine2"],
     "today_run": replace(TODAY, run=mr.today_run),
     "today_bar": replace(TODAY, run=mr.today_bar),
     "today_chain": replace(TODAY, run=mr.today_chain),
     "machine unchecked": replace(nt.RULES["machine"], check=False),
 }
-JUDGED = ("today", "machine", "today_run", "machine unchecked")
+JUDGED = ("today", "machine", "machine2", "today_run", "machine unchecked")
 
 
 def make(kind: str, seed: int, n: int, **knobs: Any) -> tuple[Any, Any]:
@@ -127,8 +129,12 @@ def whole(w: Any, lead: str) -> tuple[list[str], tuple[list[str], dict[str, floa
         legs = [replace(g, x=ms.unit(g.x)) for g in d.legs]
         keep.append([j for j, g in enumerate(legs) if not rule.check or mc.look(g.x, g.y).use])
         ideas.append(replace(d, legs=[legs[j] for j in keep[-1]]))
-    lab = mr.Lab(mr.tabulate(ms.World(ideas, w.budget), mr.own_bar_table()), "project")
-    res = rule.run(lab)
+    new = lead == "machine2"
+    lab = mr.Lab(
+        (m2.tabulate2 if new else mr.tabulate)(ms.World(ideas, w.budget), mr.own_bar_table()),
+        "project",
+    )
+    res = (m2.machine2 if new else rule.run)(lab)
     order = [f"i{i}/s{keep[i][j]}" for i, j in lab.seen]
     return order, ([f"i{i}" for i in res.finds], {f"i{i}": s for i, s in res.score.items()})
 
@@ -470,7 +476,7 @@ def test_only_the_leading_rule_makes_a_candidate(
         TODAY, judge=lambda lab: mr.Result([i for i, _ in lab.seen], {i: 9.0 for i, _ in lab.seen})
     )
     run_named(book, w, 4)
-    rules.update(today=none, machine=every)
+    rules.update(today=none, machine=every, machine2=None)
     g = book.report()
     text = nt.table(g, book.lines)
     assert g["finds"] == [] and "yes" in text and "candidate," not in text
@@ -479,22 +485,23 @@ def test_only_the_leading_rule_makes_a_candidate(
 
 
 def test_a_rule_can_join_later(begun: tuple[Any, Any], rules: dict[str, Any]) -> None:
-    """A stand-in for `machine2`, with a statistic of its own. One line adds it; the next round
-    works out its numbers, and reads no outcome that has not been read."""
+    """A rule with a statistic of its own. One line adds it; the next round works out its numbers,
+    and reads no outcome that has not been read."""
     book, w = begun
+    rules["late"] = None
 
     def half(tab: Any, idea: Any, j: int) -> Any:
         e = mr.read_leg(tab, idea, j)
         return replace(e, z=e.z / 2)
 
-    rules["machine2"] = replace(LEADS["machine unchecked"], stat=nt.Stat("half", read=half))
+    rules["late"] = replace(LEADS["machine unchecked"], stat=nt.Stat("half", read=half))
     run_named(book, w, 4)
-    assert set(book.report()["cells"]["machine2"].values()) == {"not ready"}
-    book.round("machine2")
-    old, new = (nt.Door(book.lines, k, judging=True) for k in ("today", "machine2"))
+    assert set(book.report()["cells"]["late"].values()) == {"not ready"}
+    book.round("late")
+    old, new = (nt.Door(book.lines, k, judging=True) for k in ("today", "late"))
     assert [e.z / 2 for e in old.seen.values()] == [e.z for e in new.seen.values()]
     run_named(book, w, 6)  # outcomes of other tests are not even in the folder
-    assert "not ready" not in book.report()["cells"]["machine2"].values()
+    assert "not ready" not in book.report()["cells"]["late"].values()
 
 
 def test_changed_rules_stop_a_running_round(begun: tuple[Any, Any], rules: dict[str, Any]) -> None:
