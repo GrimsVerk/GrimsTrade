@@ -262,7 +262,7 @@ def bh_rule(lab: Lab, q: float = 0.10) -> Result:
 # ------------------------------------------------------------------ the new rules
 
 
-def simple(lab: Lab, q: float = 0.10, go: float = 0.5, wave: int = 1) -> Result:
+def simple(lab: Lab, q: float = 0.10, go: float = 0.5) -> Result:
     """By hand: (1) use fresh legs only, the most informative ideas first; (2) test the longest
     fresh leg, stop the idea if its z is under `go`; else test its next one; (3) add the legs up;
     (4) one Benjamini-Hochberg line over every idea started."""
