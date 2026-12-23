@@ -80,10 +80,10 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    only a person may fetch them. None blocks a running lane; value low to medium (order as listed).
 
 5. Paper record of the three-signal mix (branch `claude/crypto`, `perpmix/README.md`; NOT running).
-   Say yes or no to: (a) the merge, then one manual start of `perp.yml`, which only asks whether the
-   publisher answers GitHub's machines; (b) reading the sealed December 2026 bars as inputs, unscored;
-   (c) publishing the daily weights, or only their hash (DECISIONS 2026-12-23). Then the commands
-   under "Start the record", and the repository variable `PERP_TRAIL` = `on`.
+   Say yes or no to the merge. Then one manual start of `perp.yml`, which only asks whether the
+   publisher answers GitHub's machines; if it does, the commands under "Start the record" and the
+   repository variable `PERP_TRAIL` = `on`. Settled by the lead on 2026-12-23: the job may read the
+   December 2026 bars as inputs, and any sealed test covers only days before its first live day.
 
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the P1 terms
 (accepted), the contact for hosts that require one (a project address in the private folder;

@@ -111,10 +111,12 @@ def _epoch(day: date, hour: int = 0) -> int:
 
 @dataclass
 class Files:
-    """Downloads into one folder, under the names `extend.py` reads. Never fetches one twice."""
+    """Downloads into one folder, under the names `extend.py` reads. Never fetches one twice.
+    `store`: a folder shared by several of these, so that one run asks for each file once."""
 
     folder: Path
     get: Get
+    store: Path | None = None
     digests: dict[str, str] = field(default_factory=dict)
     absent: set[str] = field(default_factory=set)
 
@@ -130,10 +132,18 @@ class Files:
         middle = "" if kind == "fundingRate" else "1h/"
         span = "monthly" if len(when) == 7 else "daily"
         path = f"{ROOT}/{span}/{kind}/{contract}/{middle}{name}"
-        body = self.get(SITE + urllib.parse.quote(path))
+        kept = self.store / key if self.store else None
+        if kept and kept.exists():
+            body: bytes | None = kept.read_bytes()
+        else:
+            body = self.get(SITE + urllib.parse.quote(path))
         if body is None:
             self.absent.add(key)
             return False
+        if kept and not kept.exists():
+            part = kept.with_name(f"{kept.name}.{threading.get_ident()}")
+            part.write_bytes(body)
+            part.replace(kept)  # whole or not at all
         (self.folder / key).write_bytes(body)
         self.digests[key] = hashlib.sha256(body).hexdigest()
         return True
@@ -155,6 +165,22 @@ class Files:
         for key in [k for k in self.digests if k.split("__")[1].split("-")[0] not in contracts]:
             (self.folder / key).unlink()
             del self.digests[key]
+
+    def names(self) -> dict[str, list[list[str]]]:
+        """Which files were read, without anything from inside them: per kind, pairs of (months and
+        days, contracts that have exactly those), each a line of words."""
+        spans: dict[str, dict[str, list[str]]] = {}
+        for key in self.digests:
+            kind, rest = key.removesuffix(".zip").split("__", 1)
+            contract, _, when = rest.split("-", 2)
+            spans.setdefault(kind, {}).setdefault(contract, []).append(when)
+        found: dict[str, list[list[str]]] = {}
+        for kind, whens in sorted(spans.items()):
+            groups: dict[str, list[str]] = {}
+            for contract, own in sorted(whens.items()):
+                groups.setdefault(" ".join(sorted(own)), []).append(contract)
+            found[kind] = [[when, " ".join(same)] for when, same in sorted(groups.items())]
+        return found
 
     def fingerprint(self) -> str:
         """One hash over the names and hashes of every file read."""
@@ -290,6 +316,19 @@ class Night:
         before, self.missing = self.missing, sorted(gone)
         settled = not gone or sorted(gone) == before  # the same as at the last look
         return settled and len(gone) <= LATE_FILES * len(self.contracts)
+
+
+def replay(files: Files, decision: date, names: dict[str, list[list[str]]]) -> Night:
+    """The same night again: exactly the files `names` lists, also if more are out by now."""
+    jobs = [
+        (kind, contract, when)
+        for kind, groups in names.items()
+        for whens, same in groups
+        for contract in same.split(" ")
+        for when in whens.split(" ")
+    ]
+    files.fetch_all(jobs)
+    return Night(files, decision, sorted({c for kind, c, _ in jobs if kind == "klines"}))
 
 
 def _run(work: Path, *args: str) -> None:

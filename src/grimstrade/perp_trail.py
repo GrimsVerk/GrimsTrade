@@ -7,13 +7,16 @@ here can place an order. The pattern is the power desk's (`power_trail.py`, bran
 
 The record is the `perp-trail` branch, checked out in a folder of its own:
 
-- `ledger/DAY.json`: the weights decided on bars closed by 00:00 UTC of DAY, acted on from 12:00
-  and filled at 13:00, with the fingerprints of the code and of every file read.
+- `ledger/DAY.json`: the fingerprint (SHA-256) of the weights decided on bars closed by 00:00 UTC
+  of DAY, acted on from 12:00 and filled at 13:00; the names of the files read, and the
+  fingerprints of the files and the code. The weights themselves only with PERP_WEIGHTS=public.
   `ledger/chain.txt`: one line per decision, `DAY TIME FILEHASH LINK`, where LINK =
   sha256(previous LINK + FILEHASH).
 - `scores/DAY.json`: the result from 13:00 UTC on DAY to 13:00 the next day, once the bars are out,
   with funding rebuilt from the premium. A day without a decision keeps the last weights and is
   scored too, so missed days cost what they would cost.
+  Scoring first computes the weights again from the same files and checks them against the
+  fingerprint. If they stay different, the day is marked as not scored, with the reason.
 - `final/DAY.json`: the same day with the funding rates the exchange published, once a month.
 
 Nothing on the branch may change once committed, except that `ledger/chain.txt` grows. `verify`
@@ -37,6 +40,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import statistics
 import subprocess
@@ -61,6 +65,9 @@ EARLIEST = clock(6)  # UTC. An earlier start would meet GitHub's 6-hour limit be
 DEADLINE = clock(11, 55)  # UTC. The bar whose close is the fill opens at 12:00
 FILL = clock(13)
 RETRY = 300  # seconds between two looks at whether yesterday's files are out
+GIVE_UP = timedelta(days=5)  # then a day whose weights cannot be confirmed is marked, not scored
+FINAL_A_RUN = 5  # days scored again per run: each needs its weights computed anew
+PUBLIC = "PERP_WEIGHTS"  # the one setting: "public" writes the weights into the record
 MAX_SIZE = 1.0 + 1e-3  # the weights' absolute sum; each is rounded to 6 decimals
 FROZEN = "FROZEN.json"
 ELSEWHERE = {"perp_gym.py": Path(__file__).with_name("perp_gym.py")}  # frozen, but not in perpmix/
@@ -74,6 +81,10 @@ class TrailError(Exception):
 
 class Refused(TrailError):
     """The record or the mix's code is not what it should be. A person must look."""
+
+
+class Unconfirmed(TrailError):
+    """The weights of a decision cannot be computed again as they were."""
 
 
 class TooLate(TrailError):
@@ -100,6 +111,12 @@ def _git(cwd: Path, *args: str) -> str:
     if done.returncode:
         raise TrailError(f"git {args[0]} failed: {done.stderr.strip()}")
     return done.stdout
+
+
+def weights_sha(weights: dict[str, float]) -> str:
+    """The fingerprint of a decision's weights, as rounded to 6 decimals."""
+    lines = "".join(f"{c} {w:.6f}\n" for c, w in sorted(weights.items()))
+    return _sha(lines.encode())
 
 
 def _days(folder: Path) -> list[date]:
@@ -150,6 +167,8 @@ def check_chain(trail: Path) -> list[date]:
             raise Refused(f"ledger/{name}.json: day or time differs from {CHAIN}")
         if not datetime.combine(day, clock(), UTC) < ledger.parse_time(written) < deadline(day):
             raise Refused(f"ledger/{name}.json was not written between its data and its deadline")
+        if "weights" in record and weights_sha(record["weights"]) != record["weights_sha256"]:
+            raise Refused(f"ledger/{name}.json: the weights do not match their fingerprint")
         if days and day <= days[-1]:
             raise Refused(f"{CHAIN} line {n}: {name} does not come after {days[-1]}")
         days.append(day)
@@ -284,9 +303,12 @@ def lock(
     now: Clock = utcnow,
     sleep: Callable[[float], None] = time.sleep,
     get: perp_desk.Get | None = None,
+    store: Path | None = None,
+    public: bool = False,
 ) -> bool:
     """Decide today into the trail's folder (`publish` then commits it). False if there is nothing
-    to do: decided already, or too early. Waits for yesterday's files until the deadline."""
+    to do: decided already, or too early. Waits for yesterday's files until the deadline. `public`
+    writes the weights into the record, not only their fingerprint."""
     from grimstrade import perp_desk as pd
 
     day = now().date()
@@ -304,7 +326,7 @@ def lock(
     with tempfile.TemporaryDirectory() as top:
         work = Path(top)
         (work / "files").mkdir()
-        night = pd.Night(pd.Files(work / "files", get or pd.fetcher()), day)
+        night = pd.Night(pd.Files(work / "files", get or pd.fetcher(), store), day)
         night.prepare(desk, until)
         print(f"{len(night.contracts)} contracts, {len(night.files.digests)} files", flush=True)
         while not night.finish():
@@ -319,6 +341,7 @@ def lock(
             "history": _sha(history.read_bytes()),
             "missing": night.missing,
             "holes": night.holes,
+            "names": night.files.names(),
         }
     if fault := weights_fault(weights):
         raise Refused(f"impossible decision: {fault}")
@@ -330,10 +353,13 @@ def lock(
         "decision": day.isoformat(),
         "written": written,
         "fill": ledger.iso(datetime.combine(day, FILL, UTC)),
-        "weights": weights,
+        "contracts": len(weights),
+        "weights_sha256": weights_sha(weights),
         "inputs": inputs,
         "code": code,
     }
+    if public:
+        record["weights"] = weights
     digest = _sha(_write(trail / "ledger" / f"{day}.json", record))
     chain = trail / CHAIN
     before = chain.read_text().split()[-1] if chain.exists() else "0"
@@ -356,44 +382,101 @@ def open_days(trail: Path, today: date, folder: str = "scores") -> list[date]:
     return [d for i in range(days) if (d := decided[0] + timedelta(days=i)) not in done]
 
 
-def held(trail: Path, day: date) -> tuple[date | None, dict[str, float]]:
-    """The newest decision of `day` or before, with its weights."""
-    past = [d for d in _days(trail / "ledger") if d <= day]
-    if not past:
-        return None, {}
-    weights = json.loads((trail / f"ledger/{past[-1]}.json").read_text())["weights"]
-    return past[-1], {k: float(v) for k, v in weights.items()}
+def held(trail: Path, day: date) -> date | None:
+    """The newest decision of `day` or before."""
+    return max((d for d in _days(trail / "ledger") if d <= day), default=None)
+
+
+def weights_of(
+    trail: Path, desk: Path, decision: date, get: perp_desk.Get, store: Path | None
+) -> dict[str, float]:
+    """The weights of a decision: from the record if they are public, else computed again from the
+    frozen code and the same files. Raises Unconfirmed unless they match their fingerprint."""
+    from grimstrade import perp_desk as pd
+
+    record = json.loads((trail / f"ledger/{decision}.json").read_text())
+    if "weights" in record:
+        return {k: float(v) for k, v in record["weights"].items()}
+    inputs = record["inputs"]
+    same = record["code"] == check_code(desk)
+    if not same or inputs["history"] != _sha((desk / "history.json").read_bytes()):
+        raise Unconfirmed(f"the decision of {decision} was made with other code than is here now")
+    with tempfile.TemporaryDirectory() as top:
+        work = Path(top)
+        (work / "files").mkdir()
+        night = pd.replay(pd.Files(work / "files", get, store), decision, inputs["names"])
+        files = night.files.fingerprint() == inputs["sha256"]
+        try:
+            weights = pd.decide(work, desk, night)
+        except pd.DeskError:
+            if files:
+                raise
+            weights = {}
+    if weights_sha(weights) == record["weights_sha256"]:
+        return weights
+    raise Unconfirmed(
+        f"the weights decided on {decision} cannot be confirmed: "
+        + ("the same files give others now" if files else "the publisher changed files since")
+    )
 
 
 def score(
-    trail: Path, desk: Path, now: Clock = utcnow, get: perp_desk.Get | None = None
+    trail: Path,
+    desk: Path,
+    now: Clock = utcnow,
+    get: perp_desk.Get | None = None,
+    store: Path | None = None,
 ) -> list[str]:
-    """Score every open day whose files are out, one new file per day, written once. Then the
-    days whose published funding has come out since. Returns the new paths."""
+    """Score every open day whose files are out, one new file per day, written once. Then some of
+    the days whose published funding has come out since. Returns the new paths."""
     from grimstrade import perp_desk as pd
 
     verify(trail)
     check_code(desk)
+    get = get or pd.fetcher()
+    known: dict[date, dict[str, float] | Unconfirmed] = {}
+
+    def weights(day: date) -> dict[str, float]:
+        decision = held(trail, day)
+        if decision is None:
+            return {}
+        if decision not in known:
+            try:
+                known[decision] = weights_of(trail, desk, decision, get, store)
+            except Unconfirmed as e:
+                known[decision] = e
+        found = known[decision]
+        if isinstance(found, Unconfirmed):
+            raise found
+        return found
+
     new: list[str] = []
     for folder in ("scores", "final"):
         with tempfile.TemporaryDirectory() as top:
             work = Path(top)
             (work / "files").mkdir()
-            files = pd.Files(work / "files", get or pd.fetcher())
+            files = pd.Files(work / "files", get, store)
             final = folder == "final"
             todo = open_days(trail, now().date(), folder)
             if final:
-                todo = [d for d in todo if pd.funding_out(files, d)]
-            days = [(d, held(trail, d - timedelta(days=1))[1], held(trail, d)[1]) for d in todo]
-            results = pd.score(work, desk, files, days, published=final) if days else {}
-            for day, result in sorted(results.items()):
-                entry = {
-                    "day": day.isoformat(),
-                    "decision": str(held(trail, day)[0]),
-                    "scored": ledger.iso(now()),
-                    **{k: round(v, 8) for k, v in result.items()},
-                }
-                _write(trail / folder / f"{day}.json", entry)
+                todo = [d for d in todo if pd.funding_out(files, d)][:FINAL_A_RUN]
+            days: list[tuple[date, dict[str, float], dict[str, float]]] = []
+            entries: dict[date, dict[str, Any]] = {}
+            for day in todo:
+                try:
+                    days.append((day, weights(day - timedelta(days=1)), weights(day)))
+                except Unconfirmed as e:
+                    print(f"{day}: {e}")
+                    if now().date() - day >= GIVE_UP:
+                        entries[day] = {"not_scored": str(e)}
+            for day, result in (
+                pd.score(work, desk, files, days, published=final) if days else {}
+            ).items():
+                entries[day] = {k: round(v, 8) for k, v in result.items()}
+            for day, entry in sorted(entries.items()):
+                head = {"day": str(day), "decision": str(held(trail, day))}
+                stamp = {"scored": ledger.iso(now())}
+                _write(trail / folder / f"{day}.json", {**head, **stamp, **entry})
                 new.append(f"{folder}/{day}.json")
     return new
 
@@ -412,12 +495,18 @@ def plan(trail: Path, now: Clock = utcnow) -> dict[str, bool]:
 def report(trail: Path) -> str:
     """The record in a few lines."""
     decided = verify(trail)
-    nets = []
+    nets, without = [], 0
     for day in _days(trail / "scores"):
-        best = trail / f"final/{day}.json"
-        path = best if best.exists() else trail / f"scores/{day}.json"
-        nets.append(float(json.loads(path.read_text())["net"]))
+        paths = [trail / f"{folder}/{day}.json" for folder in ("final", "scores")]
+        found = [json.loads(p.read_text()) for p in paths if p.exists()]
+        net = next((float(x["net"]) for x in found if "net" in x), None)
+        if net is None:
+            without += 1
+        else:
+            nets.append(net)
     lines = [f"the record holds: {len(decided)} decisions, {len(nets)} scored days"]
+    if without:
+        lines.append(f"not scored, weights not confirmed: {without} days")
     if len(nets) > 1 and (spread := statistics.stdev(nets)) > 0:
         ratio = statistics.fmean(nets) / spread * 365**0.5
         error = (365 / len(nets)) ** 0.5
@@ -436,7 +525,10 @@ What each folder holds: `src/grimstrade/perp_trail.py` on `main`. To check the w
     git worktree add perp-trail origin/perp-trail
     uv run python -m grimstrade.perp_trail verify --trail perp-trail
 
-Not advice, not a signal service, not for sale. The weights and scores are our own calculations
+A day's weights are given as a fingerprint. It proves that nothing was changed later; it does not
+hide them: anyone can run the public code on the public files and get the same weights.
+
+Not advice, not a signal service, not for sale. Weights and scores are our own calculations
 from the public archive of Binance Vision (data.binance.vision, CC BY-NC-SA 4.0), which has no part
 in this project and does not endorse it. No downloaded number is published here. The files on this
 branch may be shared under the same licence: https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -456,18 +548,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("command", choices=commands)
     parser.add_argument("--trail", type=Path, required=True, help=f"checkout of {BRANCH}")
     parser.add_argument("--desk", type=Path, default=Path("perpmix"), help="the mix's folder")
+    parser.add_argument("--store", type=Path, help="lock, score: keep downloads here for the run")
     parser.add_argument("--message", default="Mix run")
     parser.add_argument("--no-push", action="store_true", help="publish: commit only")
     args = parser.parse_args(argv)
     trail, desk = args.trail.resolve(), args.desk.resolve()
+    store: Path | None = args.store and args.store.resolve()
+    if store:
+        store.mkdir(parents=True, exist_ok=True)
     try:
         if args.command == "plan":
             for job, needed in plan(trail).items():
                 print(f"{job}={'yes' if needed else 'no'}")
         elif args.command == "lock":
-            lock(trail, desk)
+            lock(trail, desk, store=store, public=os.environ.get(PUBLIC) == "public")
         elif args.command == "score":
-            print("scored:", ", ".join(score(trail, desk)) or "nothing")
+            print("scored:", ", ".join(score(trail, desk, store=store)) or "nothing")
         elif args.command == "publish":
             message = f"{args.message} {utcnow():%Y-%m-%dT%H:%MZ}"
             print("published" if publish(trail, message, push=not args.no_push) else "nothing new")

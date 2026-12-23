@@ -1,9 +1,9 @@
 name: Three-signal mix (paper)
 
 # Once a day: fetch the public files of the perpetual coin contracts, let the frozen mix decide,
-# and push its weights to the perp-trail branch before the bar it fills on opens (12:00 UTC). The
-# time GitHub received that push is the proof that the decision came first. Then score finished
-# days. Plain Python, no LLM, no secrets, no orders. It never touches paper-trail.
+# and push a fingerprint of its weights to the perp-trail branch before the bar it fills on opens
+# (12:00 UTC). The time GitHub received that push is the proof that the decision came first. Then
+# score finished days. Plain Python, no LLM, no secrets, no orders. It never touches paper-trail.
 #
 # Off until a person sets the repository variable PERP_TRAIL to "on" and makes the branch
 # (perpmix/README.md, "Start the record").
@@ -89,7 +89,9 @@ jobs:
         if: steps.plan.outputs.lock == 'yes'
         env:
           PYTHONPATH: src
-        run: .venv-perp/bin/python -m grimstrade.perp_trail lock --trail perp-trail
+          # The record gets a fingerprint of the weights. "public" publishes the weights as well.
+          PERP_WEIGHTS: ${{ vars.PERP_WEIGHTS }}
+        run: .venv-perp/bin/python -m grimstrade.perp_trail lock --trail perp-trail --store "$RUNNER_TEMP/files"
       - name: Push the decision (refused from the deadline on)
         id: publish
         if: steps.lock.outcome == 'success'
@@ -101,6 +103,6 @@ jobs:
         env:
           PYTHONPATH: src
         run: |
-          .venv-perp/bin/python -m grimstrade.perp_trail score --trail perp-trail
+          .venv-perp/bin/python -m grimstrade.perp_trail score --trail perp-trail --store "$RUNNER_TEMP/files"
           uv run --locked --no-dev python -m grimstrade.perp_trail publish --trail perp-trail --message "Score"
           uv run --locked --no-dev python -m grimstrade.perp_trail report --trail perp-trail

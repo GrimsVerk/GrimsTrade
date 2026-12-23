@@ -129,9 +129,8 @@ def decision(trail: Path, day: date, written: datetime | None = None) -> None:
     """Writes a decision the way `lock` does, with made-up weights."""
     when = ledger.iso(written or at(day, 9, 30))
     w = {f"C{i:02d}": 0.01 if i % 2 else -0.01 for i in range(40)}
-    content = pt._write(
-        trail / f"ledger/{day}.json", {"decision": str(day), "written": when, "weights": w}
-    )
+    record = {"decision": str(day), "written": when, "weights_sha256": pt.weights_sha(w)}
+    content = pt._write(trail / f"ledger/{day}.json", record | {"weights": w})
     digest = hashlib.sha256(content).hexdigest()
     chain = trail / pt.CHAIN
     before = chain.read_text().split()[-1] if chain.exists() else "0"
@@ -246,8 +245,8 @@ def test_a_day_without_a_decision_keeps_the_last_weights(trail: Path) -> None:
     decision(trail, DAY)
     later = DAY + timedelta(days=3)
     assert pt.open_days(trail, later) == [DAY, DAY + timedelta(days=1)]
-    assert pt.held(trail, later)[0] == DAY
-    assert pt.held(trail, DAY - timedelta(days=1)) == (None, {})
+    assert pt.held(trail, later) == DAY
+    assert pt.held(trail, DAY - timedelta(days=1)) is None
 
 
 # The mix's code
@@ -278,9 +277,9 @@ def test_impossible_weights_are_named() -> None:
 # The whole day, with the frozen code
 
 
-def run_day(trail: Path, clock: Clock, publisher: Publisher) -> dict[str, Any]:
+def run_day(trail: Path, clock: Clock, publisher: Publisher, public: bool = True) -> dict[str, Any]:
     pytest.importorskip("pandas")
-    assert pt.lock(trail, DESK, clock, clock.sleep, publisher)
+    assert pt.lock(trail, DESK, clock, clock.sleep, publisher, public=public)
     day = clock().date()
     record: dict[str, Any] = json.loads((trail / f"ledger/{day}.json").read_text())
     return record
@@ -317,6 +316,70 @@ def test_a_day_waits_decides_and_is_scored(trail: Path) -> None:
     assert got["net"] == pytest.approx(got["price"] + got["funding"] + got["cost"], abs=1e-6)
     assert pt.publish(trail, "score", clock)
     assert pt.score(trail, DESK, clock, publisher) == []  # written once
+
+
+def test_a_fingerprint_is_enough_to_score_the_day(trail: Path, tmp_path: Path) -> None:
+    """No weights in the record; the score is the one public weights give. A file the publisher
+    still owed at the decision, and brings later, is not read when the weights are computed again.
+    Every file is asked for once per run."""
+    clock = Clock(at(DAY, 9, 30))
+    publisher = Publisher(clock)
+    hole = DAY - timedelta(days=12)
+    publisher.never = lambda name, day: day == hole and clock() < at(DAY + timedelta(days=1), 5)
+    (tmp_path / "b").mkdir()
+    git(tmp_path / "b", "init", "-q", ".")
+    known = run_day(tmp_path / "b", clock, publisher)["weights"]
+    record = run_day(trail, clock, publisher, public=False)
+    text = (trail / f"ledger/{DAY}.json").read_text()
+    assert "weights" not in record and record["contracts"] == len(known)
+    assert record["weights_sha256"] == pt.weights_sha(known)
+    assert not any(f"{abs(w):.6f}" in text for w in known.values())
+    assert record["inputs"]["holes"] == [f"klines {hole}"]
+
+    clock.t = at(DAY + timedelta(days=2), 9, 30)
+    calls: list[str] = []
+
+    def get(url: str) -> bytes | None:
+        calls.append(url)
+        return publisher(url)
+
+    store = tmp_path / "store"
+    store.mkdir()
+    assert pt.score(trail, DESK, clock, get, store) == [f"scores/{DAY}.json"]
+    assert len(calls) == len(set(calls))
+    pt.score(tmp_path / "b", DESK, clock, publisher)
+    mine, theirs = ((t / f"scores/{DAY}.json").read_text() for t in (trail, tmp_path / "b"))
+    assert mine == theirs
+
+
+def test_a_day_whose_files_were_changed_is_marked_and_not_scored(trail: Path) -> None:
+    clock = Clock(at(DAY, 9, 30))
+    publisher = Publisher(clock)
+    run_day(trail, clock, publisher, public=False)
+    before = (DAY - date(2026, 9, 1)).days * 24 - 30
+    publisher.usd[3, before] *= 3  # the publisher corrects one hour of one contract
+    publisher.buy[3, before] *= 1.5
+    clock.t = at(DAY + timedelta(days=2), 9, 30)
+    assert pt.score(trail, DESK, clock, publisher) == []  # it may still be put right: try again
+    clock.t = at(DAY + timedelta(days=5), 9, 30)
+    new = pt.score(trail, DESK, clock, publisher)
+    assert new[0] == f"scores/{DAY}.json"
+    entry = json.loads((trail / new[0]).read_text())
+    assert "publisher changed files" in entry["not_scored"] and "net" not in entry
+    assert "not scored, weights not confirmed: 1 days" in pt.report(trail)
+
+
+def test_weights_that_do_not_match_their_fingerprint_are_refused(trail: Path) -> None:
+    decision(trail, DAY)
+    file, chain = trail / f"ledger/{DAY}.json", trail / pt.CHAIN
+    old = hashlib.sha256(file.read_bytes()).hexdigest()
+    file.write_text(file.read_text().replace("0.01", "0.02", 1))
+    new = hashlib.sha256(file.read_bytes()).hexdigest()
+    day, when, _, _ = chain.read_text().split()
+    chain.write_text(f"{day} {when} {new} {hashlib.sha256(('0' + new).encode()).hexdigest()}\n")
+    assert old != new
+    with pytest.raises(pt.Refused, match="do not match their fingerprint"):
+        pt.check_chain(trail)
 
 
 def test_the_decision_does_not_depend_on_anything_later(trail: Path, tmp_path: Path) -> None:
@@ -407,6 +470,7 @@ def test_a_refusal_by_the_publisher_stops_at_once(monkeypatch: pytest.MonkeyPatc
 def test_the_workflow_is_off_has_no_secret_and_no_way_to_store_downloads() -> None:
     assert "if: vars.PERP_TRAIL == 'on'" in WORKFLOW
     assert "secrets." not in WORKFLOW
+    assert WORKFLOW.count("PERP_WEIGHTS: ${{ vars.PERP_WEIGHTS }}") == 1  # the one setting
     assert "actions/cache" not in WORKFLOW and "upload-artifact" not in WORKFLOW
     assert "paper-trail" not in WORKFLOW.split("\non:")[1]
     hours = re.search(r'-ge (\d+) \] && \[ "\$hour" -lt (\d+)', WORKFLOW)

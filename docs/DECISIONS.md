@@ -15,9 +15,13 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   - **Two scores per day**: at once with funding rebuilt from the premium, later with the published
     rates. Both stay.
   - **Off by a repository variable**, `PERP_TRAIL`, so a merge alone starts nothing.
-  - **Open, for the owner:** the publisher's terms allow sharing derived work for free, with credit and
-    under the same licence, but bar providing strategy output to others under the personal-trading
-    permission. We read public weights as the first. The stricter way is to publish only the hash.
+  - **Only a fingerprint of the weights is published** (lead, 2026-12-23). It hides nothing: anyone can
+    run the code. It is the careful reading of the publisher's terms, which allow sharing derived work
+    for free but bar giving strategy output to others under the personal-trading permission.
+    `PERP_WEIGHTS=public` publishes the weights later; the other way round could not be undone.
+  - **Scoring computes the weights again** from the files the record names. Tested: the weights stay
+    the same to the byte with and without a processor's newest instructions. A day whose files were
+    changed since is marked as not scored.
   - **Not registered as a try yet** (`ledger/tries.jsonl` is on `paper-trail`): one line,
     `perp_mix3`, when it goes live.
 

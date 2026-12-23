@@ -11,11 +11,27 @@ Once a day a robot on GitHub:
 
 1. downloads the public hourly bars of about 530 contracts, up to midnight UTC,
 2. runs the frozen mix, which says what share of the pretend capital each contract gets,
-3. pushes those weights to the `perp-trail` branch before 11:55 UTC. The time GitHub received the
-   push is the proof that the decision came first,
+3. pushes a fingerprint of those weights to the `perp-trail` branch before 11:55 UTC. The time GitHub
+   received the push is the proof that the decision came first,
 4. fills them, on paper, at the price of 13:00 UTC, and goes back to the same weights every 6 hours
    until the next day's fill,
 5. scores finished days: price, funding, and 0.10% cost on everything traded.
+
+## What the fingerprint does, and what it does not
+
+It proves that the weights were fixed before the prices were known and not changed later. **It hides
+nothing**: anyone can run this public code on the publisher's public files and get the same weights.
+It is used because the publisher's terms are strict about handing strategy output to others, so the
+record publishes as little as it can. No secret is involved.
+
+To score a day, the robot computes the weights again from the same files, which the record names, and
+compares fingerprints. If they differ on every try for 5 days, because the publisher changed a file,
+the day is marked as not scored, with the reason. The day after it is lost too, since its trades start
+from those weights. Among 71,171 files of October and November 2026
+none was certainly changed after its first release; four times files came days late.
+
+**One setting publishes the weights as well**: the repository variable `PERP_WEIGHTS` = `public`. It
+counts from the next decision on. Older days keep their fingerprint only.
 
 ## When it can work
 
@@ -72,4 +88,4 @@ value of the variable switches it off again. To stop for good, leave the branch 
 
 Binance Vision, data.binance.vision, CC BY-NC-SA 4.0 plus terms of its own. Not endorsed by it. The
 files are used and thrown away with the machine: never in this repo, the record, a cache or an
-artifact. The weights are derived from them, so they carry the same licence.
+artifact. Weights and scores are derived from them, so they carry the same licence.
