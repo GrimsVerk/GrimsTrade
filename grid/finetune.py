@@ -118,7 +118,8 @@ def main() -> None:
         day = np.datetime64(int(start), "ns").astype("datetime64[D]")
         print(
             f"{day}: {len(ok)} samples, {n} steps, loss "
-            f"{np.mean(tot[:half] or [0]):.4f} then {np.mean(tot[half:] or [0]):.4f}, {time.time() - t0:.0f} s",
+            f"{np.mean(tot[:half] or [0]):.4f} then {np.mean(tot[half:] or [0]):.4f}, "
+            f"{time.time() - t0:.0f} s",
             flush=True,
         )
         start += a.every * DAY
