@@ -201,3 +201,22 @@ each group sorted, against the values read by eye from OpenSTEF's published box 
 The group means agree to 0.001 (solar 0.0465 against 0.047, wind 0.0802 against 0.080). On wind park Opmeer
 the model gave no forecast for 168 of 28,407 quarter-hours, so `official.py` refused the score; the 0.092 is on
 the other 28,239. The other 45 stations were not run, so the published 0.067 itself is not reproduced.
+
+**The coordinator's four points before the freeze**
+1. and 2. `final.py look` now stops unless `grid/*.py` equals the frozen commit with nothing uncommitted, and the
+   forecasts on disk have the SHA-256 written on the FROZEN line below.
+3. Leak test of the whole chain (`trials/chain_leak.py`): in a copy of the real data all 6.4 million values
+   published after 12 July 06:00 were changed; tables, price forecast and both tree models made again. On the
+   19-station version none of the 244,416 forecasts issued up to that moment moved, and all 311,904 later ones
+   did, for each model: PASS. It will be repeated with the trees trained on all 55. The first run of this test
+   failed through a fault in the test: it stored the copy in another number format, and rounding in the fifth
+   decimal moved the trees of the price forecast. In the original format nothing moves.
+4. The two thirds of days not seen when the average was chosen (19 development stations, practice):
+
+| Gain (90% range) | tilted, peak-weighted | without tilt, unweighted |
+|---|---|---|
+| try 1 | +2.0% (+1.3 to +2.9) | +1.9% (+1.3 to +2.6) |
+| try 2 | +3.1% (+1.8 to +4.5) | +3.5% (+2.3 to +4.9) |
+
+So choosing the average on the other third did not flatter it. The pass rule for the one look is in
+`PROTOCOL.md`. Still to come: forecasts for all 55 (waiting for the graphics card), the rehearsal, the freeze.

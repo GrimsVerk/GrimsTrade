@@ -7,7 +7,8 @@
 Design: the equal average of four forecasts by Chronos-3 small (as published; with extra weather and
 calendar; with 120 days of history; with neighbours' load), then one tree model per quantile that learns the
 correction walk-forward, every 28 days, from outcomes of all 55 stations published by then. With tilt and
-without. `look` stops unless the coordinator's go for that commit is in CRITIC.md, and it runs once.
+without. `look` stops unless the coordinator's go for that commit is in CRITIC.md, the code is
+that commit's and the forecasts have the SHA-256 written down with it. It runs once.
 """
 
 from __future__ import annotations
@@ -46,8 +47,8 @@ def forecast() -> None:
     complete()
 
 
-def complete() -> None:
-    """Every scored quarter-hour of all 55 stations has all four forecasts. Prints counts, no score."""
+def complete() -> str:
+    """Every scored quarter-hour of all 55 stations has all four forecasts. No score; gives their SHA-256."""
     ts, rows, digest = provider().get_targets(), 0, hashlib.sha256()
     for k in sorted(key(t) for t in ts):
         d = pd.read_parquet(CACHE / "table" / f"{k}.parquet", columns=["scored"])
@@ -61,6 +62,7 @@ def complete() -> None:
     print(
         f"{len(ts)} stations, {rows} quarter-hours, all four forecasts complete; SHA-256 {digest.hexdigest()}"
     )
+    return digest.hexdigest()
 
 
 def seen_before(k: str) -> bool:
@@ -92,6 +94,23 @@ def table(groups: dict[str, list[str]], who: str) -> None:
         compare("final-flat", "zs-c3s-gpu", ks, 5000, f"[{g}] ")
 
 
+def frozen(commit: str) -> None:
+    """Stop unless the code is the frozen commit's and the forecasts are the ones written down with it."""
+    code = [":(glob)grid/*.py"]
+    if subprocess.run(["git", "diff", "--quiet", commit, "--", *code], cwd=HERE.parent).returncode:
+        raise SystemExit("the code differs from the frozen commit")
+    cmd = ["git", "status", "--porcelain", "--", *code]
+    if subprocess.run(cmd, cwd=HERE.parent, capture_output=True, text=True, check=True).stdout:
+        raise SystemExit("grid/*.py holds uncommitted changes")
+    line = re.search(
+        rf"^FROZEN {re.escape(commit)} SHA-256 ([0-9a-f]{{64}})$", (HERE / "PROGRESS.md").read_text(), re.M
+    )
+    if not line:
+        raise SystemExit("PROGRESS.md has no line FROZEN with this commit and a SHA-256")
+    if complete() != line[1]:
+        raise SystemExit("the forecasts on disk are not the frozen ones")
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("what", choices=["forecast", "rehearse", "look"])
@@ -113,7 +132,7 @@ def main() -> None:
     fresh = [k for k in held if not seen_before(k)]
     if (len(held), len(fresh)) != (36, 30):
         raise SystemExit(f"expected 36 and 30 stations, found {len(held)} and {len(fresh)}")
-    complete()
+    frozen(a.go)
     done.write_text(f"{pd.Timestamp.now('UTC')} for {a.go}")
     table({"all 55": dev + held, "held back 36": held, "never seen 30": fresh}, "final")
 

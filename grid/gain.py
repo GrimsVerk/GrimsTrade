@@ -14,7 +14,7 @@ import argparse
 import numpy as np
 import pandas as pd
 
-from gridlib import CACHE, QCOLS, RUNS, dev_keys, fast_scores, provider, wcrps_rows
+from gridlib import CACHE, DATA, QCOLS, RUNS, dev_keys, fast_scores, provider, wcrps_rows
 
 
 def weekly(y: np.ndarray, q: np.ndarray, week: np.ndarray, full: np.ndarray, weeks: int) -> np.ndarray:
@@ -43,7 +43,7 @@ def redraw(a: np.ndarray, b: np.ndarray, draws: int, seed: int = 0) -> np.ndarra
     return out
 
 
-def compare(run: str, rival: str, ks: list[str], draws: int, label: str = "") -> None:
+def compare(run: str, rival: str, ks: list[str], draws: int, label: str = "", skip: str = "") -> None:
     sums, check = [], []
     for k in ks:
         d = pd.read_parquet(CACHE / "table" / f"{k}.parquet", columns=["y", "scored"])
@@ -53,6 +53,9 @@ def compare(run: str, rival: str, ks: list[str], draws: int, label: str = "") ->
             for r in (run, rival)
         ]
         m = np.isfinite(q[0]).all(axis=1).to_numpy() & np.isfinite(q[1]).all(axis=1).to_numpy()
+        if skip:  # leave out the days that this folder of zero-shot forecasts holds
+            used = np.load(DATA / "zeroshot" / skip / f"{k}.npz")["issues"] + 18 * 3_600_000_000_000
+            m &= ~np.isin(d.index.floor("D").as_unit("ns").asi8, used)
         y, full = d["y"].to_numpy()[m], d["y"].to_numpy()
         week = ((d.index[m] - pd.Timestamp("2024-01-01", tz="UTC")).days // 7).to_numpy()
         sums.append([weekly(y, x.to_numpy()[m], week, full, 54) for x in q])
@@ -79,6 +82,7 @@ def main() -> None:
     p.add_argument("runs", nargs="+")
     p.add_argument("--dev", action="store_true", help="development stations only")
     p.add_argument("--draws", type=int, default=5000)
+    p.add_argument("--skip", default="", help="zero-shot folder whose days are left out, as c3s-wide.0")
     a = p.parse_args()
     if not a.dev:
         raise SystemExit("the held-back stations are closed: use --dev, or final.py after the go")
@@ -86,7 +90,7 @@ def main() -> None:
         raise SystemExit("give runs in pairs: RUN RIVAL")
     ks = sorted(dev_keys(provider().get_targets()))
     for run, rival in zip(a.runs[::2], a.runs[1::2], strict=True):
-        compare(run, rival, ks, a.draws)
+        compare(run, rival, ks, a.draws, skip=a.skip)
 
 
 if __name__ == "__main__":

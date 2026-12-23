@@ -62,3 +62,18 @@ Only 2025 and 2026 data that is not public can settle that.
   Its makers removed the series of three other benchmarks and do not mention this one. So a leak of the
   scored series looks unlikely, but 2024's storms, sunny days and holidays in neighbouring countries may
   be known to it. Only 2025 and 2026 data can settle that; say so on every page.
+
+## The one look at the held-back stations: pass rule, set by the coordinator on 23 December, before the freeze
+
+- **Main question, the 36 held-back stations:** ours tilted against Chronos-3 small tilted, peak-weighted.
+  - *Pass:* gain of 2% or more, and the lower end of the 90% range above 0.
+  - *Real but small:* lower end above 0, gain below 2%.
+  - *Fail:* anything else.
+- **The 30 never seen** are printed beside it. If their gain is below 1% while the 36 pass, the headline is the
+  number of the 30.
+- **The row without tilt, unweighted,** is reported as a second opinion. It cannot turn a fail into a pass.
+- **The old goal, 0.049 on all 55,** is reported as met or not met, whatever the main question says. Beside it
+  goes the guess written down before the look: 0.050.
+- Every number that is published comes from the benchmark's own scorer; `fast_scores` is for checking.
+- If `look` breaks off before any score of a held-back station is printed: say so in `PROGRESS.md`, repair only
+  the fault and ask the coordinator for a second go. If any score was printed, that was the look.
