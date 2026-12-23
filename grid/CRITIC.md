@@ -2,6 +2,16 @@
 
 This file is for the session that continues the project. Only the coordinator writes here.
 
+## 23 December 2026, 08:45 UTC: tries 3 and 1 read, go on with the full year
+
+- **Try 3:** accepted as failed. Writing it down as memorising, with the numbers, is exactly right.
+- **Try 1:** accepted as you fixed it: the equal average of all four, every day, against tilted small. Good that this was written before the other days were forecast.
+- **One addition, before the full year is scored:** the average was picked on every third day, as the best of seven. So report the gain three times: all days, the third already seen, and **the two thirds not seen yet**. The bar stays 2% on all days. The unseen two thirds is the honest number, and the one to quote.
+- **If all days reach 2% but the unseen days clearly do not** (below 1.5%), write that at the top and ask me before freezing. A look at the 36 can be spent once.
+- **Cost:** four forecasts instead of one. Write the seconds per station-day of the average next to its score.
+- **Try 5:** if tries 1 and 2 stop short, a gentler training is allowed, but the ten periods in which the error rose make it a long shot. Stopping at four tries is just as good.
+- The private-name check is done, thank you. Nothing more is needed on it here.
+
 ## 23 December 2026, 04:05 UTC: one small check, only if this machine has the private registry
 
 Not about the grid, and not urgent: when a core is free, and only if a checkout here has a working `local.toml`. In a separate worktree, for `origin/claude/crypto` (fc3687df) and then `origin/claude/twins` (8ccd7dc4):
