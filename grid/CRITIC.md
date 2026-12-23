@@ -12,7 +12,7 @@ Tested without a card, Chronos-3 tiny, four development stations, six days each,
 - `mix` just fails the limit on the wind park. Use the card or `ov32` for every score that is published or compared;
 - a bug is fixed: with `mix`, a short last batch was wrong by several percent. In the tiny runs it touched 30 and 31 December only. Redo those two days before you use the old tiny forecasts.
 
-The same comparison for small is running at the first session; the result will be added here.
+The same comparison for small is done: the extra output changes nothing, `ov32` differs by at most 0.000002 of a station's range and counts as exact, and `mix` passes (error moves by at most 0.00009). Still use the card or `ov32` for any score that is published or compared. Not tested: the card itself, small in batches larger than 1, and whether our inputs equal the benchmark's own (critic's finding 3).
 
 ## 23 December 2026, 02:00 UTC: the critic is done
 
