@@ -64,12 +64,16 @@ jobs:
           uv venv --python 3.13 .venv-power
           uv pip sync --python .venv-power --require-hashes power/requirements.txt
       # Prices are used and thrown away with the machine: no cache, no artifact (their licence).
+      # ENTSOE_WIDE: requests side by side, at the start and at most. The first number is also how far
+      # the loader drops back when ENTSO-E slows down or fails, so "8 8" would never drop back.
+      # Measured on 2026-12-23: the whole load took 89 minutes with 4, 55 with 8.
       - name: Lock tomorrow
         id: lock
         if: steps.plan.outputs.lock == 'yes'
         env:
           PYTHONPATH: src
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+          ENTSOE_WIDE: "4 8"
         run: .venv-power/bin/python -m grimstrade.power_trail lock --trail power-trail
       - name: Push the forecast (refused from the deadline on)
         id: publish
@@ -82,6 +86,7 @@ jobs:
         env:
           PYTHONPATH: src
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+          ENTSOE_WIDE: "4 8"
         run: |
           .venv-power/bin/python -m grimstrade.power_trail settle --trail power-trail
           uv run --locked --no-dev python -m grimstrade.power_trail publish --trail power-trail --message "Settle"
