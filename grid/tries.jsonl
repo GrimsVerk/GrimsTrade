@@ -18,3 +18,5 @@
 {"at": "2026-12-23T01:56:52+00:00", "name": "history 28 days", "stations": "dev", "n": 15, "w": 0.0565, "u": null, "mae": null, "note": "tiny, tilted, every third day, 14 or 15 stations; added afterwards from the handover and the critic's report"}
 {"at": "2026-12-23T01:56:52+00:00", "name": "history 60 days", "stations": "dev", "n": 15, "w": 0.0548, "u": null, "mae": null, "note": "tiny, tilted, every third day, 14 or 15 stations; added afterwards from the handover and the critic's report"}
 {"at": "2026-12-23T01:56:52+00:00", "name": "history 14+28+60 averaged", "stations": "dev", "n": 15, "w": null, "u": null, "mae": null, "note": "tiny, tilted, every third day, 14 or 15 stations; worse than 60 days alone; added afterwards from the handover and the critic's report"}
+{"at": "2026-12-23T02:18:22+00:00", "name": "c3t-base", "stations": "dev", "n": 19, "w": 0.05046, "u": 0.05028, "mae": 0.07025, "note": "zero-shot lean, 5745 of 5745 station-days"}
+{"at": "2026-12-23T02:18:22+00:00", "name": "c3t-base", "stations": "dev", "n": 19, "w": 0.05275, "u": 0.04652, "mae": 0.06554, "note": "zero-shot plain, 5745 of 5745 station-days"}
