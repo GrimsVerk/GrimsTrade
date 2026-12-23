@@ -8,6 +8,8 @@ station's own past range, under the metric's own sample weight (`lean=1`) or wit
 from __future__ import annotations
 
 import warnings
+from datetime import UTC, datetime
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -131,7 +133,7 @@ def recent_errors(df: pd.DataFrame, med: np.ndarray, rng: np.ndarray) -> dict[st
         lag = np.full((28, n, 96), np.nan, "f4")
         for k in range(1, 29):
             if k < n:
-                lag[k - 1, k:] = np.where((a[:-k] > 0) & (a[:-k] <= i[k:]), e[:-k], np.nan)
+                lag[k - 1, k:] = np.where((a[:-k] > 0) & (a[:-k] < i[k:]), e[:-k], np.nan)
         with np.errstate(all="ignore"), warnings.catch_warnings():
             warnings.simplefilter("ignore")
             smooth = np.nanmean([np.roll(lag, s, axis=2) for s in (-3, -2, -1, 0, 1, 2, 3)], axis=0)
@@ -144,7 +146,11 @@ def recent_errors(df: pd.DataFrame, med: np.ndarray, rng: np.ndarray) -> dict[st
     return out
 
 
-def score_frame(df: pd.DataFrame, q: np.ndarray) -> pd.DataFrame:
+def score_frame(df: pd.DataFrame, q: np.ndarray, partial: bool = False) -> pd.DataFrame:
+    """Scores per station. Stops if a scored quarter-hour has no forecast, unless `partial` is set."""
+    lost = df["scored"].to_numpy() & ~np.isfinite(q).all(axis=1)
+    if lost.any() and not partial:
+        raise SystemExit(f"{lost.sum()} scored quarter-hours have no forecast; no score given")
     rows = []
     for k, g in df.groupby("key", observed=True).indices.items():
         m = g[df["scored"].to_numpy()[g] & np.isfinite(q[g]).all(axis=1)]
@@ -152,9 +158,16 @@ def score_frame(df: pd.DataFrame, q: np.ndarray) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def set_aside(folder: Path) -> None:
+    """Rename an earlier result, so that nothing of it can be mistaken for the new one."""
+    if folder.exists():
+        folder.rename(folder.with_name(f"{folder.name}.old-{datetime.now(UTC):%Y%m%dT%H%M%S%f}"))
+
+
 def save_run(name: str, df: pd.DataFrame, q: np.ndarray) -> None:
     """Write forecasts where the benchmark's own scorer reads them."""
     q = np.sort(q, axis=1)
+    set_aside(RUNS / name)
     for k, g in df.groupby("key", observed=True).indices.items():
         m = g[np.isfinite(q[g]).all(axis=1) & df["served"].to_numpy()[g]]
         out = pd.DataFrame(q[m], columns=QCOLS, index=pd.DatetimeIndex(df["t"].to_numpy()[m], tz="UTC"))

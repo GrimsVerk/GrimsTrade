@@ -132,11 +132,12 @@ def build_target(tp, t, near: pd.DataFrame | None = None) -> pd.DataFrame:
             z[k:] = Y[:-k]
         return z
 
-    # each lagged value counts only if it was published by the issue time (parks: two days late)
+    # each lagged value counts only if it was published before the issue time (parks: two days late);
+    # the value stamped exactly 06:00 may cover 06:00 to 06:15, so it is left out
     b = {}
     for k in range(1, 30):
         seen = np.zeros(len(idx), bool)
-        seen[k * D :] = np.asarray(avail[: -k * D] <= iss[k * D :])
+        seen[k * D :] = np.asarray(avail[: -k * D] < iss[k * D :])
         b[k] = np.where(seen.reshape(n_days, D), back(k), np.nan)
     b1 = b[1]
     last = b[1]
@@ -173,7 +174,7 @@ def build_target(tp, t, near: pd.DataFrame | None = None) -> pd.DataFrame:
     for d in range(n_days):
         cut = issue_of_day[d]
         i = max(0, (d - 1) * D + 24)
-        past = y[:i][ok[:i] & np.asarray(avail[:i] <= cut)]
+        past = y[:i][ok[:i] & np.asarray(avail[:i] < cut)]
         cols["s_n"][d] = len(past)
         if len(past) >= 14 * D:
             cols["s_lo"][d], cols["s_hi"][d] = np.quantile(past, [0.01, 0.99])

@@ -19,9 +19,11 @@ for t in provider().get_targets():
     full = y[ok]
     for s in R:
         R[s].append(
-            fast_scores(y[m], lean(np.mean([Q[n][m] for n in s], 0), WIDE, d.s_abs.to_numpy()[m]), full=full)[
-                "w"
-            ]
+            fast_scores(y[m], lean(np.mean([Q[n][m] for n in s], 0), WIDE, d.s_abs.to_numpy()[m]), full=full)
         )
 for s, v in R.items():
-    print("+".join(s), len(v), round(np.mean(v), 5))
+    v = pd.DataFrame(v)
+    print("+".join(s), len(v), v.mean().round(5).to_dict())
+    log_try(
+        "blend " + "+".join(s), "dev", v.mean().to_dict(), "tilted average, days all runs share", n=len(v)
+    )

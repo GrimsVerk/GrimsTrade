@@ -14,7 +14,8 @@ pinned in that code (`dce7fe9b`). Headline: the mean over the 55 targets of
 **Development and held-back stations.** Within each group, targets are sorted by the SHA-256 of
 their name; the first 36% (rounded, at least 2) are development stations. Our own models are designed
 and tuned on the scores of the development stations only. The score of our own models on the other
-stations is computed once per frozen version, and every look is logged in `tries.jsonl`. Published
+stations is computed once, for the frozen design (it said "once per frozen version"; tightened 23 December
+after the critic), and every look is logged in `tries.jsonl`. Published
 models are scored on all stations at any time.
 
 **What a forecast may use.** Issue time I = D-1 06:00 UTC.
@@ -53,5 +54,11 @@ Only 2025 and 2026 data that is not public can settle that.
   results are therefore about how a forecast could be used, not about real capacity.
 - Solar and wind parks are scaled to 0..1 and their measurements arrive two days late, so they have
   scores but no megawatts.
-- Chronos-3's published training list ends on 2025-01-15. It names Belgian and Danish grid data but
-  not Liander. That lowers the worry about leaked 2024 data; it does not remove it.
+- Corrected 23 December, after reading the whole list (`TRAINING_DATA.md` of amazon/chronos-3-small, version
+  `970fce78`, 77 sources; `python grid/fetch.py sources` fetches it). Chronos-3 saw data up to
+  2025-01-15, so past the whole scored year. The list does not name Liander, any other Dutch grid
+  company, ENTSO-E or this benchmark. It does name grid data from Belgium (Elia), Denmark (Energinet),
+  Great Britain (Elexon, NESO) and Brazil, three British wind farms and Dutch national statistics (CBS).
+  Its makers removed the series of three other benchmarks and do not mention this one. So a leak of the
+  scored series looks unlikely, but 2024's storms, sunny days and holidays in neighbouring countries may
+  be known to it. Only 2025 and 2026 data can settle that; say so on every page.

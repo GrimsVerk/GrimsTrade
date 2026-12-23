@@ -34,6 +34,15 @@ def spoil(root: Path) -> None:
         d.to_parquet(p)
 
 
+def spoil_at_issue(root: Path) -> None:
+    """Change the load stamped exactly at the issue time: it may cover the 15 minutes after it."""
+    for p in root.rglob("*.parquet"):
+        d = pd.read_parquet(p)
+        if "load" in d:
+            d.loc[(d["available_at"] == ISSUE).to_numpy(), "load"] += 1e6
+            d.to_parquet(p)
+
+
 @pytest.fixture(scope="module", params=["station_installation", "wind_park"])
 def frames(request, tmp_path_factory):
     out = []
@@ -50,6 +59,8 @@ def frames(request, tmp_path_factory):
         mats = [m for _, m in zeroshot.build(t, [ISSUE], "wx+price+cal+nb", 960, 288, tp, gl)]
         for m in mats:  # the target's own future is blanked by pack(), as in the published runner
             m[0, 960:] = 0
+        if spoiled:
+            spoil_at_issue(root)
         near = table.weather_near(tp, ts, t, {}, 2)
         out.append((table.build_target(tp, t, near), mats[0]))
     return out
@@ -58,7 +69,7 @@ def frames(request, tmp_path_factory):
 def test_features_do_not_see_the_future(frames):
     a, b = (f[0] for f in frames)
     rows = (a.index >= DAY) & (a.index < DAY + pd.Timedelta(days=1))
-    cols = [c for c in a.columns if c not in ("y", "scored", "served", "key", "avail")]
+    cols = [c for c in a.columns if c not in ("y", "scored", "key", "avail")]
     pd.testing.assert_frame_equal(a.loc[rows, cols], b.loc[rows, cols])
     assert not np.allclose(a.loc[rows, "y"], b.loc[rows, "y"])
 
@@ -73,7 +84,8 @@ def test_walk_forward_does_not_see_the_future():
     rng = np.random.default_rng(0)
     t = pd.date_range("2024-03-01", periods=96 * 60, freq="15min", tz="UTC")
     y = np.sin(np.arange(len(t)) / 96 * 2 * np.pi) + rng.normal(0, 0.1, len(t))
-    df = pd.DataFrame({"t": t, "y": y, "issue": gridlib.issue_time(t), "s_abs": 1.0, "scored": True})
+    df = pd.DataFrame({"t": t, "y": y, "issue": gridlib.issue_time(t), "s_abs": 1.0, "served": True})
+    df["scored"] = True
     df["avail"] = t + pd.Timedelta(days=2)
     z = np.zeros((len(t), len(train.WIDE))) + np.linspace(-1, 1, len(train.WIDE))
     X = pd.DataFrame({"tod": np.arange(len(t)) % 96})
@@ -83,6 +95,7 @@ def test_walk_forward_does_not_see_the_future():
     cut = pd.Timestamp("2024-04-10", tz="UTC")
     df2 = df.copy()
     df2.loc[df2["t"] >= cut, "y"] += 5
+    df2.loc[::7, "scored"] = False  # which hours are scored is only known afterwards
     _, b = train.walk(df2, *args, verbose=False)
     same = (df["issue"] <= cut).to_numpy()
     np.testing.assert_array_equal(a[same], b[same])
@@ -112,9 +125,37 @@ def test_recent_errors_use_only_published_outcomes(late):
     zero, one = np.zeros(len(t)), np.ones(len(t))
     before = stack.recent_errors(df, zero, one)
     day = np.arange(30 * 96, 31 * 96)
-    hidden = df["avail"] > df["issue"].iloc[day[0]]
+    hidden = df["avail"] >= df["issue"].iloc[day[0]]
     changed = df.assign(y=np.where(hidden, 1e6, df["y"]))
     after = stack.recent_errors(changed, zero, one)
     for c in before:
         assert np.isfinite(before[c][day]).any()
         np.testing.assert_allclose(before[c][day], after[c][day], equal_nan=True)
+
+
+def test_scores_stop_when_forecasts_are_missing():
+    import stack
+
+    t = pd.date_range("2024-03-01", periods=96, freq="15min", tz="UTC")
+    df = pd.DataFrame({"t": t, "y": np.arange(96.0), "scored": True, "key": pd.Categorical(["a"] * 96)})
+    q = np.tile(np.arange(96.0)[:, None], (1, 7))
+    assert stack.score_frame(df, q)["w"].iloc[0] == 0
+    q[5] = np.nan
+    with pytest.raises(SystemExit):
+        stack.score_frame(df, q)
+    assert stack.score_frame(df, q, partial=True)["n"].iloc[0] == 95
+
+
+def test_new_forecasts_never_keep_old_scores(tmp_path, monkeypatch):
+    import stack
+
+    monkeypatch.setattr(stack, "RUNS", tmp_path)
+    t = pd.date_range("2024-03-01", periods=96, freq="15min", tz="UTC")
+    df = pd.DataFrame(
+        {"t": t, "issue": gridlib.issue_time(t), "served": True, "key": pd.Categorical(["g/a"] * 96)}
+    )
+    stack.save_run("m", df, np.zeros((96, 7)))
+    (tmp_path / "m" / "evaluation").mkdir()
+    stack.save_run("m", df, np.ones((96, 7)))
+    assert not (tmp_path / "m" / "evaluation").exists()
+    assert pd.read_parquet(tmp_path / "m/backtest/g/a/predictions.parquet").iloc[0, 0] == 1

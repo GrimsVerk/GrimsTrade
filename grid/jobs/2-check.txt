@@ -1,5 +1,10 @@
+# Rebuild the inputs per station first if table.py changed: python grid/table.py && python grid/market.py
 # Our scorer against the benchmark's own code, and our cheap forecasts against its own way of making them.
 # The scorer check passed in the first session, on all 19. The other two have never run. Run after 1-tiny. About 0.8 core-hours, most of it the last line.
 check-score    | python grid/zscore.py save c3t-base --dev && python grid/official.py score zs-c3t-base --dev && python grid/official.py score zs-c3t-base-lean --dev && python grid/zscore.py c3t-base --dev --each
+# Then the forecasts one by one: a feeder, a wind park (reports two days late), a transformer; small on one feeder.
 check-official | python grid/official.py chronos-3-tiny --only 'mv_feeder/SS Ureterp'
+check-wind     | python grid/official.py chronos-3-tiny --only 'wind_park/Within 15 kilometers of Opmeer' --suffix=-wind
+check-transf   | python grid/official.py chronos-3-tiny --only 'transformer/OS Apeldoorn' --suffix=-transformer
+check-small    | python grid/official.py chronos-3-small --only 'mv_feeder/OS Edam' --suffix=-edam
 check-6h       | python grid/official.py chronos-3-tiny --every-6h --only 'mv_feeder/SS Ureterp'

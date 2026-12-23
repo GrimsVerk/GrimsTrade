@@ -27,7 +27,8 @@ from openstef_beam.benchmarking.callbacks.strict_execution_callback import Stric
 from openstef_beam.benchmarking.storage.local_storage import LocalBenchmarkStorage
 from openstef_core.types import LeadTime, Q
 
-from gridlib import RAW, RUNS, dev_keys, key, provider
+from gridlib import CACHE, MODEL_REVISION, RAW, RUNS, dev_keys, key, provider
+from stack import set_aside
 
 QUANTILES = [Q(q) for q in (0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 0.95)]
 
@@ -95,7 +96,7 @@ def chronos_factory(size: str):
     workflow = create_forecasting_workflow(
         ForecastingWorkflowConfig(
             model="chronos3",
-            checkpoint=Chronos3(size).checkpoint(),
+            checkpoint=Chronos3(size).checkpoint(revision=MODEL_REVISION),
             quantiles=QUANTILES,
             horizons=[LeadTime.from_string("P3D")],
             target_column="load",
@@ -137,17 +138,28 @@ def summary(run_dir: Path) -> pd.DataFrame:
                 "rCRPS": g["global"]["rCRPS"],
                 "rMAE": g[Q(0.5)]["rMAE"],
                 "n": len(rep.subset.data),
+                "expected": expected_rows(t),
             }
         )
     return pd.DataFrame(rows)
 
 
-def show(run_dir: Path) -> None:
+def expected_rows(t) -> int:
+    return int(pd.read_parquet(CACHE / "table" / f"{key(t)}.parquet", columns=["scored"])["scored"].sum())
+
+
+def show(run_dir: Path, wanted: list) -> None:
     s = summary(run_dir)
+    s = s[(s["group"] + "/" + s["target"]).isin([key(t) for t in wanted])]
+    short = s[s["n"] != s["expected"]]
+    if len(s) != len(wanted) or len(short):
+        raise SystemExit(
+            f"{len(s)} of {len(wanted)} stations scored, {len(short)} with missing rows: no score"
+        )
     s.to_csv(run_dir / "scores.csv", index=False)
     cols = ["weighted", "rCRPS", "rMAE"]
     print(s.groupby("group")[cols].mean().round(4).to_string())
-    print("ALL", len(s), s[cols].mean().round(5).to_dict())
+    print("ALL", len(s), "stations", s["n"].sum(), "rows", s[cols].mean().round(5).to_dict())
 
 
 def main() -> None:
@@ -158,6 +170,7 @@ def main() -> None:
     p.add_argument("--only", nargs="*")
     p.add_argument("--dev", action="store_true", help="development stations only")
     p.add_argument("--suffix", default="")
+    p.add_argument("--partial", action="store_true", help="score the stations that have forecasts")
     a = p.parse_args()
     logging.basicConfig(level=logging.ERROR)
     if a.model == "score":
@@ -176,9 +189,13 @@ def main() -> None:
         wanted = [t for t in wanted if key(t) in dk]
     if a.only:
         wanted = [t for t in wanted if any(o in key(t) for o in a.only)]
-    if a.model == "score":  # only stations whose forecasts are there
+    if a.model == "score":
         saved = run_dir / "backtest"
-        wanted = [t for t in wanted if (saved / key(t) / "predictions.parquet").exists()]
+        there = [t for t in wanted if (saved / key(t) / "predictions.parquet").exists()]
+        if len(there) < len(wanted) and not a.partial:
+            raise SystemExit(f"forecasts for {len(there)} of {len(wanted)} stations; --partial scores those")
+        wanted = there
+        set_aside(run_dir / "evaluation")  # the benchmark would keep the old scores
     if len(wanted) < len(tp.get_targets()):
         object.__setattr__(tp, "get_targets", lambda _f=None: wanted)
     runner = create_liander2024_benchmark_runner(
@@ -195,7 +212,7 @@ def main() -> None:
             align_time=time.fromisoformat("06:00+00"),
         )
     runner.run(factory, run_name=run_dir.name, n_processes=1, skip_analysis=True)
-    show(run_dir)
+    show(run_dir, wanted)
 
 
 if __name__ == "__main__":

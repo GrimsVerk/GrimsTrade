@@ -20,7 +20,7 @@ sa = df.s_abs.to_numpy()
 base = LQ(z, WIDE, sa)
 bad = ~np.isfinite(sa)
 base[bad] = z[bad][:, IQ]
-good = np.isfinite(y) & np.isfinite(base).all(1) & (rng > 0) & df.scored.to_numpy()
+good = np.isfinite(y) & np.isfinite(base).all(1) & (rng > 0) & df.served.to_numpy()
 w = np.clip(abs(y) / sa, 0.1, 1)
 w = np.where(np.isfinite(w), w, 0)
 mn = (ns(df.t) // 60_000_000_000) % 1440
@@ -47,7 +47,7 @@ def shift(par, rounds, sub, every=28, weight=True, halflife=0):
     r = (y - base[:, 3]) / rng
     st = first
     while st <= iss.max():
-        tr = np.flatnonzero(good & even & (known <= st))
+        tr = np.flatnonzero(good & even & (known < st))
         te = np.flatnonzero((iss >= st) & (iss < st + every * DAY) & np.isfinite(base).all(1))
         ww = w[tr] if weight else np.ones(len(tr))
         if halflife:
@@ -97,5 +97,5 @@ for n, (p, r, sub, kw) in C.items():
     for f in (0.5, 1.0):
         g = grp(np.sort(base + f * (s * rng)[:, None], 1))
         print(n, f, g, "%.0fs" % (time.time() - t), flush=True)
-    log_try(f"exp1-{tag}-{n}", "dev", g[0], "mean-shift correction")
+        log_try(f"exp1-{tag}-{n}", "dev", g[0], f"mean-shift correction, strength {f}", n=len(ks))
 np.savez(DATA / "cache" / f"exp1-{tag}.npz", **S)

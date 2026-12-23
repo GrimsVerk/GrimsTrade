@@ -19,6 +19,7 @@ RAW = DATA / "liander_dataset"
 CACHE = DATA / "cache"
 RUNS = DATA / "runs"
 REVISION = "dce7fe9bbae0d62288986fa97fa1ee7e9d3b7044"
+MODEL_REVISION = "7b654706722285d2df1b00eed64c39b310157d31"  # OpenSTEF/chronos-3-onnx, December 2026
 AT = AvailableAt.from_string("D-1T06:00")
 OLDER = AvailableAt.from_string("D-2T06:00")
 QS = (0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 0.95)
@@ -84,15 +85,21 @@ def fast_scores(y: np.ndarray, q: np.ndarray, full: np.ndarray | None = None) ->
     }
 
 
-def log_try(name: str, stations: str, scores: dict, note: str = "") -> None:
+def log_try(name: str, stations: str, scores: dict, note: str = "", n: int | None = None) -> None:
+    """One line per score looked at. `n` is the number of stations. Looking again adds no line."""
     if "synth" in DATA.name:  # made-up data is never a score
         return
     line = {
         "at": datetime.now(UTC).isoformat(timespec="seconds"),
         "name": name,
         "stations": stations,
+        "n": n,
         **{k: round(v, 5) for k, v in scores.items()},
         "note": note,
     }
-    with (HERE / "tries.jsonl").open("a") as f:
+    log = HERE / "tries.jsonl"
+    for old in log.read_text().splitlines() if log.exists() else []:
+        if {**json.loads(old), "at": line["at"]} == line:
+            return
+    with log.open("a") as f:
         f.write(json.dumps(line) + "\n")

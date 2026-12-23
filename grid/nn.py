@@ -142,7 +142,7 @@ def main() -> None:
     A = X.to_numpy("f4")
     A = np.concatenate([A, np.sin(tod)[:, None], np.cos(tod)[:, None]], 1).astype("f4")
     y = df["y"].to_numpy()
-    good = df["scored"].to_numpy() & np.isfinite(y) & np.isfinite(base).all(1) & (rng > 0)
+    good = df["served"].to_numpy() & np.isfinite(y) & np.isfinite(base).all(1) & (rng > 0)
     w = np.clip(np.abs(y) / df["s_abs"].to_numpy(), 0.1, 1) if a.lean else np.ones(len(y))
     w = np.where(good & np.isfinite(w), w, 0).astype("f4").reshape(n, 96)
     R = np.nan_to_num((y[:, None] - base) / rng[:, None]).astype("f4").reshape(n, 96, 7)
@@ -174,7 +174,7 @@ def main() -> None:
     fits = 0
     while start <= issue.max():
         t0 = time.time()
-        tr = np.flatnonzero(has & (ready <= start))
+        tr = np.flatnonzero(has & (ready < start))
         te = np.flatnonzero((issue >= start) & (issue < start + a.every * day))
         flat = A[tr].reshape(-1, A.shape[-1])
         mu, sd = np.nanmean(flat, 0), np.nanstd(flat, 0) + 1e-3
@@ -218,8 +218,8 @@ def main() -> None:
     sc = score_frame(df, q)
     sc = sc[sc["key"].isin(dk)] if a.dev else sc
     m = sc[["w", "u", "mae"]].mean()
-    print(a.name, who, m.round(5).to_dict())
-    log_try(a.name, who, m.to_dict(), f"nn zs={a.zs} {a.note}")
+    print(a.name, who, len(sc), "stations", sc["n"].sum(), "rows", m.round(5).to_dict())
+    log_try(a.name, who, m.to_dict(), f"nn zs={a.zs} {a.note}", n=len(sc))
 
 
 if __name__ == "__main__":

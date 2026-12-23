@@ -37,7 +37,7 @@ PARAMS = dict(
 ROUNDS = 250
 
 
-def features(df: pd.DataFrame, zs: list[str]):
+def features(df: pd.DataFrame, zs: list[str], partial: bool = False):
     """Zero-shot blend, its spread per member, and every feature in units of the station's range."""
     members = []
     keys = df.groupby("key", observed=True).indices
@@ -47,6 +47,9 @@ def features(df: pd.DataFrame, zs: list[str]):
             z[g] = zeroshot_on(pd.DatetimeIndex(df["t"].to_numpy()[g], tz="UTC"), name, k, WIDE)
         members.append(z)
     z = np.mean(members, axis=0)
+    lost = df["scored"].to_numpy() & ~np.isfinite(z).all(axis=1)
+    if lost.any() and not partial:
+        raise SystemExit(f"{lost.sum()} scored quarter-hours have no zero-shot forecast in {zs}")
     rng = (df["s_hi"] - df["s_lo"]).to_numpy()
     med = z[:, 7]
     X = {}
@@ -85,7 +88,7 @@ def walk(df, X, z, rng, lean, every, params, rounds, seeds=1, min_days=21, verbo
     known = ns(df["avail"])  # an outcome may be learned from only once it is published
     good = (
         np.isfinite(y) & np.isfinite(base).all(axis=1) & np.isfinite(rng) & (rng > 0)
-        & df["scored"].to_numpy()
+        & df["served"].to_numpy()  # not `scored`: which hours are scored is only known afterwards
     )  # fmt: skip
     w = np.ones(len(y))
     if lean:
@@ -101,7 +104,7 @@ def walk(df, X, z, rng, lean, every, params, rounds, seeds=1, min_days=21, verbo
     even = (since + shift) % step == 0  # every step minutes, starting later each day
     while start <= hi:
         end = start + pd.Timedelta(days=every)
-        tr = np.flatnonzero(good & even & (known <= start.value))
+        tr = np.flatnonzero(good & even & (known < start.value))
         te = np.flatnonzero(
             (iss >= start.value) & (iss < end.value) & np.isfinite(base).all(axis=1) & np.isfinite(rng)
         )
@@ -165,10 +168,10 @@ def main() -> None:
         s = s[s["key"].isin(dk)] if a.dev else s
         m = s[["w", "u", "mae"]].mean()
         s["group"] = s["key"].str.split("/").str[0]
-        print(label, who, m.round(5).to_dict())
+        print(label, who, len(s), "stations", s["n"].sum(), "rows", m.round(5).to_dict())
         print(s.groupby("group")[["w", "u"]].mean().round(4).T.to_string())
         if q is out:
-            log_try(a.name, who, m.to_dict(), f"zs={a.zs} lean={a.lean} {a.set} {a.note}")
+            log_try(a.name, who, m.to_dict(), f"zs={a.zs} lean={a.lean} {a.set} {a.note}", n=len(s))
 
 
 if __name__ == "__main__":
