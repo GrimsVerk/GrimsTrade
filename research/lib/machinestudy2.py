@@ -3,7 +3,7 @@
     uv run python research/lib/machinestudy2.py grid N SEED [--json OUT]     # every mixture
     uv run python research/lib/machinestudy2.py odd N SEED [--json OUT]      # reactions left out
     uv run python research/lib/machinestudy2.py strange N SEED [--json OUT]  # outcomes left out
-    uv run python research/lib/machinestudy2.py power N SEED [--json OUT]    # what real effects lose
+    uv run python research/lib/machinestudy2.py power N SEED [--json OUT]    # cost to real effects
 
 For each cell: mean, spread and tails of z without effect, old statistic and new. A good one has
 mean 0, spread 1, and z over 1.645 / 2.5 / 3.2 in 5% / 0.62% / 0.07% of tests.
@@ -109,7 +109,7 @@ INPUTS: dict[str, Callable[[np.random.Generator, np.ndarray, float], Any]] = {
     "past volatility": lambda r, y, p: later(lfilter([0.1], [1.0, -0.9], np.abs(y)), 1),
     "straight line in time": lambda r, y, p: np.arange(len(y)) * r.choice([-1.0, 1.0]),
     "one step in time": lambda r, y, p: (
-        (np.arange(len(y)) > r.uniform(0.3, 0.9) * len(y)) * r.choice([-1.0, 1.0])
+        (np.arange(len(y)) > 120 + r.uniform(0.2, 0.8) * (len(y) - 120)) * r.choice([-1.0, 1.0])
     ),
     "yearly rhythm": lambda r, y, p: np.cos(
         2 * math.pi * (np.arange(len(y)) + r.integers(12)) / 12
@@ -221,7 +221,7 @@ def summary(res: dict[str, Any]) -> None:
         q = {k: np.array([c[w][k] for c in res.values()]) for k in next(iter(res.values()))[w]}
         n = next(iter(res.values()))["tests"]
         print(f"{w}: {len(res)} cells of {n} tests. mean {q['mean'].min():.2f} to "
-              f"{q['mean'].max():.2f}; spread {q['sd'].min():.2f} to {q['sd'].max():.2f}; share over "
+              f"{q['mean'].max():.2f}; spread {q['sd'].min():.2f} to {q['sd'].max():.2f}; over "
               + ", ".join(f"{k[5:]}: {100 * q[k].mean():.2f}% (worst {100 * q[k].max():.1f}%)"
                           for k in q if k.startswith("over")))  # fmt: skip
 
