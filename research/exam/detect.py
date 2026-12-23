@@ -5,8 +5,8 @@ seen: hand-made statistics (moments, memory, jumps, spectrum, digits), and rando
 features in the style of ROCKET (Dempster et al. 2020), a very strong general detector for series.
 Score: area under the ROC curve; 0.5 = coin flip.
 
-A score near 0.5 here does NOT show that a task is clean. In exam-1 kinds that looked clean to these
-detectors were passed by attackers who linked a task's tables with each other (see research/exam-1.md).
+A score near 0.5 here does NOT show that a task is clean. In exam-1, kinds that looked clean to
+these detectors were passed by attackers who linked a task's tables (see research/exam-1.md).
 """
 
 from __future__ import annotations
