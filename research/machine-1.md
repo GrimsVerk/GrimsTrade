@@ -19,8 +19,8 @@ ledger are not edited.
    only 10% of ideas are real its pooled false share is 12% and 18%, over the 1 in 10 asked for.
 2. **Better choice of tests does find more**, at equal false finds, when ideas have a second data
    set nobody has looked at. Table below.
-3. **Without spare data the gain is under twice**: about 1.7 times in the ordinary world and 1.2 to
-   1.4 times in the four idealised cells. So the first job of a new idea is to find unused data.
+3. **Without spare data the gain is under twice**: about 1.7 times in the ordinary world (design worlds) and
+   1.1 to 1.3 times in the four idealised cells. So the first job of a new idea is to find unused data.
 4. **Old gates:** no past gate becomes a candidate. The surest has a 90% chance of being false.
 
 ## The check on unused worlds (seed 202, 200 worlds a kind, 134 tests a world)
@@ -44,6 +44,10 @@ of the two is stronger at 10% false.
 | strange | 0.26 (5%) | 1.04 (17%) | 3.38 (5%) | 11.4 [7.5, 14.0] | 4.6 [3.9, 5.4] | 5.3 [4.2, 7.6] | 4.8 [3.7, 6.5] |
 | worst | 0.15 (39%) | 0.27 (75%) | 1.26 (4%) | 10.1 [7.6, 13.1] | 7.2 [5.8, 9.4] | 15.1 [7.8, 44.0] | 8.7 [4.5, 27.4] |
 | empty | 0, claims in 6% of worlds | 0, claims in 27% | 0, claims in 0% | - | - | - | - |
+| ideal-30-50 | 7.85 (0%) | 0 (no second data) | 24.21 (2%) | 1.4 [1.4, 1.5] | - | 1.2 [1.2, 1.2] | 1.2 [1.1, 1.2] |
+| ideal-10-50 | 2.65 (0%) | 0 (no second data) | 5.45 (2%) | 1.3 [1.0, 1.8] | - | 1.2 [1.2, 1.3] | 1.4 [1.3, 1.4] |
+| ideal-30-30 | 1.82 (0%) | 0 (no second data) | 4.67 (1%) | 1.5 [1.4, 1.6] | - | 1.3 [1.2, 1.4] | 1.3 [1.2, 1.5] |
+| ideal-10-30 | 0.65 (2%) | 0 (no second data) | 0.57 (3%) | 1.1 [0.8, 1.9] | - | 1.1 [0.9, 1.4] | 1.3 [1.1, 1.5] |
 
 The rules strictly in force since December (a new card needs 70% power at a pooled IR of 0.30, about
 155 years of data) allow no test at all in these worlds, so they find nothing. The comparison uses
