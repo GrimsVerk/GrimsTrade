@@ -55,5 +55,34 @@ forecasts and stand as tries.
 Tests 1 and 2 both fail their bar. By the handover's own rule 0.049 is unlikely, unless Chronos-3 small
 lifts everything. The averages with extra inputs (`wide`, `neighbour`) are not scored yet.
 
-**Next:** tiny again; official against ours for the wind park and the transformer; the graphics-card check,
-waiting for its turn on the card; then Chronos-3 small on the 19 stations and the four rows.
+## 23 December 2026, third stage: the real bar
+
+**Our forecasts equal the official ones.** After the fix, tiny was compared with the official code over the
+whole year: feeder Ureterp (29,277 quarter-hours) and wind park Opmeer (28,407, reports two days late).
+No difference to six decimals of the range. The transformer and small are still running.
+
+**The four rows, 19 development stations, every day, practice**
+
+| | peak-weighted | unweighted |
+|---|---|---|
+| Chronos-3 small, as published | 0.05036 | 0.04435 |
+| the same, tilted | 0.04805 | 0.04783 |
+| ours without tilt (trees on small) | 0.05078 | **0.04367** |
+| ours tilted (trees on small) | **0.04761** | 0.04686 |
+
+- Ours tilted beats small tilted by 0.9% (peak-weighted). Ours without tilt beats plain small by 1.5%
+  (unweighted). Both point the right way; no range around them has been computed.
+- **Go or stop: the bar was 2%, so lists 4 and 5 do not start.** At most five more tries.
+- The critic's guesses for the bar (0.050 plain, 0.048 tilted) were right.
+
+**The five tries, written down before any of them is scored**
+1. Average of small with other inputs or a longer history (extra weather and calendar, 120 days, neighbours'
+   load) with plain small. Scored on every third day first; every single part is logged too.
+2. Trees on the best average of try 1.
+3. Chronos-3 small trained further on the stations' own past, walk-forward (new weights only from outcomes
+   already published). This is the different learner with the best odds, and it needs the graphics card.
+4. Try 3 averaged with try 1, with trees on top.
+5. Kept free, for what 1 to 4 teach us.
+
+The measure for each: ours tilted against small tilted on the same station-days, with the unweighted score
+without tilt beside it. If none reaches 2%, the project stops there and says so.
