@@ -12,7 +12,20 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from fundtwins import annual, build, cost, fetch, luck, match, panel, sealed, tables, yardstick
+from fundtwins import (
+    annual,
+    build,
+    cost,
+    fetch,
+    later,
+    luck,
+    match,
+    outcome,
+    panel,
+    sealed,
+    tables,
+    yardstick,
+)
 from fundtwins.index_names import find_index, key, near_miss
 
 cases = pytest.mark.parametrize
@@ -420,3 +433,35 @@ def test_a_number_belongs_to_the_fund_in_its_own_label() -> None:
     other = {**row, "dims": "LegalEntity=S000000002;ProspectusShareClass=C000000003;"}
     assert tables.owner(other) == ("S000000002", "C000000003")
     assert tables.owner({**row, "dims": "LegalEntity=S000000002;"}) == ("S000000002", "")
+
+
+def test_later_check_scores_only_what_was_missing(tmp_path: Path) -> None:
+    data, shut = tmp_path / "data", tmp_path / "sealed"
+    for d in (data / "nport", data / "rr", data / "trusts", shut / "nport", shut / "rr"):
+        d.mkdir(parents=True)
+    (shut / "trusts").mkdir()
+    (data / "backwards.json").write_text("[]")
+    first = 24306
+    rows = ["acc,filed,series,class,month,ret"]
+    for c in range(1, 5):
+        rows += [f"{c},01-SEP-2026,S{c},C{c},{first + i},{i % 3}" for i in range(12)]
+    (shut / "nport" / "2026q4_return.csv").write_text("\n".join(rows) + "\n")
+    head = "id,twin,name,grade,fee,twin_fee,over,counted\n"
+    old, new = "C1,C2,old,same index,0.002,0.001,5,1\n", "C3,C4,new,same index,0.002,0.001,5,1\n"
+    (data / "pairs.csv").write_text(head + old + new)
+    (data / "rivals.csv").write_text(head + old + new)
+    part = {"scored": 1, "passed": 0, "missing": ["new"], "fee_lost": ["old"]}
+    part["failed"] = ["old: wobble 1.60, copy minus original -0.70"]
+    before = {k: part for k in (later.COUNTED, later.EVERY, later.RIVAL)}
+    got = later.run(data, shut, [before])
+    assert (got[later.COUNTED]["pairs"], got[later.COUNTED]["passed"]) == (1, 1)
+    assert "old" not in str(got[later.EVERY])
+    assert got["all checks together"][later.COUNTED]["scored"] == 2
+    with pytest.raises(SystemExit):
+        later.run(data, shut, [{**before, later.COUNTED: {**part, "missing": []}}])
+    with pytest.raises(SystemExit):
+        later.check_frozen(data, {"pairs.csv": "0" * 16})
+    state = outcome.standing([before], later.EVERY)
+    assert state["new"] == ("wait", "")
+    assert state["old"][0] == "fail" and state["old"][1].count(" and ") == 2
+    assert outcome.standing([before, got], later.EVERY).keys() == {"old"}

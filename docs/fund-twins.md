@@ -122,3 +122,32 @@ them after seeing results, so nothing below is a test.
 
 Files the sealed check uses, first 16 characters of SHA-256: pairs `c53c399f7244e91b`, rivals
 `6022f8ad1515d462`, funds with months listed backwards `e59bc2dd73c33c7c`.
+
+## The sealed year, scored once (2026-12-23, July 2025 to June 2026)
+
+Run once by the holder of the sealed folder on commit 9e4584c3, with all three fingerprints equal.
+
+| Counted pairs | Our rule | Cheapest of the group |
+|---|---|---|
+| Scored | 73 of 116 | 84 of 110 |
+| Held up | 67 | 46 |
+| Failed | 6 (8.2%) | 38 (45%) |
+| Verdict, at most 10% may fail | **pass** | fail |
+
+The two columns do not hold the same funds. Over every share class 397 of 419 held up and 167 could
+not be scored.
+
+**43 of the 116 pairs are not scored**, QQQ to QQQM among them. For most, June 2026 is not in the
+public files yet for one of the two funds. So the pass is not the last word: 6 or more failures
+among those 43 would turn it into a fail.
+
+Money: $1.52 billion a year belongs to copies that held up, $0.71 billion still waits, $0.02 billion
+belongs to copies that failed.
+
+Failed: DFUS to BBUS (returned 1.44 points less), VOTE to BBUS (0.55 less), SNXFX to BBUS (0.52
+less), QQEW to QQQE (wobble 7.8%), VTSIX to SPSM and IGF to GII (fee no longer lower). They are
+marked on the page and not replaced.
+
+The rest is scored by `fundtwins.later` when the next file of monthly filings is out. It calls the
+same `sealed.py`, untouched, on nothing but the pairs listed as missing. Nothing in the rule, the
+pairs or the rivals has changed since. Prospectus fees stay those of the first check.
