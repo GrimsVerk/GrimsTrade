@@ -91,7 +91,7 @@ class Record:
     def __init__(self, names: list[str]) -> None:
         self.names = names
 
-    def corr(self, i: int, k: int, _: int) -> float:
+    def corr(self, i: int, _: int, k: int, __: int) -> float:
         a, b = self.names[i], self.names[k]
         return SAME.get((a, b), SAME.get((b, a), 0.0))
 
@@ -108,9 +108,7 @@ def main() -> None:
         f = ids.setdefault(kin.get(g, g), len(ids))
         sd = r["null_sd"]
         e = mr.Evidence(r["t"], 0, 0, 0, r["t"] / sd, math.sqrt(r["years"]) / sd)
-        # leg numbers matter only for pairs that share outcomes; give those the same one
-        leg = 0 if any(g in p for p in SAME) else i + 1
-        fams.setdefault(f, mr.Family()).add(lab, i, leg, e, g in FRESH)
+        fams.setdefault(f, mr.Family()).add(lab, i, 1, e, g in FRESH)
     bel = mr.believe(fams)
     rows = []
     for f, n in ids.items():

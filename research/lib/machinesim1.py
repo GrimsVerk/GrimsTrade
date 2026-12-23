@@ -54,6 +54,11 @@ BASE: dict[str, Any] = {
     "df": 5.0,  # tails of the fast noise (Student t); 0 = normal
     "mk_rho": 0.4,  # correlation between markets
     "mk_top": 0.5,  # share of ideas tested on the first market (US shares in the record)
+    "slow_rho": 0.0,  # share of the slow noise that all markets have in common
+    "x_mk": 0.0,  # how alike an idea's input is on its different markets (same calendar)
+    "react": 0.0,  # share of ideas whose input reacts to the last outcome, as a valuation ratio
+    "react_r": -0.7,  # correlation of the input's surprise with last month's outcome
+    "react_two": False,  # react in either direction
     "units": "return",  # effect constant in "return" units, or in "risk" units
     "tau": 0.3,  # sd of the effect's size between legs, as a share of it
     "rep_x": 1.0,  # multiplies the length of second and third legs
@@ -79,6 +84,9 @@ KINDS: dict[str, dict[str, Any]] = {
     "scarce": {"legs": (0.3, 0.1), "rep_x": 0.5},
     "leaky": {"leak": 0.3, "pi": 0.10},
     "mislabelled": {"mislabel": True, "tau": 0.8, "hack": 0.9, "hack_k": 4},
+    "searched": {"pi": 0.05, "hack": 0.6, "hack_k": 10, "leak": 0.6, "mislabel": True},
+    "reacting": {"react": 0.5, "react_r": -0.7},
+    "linked": {"x_mk": 0.9, "slow_rho": 0.7},
     "strange": {"units": "risk", "df": 3.0, "phi_slow": 0.99, "w_slow": 0.2, "vol_sd": 0.7,
                 "ir_dist": "fixed", "ir": 0.35, "pi": 0.12, "tau": 1.0},
     "empty": {"pi": 0.0},
@@ -142,6 +150,15 @@ def ar1(rng: np.random.Generator, phi: float, n: int) -> np.ndarray:
     return np.asarray(lfilter([1.0], [1.0, -phi], e))
 
 
+def reacting(rng: np.random.Generator, phi: float, e: np.ndarray, pull: float) -> np.ndarray:
+    """An AR(1) input whose surprises lean on last month's outcome."""
+    last = np.concatenate([[0.0], e[:-1]]) / e.std()
+    s = pull * last + math.sqrt(1 - pull * pull) * rng.standard_normal(len(e))
+    s = s * math.sqrt(1 - phi * phi)
+    s[0] = rng.standard_normal()
+    return np.asarray(lfilter([1.0], [1.0, -phi], s))
+
+
 def unit(x: np.ndarray) -> np.ndarray:
     x = x - x.mean()
     return np.asarray(x / x.std())
@@ -164,6 +181,9 @@ def make_world(rng: np.random.Generator, knobs: dict[str, Any]) -> tuple[World, 
             lv = math.sqrt(0.7) * c + math.sqrt(0.3) * ar1(rng, 0.95, H)
             vol[i] = np.exp(k["vol_sd"] * lv - k["vol_sd"] ** 2)
     slow = np.stack([ar1(rng, k["phi_slow"], H) for _ in range(nm)]) if k["w_slow"] else 0.0
+    if k["slow_rho"]:
+        slow = math.sqrt(1 - k["slow_rho"]) * slow
+        slow = slow + math.sqrt(k["slow_rho"]) * ar1(rng, k["phi_slow"], H)
     noise = vol * (math.sqrt(1 - k["w_slow"]) * fast + math.sqrt(k["w_slow"]) * slow)
     pm = np.full(nm, (1 - k["mk_top"]) / (nm - 1))
     pm[0] = k["mk_top"]
@@ -186,13 +206,19 @@ def make_world(rng: np.random.Generator, knobs: dict[str, Any]) -> tuple[World, 
             spans: list[tuple[int, int, int]], ir: float, base: list[np.ndarray] | None,
             hacked: bool) -> list[np.ndarray]:  # fmt: skip
         legs, used = [], []
+        world = ar1(rng, phi, H) if k["x_mk"] else None
+        pull = float(k["react_r"]) if k["react"] and rng.random() < k["react"] else 0.0
+        if k["react_two"] and rng.random() < 0.5:
+            pull = -pull
         for j, (m, s, n) in enumerate(spans):
             soiled = hacked if j == 0 else bool(k["leak"] and rng.random() < k["leak"])
             tries = k["hack_k"] if soiled else 1
             e = noise[m, s : s + n]
             best, bx = -np.inf, None
             for _ in range(tries):
-                x = ar1(rng, phi, n)
+                x = reacting(rng, phi, e, pull) if pull else ar1(rng, phi, n)
+                if world is not None:
+                    x = k["x_mk"] * world[s : s + n] + math.sqrt(1 - k["x_mk"] ** 2) * x
                 if base is not None:
                     x = k["rho_sib"] * base[j] + math.sqrt(1 - k["rho_sib"] ** 2) * x
                 x = unit(x)
@@ -282,36 +308,56 @@ SLOW_PRIOR = np.log(np.array([0.2, 0.2, 0.2, 0.2, 0.1, 0.06, 0.04]))
 SLOW_PHI = 0.95
 
 
+def slow_filter(ws: float) -> float:
+    """Decay of the best one-sided forecast of an outcome with a share `ws` of slow AR(1) noise."""
+    q, r = ws * (1 - SLOW_PHI**2), 1 - ws
+    b = r * (1 - SLOW_PHI**2) - q
+    p = 0.5 * (-b + math.sqrt(b * b + 4 * q * r))
+    return SLOW_PHI * (1 - p / (p + r))
+
+
 def sharp_z(x: np.ndarray, y: np.ndarray) -> tuple[float, float, np.ndarray]:
-    """The new statistic. (1) Divide each month's outcome by the volatility known before it, so
-    calm months count more. (2) Estimate how much slow noise the outcome has (seven sizes,
-    averaged by fit) and give slow swings less weight (generalised least squares by frequency).
-    Returns (z, d, weighted input spectrum): under no effect z is about N(0, 1); with effect IR it
-    is centred on IR x d."""
+    """The new statistic. Nothing looks ahead: (1) each month's outcome is divided by the volatility
+    known before it, so calm months count more; (2) the outcome's own slow swings are forecast from
+    its past only, and that forecast is a control; the input is filtered the same way; (3) the
+    input's next surprise is a control too, so an input that reacts to past outcomes (a valuation
+    ratio) does not pass for one that predicts them. Returns (z, d, weights): with no effect z is
+    about N(0, 1); with effect IR it is centred on IR x d. `weights` (norm 1) say how much each
+    month's outcome moves z."""
     n = len(y)
     y = y - y.mean()
     lr = float(y[: min(60, n)].var())
     e2 = np.asarray(lfilter([0.1], [1.0, -0.9], np.concatenate([[lr], y[:-1] ** 2]),
                             zi=np.array([0.9 * lr]))[0])  # fmt: skip
     u = y / np.sqrt(0.8 * e2 + 0.2 * lr)
-    a = np.fft.rfft(x - x.mean())[1:] / math.sqrt(n)
-    b = np.fft.rfft(u - u.mean())[1:] / math.sqrt(n)
-    om = 2 * math.pi * np.arange(1, len(a) + 1) / n
+    u = u - u.mean()
+    x = x - x.mean()
+    phi = float(x[1:] @ x[:-1]) / float(x @ x)
+    phi = min(phi + (1 + 3 * phi) / n, 0.999)  # the usual small-sample correction
+    nxt = np.zeros(n)
+    nxt[:-1] = x[1:] - phi * x[:-1]
+    nxt -= nxt.mean()
+    pb = np.abs(np.fft.rfft(u - nxt * float(nxt @ u) / float(nxt @ nxt))[1:]) ** 2 / n
+    om = 2 * math.pi * np.arange(1, len(pb) + 1) / n
     ar = (1 - SLOW_PHI**2) / (1 + SLOW_PHI**2 - 2 * SLOW_PHI * np.cos(om))
-    w = np.full(len(a), 2.0)
+    w = np.full(len(pb), 2.0)
     if n % 2 == 0:
         w[-1] = 1.0
-    pb = np.abs(b) ** 2
     shape = (1 - SLOW_W)[:, None] + SLOW_W[:, None] * ar[None]
     c = (w * pb / shape).sum(axis=1) / w.sum()
     ll = -0.5 * (w.sum() * np.log(c) + (w * np.log(shape)).sum(axis=1)) + SLOW_PRIOR
     pw = np.exp(ll - ll.max())
-    pw /= pw.sum()
-    s = (pw[:, None] * c[:, None] * shape).sum(axis=0)
-    inv = w / s
-    info = float((inv * np.abs(a) ** 2).sum())
-    z = float((inv * (a * np.conj(b)).real).sum()) / math.sqrt(info)
-    return z, math.sqrt(info / 12.0), a * np.sqrt(inv) / math.sqrt(info)
+    th = slow_filter(float(pw @ SLOW_W / pw.sum()))
+    past = np.asarray(lfilter([0.0, 1 - th], [1.0, -th], u))
+    lx = np.asarray(lfilter([1.0, -SLOW_PHI], [1.0, -th], x))
+    m = np.stack([lx, nxt, past, np.ones(n)], axis=1)
+    g = np.linalg.pinv(m.T @ m)
+    b = g @ (m.T @ u)
+    r = u - m @ b
+    var = float(r @ r) / (n - 4) * float(g[0, 0]) + float(b[1]) ** 2 * (1 - phi**2) / n
+    se = math.sqrt(var * (1 + 50 * max(phi, 0.0) ** 6 / n))  # short records of slow inputs
+    vec = m @ g[0]
+    return float(b[0]) / se, 1 / (se * math.sqrt(12.0)), vec / math.sqrt(float(vec @ vec))
 
 
 # ------------------------------------------------------------------ files
@@ -342,7 +388,7 @@ def load_world(path: Path) -> World:
         if j != len(ideas[i].legs):
             raise ValueError(f"{path.name}: legs of idea {i} are out of order")
         a, b = x[pos : pos + n], y[pos : pos + n]
-        if n < 48 or not (np.isfinite(a).all() and np.isfinite(b).all() and a.std() and b.std()):
+        if n < 24 or not (np.isfinite(a).all() and np.isfinite(b).all() and a.std() and b.std()):
             raise ValueError(f"{path.name}: leg {j} of idea {i}: short, constant or not finite")
         ideas[i].legs.append(Leg(unit(a), b, int(m), int(s), bool(fresh)))
         pos += int(n)

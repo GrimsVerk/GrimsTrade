@@ -8,6 +8,7 @@ last "-". The rules are run first, on the public files only; the answers are ope
 
 For every group: true winners found per world and the share of finds that are false (all finds of
 the group pooled, and the average over worlds), at each rule's own setting and at equal shares.
+Every group is reported twice, once for each meaning of "unused" (see machinerules1.Lab).
 
     uv run python research/lib/machinescore1.py dev KIND N SEED OUT.pkl [knob=value]
 
@@ -28,13 +29,17 @@ import machinesim1 as ms
 import numpy as np
 
 SHARES = (0.01, 0.02, 0.05, 0.10)
+UNUSED = ("mechanism", "project")
+WORDS = {"mechanism": "this mechanism", "project": "any test of ours"}
 
 
 Row = tuple[list[tuple[float, bool]], int, int, int]  # (score, real) pairs, finds, true, tests
 
 
-def run_rules(tab: mr.Table, rules: Mapping[str, Callable[[mr.Lab], mr.Result]]) -> dict[str, Any]:
-    return {name: rule(mr.Lab(tab)) for name, rule in rules.items()}
+def run_rules(
+    tab: mr.Table, rules: Mapping[str, Callable[[mr.Lab], mr.Result]], unused: str = "mechanism"
+) -> dict[str, Any]:
+    return {name: rule(mr.Lab(tab, unused)) for name, rule in rules.items()}
 
 
 def mark(res: mr.Result, real: np.ndarray, family: Sequence[int]) -> Row:
@@ -106,7 +111,7 @@ def report(rows: Mapping[str, Sequence[Row]], boot: int = 500, seed: int = 5) ->
             "at_share": {str(s): spread(lambda b, c=c, s=s: c.at_share(s, b)) for s in SHARES},
         }
     div = lambda a, b: a / b if b > 0 else float("nan")  # noqa: E731
-    for old in ("today_bar", "today_chain"):
+    for old in ("today_best", "today_run", "today_bar", "today_chain"):
         if old not in cv:
             continue
         o = cv[old]
@@ -146,20 +151,23 @@ def score(folder: Path, boot: int = 1000, only: Sequence[str] = ()) -> dict[str,
     names = sorted(p for p in folder.glob("*.npz") if not p.name.endswith(".truth.npz"))
     if not names:
         raise SystemExit(f"no worlds in {folder}")
-    got: dict[str, dict[str, Any]] = {}
+    got: dict[tuple[str, str], dict[str, Any]] = {}
     fam: dict[str, list[int]] = {}
     for n, p in enumerate(names, 1):
         table = mr.tabulate(ms.load_world(p), tab)
         fam[p.stem] = table.family
-        got[p.stem] = run_rules(table, rules)
+        for unused in UNUSED:
+            got[(p.stem, unused)] = run_rules(table, rules, unused)
         if n % 20 == 0:
             print(f"{n} of {len(names)}", file=sys.stderr, flush=True)
     groups: dict[str, dict[str, list[Row]]] = {}
     for p in names:  # answers are opened only now
         real = ms.load_truth(p.with_name(p.stem + ".truth.npz")).real
-        g = groups.setdefault(p.stem.rsplit("-", 1)[0], {k: [] for k in rules})
-        for k, res in got[p.stem].items():
-            g[k].append(mark(res, real, fam[p.stem]))
+        for unused in UNUSED:
+            name = f"{p.stem.rsplit('-', 1)[0]} | unused by {WORDS[unused]}"
+            g = groups.setdefault(name, {k: [] for k in rules})
+            for k, res in got[(p.stem, unused)].items():
+                g[k].append(mark(res, real, fam[p.stem]))
     return {k: report(v, boot) for k, v in groups.items()}
 
 

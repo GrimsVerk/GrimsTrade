@@ -1,17 +1,20 @@
 """Lane machine-1: the rules that decide what to test, how, and when to stop, all run through one
 door (`Lab`) that charges for every test and shows nothing before it is paid for.
 
-Today's rules, run unchanged:
-- `today_bar`: ideas in the order they arrive, one test on the first leg, a find when the house t
-  clears the gate's own pass line (R1: the largest of 3.209, own simulated value, real-null value).
-- `today_chain`: the kill-only gate (t >= 2 and placebo rank 2 of 41), then the same gate on a
-  second leg. A find is a pass on both. The strongest form of what the project does today.
-- `today_guard`: the rules in force for new cards since December: only tests with 70% power at IR
-  0.30 may run, against the line with slow noise in it.
-- `bh_rule`: the brief's trial rule: first legs only, one Benjamini-Hochberg line over all.
+Today's rules. Two routes make a find: the first test clears the gate's own pass line (R1: the
+largest of 3.209, own simulated value, real-null value), or it passes the kill-only gate (t >= 2 and
+placebo rank 2 of 41) and so does a second, unused leg.
+- `today_best`: their strongest form: both routes, and follow-ups wait behind the ideas already
+  queued. The new rules are judged against this one.
+- `today_run`: as run so far: both routes, follow-ups straight after the idea that inspired them.
+- `today_bar`, `today_chain`: one route each. `today_guard`: the power guard in force since December
+  2026, which lets no test in these worlds run. `bh_rule`: the brief's trial rule.
 
 The new rules: `machine` (family posterior, waves, stopping, one error budget) and `simple` (the
 version a person can apply by hand). Every rule has one dial for strictness.
+
+"Unused" has two meanings, chosen when the door is opened. `mechanism`: no test of the same
+mechanism has read these outcomes. `project`: no test at all has (docs/DECISIONS.md, 2026-12-15).
 """
 
 from __future__ import annotations
@@ -29,6 +32,7 @@ from machinesim1 import (
     RESULTS,
     SLOW_PHI,
     Idea,
+    Leg,
     World,
     house_t,
     sharp_z,
@@ -96,7 +100,8 @@ class Table:
     open_t: list[float]
     plans: list[list[Plan]]
     ev: list[list[Evidence]]
-    corr: dict[tuple[int, int, int], float]
+    corr: dict[tuple[int, int, int, int], float]  # (idea, leg, idea, leg), first pair smaller
+    spans: list[list[tuple[int, int, int]]]  # (market, first month, month after the last)
 
 
 def read_leg(tab: dict[str, Any], idea: Idea, j: int) -> Evidence:
@@ -109,27 +114,31 @@ def read_leg(tab: dict[str, Any], idea: Idea, j: int) -> Evidence:
     return Evidence(t, bar, slow, z_real, z, d, vec)
 
 
-def leg_corr(w: World, ei: Evidence, ek: Evidence, i: int, k: int, j: int, jk: int) -> float:
-    """Noise correlation of two tests: that of their weighted inputs when they share outcomes."""
-    a, b = w.ideas[i].legs[j], w.ideas[k].legs[jk]
-    if (a.market, a.start, len(a.y)) != (b.market, b.start, len(b.y)):
+def leg_corr(a: Leg, b: Leg, va: np.ndarray, vb: np.ndarray) -> float:
+    """Noise correlation of two tests over the months they share: how alike their inputs are there
+    times how alike the outcomes are (1 on the same market)."""
+    lo, hi = max(a.start, b.start), min(a.start + len(a.y), b.start + len(b.y))
+    if hi - lo < 24:
         return 0.0
-    assert ei.vec is not None and ek.vec is not None
-    return float(np.clip((ei.vec * np.conj(ek.vec)).real.sum(), -0.98, 0.98))
+    pa, pb = slice(lo - a.start, hi - a.start), slice(lo - b.start, hi - b.start)
+    same = 1.0 if a.market == b.market else float(np.corrcoef(a.y[pa], b.y[pb])[0, 1])
+    return float(np.clip(same * float(va[pa] @ vb[pb]), -0.97, 0.97))
 
 
 def tabulate(w: World, tab: dict[str, Any]) -> Table:
     ev = [[read_leg(tab, d, j) for j in range(len(d.legs))] for d in w.ideas]
-    fams: dict[int, list[int]] = {}
+    fams: dict[int, list[tuple[int, int]]] = {}
     for i, d in enumerate(w.ideas):
-        fams.setdefault(d.family, []).append(i)
+        fams.setdefault(d.family, []).extend((i, j) for j in range(len(d.legs)))
     corr = {}
-    for ids in fams.values():
-        for a in range(len(ids)):
-            for b in range(a):
-                i, k = ids[a], ids[b]
-                for j in range(min(len(ev[i]), len(ev[k]))):
-                    corr[(i, k, j)] = corr[(k, i, j)] = leg_corr(w, ev[i][j], ev[k][j], i, k, j, j)
+    for legs in fams.values():
+        for n, (k, jk) in enumerate(legs):
+            for i, j in legs[:n]:
+                va, vb = ev[i][j].vec, ev[k][jk].vec
+                assert va is not None and vb is not None
+                c = leg_corr(w.ideas[i].legs[j], w.ideas[k].legs[jk], va, vb)
+                if c:
+                    corr[(i, j, k, jk)] = c
     for row in ev:
         for e in row:
             e.vec = None
@@ -141,22 +150,32 @@ def tabulate(w: World, tab: dict[str, Any]) -> Table:
         [[plan_leg(g.x, g.fresh) for g in d.legs] for d in w.ideas],
         ev,
         corr,
+        [[(g.market, g.start, g.start + len(g.y)) for g in d.legs] for d in w.ideas],
     )
 
 
 class Lab:
     """The only door to a world: pays for tests, hides everything else."""
 
-    def __init__(self, table: Table) -> None:
+    def __init__(self, table: Table, unused: str = "mechanism") -> None:
+        if unused not in ("mechanism", "project"):
+            raise ValueError(unused)
         self._t = table
+        self.unused = unused
         self.left = table.budget
         self.seen: dict[tuple[int, int], Evidence] = {}
         self.first: dict[int, float] = {}
         self.queue = [i for i, p in enumerate(table.parent) if p < 0]  # visible ideas, by arrival
+        self._known = set(self.queue)
         self._kids: dict[int, list[int]] = {}
         for i, p in enumerate(table.parent):
             if p >= 0:
                 self._kids.setdefault(p, []).append(i)
+        # which legs are still unused, kept up to date after every test
+        self._at = {k: n for n, k in enumerate((i, j) for i, r in enumerate(table.spans)
+                                               for j in range(len(r)))}  # fmt: skip
+        self._span = np.array([[*g, table.family[i]] for i, r in enumerate(table.spans) for g in r])
+        self._new = np.array([p.fresh for r in table.plans for p in r])
 
     def family(self, i: int) -> int:
         return self._t.family[i]
@@ -165,34 +184,58 @@ class Lab:
         return self._t.parent[i]
 
     def plans(self, i: int) -> list[Plan]:
-        if i not in self._visible():
+        if i not in self._known:
             raise PermissionError(f"idea {i} does not exist yet")
         return self._t.plans[i]
 
-    def _visible(self) -> set[int]:
-        return set(self.queue)
+    def fresh(self, i: int, j: int) -> bool:
+        """Unused now; for a leg already tested, whether it was unused when it was tested."""
+        return bool(self._new[self._at[(i, j)]])
 
-    def corr(self, i: int, k: int, j: int) -> float:
-        if (i, j) not in self.seen or (k, j) not in self.seen:
+    def unread(self) -> int:
+        """How many tests on unused data are still possible, if each uses its data up for all: legs
+        of the visible ideas packed market by market. Without that limit, one per idea and leg."""
+        n = np.array([i in self._known for i, _ in self._at]) & self._new
+        n[[self._at[k] for k in self.seen]] = False
+        if self.unused == "mechanism":
+            return int(n.sum())
+        last: dict[int, int] = {}
+        count = 0
+        for m, a, b, _ in sorted(self._span[n].tolist(), key=lambda g: g[2]):
+            if a >= last.get(m, 0):
+                last[m], count = b, count + 1
+        return count
+
+    def corr(self, i: int, j: int, k: int, jk: int) -> float:
+        if (i, j) not in self.seen or (k, jk) not in self.seen:
             raise PermissionError("both tests must have been run")
-        return self._t.corr.get((i, k, j), 0.0)
+        a, b = sorted(((i, j), (k, jk)))
+        return self._t.corr.get((*a, *b), 0.0)
 
     def test(self, i: int, j: int) -> tuple[Evidence, list[int]]:
         """Run leg j of idea i. Returns the evidence and the follow-up ideas it inspired."""
         if self.left <= 0:
             raise PermissionError("the budget is spent")
-        if i not in self._visible():
+        if i not in self._known:
             raise PermissionError(f"idea {i} does not exist yet")
         if (i, j) in self.seen:
             raise PermissionError("a test is run once")
         e = self._t.ev[i][j]
         self.left -= 1
         self.seen[(i, j)] = e
+        m, a, b, f = self._span[self._at[(i, j)]]
+        g = self._span
+        hit = (g[:, 0] == m) & (g[:, 1] < b) & (g[:, 2] > a)
+        if self.unused == "mechanism":
+            hit &= g[:, 3] == f
+        hit[[self._at[k] for k in self.seen]] = False  # what was read keeps its label
+        self._new &= ~hit
         new: list[int] = []
         if i not in self.first:
             self.first[i] = e.t
             new = [k for k in self._kids.get(i, []) if e.t >= self._t.open_t[k]]
             self.queue += new
+            self._known.update(new)
         return e, new
 
 
@@ -206,14 +249,15 @@ class Result:
     tests: int = 0
 
 
-def _walk(lab: Lab) -> Iterable[int]:
-    """Today's order: as ideas arrive, follow-ups right after the idea that inspired them."""
+def _walk(lab: Lab, wait: bool = False) -> Iterable[int]:
+    """Today's order: as ideas arrive. Follow-ups come right after the idea that inspired them, or
+    wait at the back of the queue."""
     todo = list(lab.queue)
     while todo and lab.left > 0:
         i = todo.pop(0)
         known = len(lab.queue)
         yield i
-        todo = lab.queue[known:] + todo
+        todo = todo + lab.queue[known:] if wait else lab.queue[known:] + todo
 
 
 def today_bar(lab: Lab, guard: bool = False, newest: bool = False) -> Result:
@@ -247,6 +291,23 @@ def today_chain(lab: Lab) -> Result:
     return Result(finds, sc, len(lab.seen))
 
 
+def today_run(lab: Lab, wait: bool = False) -> Result:
+    """Both routes to a find. Score: the better of the two, 1 being the line of either."""
+    sc = {}
+    for i in _walk(lab, wait):
+        e, _ = lab.test(i, 0)
+        a, b = e.t / e.bar, -9.0
+        if a < 1 and kill_only(e) and len(lab.plans(i)) > 1 and lab.fresh(i, 1) and lab.left > 0:
+            r, _ = lab.test(i, 1)
+            b = min(r.t / 2, r.z_real / SHIFT_RANK)
+        sc[i] = max(a, b)
+    return Result([i for i, s in sc.items() if s >= 1], sc, len(lab.seen))
+
+
+def today_best(lab: Lab) -> Result:
+    return today_run(lab, wait=True)
+
+
 def bh_line(p: dict[int, float], m: int, q: float) -> list[int]:
     order = sorted(p, key=lambda i: p[i])
     k = max((n for n, i in enumerate(order, 1) if p[i] <= q * n / max(m, 1)), default=0)
@@ -274,7 +335,7 @@ def simple(lab: Lab, q: float = 0.10, go: float = 0.5) -> Result:
         for i in lab.queue:
             if i in done:
                 continue
-            legs = [(a.d, j) for j, a in enumerate(lab.plans(i)) if a.fresh]
+            legs = [(a.d, j) for j, a in enumerate(lab.plans(i)) if lab.fresh(i, j)]
             if not legs:
                 done.add(i)
                 continue
@@ -309,12 +370,19 @@ W_SCALE = np.array([[0.62, 0.26, 0.09, 0.03, 0.0, 0.0], [0.33, 0.27, 0.19, 0.13,
 P_SCALE = np.array([0.35, 0.40, 0.25])
 PI = np.array([0.01, 0.03, 0.08, 0.16, 0.28, 0.45])
 P_PI = np.array([0.15, 0.25, 0.25, 0.20, 0.10, 0.05])
-# How much a leg flatters an idea: (a leg known to be used before, a first leg said to be unused).
-# The second is learned too, because "nobody has looked at it" can be wrong.
-BIAS = np.array([(a, a * s) for a in (0.0, 0.5, 1.0, 1.5) for s in (0.0, 0.35, 0.8)])
-P_BIAS = np.outer([0.1, 0.3, 0.3, 0.3], [0.5, 0.3, 0.2]).ravel()
-WIDE = np.array([1.0, 1.12, 1.25])  # the real spread of z under no effect
-P_WIDE = np.array([0.45, 0.35, 0.20])
+# How much a leg flatters an idea, as (mean, variance) of the lift in z: a leg known to be used; a
+# first leg said to be unused; a later leg said to be unused. All three are learned from all tests
+# together, because "nobody has looked at it" can be wrong. The variance stands for uneven lifts.
+OLD_LIFT = np.array([[0.0, 0.0], [0.6, 0.0], [1.3, 0.0]])
+P_OLD = np.array([0.2, 0.4, 0.4])
+NEW_LIFT = np.array([[0.0, 0.0], [0.4, 0.3], [0.9, 0.6]])
+P_FIRST = np.array([0.6, 0.25, 0.15])
+P_LATER = np.array([0.6, 0.25, 0.15])
+BIAS = np.array([[*a, *b, *c] for a in OLD_LIFT for b in NEW_LIFT for c in NEW_LIFT])
+P_BIAS = np.array([a * b * c for a in P_OLD for b in P_FIRST for c in P_LATER])
+WIDE = np.array([1.0, 1.15])  # the real spread of z under no effect
+P_WIDE = np.array([0.6, 0.4])
+MOST = 8  # relatives of one mechanism that are ever tested
 MATE = 0.65  # chance that a relative of a real idea is real
 TAU = 0.35
 
@@ -335,25 +403,31 @@ class Family:
         n, m = len(self.legs), len(self.ids)
         z = np.array([g[2].z for g in self.legs])
         d = np.array([g[2].d for g in self.legs])
-        old = np.array([[not g[3], g[3] and g[1] == 0] for g in self.legs], dtype=float)
+        kind = np.array([0 if not g[3] else 1 if g[1] == 0 else 2 for g in self.legs])
         own = np.array([self.ids.index(g[0]) for g in self.legs])
         c = np.eye(n)
         for a in range(n):
             for b in range(a):
                 ga, gb = self.legs[a], self.legs[b]
-                if ga[0] != gb[0] and ga[1] == gb[1]:
-                    c[a, b] = c[b, a] = 0.97 * lab.corr(ga[0], gb[0], ga[1])
+                c[a, b] = c[b, a] = lab.corr(ga[0], ga[1], gb[0], gb[1])
+        low = float(np.linalg.eigvalsh(c)[0])
+        if low < 0.03:  # keep it a proper correlation matrix
+            c = (c + (0.03 - low) * np.eye(n)) / (1.03 - low)
         self.conf = ((np.arange(2**m)[:, None] >> np.arange(m)) & 1).astype(bool)
         on = self.conf[:, own].astype(float)  # (config, leg)
         mean = on[:, None, :] * V[None, :, None] * d  # (config, V, leg)
-        cov = c * (WIDE**2)[:, None, None, None, None] + np.einsum(
-            "cvi,ij->cvij", (TAU * mean) ** 2, np.eye(n)
-        )
+        lift, more = BIAS[:, 2 * kind], BIAS[:, 2 * kind + 1]  # (bias, leg)
+        eye = np.eye(n)
+        cov = (
+            c * (WIDE**2)[None, :, None, None, None, None]
+            + np.einsum("cvi,ij->cvij", (TAU * mean) ** 2, eye)
+            + np.einsum("bi,ij->bij", more, eye)[:, None, None, None]
+        )  # (bias, wide, config, V, leg, leg)
         inv = np.linalg.inv(cov)
         ld = np.linalg.slogdet(cov)[1]
-        r = z - mean[None] - (BIAS @ old.T)[:, None, None, :]  # (bias, config, V, leg)
-        quad = np.einsum("bcvi,wcvij,bcvj->bwcv", r, inv, r)
-        self.like = np.exp(np.clip(-0.5 * (quad + ld[None]), -600, 600)) + 1e-290
+        r = z - mean[None] - lift[:, None, None, :]  # (bias, config, V, leg)
+        quad = np.einsum("bcvi,bwcvij,bcvj->bwcv", r, inv, r, optimize=True)
+        self.like = np.exp(np.clip(-0.5 * (quad + ld), -600, 600)) + 1e-290
 
 
 @dataclass
@@ -402,9 +476,12 @@ def believe(fams: dict[int, Family]) -> Belief:
 S_GRID = np.linspace(-2.0, 7.0, 46)
 
 
-def find_chance(p0: np.ndarray, size: np.ndarray, info: np.ndarray, lam: float) -> np.ndarray:
+def find_chance(
+    p0: np.ndarray, size: np.ndarray, info: np.ndarray, lam: float, line: float | None = None
+) -> np.ndarray:
     """Chance that an idea ends as a TRUE find after more tests worth `info` (sum of d squared):
-    the posterior must fall to `lam` or less chance of being false."""
+    the posterior must fall to `lam` or less chance of being false. With `line`, z must also clear
+    that line."""
     root = np.sqrt(info)[:, None]
     lr = np.einsum(
         "iv,isv->is", size, np.exp(S_GRID[None, :, None] * (V * root)[:, None, :]
@@ -413,28 +490,33 @@ def find_chance(p0: np.ndarray, size: np.ndarray, info: np.ndarray, lam: float) 
     need = (p0 / np.maximum(1 - p0, 1e-12) * (1 - lam) / lam)[:, None]
     hit = lr >= need
     s = np.where(hit.any(axis=1), S_GRID[hit.argmax(axis=1)], 99.0)
+    if line is not None:
+        s = np.maximum(s, line)
     return np.asarray((1 - p0) * (size * ndtr(V * root - s[:, None])).sum(axis=1))
 
 
-def machine(lab: Lab, q: float = 0.10, lam: float = 0.25, wave: int = 6,
-            fresh_only: bool = False, need_fresh: bool = True,
-            quit_at: float = 0.0) -> Result:  # fmt: skip
+def machine(lab: Lab, q: float = 0.10, lam: float = 0.25, wave: int = 6) -> Result:
     """The full ruleset. Each wave: judge every family with all its tests, estimate from all of
-    them together how many ideas are real and how much old legs flatter, then spend the next tests
-    where a true find per test is most likely. Stops are automatic: an idea that disappoints falls
-    down the list. At the end, take the surest ideas while the average chance of a false one is
-    at most q."""
+    them together how many ideas are real and how much data sets flatter, then spend the next tests
+    where a claimable true find per test is most likely. Stops are automatic: an idea that
+    disappoints falls down the list. As today, a claim needs either tests on unused data that
+    clear the second-test line by themselves, or one test that clears R1's line alone. Unused data
+    has a price when there is less of it than tests to run: then ideas are tried on used data first
+    and the unused is kept to confirm them. At the end, take the surest ideas while the average
+    chance of a false one is at most q."""
     fams: dict[int, Family] = {}
-    left: dict[int, list[tuple[float, int]]] = {}
+    left: dict[int, list[int]] = {}
+    sound: set[int] = set()  # ideas with a test on unused data, or one past R1's line
+    alone: dict[int, list[tuple[float, float]]] = {}  # their (d, z) on unused data
+    strong: set[int] = set()
     while True:
         bel = believe(fams) if fams else None
-        rows = []
+        rows, single = [], []
+        price = max(1.0, lab.left / max(lab.unread(), 1))
         for i in lab.queue:
-            if i not in left:
-                pl = lab.plans(i)
-                left[i] = sorted(((a.d * (1.0 if a.fresh else 0.6), j) for j, a in enumerate(pl)
-                                  if a.fresh or not fresh_only), reverse=True)  # fmt: skip
-            if not left[i]:
+            js = left.setdefault(i, list(range(len(lab.plans(i)))))
+            fam = fams.get(lab.family(i))
+            if not js or (fam is not None and i not in fam.ids and len(fam.ids) >= MOST):
                 continue
             if bel is None:
                 p0, sz = 1 - 0.12 * MATE, P_SCALE @ W_SCALE
@@ -442,39 +524,58 @@ def machine(lab: Lab, q: float = 0.10, lam: float = 0.25, wave: int = 6,
                 p0, sz = bel.p0[i], bel.size[i]
             else:
                 p0, sz = bel.blank0, bel.blank_size
-                fam = fams.get(lab.family(i))
                 if fam is not None:  # a relative has been tested
                     b = min(fam.ids, key=lambda a: bel.p0[a])
                     p0, sz = 1 - MATE * (1 - bel.p0[b]), bel.size[b]
-            info = 0.0
-            for n, (d, _) in enumerate(left[i], 1):
-                info += d * d
-                rows.append((i, n, p0, sz, info))
-        if not rows or lab.left <= 0:
+            new = {j: lab.fresh(i, j) for j in js}
+            worth = {j: lab.plans(i)[j].d * (1.0 if new[j] else 0.6) for j in js}
+            unused_first = sorted(js, key=lambda j: -worth[j])
+            for order in (unused_first, sorted(unused_first, key=lambda j: new[j])):
+                info, cost, can = 0.0, 0.0, i in sound
+                for j in order:
+                    info += worth[j] ** 2
+                    cost += price if new[j] else 1.0
+                    can = can or new[j]
+                    if can:
+                        rows.append((i, order[0], cost, p0, sz, info))
+            for j in js:
+                if not new[j] and i not in sound:
+                    single.append((i, j, 1.0, p0, sz, worth[j] ** 2))
+        if not (rows or single) or lab.left <= 0:
             break
-        gain = find_chance(np.array([r[2] for r in rows]), np.array([r[3] for r in rows]),
-                           np.array([r[4] for r in rows]), lam)  # fmt: skip
-        rate: dict[int, float] = {}
-        for r, g in zip(rows, gain, strict=True):
-            rate[r[0]] = max(rate.get(r[0], 0.0), float(g) / r[1])
-        if max(rate.values()) < quit_at:  # the hunt itself stops: no test left is worth its cost
-            break
+        rate: dict[int, tuple[float, int]] = {}
+        for part, line in ((rows, None), (single, LINE)):
+            if part:
+                gain = find_chance(np.array([r[3] for r in part]), np.array([r[4] for r in part]),
+                                   np.array([r[5] for r in part]), lam, line)  # fmt: skip
+                for r, g in zip(part, gain, strict=True):
+                    rate[r[0]] = max(rate.get(r[0], (0.0, r[1])), (float(g) / r[2], r[1]))
         used: set[int] = set()
-        for i in sorted(rate, key=lambda a: -rate[a]):
+        for i in sorted(rate, key=lambda a: -rate[a][0]):
             f = lab.family(i)
             if f in used:
                 continue
             used.add(f)
-            _, j = left[i].pop(0)
+            j = rate[i][1]
+            left[i].remove(j)
+            fresh = lab.fresh(i, j)
             e, _ = lab.test(i, j)
-            fams.setdefault(f, Family()).add(lab, i, j, e, lab.plans(i)[j].fresh)
+            if fresh or e.z >= LINE:
+                sound.add(i)
+            if e.z >= LINE:
+                strong.add(i)
+            if fresh:
+                alone.setdefault(i, []).append((e.d, e.z))
+            fams.setdefault(f, Family()).add(lab, i, j, e, fresh)
             if len(used) >= wave or lab.left <= 0:
                 break
     if not fams:
         return Result([], {}, 0)
     bel = believe(fams)
-    ok = {i for (i, j) in lab.seen if lab.plans(i)[j].fresh} if need_fresh else set(bel.p0)
-    order = sorted((i for i in bel.p0 if i in ok), key=lambda i: bel.p0[i])
+    for i, v in alone.items():
+        if sum(d * z for d, z in v) >= SHIFT_RANK * math.sqrt(sum(d * d for d, _ in v)):
+            strong.add(i)
+    order = sorted(strong, key=lambda i: bel.p0[i])
     finds, tot = [], 0.0
     for n, i in enumerate(order, 1):
         tot += bel.p0[i]
@@ -485,10 +586,8 @@ def machine(lab: Lab, q: float = 0.10, lam: float = 0.25, wave: int = 6,
 
 
 RULES: dict[str, Any] = {
-    "today_guard": today_guard,
-    "today_bar": today_bar,
-    "today_chain": today_chain,
-    "bh_rule": bh_rule,
+    "today_best": today_best,
+    "today_run": today_run,
     "simple": simple,
     "machine": machine,
 }

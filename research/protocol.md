@@ -414,16 +414,23 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
 
 ## Choosing tests, and when to stop (added 2026-12-23, machine-1; PROPOSED, for later tests only)
 
-Not in force until the lead or the owner accepts it, and not before the rules pass sealed worlds
+Not in force until the owner or the lead accepts it, and not before the rules pass hidden worlds
 made by someone else. No past gate is re-scored and no recorded verdict changes. Evidence and
 limits: [`machine-1.md`](machine-1.md) (made-up worlds only).
 
+- **"Unused" keeps its meaning** (`docs/DECISIONS.md`, 2026-12-15): a data set is unused only if no
+  gate of ours read its outcomes, for any idea and in either direction. The looser meaning, "unused
+  for this mechanism", would be a change of that rule. `machine-1.md` shows both; this section does not
+  ask for the change.
 - **Before a card:** list every data set on which the idea could be tested, with its length, and say
-  for each whether any study or earlier card used it. An idea with no unused data waits.
-- **Order:** the longest unused data set first. A used data set may be looked at but never makes a find.
-- **After each result:** go on to the idea's next unused data set only while that is likelier to
-  give a true find than starting another idea (`research/lib/machinerules1.py`, `machine`).
+  for each whether a study behind the idea, or any gate of ours, used it.
+- **Order:** while unused data is scarcer than tests, try an idea on used data first and keep the
+  unused data to confirm it.
+- **After each result:** run the test that is likeliest to end in a true find
+  (`research/lib/machinerules1.py`, `machine`). An idea that disappoints waits.
 - **One mechanism, one judgment:** an idea, its relatives and its follow-ups are judged together
   and count once.
-- **Claims:** the surest ideas, while their average chance of being false is at most 10%. A claim is
-  a candidate for a strategy test, not a pick; the strategy bar is unchanged.
+- **Claims:** an idea may be claimed if its tests on unused data clear the second-test line by
+  themselves, or if one test clears R1's line. Of those, the surest are claimed while their average
+  chance of being false is at most 10%. A claim is a candidate for a strategy test, not a pick; the
+  strategy bar is unchanged.

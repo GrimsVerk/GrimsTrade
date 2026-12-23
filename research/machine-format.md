@@ -26,11 +26,19 @@ gain to within roughly a fifth; a world takes about two seconds.
 - `hold`: 1, or 12 for a gate that judged overlapping yearly outcomes.
 - `leg`: 0, 1, 2 ... in order. Leg 0 is the test today's rules run first; leg 1 is today's
   replication.
-- `fresh`: 1 if no study and no earlier idea used these outcomes. 0 means the leg may flatter the
-  idea. Follow-ups have `fresh` 0 on leg 0, because the parent's result inspired them.
-- Two legs with equal `market`, `start` and `months` share their outcomes' noise.
+- `fresh`: the label at the start of the programme. 1 if no study behind the idea used these
+  outcomes, 0 if one did, so that the leg may flatter the idea. Follow-ups have 0 on leg 0, because the
+  parent's result inspired them. The label is what a researcher would believe; it may be wrong.
+- What the programme itself reads is tracked while the rules run, not in the file, and in two ways. Every
+  score is given for both:
+  - *unused by this mechanism*: no test of the same family has read any of these months in this market;
+  - *unused by any test of ours*: no test at all has. This is the project's rule (`docs/DECISIONS.md`,
+    2026-12-15: "a leg is untouched only if no gate of ours read its outcomes").
+- Two legs in the same `market` share the outcomes' noise in the months they have in common.
 - The predicted sign is always plus: flip `x` if an idea predicts a fall.
-- `y` is the outcome of month m, already lined up with the `x` known before it. At least 48 months.
+- `y` is the outcome of month m, already lined up with the `x` known before it. At least
+  24 months, and better 48 or more. A leg that is shorter, constant or not finite stops the run.
+- A family may have any size, but the new rules test at most 8 ideas of one.
 
 ## `NAME.truth.npz`: the answers
 

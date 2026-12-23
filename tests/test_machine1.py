@@ -116,7 +116,62 @@ def test_first_legs_wrongly_called_unused_are_found_out() -> None:
         e, _ = lab.test(i, 0)
         fams.setdefault(lab.family(i), mr.Family()).add(lab, i, 0, e, True)
     hyper = mr.believe(fams).hyper.sum(axis=(0, 1, 3))
-    assert hyper @ mr.BIAS[:, 1] > 2 * (mr.P_BIAS @ mr.BIAS[:, 1])
+    assert hyper @ mr.BIAS[:, 2] > 2 * (mr.P_BIAS @ mr.BIAS[:, 2])
+
+
+@pytest.mark.parametrize("pull", [-0.7, 0.7])
+def test_an_input_that_reacts_to_past_outcomes_is_no_predictor(pull: float) -> None:
+    rng = np.random.default_rng(6)
+    z = []
+    for _ in range(400):
+        y = rng.standard_normal(360)
+        z.append(ms.sharp_z(ms.unit(ms.reacting(rng, 0.98, y, pull)), y)[0])
+    assert abs(np.mean(z)) < 0.3  # it was 0.95 before the controls
+    assert np.std(z) < 1.3
+
+
+def test_the_statistic_does_not_look_ahead() -> None:
+    """Months counted before m are filtered with nothing dated after m."""
+    x = np.random.default_rng(7).standard_normal(400)
+    th = ms.slow_filter(0.1)
+    late = np.concatenate([x[:300], np.zeros(100)])
+    a, b = (ms.lfilter([1.0, -ms.SLOW_PHI], [1.0, -th], v) for v in (x, late))
+    assert np.allclose(a[:300], b[:300])
+
+
+def test_two_meanings_of_unused(table: mr.Table) -> None:
+    spans = [(i, j, *g) for i, r in enumerate(table.spans) for j, g in enumerate(r)]
+    labs = {u: mr.Lab(table, u) for u in ("mechanism", "project")}
+    for lab in labs.values():
+        lab.test(0, 0)
+    m, a, b = table.spans[0][0]
+    for i, j, mk, s, e in spans:
+        if (i, j) == (0, 0):
+            continue
+        meets = mk == m and s < b and e > a
+        kin = table.family[i] == table.family[0]
+        label = table.plans[i][j].fresh
+        assert labs["project"].fresh(i, j) == (label and not meets)
+        assert labs["mechanism"].fresh(i, j) == (label and not (meets and kin))
+    assert labs["project"].unread() <= labs["mechanism"].unread()
+
+
+def test_the_strongest_form_of_today_has_both_routes(table: mr.Table) -> None:
+    lab = mr.Lab(table)
+    res = mr.today_best(lab)
+    for i in res.finds:
+        first = lab.seen[(i, 0)]
+        second = lab.seen.get((i, 1))
+        assert first.t >= first.bar or (second is not None and mr.kill_only(second))
+
+
+def test_a_large_family_is_capped() -> None:
+    w, _ = world(12, pi=1.0, ir=1.0)
+    for d in w.ideas:
+        d.family = 0
+    lab = mr.Lab(mr.tabulate(w, mr.own_bar_table()))
+    mr.machine(lab)
+    assert len({i for i, _ in lab.seen}) <= mr.MOST
 
 
 def test_one_mechanism_counts_once() -> None:
