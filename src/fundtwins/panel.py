@@ -90,26 +90,140 @@ def backwards(
     return dict(r), False
 
 
-def units(r: Mapping[int, float], years: Mapping[int, float]) -> Months:
-    """Months written as fractions (0.0123 for 1.23%), made percent where the fund's own calendar
-    year says so: the mix of quarters times 100 that lands within half a point of it."""
-    out = dict(r)
-    for y, bar in years.items():
-        months = list(range(y * 12, y * 12 + 12))
-        if not all(m in r for m in months):
-            continue
-        tries = []
-        for mask in range(16):
-            grown = 1.0
-            for i, m in enumerate(months):
-                grown *= 1 + r[m] * (100 if mask >> (i // 3) & 1 else 1) / 100
-            tries.append((abs((grown - 1) * 100 - bar), mask))
-        if tries[0][0] > 0.5 and min(tries)[0] <= 0.5:
-            mask = min(tries)[1]
-            for i, m in enumerate(months):
-                if mask >> (i // 3) & 1:
-                    out[m] = r[m] * 100
+def sisters(
+    years: Mapping[str, Mapping[int, float]], fee: Mapping[str, float | None], c: str
+) -> dict[int, float]:
+    """A class's calendar years: its own, else those of the fund's other classes less the
+    difference in fee. Many prospectuses show the years of one class only."""
+    seen: dict[int, list[float]] = {}
+    for k, own in years.items():
+        gap = ((fee.get(c) or 0.0) - (fee.get(k) or 0.0)) * 100 if k != c else 0.0
+        if k != c and (fee.get(c) is None or fee.get(k) is None):
+            gap = 0.0
+        for y, v in own.items():
+            seen.setdefault(y, []).append(v - gap)
+    return {y: median(v) for y, v in seen.items()} | dict(years.get(c, {}))
+
+
+def compound(r: Mapping[int, float], months: Iterable[int]) -> float:
+    grown = 1.0
+    for m in months:
+        grown *= 1 + r[m] / 100
+    return (grown - 1) * 100
+
+
+def looks(r: Mapping[int, float], end: Mapping[int, int], x: F, first: int) -> set[int]:
+    """Months of filings that are small for this fund and fit its yardsticks better times 100.
+
+    ``x`` is months from ``first`` by yardsticks. The mix comes from the fund's other months.
+    """
+    usual = float(np.quantile([abs(v) for v in r.values()], 0.8)) if r else 0.0
+    by: dict[int, list[int]] = {}
+    for m in sorted(r):
+        by.setdefault(end[m], []).append(m)
+    small = [ms for ms in by.values() if 0 < max(abs(r[m]) for m in ms) < usual / 6]
+    skip = {m for ms in small for m in ms}
+    ready = [m for m in r if first <= m < first + len(x) and np.isfinite(x[m - first]).all()]
+    base = [m for m in ready if m not in skip]
+    if not small or len(base) < 24:
+        return set()
+    y = np.array([r[m] for m in base])
+    if y.std() < 0.5:  # too calm to tell a small month from a fraction
+        return set()
+    z = x[[m - first for m in base]]
+    cols = choose(y, z, 4)
+    a = np.column_stack([np.ones(len(y)), z[:, cols]])
+    b, *_ = np.linalg.lstsq(a, y, rcond=None)
+    out: set[int] = set()
+    for ms in small:
+        want = {m: float(b[0] + x[m - first][cols] @ b[1:]) for m in ms if m in ready}
+        as_is = sum((r[m] - w) ** 2 for m, w in want.items())
+        if sum((100 * r[m] - w) ** 2 for m, w in want.items()) < as_is:
+            out |= set(ms)
+    # once a filer writes fractions, small filings before and between are fractions too
+    if out:
+        edge = max(m for m in ready if m not in skip) if ready else 0
+        last = max(out)
+        for ms in small:
+            between = any(m not in skip for m in range(ms[0], last) if m in r)
+            if ms[0] < last and not between and ms[0] < edge:
+                out |= set(ms)
     return out
+
+
+def unit_months(
+    group: Mapping[str, Mapping[int, float]],
+    end: Mapping[int, int],
+    years: Mapping[str, Mapping[int, float]],
+    guess: set[int],
+) -> set[int]:
+    """The months a fund wrote as fractions (0.0123 for 1.23%).
+
+    Units belong to the filing, so all share classes are read together. The funds' own calendar
+    years decide: the set of months that makes the most of them fit within half a point. Between
+    equals it keeps ``guess``, then takes the fewest switches of unit, then the closest fit. Most
+    filers switch once, some in the middle of a filing.
+    """
+    every = sorted({m for r in group.values() for m in r})
+    can = {m for m in every if all(abs(r.get(m, 0.0)) <= 0.6 for r in group.values())}
+    guess = guess & can
+    bars = [
+        (group[c], y, v, range(y * 12, y * 12 + 12))
+        for c, own in years.items()
+        if c in group
+        for y, v in own.items()
+        if all(m in group[c] for m in range(y * 12, y * 12 + 12))
+    ]
+
+    def fits(on: set[int]) -> tuple[int, int, int, float]:
+        good, off = 0, 0.0
+        for r, _, v, months in bars:
+            grown = 1.0
+            for m in months:
+                grown *= 1 + (r[m] if m in on else r[m] / 100)
+            miss = abs((grown - 1) * 100 - v)
+            good += miss <= 0.5
+            off += min(miss, 1.0)
+        switches = sum((a in on) != (b in on) for a, b in zip(every, every[1:], strict=False))
+        return good, -len(guess - on), -switches, -round(off, 2)
+
+    best = guess
+    top = fits(best)
+    if top[0] == len(bars):
+        return best
+    blocks: dict[int, set[int]] = {}
+    for m in every:
+        blocks.setdefault(end.get(m, m), set()).add(m)
+    blocks = {e: ms for e, ms in blocks.items() if ms <= can}  # whole filings only
+    starts = [set(), can] + [guess | {m for m in can if m <= k} for k in sorted(can)]
+    for on in starts:
+        if (new := fits(on)) > top:
+            best, top = on, new
+    better = True
+    while better:
+        better = False
+        for ms in blocks.values():
+            for on in (best | ms, best - ms):
+                if (new := fits(on)) > top:
+                    best, top, better = on, new, True
+    return best if len(best) >= 3 else set()  # one or two odd months are not a unit
+
+
+def percent(
+    group: Mapping[str, Mapping[int, float]],
+    ends: Mapping[str, Mapping[int, int]],
+    years: Mapping[str, Mapping[int, float]],
+    fee: Mapping[str, float | None],
+    x: F,
+    first: int,
+) -> tuple[dict[str, Months], set[int]]:
+    """Every class of one fund in percent, and the months that had been fractions."""
+    if not group:
+        return {}, set()
+    ref = reference(group)
+    bars = {**years, ref: sisters(years, fee, ref)}
+    on = unit_months(group, ends[ref], bars, looks(group[ref], ends[ref], x, first))
+    return {c: {m: v * 100 if m in on else v for m, v in r.items()} for c, r in group.items()}, on
 
 
 def _day(text: str) -> str:

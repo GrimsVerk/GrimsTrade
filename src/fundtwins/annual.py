@@ -29,31 +29,106 @@ SHELF_TEXT = (
 SHELF = SHELF_TEXT.split()
 CASH = "VMMXX"
 MIN_YEARS = 5
+AVERAGE = re.compile(r"averageannualreturn(year01|year05|sinceinception)")
+LOAD = "maximumsaleschargeimposedonpurchasesoverofferingprice"
+
+
+Class = tuple[str, str]
+Seen = dict[int, dict[int, float]]  # calendar year: filing: percent
+
+
+def five(years: Mapping[int, float], last: int) -> float | None:
+    """Average of the five calendar years to ``last``, percent a year."""
+    grown = 1.0
+    for y in range(last - 4, last + 1):
+        if y not in years:
+            return None
+        grown *= 1 + years[y] / 100
+    return float(100 * grown**0.2 - 100)
+
+
+def settle(seen: Seen, said: Mapping[int, tuple[int, float]]) -> dict[int, float]:
+    """One figure a year: the middle one, unless another reading fits the 5-year averages in the
+    fund's own filings and the middle one does not. ``said`` is filing: last year, average."""
+    out = {y: median(vs.values()) for y, vs in seen.items()}
+    for y, vs in seen.items():
+        if max(vs.values()) - min(vs.values()) <= 0.5:
+            continue
+
+        def miss(v: float, y: int = y) -> float:
+            gaps = [
+                abs(got - want)
+                for last, want in said.values()
+                if last - 4 <= y <= last and (got := five(out | {y: v}, last)) is not None
+            ]
+            return median(gaps) if gaps else 99.0
+
+        best = min(sorted(set(vs.values())), key=miss)
+        if miss(best) <= 0.15 < miss(out[y]):
+            out[y] = best
+    return out
 
 
 def read(paths: Sequence[Path]) -> dict[str, dict[str, dict[int, float]]]:
-    """series: class: calendar year: percent. The middle value where filings disagree."""
-    seen: dict[tuple[str, str, int], list[float]] = defaultdict(list)
+    """series: class: calendar year: percent, whole years only, one figure where filings differ."""
+    seen: dict[Class, Seen] = defaultdict(lambda: defaultdict(dict))
+    said: dict[Class, dict[int, dict[str, float]]] = defaultdict(lambda: defaultdict(dict))
+    load: dict[Class, float] = defaultdict(float)
+    number_of: dict[str, int] = {}
     for p in paths:
         with p.open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
-                m = re.fullmatch(r"annualreturn((?:19|20)\d\d)", r["tag"].lower())
-                if m:
-                    year = int(m.group(1))
-                elif r["tag"].lower() == "annlrtrpct" and r["ddate"].endswith("1231"):
+                tag = r["tag"].lower()
+                m = re.fullmatch(r"annualreturn((?:19|20)\d\d)", tag)
+                year = int(m.group(1)) if m else 0
+                if tag == "annlrtrpct" and r["ddate"].endswith("1231"):
                     year = int(r["ddate"][:4])
-                else:
+                span = AVERAGE.fullmatch(tag)
+                if not (year or span or tag == LOAD) or not r["series"] or r["measure"]:
                     continue
                 v = tables.number(r["value"])
-                if v is not None and -1 < v < 5 and r["series"] and not r["measure"]:
-                    fund, cls = tables.owner(r)
-                    if v == 0:  # filed for years before the fund existed
-                        continue
-                    seen[fund, cls, year].append(v * 100)
-    out: dict[str, dict[str, dict[int, float]]] = defaultdict(lambda: defaultdict(dict))
-    for (s, c, y), vs in seen.items():
-        out[s][c][y] = median(vs)
-    return {s: dict(c) for s, c in out.items()}
+                if v is None or not -1 < v < 5:
+                    continue
+                who = tables.owner(r)
+                acc = number_of.setdefault(r["acc"], len(number_of))
+                if tag == LOAD:
+                    load[who] = max(load[who], v)
+                elif span:
+                    said[who][acc][span.group(1)] = v * 100
+                elif v != 0:  # zeros are filed for years before the fund existed
+                    seen[who][year][acc] = v * 100
+    out: dict[str, dict[str, dict[int, float]]] = defaultdict(dict)
+    for who, years in seen.items():
+        last: dict[int, int] = {}
+        for y, vs in years.items():
+            for acc in vs:
+                last[acc] = max(last.get(acc, 0), y)
+        # what an owner who paid the entry charge got, put back to what the fund did
+        paid = (1 - load[who]) ** 0.2 if load[who] < 0.1 else 1.0
+        fives = {
+            acc: (last[acc], ((1 + x["year05"] / 100) / paid - 1) * 100)
+            for acc, x in said[who].items()
+            if acc in last and "year05" in x
+        }
+        begun = part_year(min(years), last, said[who])
+        out[who[0]][who[1]] = {y: v for y, v in settle(years, fives).items() if y > begun}
+    return {s: {c: ys for c, ys in cs.items() if ys} for s, cs in out.items()}
+
+
+def part_year(first: int, last: Mapping[int, int], said: Mapping[int, Mapping[str, float]]) -> int:
+    """The newest year that was not whole, 0 if none.
+
+    A filing that lists five years but gives an average since inception, and none over five years,
+    says that the fund opened during the oldest of the five.
+    """
+    young, old = 0, 9999
+    for acc, end in last.items():
+        x = said.get(acc, {})
+        if "year05" in x:
+            old = min(old, end - 4)
+        elif "sinceinception" in x and "year01" in x and first <= end - 4:
+            young = max(young, end - 4)
+    return young if young < old else 0
 
 
 def longest(classes: Mapping[str, Mapping[int, float]]) -> tuple[str, Mapping[int, float]]:

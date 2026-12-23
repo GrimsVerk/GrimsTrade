@@ -389,10 +389,88 @@ def test_months_listed_backwards_are_put_in_order() -> None:
     assert panel.swap({24240: 1.0, 24241: 2.0}, {24240: 24242, 24241: 24242}) == {24241: 2.0}
 
 
-def test_fractions_are_put_right_by_the_calendar_year() -> None:
-    r = {2023 * 12 + m: (0.01 if m < 6 else 1.0) for m in range(12)}
-    assert panel.units(r, {2023: 12.68}) == {2023 * 12 + m: 1.0 for m in range(12)}
-    assert panel.units(r, {2023: 6.2}) == r
+START = 2019 * 12 + 7  # August 2019: filings end in October, January, April and July
+
+
+def fractioned(until: int) -> tuple[dict[int, float], dict[int, float], dict[int, int], np.ndarray]:
+    """A made-up fund's true months, what it filed (fractions up to ``until``), where each month
+    was filed, and its yardsticks."""
+    rng = np.random.default_rng(8)
+    x = rng.normal(0.8, 4, (65, 3))
+    y = 0.7 * x[:, 0] + 0.3 * x[:, 1] + rng.normal(0, 0.3, 65)
+    true = {START + i: float(v) for i, v in enumerate(y)}
+    filed = {m: v / 100 if m <= until else v for m, v in true.items()}
+    return true, filed, {m: START + (m - START) // 3 * 3 + 2 for m in true}, x
+
+
+def repaired(
+    filed: dict[int, float], end: dict[int, int], years: dict[str, dict[int, float]], x: np.ndarray
+) -> dict[int, float]:
+    fee = {"I": 0.005, "A": 0.0075}
+    return panel.percent({"I": filed}, {"I": end}, years, fee, x, START)[0]["I"]
+
+
+def year(r: dict[int, float], y: int) -> float:
+    return panel.compound(r, range(y * 12, y * 12 + 12))
+
+
+def test_fractions_in_filings_that_cross_calendar_quarters() -> None:
+    true, filed, end, x = fractioned(2020 * 12 + 3)  # to April 2020
+    calm = np.full(x.shape, np.nan)  # no yardstick to guess from: the year alone decides
+    got = repaired(filed, end, {"I": {2020: year(true, 2020)}}, calm)
+    assert year(got, 2020) == pytest.approx(year(true, 2020))
+
+
+def test_fractions_when_only_a_sister_class_shows_its_years() -> None:
+    true, filed, end, x = fractioned(2020 * 12 + 3)
+    calm = np.full(x.shape, np.nan)
+    got = repaired(filed, end, {"A": {2020: year(true, 2020) - 0.25}}, calm)
+    assert year(got, 2020) == pytest.approx(year(true, 2020))
+
+
+def test_fractions_in_2019_which_never_has_twelve_months() -> None:
+    true, filed, end, x = fractioned(2019 * 12 + 9)  # to October 2019, before any whole year
+    years = {"I": {y: year(true, y) for y in range(2020, 2024)}}
+    assert repaired(filed, end, years, x) == pytest.approx(true)
+    assert repaired(true, end, years, x) == true
+
+
+def test_fractions_that_stop_in_the_middle_of_a_filing() -> None:
+    true, filed, end, x = fractioned(2020 * 12 + 8)  # September 2020; the filing ends in October
+    got = repaired(filed, end, {"I": {2020: year(true, 2020)}}, x)
+    assert year(got, 2020) == pytest.approx(year(true, 2020), abs=0.5)
+
+
+def prospectus(path: Path, rows: list[tuple[int, str, float]]) -> Path:
+    path.write_text(
+        "acc,filed,cik,series,class,tag,ddate,measure,dims,value\n"
+        + "".join(f"{a},20150101,1,S1,C1,{tag},20150101,,,{v}\n" for a, tag, v in rows)
+    )
+    return path
+
+
+def test_the_reading_that_fits_the_five_year_average_wins(tmp_path: Path) -> None:
+    years = {2010: 0.10, 2011: -0.01, 2012: 0.02, 2014: 0.0371}
+    rows = [(a, f"AnnualReturn{y}", v) for a in (1, 2, 3) for y, v in years.items()]
+    rows += [(1, "AnnualReturn2013", 0.0751), (2, "AnnualReturn2013", 0.2022)]
+    rows += [(3, "AnnualReturn2013", 0.2022), (3, "MaximumSalesChargeImposedOn"
+              "PurchasesOverOfferingPrice", 0.0575)]  # fmt: skip
+    true = (1.10 * 0.99 * 1.02 * 1.0751 * 1.0371 * (1 - 0.0575)) ** 0.2 - 1
+    got = annual.read([prospectus(tmp_path / "n.csv", [*rows, (3, AVG5, round(true, 4))])])
+    assert got["S1"]["C1"][2013] == pytest.approx(7.51)
+    assert annual.read([prospectus(tmp_path / "m.csv", rows)])["S1"]["C1"][2013] == 20.22
+
+
+AVG5 = "AverageAnnualReturnYear05"
+
+
+def test_a_year_the_fund_opened_in_is_not_a_whole_year(tmp_path: Path) -> None:
+    rows = [(1, f"AnnualReturn{y}", 0.1) for y in range(2012, 2017)]
+    rows += [(1, "AverageAnnualReturnYear01", 0.1), (1, "AverageAnnualReturnSinceInception", 0.1)]
+    got = annual.read([prospectus(tmp_path / "n.csv", rows)])
+    assert sorted(got["S1"]["C1"]) == [2013, 2014, 2015, 2016]
+    got = annual.read([prospectus(tmp_path / "m.csv", [*rows, (1, AVG5, 0.1)])])
+    assert sorted(got["S1"]["C1"]) == [2012, 2013, 2014, 2015, 2016]
 
 
 def test_range_is_wider_when_years_are_few() -> None:

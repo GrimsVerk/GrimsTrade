@@ -408,11 +408,12 @@ def records(data: Path) -> list[Record]:
     swapped: list[str] = []
     tidy: dict[str, dict[int, float]] = {}
     mended: set[str] = set()
-    checked = wrong = 0
+    checked = wrong = fraction = 0
     for s, cs in fund_of.items():
         bars_of = years.get(s, {})
         group = {c: g for c in cs if (g := panel.clean(raw[c]))}
-        group = {c: panel.units(g, bars_of.get(c, {})) for c, g in group.items()}
+        group, on = panel.percent(group, ends, bars_of, fee, ruler, first)
+        fraction += bool(on)
         group = {
             c: {m: v * 100 for m, v in g.items()} if panel.fractions(g, market) else g
             for c, g in group.items()
@@ -437,7 +438,8 @@ def records(data: Path) -> list[Record]:
         tidy |= group
     print("months checked against prospectus years:", checked, "funds,", wrong, "set aside;",
           len(mended), "classes had entry charges taken off every month,", len(swapped),
-          "funds listed months backwards", flush=True)  # fmt: skip
+          "funds listed months backwards,", fraction, "wrote some months as fractions",
+          flush=True)  # fmt: skip
     (data / "backwards.json").write_text(json.dumps(sorted(swapped)))
     out = []
     for c, r1 in tidy.items():
