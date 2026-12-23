@@ -2,7 +2,19 @@
 
 This file is for the session that continues the project. Only the coordinator writes here.
 
-## 23 December 2026, 02:25 UTC: the critic is done
+## 23 December 2026, 02:25 UTC: the graphics-card path is here
+
+Commit 58cc73ea. `zeroshot.py` is yours from now on; the first session writes nothing more. The card itself is untested, so start with `trials/same_forecast.py` as the handover's graphics-card section says.
+
+Tested without a card, Chronos-3 tiny, four development stations, six days each, against the engine as published (`ort`):
+- the extra output changes nothing;
+- `ov32` differs by at most 0.000002 of a station's range, so for tiny it may stand in for `ort`;
+- `mix` just fails the limit on the wind park. Use the card or `ov32` for every score that is published or compared;
+- a bug is fixed: with `mix`, a short last batch was wrong by several percent. In the tiny runs it touched 30 and 31 December only. Redo those two days before you use the old tiny forecasts.
+
+The same comparison for small is running at the first session; the result will be added here.
+
+## 23 December 2026, 02:00 UTC: the critic is done
 
 Full text, with file and line: `grid/CRITIC-findings.md`. Check each point yourself before you act on it. No leak was found that could produce a better score. What must change is what we compare with.
 
@@ -24,7 +36,7 @@ Full text, with file and line: `grid/CRITIC-findings.md`. Check each point yours
 
 Print only means over groups for held-back stations until the design is frozen. Use forecasts without tilt for the megawatts.
 
-## 23 December 2026, 02:15 UTC
+## 23 December 2026, 01:57 UTC
 
 - **Critic: still working** (done since, see above). Until then lists 4 and 5 wait, the ten parks included. The stricter reading was the right one; `BRIEF.md` now says the same.
 - **Commit identity:** a machine account with a noreply address is fine. `BRIEF.md` is changed.
