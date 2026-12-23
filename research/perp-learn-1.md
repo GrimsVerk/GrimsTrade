@@ -22,7 +22,7 @@ finding is "no gain shown", not "learning is worse".
   thirteen), the trial's numbers to two decimals. A stock and metal filter that uses past data only gives 1.04; the six-hour
   grid gives 1.08; the full simulator 1.06.
 - **Where the trial's first two models lost their money.** Straight-line model: price +1% a year, funding -8%, cost
-  -37%. Trees: price +28%, funding -27%, cost -34%. They traded their whole size daily and were blind to funding. Their
+  -37%. Trees: price +28%, funding -27%, cost -34%. They traded their whole size daily, and the return they were trained on left funding out. Their
   skill was in ranking, not in profit: link with real profit per unit of risk -0.001 and 0.005 (t below 1), against
   0.026 and 0.047 with rank. Shaky contracts usually fall a little and sometimes jump a lot.
 - **Fixing all three was not enough.** Inside the fit years the new policies scored 2.8 to 3.1 on half years they
