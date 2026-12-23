@@ -6,8 +6,9 @@ The rule and the code are those of ``sealed`` untouched. That code is shown a fo
 pair lists hold only names that every earlier result lists as missing. A pair scored before is
 never looked at again. Only the holder of the sealed folder runs this.
 
-On a fresh machine the frozen lists are gone. ``--waiting research/results/fund-twins-waiting.json`` then stands
-in for them and for the first result: it holds the rows still to be scored, copied from them.
+On a fresh machine the frozen lists are gone. This option then stands in for them and for the first
+result; the file holds the rows still to be scored, copied from them:
+``--waiting research/results/fund-twins-waiting.json``
 """
 
 from __future__ import annotations
