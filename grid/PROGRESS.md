@@ -189,3 +189,15 @@ ours tilted no longer beats small tilted by 2% there, nothing is frozen and the 
 
 **Expect about 0.050 on all 55, not 0.049.** Small scores 0.0504 on the 19 and 0.054 on all 55 (published). If
 ours keeps the same distance, 0.0467 on the 19 becomes 0.050 on the 55.
+
+**List 4: OpenSTEF's own model ("ensemble") reproduced on the ten parks.** Unweighted rCRPS, the five values of
+each group sorted, against the values read by eye from OpenSTEF's published box plot:
+
+| | ours | published plot |
+|---|---|---|
+| solar | 0.043, 0.044, 0.045, 0.046, 0.055 | 0.043, 0.044, 0.045, 0.048, 0.055 |
+| wind | 0.069, 0.076, 0.079, 0.085, 0.092 | 0.069, 0.075, 0.079, 0.086, 0.093 |
+
+The group means agree to 0.001 (solar 0.0465 against 0.047, wind 0.0802 against 0.080). On wind park Opmeer
+the model gave no forecast for 168 of 28,407 quarter-hours, so `official.py` refused the score; the 0.092 is on
+the other 28,239. The other 45 stations were not run, so the published 0.067 itself is not reproduced.
