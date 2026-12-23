@@ -51,15 +51,22 @@ trade picks the moments when the price came to you. It is not used.
 
 ## Count
 
-132 rows in `results/perp-learn-1-tries.md` (not yet in `tries.md`, so not in the project-wide count): 120 policies scored inside the fit years, 3 looks at practice, 7 checks, the baseline and one
+133 rows in `results/perp-learn-1-tries.md` (not yet in `tries.md`, so not in the project-wide count): 120 policies scored inside the fit years, 3 looks at practice, 8 checks, the baseline and one
 screen of 33 inputs. The trial before it had looked at 8 signals at 5 holding times, one mix and 4 model books on the same data,
 so the mix itself was picked with some search. The project-wide count in `register/BAR.md` was 1,761 selectable tries, a bar of
 about 5 standard errors. The mix is at 1.5.
 
 ## What comes next
 
-- **Paper record.** `lib/perpmix1.py` writes one decision a day before its fill, never twice, never late, with a chained hash
-  that can be public while the positions stay private. Bars appear between about 07:40 and 09:40 UTC; the decision is due before 12:00.
+- **Paper record** (added 2026-12-23): built, rehearsed, off. `perpmix/README.md` has the how. It runs the frozen files
+  themselves, so `lib/perpmix1.py` is no longer needed for it. Rehearsed on November 2026 with each file hidden until the
+  minute it was published:
+  - With all files at hand, five days give the frozen weights to the 6th decimal.
+  - As live, 17 of 20 days (9 to 28 November) got a decision; on 3 the files came too late. Weights correlate 0.95 to 0.99 with the frozen
+    ones. The gap is this month's funding, which must be rebuilt from the premium: many contracts pay nearly the same
+    rate, so tiny errors reorder them. On practice that costs little: 1.11 against 1.17 (+- 0.7).
+  - The daily scores match the frozen simulator on 18 days: 0.00004% of capital apart before funding. Rebuilt funding flatters
+    by about 0.5% a year; the monthly second score with published rates removes that.
 - **Sealed data** (2026-12-01 on) was downloaded unread. At a true score of 1.0, an even chance of confirming it takes
   2.7 years; three weeks show nothing. The sealed test refuses missing funding files and a second run.
 - **A second exchange's history** would test the mix on data nobody here has seen.
@@ -69,4 +76,4 @@ about 5 standard errors. The mix is at 1.5.
 - One exchange. Capacity not measured beyond a square-root impact guess. No margin calls came up at 1x size.
 - Practice had been opened by the trial, and an earlier lane (`carry-3`) had already seen carry fail on 2025-11 to 2026-11.
 - Source: Binance Vision public data, CC BY-NC-SA 4.0 with personal-use terms; not endorsed by the exchange. No bars, no trained
-  models and no positions are in this repository.
+  models and no positions are in this repository; `perpmix/history.json` holds rounded sums of traded hours and USD volume.

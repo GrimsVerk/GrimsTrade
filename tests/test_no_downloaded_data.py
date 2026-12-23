@@ -109,6 +109,10 @@ OWN_PATHS = {
     "research/results/news-pessimism-day-counts.csv",  # our own yearly word counts (statistics)
     "tests/fixtures/golden_simulate.json",  # our own simulator output
     ".claude/settings.json",  # tool config
+    # per contract, two counts of hours and two rounded sums of USD volume since listing, computed
+    # from the publisher's bars (perpmix/README.md). No price, and no bar can be recovered.
+    "perpmix/history.json",
+    "perpmix/FROZEN.json",  # code fingerprints
 }
 
 # Metadata, not data: these files describe downloads (where from, when, how many rows, digests)

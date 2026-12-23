@@ -136,4 +136,5 @@ until a lead merges them. Until then the project-wide count does not include the
 | 2026-12-22 23:31 | perp-learn-1 | G2 net {'kind': 'mlp', 'hid': 32, 'drop': 0.5, 'steps': 150, 'lr': 0.003, 'wd': 0.01, 'beta0': True}, leave-part-out | variant | train | 2020-09-01 | 2024-12-31 | 1.67 | - | - | 86 |
 | 2026-12-22 23:50 | perp-learn-1 | G2 rule2 {'kind': 'lin', 'wd': 1.0, 'eta0': 0.1, 'steps': 400, 'lr': 0.01, 'beta0': True}, leave-part-out | variant | train | 2020-09-01 | 2024-12-31 | 2.81 | - | - | 142 |
 | 2026-12-22 23:52 | perp-learn-1 | G2 rule2 {'kind': 'mlp', 'hid': 8, 'wd': 1.0, 'eta0': 0.1, 'steps': 400, 'lr': 0.01, 'beta0': True}, leave-part-out | variant | train | 2020-09-01 | 2024-12-31 | 2.74 | - | - | 135 |
+| 2026-12-23 01:31 | perp-learn-1 | the mix, once a day 12 h late, funding signal rebuilt as it would be live | check | heldout | 2025-01-01 | 2026-11-30 | 1.11 | +9.0%/yr | 6.8% | 48 |
 | 2026-12-22 23:56 | perp-learn-1 | goal 2 trading rule, one look at practice | variant | heldout | 2025-01-01 | 2026-11-30 | 0.45 | +5.0%/yr | 13.0% | 138 |

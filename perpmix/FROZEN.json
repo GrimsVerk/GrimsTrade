@@ -1,0 +1,13 @@
+{
+ "frozen": "2026-12-22T23:39Z",
+ "policy": "three-signal mix, once a day, 12 hours after the 00:00 UTC close",
+ "files": {
+  "extend.py": "ee0fe8d739678356b08511010591cd34c518f8fff3f5e8a9c22a665eae855b59",
+  "features.py": "e2d784366b63fddfc228e36c30c37dc485004a04d8d2923f74e205ed654065c2",
+  "tradfi.py": "9c3c1cc996697044ca08717c952abc9fc9bf9aa91cc2ba2f9af5b7d196801a9f",
+  "ev.py": "2032cd074d69a4279fdc1ff32c4874ce4e2b648cb8a44e83f7303c43a999d36f",
+  "robust_once.py": "525d04d533307044bc61e8f1402cb5d4aa7813adc94b6e84173d330b974ebfd5",
+  "simcheck.py": "c204d7c4405dba8c54943d43677dfc27bc0565d7726fa00c8d68a599107fe870",
+  "perp_gym.py": "ac1c1d0742e9a2c011bd9c53125e6dc1b9dfcb0c1d37622814abea0d840f3913"
+ }
+}
