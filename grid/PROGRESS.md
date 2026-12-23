@@ -131,3 +131,22 @@ above; 19 development stations, every day, practice)
   untrained 85% to 89%.
 - A gentler version (lower learning rate, fewer steps) is a new try, not a repair of this one. It can only
   be try 5, written down first.
+
+**Try 1, every third day** (1,919 station-days that all four runs have, 19 development stations, practice; gains
+over plain Chronos-3 small on the same days, 90% range in brackets)
+
+| | tilted, peak-weighted | gain | plain, unweighted | gain |
+|---|---|---|---|---|
+| Chronos-3 small | 0.04839 | | 0.04458 | |
+| extra weather and calendar | 0.04788 | +1.1% (-0.6 to +2.8) | 0.04434 | +0.5% |
+| 120 days of history | 0.04773 | +1.4% (+0.4 to +2.5) | 0.04415 | +1.0% |
+| neighbours' load | 0.04820 | +0.4% (-0.1 to +0.9) | 0.04446 | +0.3% |
+| average of small and extra weather | 0.04755 | +1.7% (+0.7 to +2.9) | 0.04397 | +1.4% |
+| average of small and 120 days | 0.04784 | +1.1% (+0.5 to +1.8) | 0.04417 | +0.9% |
+| average of small and neighbours | 0.04819 | +0.4% (+0.2 to +0.7) | 0.04442 | +0.4% |
+| **average of all four** | **0.04738** | **+2.1% (+1.4 to +2.8)** | **0.04381** | **+1.7% (+1.1 to +2.4)** |
+
+**Fixed now, before the other days are forecast:** the three variants get every day of the year. Try 1 is the
+equal average of all four, nothing else, judged on every day of the 19 stations against tilted small on every
+day (0.04805). Try 2 is the tree model on that same average, with the settings of `s-trees-lean` and
+`s-trees-flat`. The average of four was the best of seven looked at here, so expect the full year a little lower.
