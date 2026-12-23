@@ -1,6 +1,7 @@
 """Scores of saved zero-shot forecasts on the stations and days finished so far, plain and leaned.
 
     python grid/zscore.py c3s-base c3t-base [--common]
+    python grid/zscore.py save c3s-base          # then: official.py score zs-c3s-base
 
 With only every n-th day done, the station's range still comes from the full year, so the numbers
 estimate the full-year score. `--common` keeps only station-days that every named run has.
@@ -14,11 +15,26 @@ import numpy as np
 import pandas as pd
 
 from gridlib import CACHE, dev_keys, fast_scores, key, provider
-from stack import lean, zeroshot_on
+from stack import has_zeroshot, lean, load_tables, save_run, zeroshot_on
 from train import WIDE
 
 
+def save(name: str) -> None:
+    """Write a zero-shot run, plain and leaned, where `official.py score` finds it."""
+    have = {key(t) for t in provider().get_targets() if has_zeroshot([name], key(t))}
+    df = load_tables(["y", "issue", "served", "s_abs", "key"], have)
+    q = np.full((len(df), len(WIDE)), np.nan)
+    for k, g in df.groupby("key", observed=True).indices.items():
+        q[g] = zeroshot_on(pd.DatetimeIndex(df["t"].to_numpy()[g], tz="UTC"), name, k, WIDE)
+    plain = q[:, [2, 3, 5, 7, 9, 11, 12]]
+    save_run(f"zs-{name}", df, plain)
+    s = df["s_abs"].to_numpy()
+    save_run(f"zs-{name}-lean", df, np.where(np.isfinite(s)[:, None], lean(q, WIDE, s), plain))
+
+
 def main() -> None:
+    if sys.argv[1] == "save":
+        return save(sys.argv[2])
     names = [a for a in sys.argv[1:] if not a.startswith("--")]
     ts = provider().get_targets()
     dk, rows = dev_keys(ts), []

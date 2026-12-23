@@ -7,6 +7,8 @@ station's own past range, under the metric's own sample weight (`lean=1`) or wit
 
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 import pandas as pd
 
@@ -110,7 +112,36 @@ def load_tables(columns: list[str] | None = None, keys: set[str] | None = None) 
             parts.append(d.reset_index(names="t"))
     df = pd.concat(parts, ignore_index=True)
     df["key"] = df["key"].astype("category")
+    market = CACHE / "market.parquet"
+    if columns is None and market.exists():
+        m = pd.read_parquet(market).reindex(pd.DatetimeIndex(df["t"]))
+        for c in m:
+            df[c] = m[c].to_numpy()
     return df
+
+
+def recent_errors(df: pd.DataFrame, med: np.ndarray, rng: np.ndarray) -> dict[str, np.ndarray]:
+    """How the zero-shot forecast has been missing lately, from outcomes published by the issue time."""
+    out = {c: np.full(len(df), np.nan, "f4") for c in ("r_m3", "r_m7", "r_m28", "r_wd", "r_24", "r_abs")}
+    e_all = (df["y"].to_numpy() - med) / rng
+    av, iss = (pd.DatetimeIndex(df[c]).as_unit("ns").asi8 for c in ("avail", "issue"))
+    for g in df.groupby("key", observed=True).indices.values():
+        n = len(g) // 96
+        e, a, i = (v[g].reshape(n, 96) for v in (e_all, av, iss))
+        lag = np.full((28, n, 96), np.nan, "f4")
+        for k in range(1, 29):
+            if k < n:
+                lag[k - 1, k:] = np.where((a[:-k] > 0) & (a[:-k] <= i[k:]), e[:-k], np.nan)
+        with np.errstate(all="ignore"), warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            smooth = np.nanmean([np.roll(lag, s, axis=2) for s in (-3, -2, -1, 0, 1, 2, 3)], axis=0)
+            out["r_m3"][g] = np.nanmean(smooth[:4], 0).ravel()
+            out["r_m7"][g] = np.nanmean(smooth[:8], 0).ravel()
+            out["r_m28"][g] = np.nanmean(smooth, 0).ravel()
+            out["r_wd"][g] = np.nanmean(smooth[[6, 13, 20, 27]], 0).ravel()
+            out["r_24"][g] = np.repeat(np.nanmean(lag[:3], (0, 2)), 96)
+            out["r_abs"][g] = np.nanmean(np.abs(lag[:14]), 0).ravel()
+    return out
 
 
 def score_frame(df: pd.DataFrame, q: np.ndarray) -> pd.DataFrame:

@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from gridlib import DATA, QS, dev_keys, key, log_try, provider
-from stack import has_zeroshot, load_tables, save_run, score_frame, zeroshot_on
+from stack import has_zeroshot, load_tables, recent_errors, save_run, score_frame, zeroshot_on
 from stack import lean as lean_quantiles
 
 LOADLIKE = [
@@ -64,6 +64,7 @@ def features(df: pd.DataFrame, zs: list[str]):
     for i, m in enumerate(members):
         if len(members) > 1:
             X[f"z_m{i}"] = ((m[:, 7] - med) / rng).astype("f4")
+    X.update(recent_errors(df, med, rng))
     X["z_sign"] = (df["s_lo"].to_numpy() / df["s_abs"].to_numpy()).astype("f4")
     grp = df["key"].astype(str).str.split("/").str[0].astype("category").cat.codes
     X["g"] = grp.to_numpy("f4")

@@ -98,3 +98,23 @@ def test_lean_is_exact_on_a_known_case():
     total = 0.1 * 0.1 + (1 - 0.01) / 2
     want = np.sqrt(0.01 + 2 * (total / 2 - 0.01))
     assert abs(got - want) < 0.003
+
+
+@pytest.mark.parametrize("late", [0, 2])
+def test_recent_errors_use_only_published_outcomes(late):
+    """Changing every outcome not yet published at an issue time must not move that day's inputs."""
+    import stack
+
+    rng = np.random.default_rng(1)
+    t = pd.date_range("2024-03-01", periods=40 * 96, freq="15min", tz="UTC")
+    df = pd.DataFrame({"t": t, "y": rng.normal(size=len(t)), "issue": gridlib.issue_time(t)})
+    df["avail"], df["key"] = t + pd.Timedelta(days=late), pd.Categorical(["a"] * len(t))
+    zero, one = np.zeros(len(t)), np.ones(len(t))
+    before = stack.recent_errors(df, zero, one)
+    day = np.arange(30 * 96, 31 * 96)
+    hidden = df["avail"] > df["issue"].iloc[day[0]]
+    changed = df.assign(y=np.where(hidden, 1e6, df["y"]))
+    after = stack.recent_errors(changed, zero, one)
+    for c in before:
+        assert np.isfinite(before[c][day]).any()
+        np.testing.assert_allclose(before[c][day], after[c][day], equal_nan=True)
