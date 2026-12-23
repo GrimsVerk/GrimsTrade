@@ -503,7 +503,7 @@ def machine(lab: Lab, q: float = 0.10, lam: float = 0.25, wave: int = 6) -> Resu
     clear the second-test line by themselves, or one test that clears R1's line alone. Unused data
     has a price when there is less of it than tests to run: then ideas are tried on used data first
     and the unused is kept to confirm them. At the end, take the surest ideas while the average
-    chance of a false one is at most q."""
+    chance of a false one is at most q, none with a chance above `lam`."""
     fams: dict[int, Family] = {}
     left: dict[int, list[int]] = {}
     sound: set[int] = set()  # ideas with a test on unused data, or one past R1's line
@@ -576,7 +576,8 @@ def machine(lab: Lab, q: float = 0.10, lam: float = 0.25, wave: int = 6) -> Resu
     for i, v in alone.items():
         z = sum(d * z for d, z in v) / math.sqrt(sum(d * d for d, _ in v))
         near[i] = max(near[i], z / SHIFT_RANK)
-    order = sorted((i for i in near if near[i] >= 1), key=lambda i: bel.p0[i])
+    # a sure find must not carry a doubtful one: each claim meets the planner's own line, `lam`
+    order = sorted((i for i in near if near[i] >= 1 and bel.p0[i] <= lam), key=lambda i: bel.p0[i])
     finds, tot = [], 0.0
     for n, i in enumerate(order, 1):
         tot += bel.p0[i]

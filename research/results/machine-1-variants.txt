@@ -37,3 +37,17 @@ v4 n100 frozen1 || worst: 1.39 f0.028 m0.012 @5 1.49 @10 1.53
 v4 n100 learned-first-bias || worst: 1.36 f0.022 m0.009 @5 1.52 @10 1.55
 v4 n100 frozen1 || scarce: 3.56 f0.061 m0.036 @5 3.83 @10 5.01
 v4 n100 learned-first-bias || scarce: 3.09 f0.034 m0.020 @5 3.89 @10 4.97
+--- after 210ef353 (critic's findings); all on design worlds, seed 101, practice
+17 statistic: two-sided slow-noise filter with a control for past outcomes (dropped: picks up drift)
+18 statistic: one-sided filter with the control (dropped: bias left without drift)
+19 statistic: unfiltered with a fixed 0.87 average (dropped: null too wide)
+20 statistic: filtered input, matched past average, small-sample factor (kept)
+21 learned lifts, with their spread, also for later legs called unused (kept)
+22 price for unused data; a single strong test may claim, as today's first route does (kept)
+23 a claim on unused data needs that evidence to stand alone (kept)
+24 no single claim with a chance of being false above 0.25 (kept). Chosen after seeing 14.5% false in the
+   design group "worst"; it gave 3.1% there
+25 MEASURE, not rule: the dial for comparisons loosens the claim lines too, as it already did for today's
+   rules. In "ordinary", project meaning, it moved the gain at 10% false from 1.97 to 2.74; under the
+   mechanism meaning it stayed 1.83
+Design runs finished before 04:03 lack no. 24; read their own-setting shares as the version before it.
