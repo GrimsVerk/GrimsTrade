@@ -1,3 +1,6 @@
 # Research scripts: same rules as the project, longer lines allowed.
 extend = "../pyproject.toml"
 line-length = 110
+
+[lint.per-file-ignores]
+"trials/*" = ["ALL"]  # throwaway experiment scripts, kept so that every try can be repeated

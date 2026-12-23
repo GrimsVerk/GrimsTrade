@@ -1,7 +1,7 @@
 """Scores of saved zero-shot forecasts on the stations and days finished so far, plain and leaned.
 
-    python grid/zscore.py c3s-base c3t-base [--common]
-    python grid/zscore.py save c3s-base          # then: official.py score zs-c3s-base
+    python grid/zscore.py c3s-base c3t-base [--common] [--dev] [--each]
+    python grid/zscore.py save c3s-base [--dev]  # then: official.py score zs-c3s-base
 
 With only every n-th day done, the station's range still comes from the full year, so the numbers
 estimate the full-year score. `--common` keeps only station-days that every named run has.
@@ -19,9 +19,11 @@ from stack import has_zeroshot, lean, load_tables, save_run, zeroshot_on
 from train import WIDE
 
 
-def save(name: str) -> None:
+def save(name: str, dev: bool) -> None:
     """Write a zero-shot run, plain and leaned, where `official.py score` finds it."""
-    have = {key(t) for t in provider().get_targets() if has_zeroshot([name], key(t))}
+    ts = provider().get_targets()
+    dk = dev_keys(ts) if dev else {key(t) for t in ts}
+    have = {k for k in dk if has_zeroshot([name], k)}
     df = load_tables(["y", "issue", "served", "s_abs", "key"], have)
     q = np.full((len(df), len(WIDE)), np.nan)
     for k, g in df.groupby("key", observed=True).indices.items():
@@ -34,12 +36,14 @@ def save(name: str) -> None:
 
 def main() -> None:
     if sys.argv[1] == "save":
-        return save(sys.argv[2])
+        return save(sys.argv[2], "--dev" in sys.argv)
     names = [a for a in sys.argv[1:] if not a.startswith("--")]
     ts = provider().get_targets()
     dk, rows = dev_keys(ts), []
     for t in ts:
         k = key(t)
+        if "--dev" in sys.argv and k not in dk:
+            continue
         d = pd.read_parquet(CACHE / "table" / f"{k}.parquet", columns=["y", "scored", "s_abs"])
         q = {}
         for n in names:

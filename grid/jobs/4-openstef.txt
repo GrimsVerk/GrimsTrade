@@ -1,0 +1,12 @@
+# OpenSTEF's own best model on the ten parks: its published box plot shows all five values of each park group.
+# About 12 minutes a station, 2 core-hours. NOT before the critic is done.
+ens-park-1 | python grid/official.py ensemble --only 'solar_park/Within 5 ' --suffix=-1
+ens-park-2 | python grid/official.py ensemble --only 'wind_park/Within Stads' --suffix=-2
+ens-park-3 | python grid/official.py ensemble --only 'solar_park/Within 15 kilometers of O' --suffix=-3
+ens-park-4 | python grid/official.py ensemble --only 'wind_park/Within 15 kilometers of O' --suffix=-4
+ens-park-5 | python grid/official.py ensemble --only 'solar_park/Within 15 kilometers of Z' --suffix=-5
+ens-park-6 | python grid/official.py ensemble --only 'wind_park/Within 20' --suffix=-6
+ens-park-7 | python grid/official.py ensemble --only 'solar_park/Within 20' --suffix=-7
+ens-park-8 | python grid/official.py ensemble --only 'wind_park/Within 15 kilometers of A' --suffix=-8
+ens-park-9 | python grid/official.py ensemble --only 'solar_park/Within 10' --suffix=-9
+ens-park-10 | python grid/official.py ensemble --only 'wind_park/Within 15 kilometers of D' --suffix=-10

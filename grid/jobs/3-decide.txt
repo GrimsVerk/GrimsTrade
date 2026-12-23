@@ -1,0 +1,13 @@
+# The tests that decide whether 0.049 is in reach. Development stations only. Run after 1-tiny.
+# Test 1: a longer history (120 and 300 days instead of 60) on every third / every twelfth day.
+ctx120-0 | python grid/zeroshot.py --size tiny --dev --out c3t-c120 --context 11520 --days-part 0/3 --batch 1 --part 0/2
+ctx120-1 | python grid/zeroshot.py --size tiny --dev --out c3t-c120 --context 11520 --days-part 0/3 --batch 1 --part 1/2
+ctx300   | python grid/zeroshot.py --size tiny --dev --out c3t-c300 --context 28800 --days-part 4/12 --batch 1
+# Test 2: the network's inner state as input to our own second model.
+nn-plain  | python grid/nn.py --zs c3t-base --devtrain --dev --name nn-plain --every 28 --first 600 --steps 300
+nn-hidden | python grid/nn.py --zs c3t-base --devtrain --dev --name nn-hidden --hidden c3t-base --every 28 --first 600 --steps 300
+# Test 3: more inputs for the zero-shot model, later averaged with the plain one.
+wide      | python grid/zeroshot.py --size tiny --cov wx+cal --batch 1 --dev --out c3t-wide --days-part 0/3
+neighbour | python grid/zeroshot.py --size tiny --cov nb --batch 1 --dev --out c3t-nb --days-part 0/3
+# First scores of the correction model with the new inputs (price forecast, country weather, recent errors).
+trees     | python grid/train.py --zs c3t-base --devtrain --dev --name trees-19 --step 60 --every 28 --rounds 200

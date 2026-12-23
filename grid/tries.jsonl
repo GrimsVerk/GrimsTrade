@@ -1,2 +1,8 @@
 {"at": "2026-12-22T23:35:33+00:00", "name": "t0", "stations": "all", "w": 0.06187, "u": 0.05837, "mae": 0.08222, "note": "zs=['c3t-base'] lean=1 [] "}
 {"at": "2026-12-23T01:13:52+00:00", "name": "t1", "stations": "dev", "w": 0.04961, "u": 0.04876, "mae": 0.06902, "note": "zs=['c3t-base'] lean=1 [] "}
+{"at": "2026-12-23T01:42:27+00:00", "name": "exp1-t-A15", "stations": "dev", "w": 0.05001, "u": 0.04943, "mae": 0.06918, "note": "mean-shift correction"}
+{"at": "2026-12-23T01:43:44+00:00", "name": "exp1-t-A31", "stations": "dev", "w": 0.05002, "u": 0.04917, "mae": 0.06883, "note": "mean-shift correction"}
+{"at": "2026-12-23T01:44:59+00:00", "name": "exp1-t-A7", "stations": "dev", "w": 0.05026, "u": 0.04964, "mae": 0.0695, "note": "mean-shift correction"}
+{"at": "2026-12-23T01:45:45+00:00", "name": "exp1-t-few15", "stations": "dev", "w": 0.05005, "u": 0.04944, "mae": 0.06921, "note": "mean-shift correction"}
+{"at": "2026-12-23T01:46:58+00:00", "name": "exp1-t-big", "stations": "dev", "w": 0.05012, "u": 0.04963, "mae": 0.06945, "note": "mean-shift correction"}
+{"at": "2026-12-23T01:48:43+00:00", "name": "exp1-t-hl90", "stations": "dev", "w": 0.05001, "u": 0.04943, "mae": 0.06916, "note": "mean-shift correction"}

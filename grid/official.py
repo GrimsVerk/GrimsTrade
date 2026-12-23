@@ -27,7 +27,7 @@ from openstef_beam.benchmarking.callbacks.strict_execution_callback import Stric
 from openstef_beam.benchmarking.storage.local_storage import LocalBenchmarkStorage
 from openstef_core.types import LeadTime, Q
 
-from gridlib import RAW, RUNS, key, provider
+from gridlib import RAW, RUNS, dev_keys, key, provider
 
 QUANTILES = [Q(q) for q in (0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 0.95)]
 
@@ -156,6 +156,7 @@ def main() -> None:
     p.add_argument("name", nargs="?")
     p.add_argument("--every-6h", action="store_true")
     p.add_argument("--only", nargs="*")
+    p.add_argument("--dev", action="store_true", help="development stations only")
     p.add_argument("--suffix", default="")
     a = p.parse_args()
     logging.basicConfig(level=logging.ERROR)
@@ -169,8 +170,16 @@ def main() -> None:
             else trained_factory(a.model, run_dir / "cache")
         )
     tp = provider()
+    wanted = tp.get_targets()
+    if a.dev:
+        dk = dev_keys(wanted)
+        wanted = [t for t in wanted if key(t) in dk]
     if a.only:
-        wanted = [t for t in tp.get_targets() if any(o in key(t) for o in a.only)]
+        wanted = [t for t in wanted if any(o in key(t) for o in a.only)]
+    if a.model == "score":  # only stations whose forecasts are there
+        saved = run_dir / "backtest"
+        wanted = [t for t in wanted if (saved / key(t) / "predictions.parquet").exists()]
+    if len(wanted) < len(tp.get_targets()):
         object.__setattr__(tp, "get_targets", lambda _f=None: wanted)
     runner = create_liander2024_benchmark_runner(
         data_dir=RAW,

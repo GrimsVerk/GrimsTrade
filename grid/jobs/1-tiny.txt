@@ -1,0 +1,5 @@
+# Chronos-3 tiny on the 19 development stations, every day. About 0.8 core-hours.
+tiny-0 | python grid/zeroshot.py --size tiny --dev --out c3t-base --part 0/4
+tiny-1 | python grid/zeroshot.py --size tiny --dev --out c3t-base --part 1/4
+tiny-2 | python grid/zeroshot.py --size tiny --dev --out c3t-base --part 2/4
+tiny-3 | python grid/zeroshot.py --size tiny --dev --out c3t-base --part 3/4

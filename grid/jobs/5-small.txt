@@ -1,0 +1,14 @@
+# Chronos-3 small on all 55 stations, every day, in six parts of every sixth day: 13 core-hours.
+# NOT before the critic is done. Part 0 alone (2.2 core-hours) already estimates the published 0.054.
+small-0-0 | python grid/zeroshot.py --size small --out c3s-base --days-part 0/6 --part 0/2
+small-0-1 | python grid/zeroshot.py --size small --out c3s-base --days-part 0/6 --part 1/2
+small-1-0 | python grid/zeroshot.py --size small --out c3s-base --days-part 1/6 --part 0/2
+small-1-1 | python grid/zeroshot.py --size small --out c3s-base --days-part 1/6 --part 1/2
+small-2-0 | python grid/zeroshot.py --size small --out c3s-base --days-part 2/6 --part 0/2
+small-2-1 | python grid/zeroshot.py --size small --out c3s-base --days-part 2/6 --part 1/2
+small-3-0 | python grid/zeroshot.py --size small --out c3s-base --days-part 3/6 --part 0/2
+small-3-1 | python grid/zeroshot.py --size small --out c3s-base --days-part 3/6 --part 1/2
+small-4-0 | python grid/zeroshot.py --size small --out c3s-base --days-part 4/6 --part 0/2
+small-4-1 | python grid/zeroshot.py --size small --out c3s-base --days-part 4/6 --part 1/2
+small-5-0 | python grid/zeroshot.py --size small --out c3s-base --days-part 5/6 --part 0/2
+small-5-1 | python grid/zeroshot.py --size small --out c3s-base --days-part 5/6 --part 1/2
