@@ -14,7 +14,7 @@ import argparse
 import numpy as np
 import pandas as pd
 
-from gridlib import CACHE, QCOLS, RUNS, dev_keys, fast_scores, key, provider, wcrps_rows
+from gridlib import CACHE, QCOLS, RUNS, dev_keys, fast_scores, provider, wcrps_rows
 
 
 def weekly(y: np.ndarray, q: np.ndarray, week: np.ndarray, full: np.ndarray, weeks: int) -> np.ndarray:
@@ -43,49 +43,50 @@ def redraw(a: np.ndarray, b: np.ndarray, draws: int, seed: int = 0) -> np.ndarra
     return out
 
 
+def compare(run: str, rival: str, ks: list[str], draws: int, label: str = "") -> None:
+    sums, check = [], []
+    for k in ks:
+        d = pd.read_parquet(CACHE / "table" / f"{k}.parquet", columns=["y", "scored"])
+        d = d[d["scored"]]
+        q = [
+            pd.read_parquet(RUNS / r / "backtest" / k / "predictions.parquet")[QCOLS].reindex(d.index)
+            for r in (run, rival)
+        ]
+        m = np.isfinite(q[0]).all(axis=1).to_numpy() & np.isfinite(q[1]).all(axis=1).to_numpy()
+        y, full = d["y"].to_numpy()[m], d["y"].to_numpy()
+        week = ((d.index[m] - pd.Timestamp("2024-01-01", tz="UTC")).days // 7).to_numpy()
+        sums.append([weekly(y, x.to_numpy()[m], week, full, 54) for x in q])
+        check.append([list(fast_scores(y, x.to_numpy()[m], full=full).values())[:2] for x in q])
+    s = np.array(sums)
+    s = s[..., s[:, 0, 3].sum(axis=0) > 0]  # weeks that hold anything
+    one = np.ones(s.shape[-1])
+    mean = np.array([scores(s[:, i], one).mean(axis=0) for i in (0, 1)])
+    assert np.allclose(mean, np.mean(check, axis=0)), "the weekly sums do not give the usual scores"
+    g = redraw(s[:, 0], s[:, 1], draws)
+    print(f"{label}{run} against {rival}: {len(ks)} stations, {s.shape[-1]} weeks")
+    for j, lab in enumerate(("peak-weighted", "unweighted")):
+        lo, hi = np.quantile(g[:, j], [0.05, 0.95])
+        better = (scores(s[:, 0], one)[:, j] < scores(s[:, 1], one)[:, j]).sum()
+        print(
+            f"  {lab:14} {mean[0, j]:.5f} against {mean[1, j]:.5f}: "
+            f"gain {1 - mean[0, j] / mean[1, j]:+.1%}, "
+            f"90% range {lo:+.1%} to {hi:+.1%}, better on {better} of {len(ks)}"
+        )
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("runs", nargs="+")
-    p.add_argument(
-        "--dev", action="store_true", help="development stations only; needed while the 36 are closed"
-    )
+    p.add_argument("--dev", action="store_true", help="development stations only")
     p.add_argument("--draws", type=int, default=5000)
     a = p.parse_args()
     if not a.dev:
-        raise SystemExit("the held-back stations are closed: use --dev")
+        raise SystemExit("the held-back stations are closed: use --dev, or final.py after the go")
     if len(a.runs) % 2:
         raise SystemExit("give runs in pairs: RUN RIVAL")
-    ts = provider().get_targets()
-    ks = sorted(dev_keys(ts) & {key(t) for t in ts})
+    ks = sorted(dev_keys(provider().get_targets()))
     for run, rival in zip(a.runs[::2], a.runs[1::2], strict=True):
-        sums, check = [], []
-        for k in ks:
-            d = pd.read_parquet(CACHE / "table" / f"{k}.parquet", columns=["y", "scored"])
-            d = d[d["scored"]]
-            q = [
-                pd.read_parquet(RUNS / r / "backtest" / k / "predictions.parquet")[QCOLS].reindex(d.index)
-                for r in (run, rival)
-            ]
-            m = np.isfinite(q[0]).all(axis=1).to_numpy() & np.isfinite(q[1]).all(axis=1).to_numpy()
-            y, full = d["y"].to_numpy()[m], d["y"].to_numpy()
-            week = ((d.index[m] - pd.Timestamp("2024-01-01", tz="UTC")).days // 7).to_numpy()
-            sums.append([weekly(y, x.to_numpy()[m], week, full, 54) for x in q])
-            check.append([list(fast_scores(y, x.to_numpy()[m], full=full).values())[:2] for x in q])
-        s = np.array(sums)
-        s = s[..., s[:, 0, 3].sum(axis=0) > 0]  # weeks that hold anything
-        one = np.ones(s.shape[-1])
-        mean = np.array([scores(s[:, i], one).mean(axis=0) for i in (0, 1)])
-        assert np.allclose(mean, np.mean(check, axis=0)), "the weekly sums do not give the usual scores"
-        g = redraw(s[:, 0], s[:, 1], a.draws)
-        print(f"{run} against {rival}: {len(ks)} stations, {s.shape[-1]} weeks")
-        for j, lab in enumerate(("peak-weighted", "unweighted")):
-            lo, hi = np.quantile(g[:, j], [0.05, 0.95])
-            better = (scores(s[:, 0], one)[:, j] < scores(s[:, 1], one)[:, j]).sum()
-            print(
-                f"  {lab:14} {mean[0, j]:.5f} against {mean[1, j]:.5f}: "
-                f"gain {1 - mean[0, j] / mean[1, j]:+.1%}, "
-                f"90% range {lo:+.1%} to {hi:+.1%}, better on {better} of {len(ks)}"
-            )
+        compare(run, rival, ks, a.draws)
 
 
 if __name__ == "__main__":

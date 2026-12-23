@@ -173,3 +173,19 @@ small and the same with extra weather and calendar, with 120 days of history, an
 The bar was 2%, so lists 4 and 5 may start. Tries 4 and 5 are not used: the rule is to freeze once the bar is
 passed, and try 4 would add the model that failed. One caution: the average of four was chosen on a third of
 these same days, after seven combinations. The 36 closed stations are the honest test.
+
+**Checked before freezing**
+- The benchmark's own scorer gives the same numbers for try 1 (tilted) and try 2 (both rows), to five decimals.
+- Leak test on a copy of the real data: every value published after the issue time was changed, for three issue
+  dates; the inputs of all four versions stayed identical for five development stations (one of each type).
+- Without neighbours' load (the protocol asks for this variant): trees on the average of the other three score
+  0.04666 / 0.04593 tilted and 0.04999 / 0.04287 without tilt. So neighbours' load adds nothing. It stays in
+  the design, because the design was fixed before this was seen.
+
+**The design to be frozen, `final.py`:** the average of four, then the trees, with and without tilt, as in try 2.
+One difference, set in the handover before any of this: the trees learn from the published past of all 55
+stations, not only the 19. The table for the 19 is made once more with that (`rehearse`), to catch faults. If
+ours tilted no longer beats small tilted by 2% there, nothing is frozen and the coordinator decides.
+
+**Expect about 0.050 on all 55, not 0.049.** Small scores 0.0504 on the 19 and 0.054 on all 55 (published). If
+ours keeps the same distance, 0.0467 on the 19 becomes 0.050 on the 55.
