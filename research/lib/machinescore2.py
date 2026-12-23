@@ -154,12 +154,15 @@ def brief(name: str, r: dict[str, Any]) -> str:
     f = lambda v: f"{v[0]:5.2f} [{v[1]:.2f} {v[2]:.2f}]"  # noqa: E731
     heads = ("winners, own setting", "false share, own", "winners at 10% false",
              "worlds with a claim", "with a false one")  # fmt: skip
-    out = [f"== {name}: {r['worlds']} worlds", " " * 15 + "".join(f"{h:23s}" for h in heads)]
+    out = [
+        f"== {name}: {r['worlds']} worlds",
+        " " * 15 + "".join(f"{h:23s}" for h in heads).rstrip(),
+    ]
     for k in LEAD:
         v, c = r["rules"][k], r["claims"][k]
         cells = (v["winners"], v["false_share"], v["at_share"]["0.1"],
                  c["worlds_with_a_claim"], c["worlds_with_a_false_claim"])  # fmt: skip
-        out.append(f"   {k:12s}" + "".join(f"{f(q):23s}" for q in cells))
+        out.append(f"   {k:12s}" + "".join(f"{f(q):23s}" for q in cells).rstrip())
     for old, g in (
         ("today_best", r["gain"]["machine2 / today_best"]),
         ("checked", r["machine2 / checked"]),
@@ -198,7 +201,18 @@ def main(argv: list[str]) -> None:
     for g, rule, row in rows(names, truth, work):
         groups.setdefault(g, {}).setdefault(rule, []).append(row)
     boot = int(opt.get("--boot", 1000))
-    res = {g: {**sc.report(v, boot), **extra(v, boot)} for g, v in groups.items()}
+    res: dict[str, Any] = {}
+    for g, v in groups.items():  # a report of 300 worlds takes about two minutes: keep each one
+        v.pop("today_run", None)
+        out = work / f"{g.replace(' ', '-').replace('|', 'x')}-{len(v['machine2'])}-{boot}.report"
+        if not out.exists():
+            if time.monotonic() > end:
+                print(f"{len(res)} of {len(groups)} reports done; run the same command again")
+                return
+            half = out.with_suffix(f".half{k}")
+            half.write_text(json.dumps({**sc.report(v, boot), **extra(v, boot)}))
+            half.replace(out)
+        res[g] = json.loads(out.read_text())
     print("\n".join(brief(g, v) for g, v in res.items()))
     if "--json" in opt:
         Path(opt["--json"]).write_text(json.dumps(res, indent=1) + "\n")

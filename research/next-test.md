@@ -17,7 +17,7 @@ A round is six tests.
 |---|---|---|
 | `today` | one test over its own pass line, or two weaker passes, the second on unused data | all data |
 | `machine` | the new rules of [`machine-1.md`](machine-1.md) | data that pass the reaction check |
-| `machine2` | the repaired rules of [`machine-2.md`](machine-2.md); they still have to pass a hidden test | all data |
+| `machine2` | the repaired rules of [`machine-2.md`](machine-2.md); they still have to pass a hidden test | all data, except ideas made from past prices |
 
 ## How to use it
 
@@ -33,18 +33,22 @@ the whole plan, needed once.
 
 An idea is a small file. Anything missing is refused, with the reason:
 
-    {"idea": "carry-7", "family": "carry", "parent": null, "hold": 1, "legs": [
+    {"idea": "carry-7", "family": "carry", "parent": null, "hold": 1, "past_prices": false, "legs": [
       {"set": "old", "market": "US shares", "start": "1926-07", "months": 600,
        "study_read": true, "test_read": false}]}
 
 - `family`: relatives and follow-ups share it. They are judged together and count once.
 - `parent`: the idea whose result inspired this one. It must have a result.
 - `hold`: 12 if yearly outcomes overlap, else 1.
+- `past_prices`: is the input built from past prices of the market it is to predict, or from their volatility? See below.
 - `legs`: every data set the idea can be tested on, the most natural first test at the top.
 - `study_read`, `test_read`: has a study behind the idea, or any earlier test of ours, used these outcomes?
 - Two files per data set in DIR, one number a month: `carry-7--old.x.npy` is the input known before the
   month, with its sign turned so that high means a rise. `carry-7--old.y.npy` is the outcome.
 - DIR stays off GitHub. The record holds results, not data. Do not name a private source in it.
+
+A data set on which a statistic cannot be worked out counts as no evidence, for every rule: for example an event that falls
+only in the last 11 months, with yearly outcomes.
 
 If you run another test than the one named, it is stored, marked and paid for from the plan.
 
@@ -78,35 +82,49 @@ leads, nothing is read early: the check runs together with the test.
 
 The command cannot stop a person from opening the files. Nobody should.
 
-## When a "no" of `machine2` is not a no
+## Ideas made from past prices: `machine2` cannot tell
 
 `machine2` takes out of the input what past outcomes of the same market made of it. That is how it avoids false
-finds. If the input is made of those outcomes, little is left to judge. The report then says **"cannot tell"** and how
-much of the evidence is left. It says so when less than half is left and the idea is no find.
+finds. If the input is made of those outcomes, little or nothing is left to judge. The planner cannot see this by
+itself: it knows the input alone, and would have to read outcomes to find out. So the person says it.
 
-The table has 400 simulated tests per row, with real ideas of Sharpe ratio 0.5. "Kept" is the evidence left, as a share of
-what the rule had planned with.
+**`past_prices` is a required field.** Say `true` if the input is built from past prices of the market it is to
+predict, or from their volatility: momentum, trend, reversal, price over an average, valuation ratios, past volatility,
+memory of a crash. Prices of another market do not count. Decide it from how the input is built, before any
+result, and not from the data.
 
-| Input | Kept | "Cannot tell" possible | `machine2` past 2 | `today` passes | `today` passes when nothing is real |
-|---|---|---|---|---|---|
-| nothing from past prices | 103% | 0% | 70% | 8% | 0% |
-| last month, turned (reversal) | 4% | 99% | 1% | 2% | 0% |
-| price over its 10-month average | 7% | 99% | 1% | 25% | 7% |
-| last 12 months (momentum) | 34% | 92% | 14% | 13% | 3% |
-| last 12 months without the last one | 36% | 90% | 9% | 6% | 0% |
-| valuation, 9/10 of its news is price | 56% | 42% | 6% | 0% | 0% |
-| valuation, half of its news is price | 95% | 1% | 35% | 1% | 0% |
-| last 12 months of another market, 0.6 alike | 77% | 3% | 63% | 18% | 1% |
-| months 13 to 60, turned (five-year reversal) | 101% | 0% | 49% | 0% | 0% |
+With `true`:
 
-- **The planner does not know this before it spends the test.** It plans from the input alone, and would have to read past
-  outcomes to know. The person who writes the idea does know.
-- **So do not put these on a list that `machine2` leads:** an input made of the same market's last twelve months or less, such as
-  one-month reversal, momentum and trend, or price over an average. Test them in a round led by `today`. A "no" of `machine2` on them means "cannot tell".
-- `today` is no strong judge there either. It finds 2% to 25% of these ideas, and names 7% of the false ones for the price over
-  its average. A "yes" from it is a weak yes.
-- `machine` is worse than both. On such inputs its score is wrong by several points, in either direction. Its check throws most of them out.
-- Valuation ratios, five-year reversal and momentum measured on another market can stay with `machine2`.
+- `machine2` plans no test on the idea and its verdict is "cannot tell: made from past prices".
+- The idea waits for a round led by `today`. The report lists such ideas.
+- A "yes" of `today` on them is weak. It often says yes to inputs that react to past prices when nothing is there. The report says so
+  beside each one.
+
+What is left of a real idea with a Sharpe ratio of 0.5, 400 simulated tests per row. "Kept" is the evidence left, as a share of what the
+rule had planned with. "Finds" is the share of tests over 2 for `machine2`, and over its own pass line for `today`.
+
+| Input | Kept | `machine2` finds | `today` finds | `today` finds when nothing is real |
+|---|---|---|---|---|
+| nothing from past prices | 103% | 70% | 8% | 0% |
+| last month, turned (reversal) | 4% | 1% | 2% | 0% |
+| price over its 10-month average | 7% | 1% | 25% | 7% |
+| last 12 months (momentum) | 34% | 14% | 13% | 3% |
+| last 12 months without the last one | 36% | 9% | 6% | 0% |
+| valuation, 9/10 of its news is price | 56% | 6% | 0% | 0% |
+| valuation, half of its news is price | 95% | 35% | 1% | 0% |
+| months 13 to 60, turned (five-year reversal) | 101% | 49% | 0% | 0% |
+| last 12 months of another market, 0.6 alike | 77% | 63% | 18% | 1% |
+
+An outside critic measured other forms on other worlds: 3% to 5% kept for one to three months, 31% for valuation, 48% for five-year
+reversal, 52% for twelve-month momentum. So how much is left of a slow input depends on its form. The field treats them all alike, which costs `machine2` some
+five-year and valuation ideas it could have judged.
+
+**A second net.** After a test, `machine2` knows how much evidence was left. If it is less than half and the idea is no find, the
+report says "cannot tell" with the share, instead of "no". This reads no outcome early. It catches a forgotten `true` for reversal and price
+over an average nearly always, for momentum 9 times in 10, for valuation less than half the time. It also catches an input that reacts strongly to
+past outcomes without being made from them. It does not save the test.
+
+**Not in the hidden test.** The hidden worlds have no such label. There `machine2` is scored without it, and spends tests on these ideas.
 
 ## What the other two verdicts mean
 
@@ -161,6 +179,7 @@ before it. `verify` finds a changed, removed or swapped line. A cut at the end s
 - Spell a market the same way every time. Otherwise the command does not see that two tests share outcomes.
 - A rule that takes the lead later gets old results only as it asks for them. It does not start from them.
 - With `machine` in the lead, data that fail the check wait for a round led by `today` or `machine2`. The report names those ideas.
+- While a round runs, no code of the rules may change, and `nexttest1.py` is part of it. Even a new wording there stops the round.
 
 ## Adding a rule
 
