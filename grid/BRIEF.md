@@ -15,7 +15,7 @@ Use at most 20 threads and 10 GB of memory in all, so at most 2 processes of Chr
 Hours in the handover were measured or estimated on 4 slow cloud cores. Save per station, so any job can stop and resume.
 
 **Rules, all binding**
-- This repository is public. Nothing personal in it: no name, email address, domain, machine name, home-folder path, or anything about other work on your machine, in code, notes, logs, commit messages or authorship. Before the first commit, for this repository only: `git config user.name Claude` and `git config user.email noreply@anthropic.com`.
+- This repository is public. Nothing personal in it: no name, email address, domain, machine name, home-folder path, or anything about other work on your machine, in code, notes, logs, commit messages or authorship. Commit under a machine identity with a noreply address, never under a person's name.
 - Push only to `claude/grid`, ordinary pushes, after `uv run --locked pre-commit run --from-ref origin/main --to-ref HEAD` passes. Never force, never skip hooks, no pull request. Never touch `main`, `paper-trail`, `ledger/`, `data/bars/` or a live strategy.
 - Downloaded data, models and raw forecasts never go on GitHub; keep them on the machine. Code, notes and small tables of our own scores may.
 - Use a source only if its terms and robots.txt allow programs. Yahoo and Ember are out.
