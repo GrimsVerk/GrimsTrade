@@ -53,11 +53,15 @@ def main() -> None:
     p.add_argument("--steps", type=int, default=200, help="steps at each later refit")
     p.add_argument("--lr", type=float, default=1e-5)
     p.add_argument("--batch", type=int, default=8, help="station-days per step")
+    p.add_argument("--micro", type=int, default=2, help="station-days in memory at once; same gradient")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--device", default="cuda", help="cpu only to test this file")
     a = p.parse_args()
     torch.manual_seed(a.seed)
     rng = np.random.default_rng(a.seed)
-    dev = "cuda"
+    if a.batch % a.micro:
+        raise SystemExit("--batch must be a multiple of --micro")
+    dev = a.device
     files = sorted((DATA / "samples").glob("*/*.npz"))
     names = [f"{f.parent.name}/{f.stem}" for f in files]
     if a.only:
@@ -104,15 +108,17 @@ def main() -> None:
             y[:, :, 192:] = np.nan  # up to two days ahead: the day that counts and what leads to it
             for g in opt.param_groups:
                 g["lr"] = a.lr * min(1, (step + 1) / 40) * (1 - 0.9 * step / n)
-            with torch.autocast(dev, dtype=torch.bfloat16):
-                loss = model(
-                    **inputs(x, dev), future_target=torch.from_numpy(y.reshape(-1, HOR)).to(dev)
-                ).loss
             opt.zero_grad(set_to_none=True)
-            loss.backward()
+            part = []
+            for c in range(0, a.batch, a.micro):  # the loss is an average over rows, so the parts add up
+                goal = torch.from_numpy(y[c : c + a.micro].reshape(-1, HOR)).to(dev)
+                with torch.autocast(dev, dtype=torch.bfloat16):
+                    loss = model(**inputs(x[c : c + a.micro], dev), future_target=goal).loss
+                (loss * a.micro / a.batch).backward()
+                part.append(loss.item())
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
-            tot.append(loss.item())
+            tot.append(float(np.mean(part)))
         serve(np.flatnonzero(served & (iss >= start) & (iss < start + a.every * DAY)))
         half = len(tot) // 2
         day = np.datetime64(int(start), "ns").astype("datetime64[D]")
@@ -129,7 +135,8 @@ def main() -> None:
         f.parent.mkdir(parents=True, exist_ok=True)
         i = np.flatnonzero(S[s]["served"])
         np.savez(f, issues=S[s]["issues"][i], q=lv[keep], y=np.stack([got[s, j] for j in i]))
-    print("saved", len(names), "stations; card memory", torch.cuda.max_memory_allocated() // 2**20, "MiB")
+    used = torch.cuda.max_memory_allocated() // 2**20 if dev == "cuda" else 0
+    print("saved", len(names), "stations; card memory", used, "MiB")
 
 
 if __name__ == "__main__":
