@@ -1,12 +1,12 @@
 """Mix of several forecasts. Weights are learned only from earlier forecasts of the same members, so they are causal too.
-stack.py KIND NAME member member ...   writes out/KIND_NAME.npy"""
+stack.py KIND NAME member member ...   writes out/KIND_NAME.npz"""
 
 import sys
 
 import numpy as np
 from scipy.optimize import minimize
 
-from core import CLOUDY, FOLDS, OUT, cost, data, tried
+from core import CLOUDY, FOLDS, cost, data, load, save, tried
 
 
 def weights(P, y, w, start=None):
@@ -59,9 +59,9 @@ def mix(R, P, days=2, first=5000, shrink=3000):
 if __name__ == "__main__":
     kind, name, *mem = sys.argv[1:]
     R = data(kind, shapes=False)
-    P = np.stack([np.load(f"{OUT}/{kind}_{m}.npy") for m in mem], 1)
+    P = np.stack([load(R, kind, m) for m in mem], 1)
     p, log = mix(R, P)
-    np.save(f"{OUT}/{kind}_{name}.npy", p)
+    save(R, kind, name, p)
     c = cost(R, p)
     s = float(np.mean(list(c.values())))
     cl = float(np.mean([v for k, v in c.items() if k in CLOUDY]))

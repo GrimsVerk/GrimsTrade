@@ -1,4 +1,4 @@
-"""Tree models. gbm.py KIND NAME key=value ...   writes out/KIND_NAME.npy (one causal forecast per row)
+"""Tree models. gbm.py KIND NAME key=value ...   writes out/KIND_NAME.npz (one causal forecast per row)
 form=ratio: learns output / (clear-sky light x farm level), weighted so that the loss is the real miss; form=direct: learns output itself.
 scope=pool: all farms in one model; scope=site: one model per farm.   feats=std (site values, area averages, past output) or all."""
 
@@ -9,7 +9,7 @@ import time
 import lightgbm as lgb
 import numpy as np
 
-from core import CLOUDY, OUT, cost, data, splits, tried
+from core import CLOUDY, cost, data, save, splits, tried
 
 EXTRA = (
     "h_kN",
@@ -131,7 +131,7 @@ def run(kind, name, **kw):
         p[te] = np.clip(
             np.mean([fitpred(R, tr, te, o, seed=s) for s in range(int(o["seeds"]))], 0), 0, 1.2
         )
-    np.save(f"{OUT}/{kind}_{name}.npy", p)
+    save(R, kind, name, p)
     c = cost(R, p)
     s = float(np.mean(list(c.values())))
     cl = float(np.mean([v for k, v in c.items() if k in CLOUDY]))

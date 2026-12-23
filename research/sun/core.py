@@ -70,7 +70,9 @@ def data(kind="da", d=None, shapes=True):
     def c(k):
         return np.concatenate([p[k] for p in P])
 
-    R = dict(t=c("t"), y=c("y"), G=c("G"), pc=c("pc"), site=c("site"))
+    R = dict(
+        t=c("t"), y=c("y"), G=c("G"), pc=c("pc"), site=c("site"), live=c("live"), flag=c("flag")
+    )
     names = list(P[0]["names"])
     assert all(list(p["names"]) == names for p in P), "input lists differ"
     X = np.concatenate([c("X"), R["G"][:, None]], 1)
@@ -100,11 +102,28 @@ def data(kind="da", d=None, shapes=True):
     if shapes:
         X = np.concatenate([X, c("XD")], 1)
         names = names + [f"a_d{i}" for i in range(24)]
+    if (
+        kind == "id"
+    ):  # one mask for every intraday model: the hourly run and the picture are both there
+        q = np.isfinite(X[:, names.index("i_k3")]) & np.isfinite(X[:, names.index("s_b1")])
+        X = X[q]
+        R = {k: v[q] for k, v in R.items()}
     R["X"] = X
     R["names"] = names
     R["ok"] = np.isfinite(R["y"])
     R["fold"] = np.searchsorted(FOLDS, R["t"].astype("M8[D]"), side="right") - 1
     return R
+
+
+def save(R, kind, name, p):  # a forecast always carries its farm and time
+    np.savez(f"{OUT}/{kind}_{name}.npz", p=p, t=R["t"], site=R["site"])
+
+
+def load(R, kind, name):  # refuses a forecast made on other rows
+    z = np.load(f"{OUT}/{kind}_{name}.npz")
+    if not (np.array_equal(z["t"], R["t"]) and np.array_equal(z["site"], R["site"])):
+        raise ValueError(f"{kind}_{name} was made on other rows: make it again")
+    return z["p"]
 
 
 def splits(R, gap=2):  # refit at each fold start on everything at least `gap` days older

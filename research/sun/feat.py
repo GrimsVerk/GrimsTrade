@@ -126,12 +126,13 @@ def build(i, sealed=False):
     k = SITE[i]
     lat, lon = LOC[k][:2]
     geo = GEO[i]
-    s, lv = power(i, sealed)
+    s, lv, fl = power(i, sealed)
     t = np.arange(
         np.datetime64(s.index[0].date(), "m"), np.datetime64(s.index[-1].date(), "m") + D1, Q
     )
     y = s.reindex(pd.DatetimeIndex(t)).values.astype("f4")
     yl = lv.reindex(pd.DatetimeIndex(t)).values.astype("f4")
+    fl = fl.reindex(pd.DatetimeIndex(t)).fillna(0).values.astype("i1")
     mid = t + np.timedelta64(450, "s")
     cz, az = sun(mid, lat, lon)
     up = cz > 0.03
@@ -484,6 +485,8 @@ def build(i, sealed=False):
     return dict(
         t=t[use],
         y=y[use],
+        live=yl[use],
+        flag=fl[use],
         G=G[use],
         pc=pcu[use].astype("f4"),
         X=X[use],

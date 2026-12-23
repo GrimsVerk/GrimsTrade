@@ -59,7 +59,7 @@ def check(i, cut, leak=False):
     p0 = feat.power
 
     def noisy(i_, s_):
-        y, l = (x.copy() for x in p0(i_, s_))
+        y, l, fl = (x.copy() for x in p0(i_, s_))
         k = y.index.values + np.timedelta64(15, "m") > cut
         r = np.random.default_rng(2)
         if leak:
@@ -68,7 +68,7 @@ def check(i, cut, leak=False):
         l = l.astype("f8")
         y[k] = r.uniform(0, 1, k.sum())
         l[k] = r.uniform(0, 1, k.sum())
-        return y, l
+        return y, l, fl
 
     feat.power = noisy
     try:

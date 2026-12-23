@@ -102,3 +102,16 @@ def test_sun_position(mods: Any) -> None:
     assert np.degrees(np.arccos(cz[0])) == pytest.approx(52.4 - 23.4, abs=0.4)
     assert np.degrees(az[0]) == pytest.approx(180, abs=3)
     assert loc.sun(np.array(["2026-12-21T23:00"], "M8[m]"), 52.4, 4.9)[0][0] < 0
+
+
+def test_a_forecast_made_on_other_rows_is_refused(
+    mods: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    core = mods["core"]
+    monkeypatch.setattr(core, "OUT", str(tmp_path))
+    R = rows(5)
+    core.save(R, "da", "x", R["y"])
+    assert np.array_equal(core.load(R, "da", "x"), R["y"])
+    R["t"] = R["t"] + np.timedelta64(15, "m")
+    with pytest.raises(ValueError, match="other rows"):
+        core.load(R, "da", "x")

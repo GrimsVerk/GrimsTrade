@@ -10,7 +10,8 @@ import jax.numpy as jnp
 import numpy as np
 import optax
 
-from core import CLOUDY, OUT, cost, data, splits, tried
+from core import CLOUDY, cost, data, save, splits, tried
+from gbm import cols
 
 TAU = jnp.arange(0.05, 0.96, 0.05)
 DEF = dict(
@@ -106,12 +107,7 @@ def fit(p, X, s, y, w, o, ep, lr, seed):
 
 
 def prep(R, o):
-    X = (
-        R["X"]
-        if o["feats"] == "all"
-        else R["X"][:, [i for i, n in enumerate(R["names"]) if not n.startswith("a_")]]
-    )
-    return X
+    return R["X"][:, cols(R["names"], o["feats"])]
 
 
 def run(kind, name, **kw):
@@ -133,7 +129,7 @@ def run(kind, name, **kw):
             mu = np.nanmedian(a, 0)
             sd = np.nanstd(a, 0) + 1e-3
             mu, sd = np.nan_to_num(mu), np.nan_to_num(sd, nan=1.0)
-            mn = np.flatnonzero(np.isnan(X0).mean(0) > 0.003)
+            mn = np.flatnonzero(np.isnan(a).mean(0) > 0.003)
 
             def Z(i):
                 return np.concatenate(
@@ -170,8 +166,8 @@ def run(kind, name, **kw):
             )
         Q[te] = np.clip(q / len(P) * den[te, None], 0, 1.2)
         print(name, f, len(tr), round(time.time() - t), flush=True)
-    np.save(f"{OUT}/{kind}_{name}.npy", Q[:, 9])
-    np.save(f"{OUT}/{kind}_{name}_q.npy", Q.astype("f2"))
+    save(R, kind, name, Q[:, 9])
+    save(R, kind, name + "_q", Q.astype("f2"))
     c = cost(R, Q[:, 9])
     sc = float(np.mean(list(c.values())))
     tried(name, kind, sc, json.dumps(o))

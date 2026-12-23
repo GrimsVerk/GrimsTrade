@@ -1,11 +1,11 @@
 """Honest ranges around the final forecast. The net says where the range is wide; how wide is learned from how far off earlier
-forecasts were.  ranges.py KIND CENTRE NET   writes out/KIND_CENTRE_q.npy (19 levels, 5% to 95%)"""
+forecasts were.  ranges.py KIND CENTRE NET   writes out/KIND_CENTRE_q.npz (19 levels, 5% to 95%)"""
 
 import sys
 
 import numpy as np
 
-from core import FOLDS, OUT, data
+from core import FOLDS, data, load, save
 
 TAU = np.arange(0.05, 0.96, 0.05)
 
@@ -55,10 +55,10 @@ def report(R, Q, m):
 if __name__ == "__main__":
     kind, c, n = sys.argv[1:4]
     R = data(kind, shapes=False)
-    p = np.load(f"{OUT}/{kind}_{c}.npy")
-    Q = np.load(f"{OUT}/{kind}_{n}_q.npy").astype("f4")
+    p = load(R, kind, c)
+    Q = load(R, kind, n + "_q").astype("f4")
     o = fit(R, p, Q)
-    np.save(f"{OUT}/{kind}_{c}_q.npy", o.astype("f2"))
+    save(R, kind, c + "_q", o.astype("f2"))
     m = R["ok"] & np.isfinite(o).all(1) & np.isfinite(Q).all(1) & (R["fold"] >= 2)
     print("net alone", report(R, Q, m))
     print("corrected", report(R, o, m))

@@ -1,5 +1,7 @@
 """One clean power series per farm: 15-minute mean kW, time in UTC (start of the quarter hour)."""
 
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -132,7 +134,33 @@ def snowy(
     return np.array(o)
 
 
+NEAR = [  # farms close enough to share a storm
+    (1199, 1200, 1201, 1202, 1203),
+    (1332, 1283),
+    (1278, 1367),
+    (14200, 14201),
+]
+
+
 def series(i, sealed=False):
+    """output for the score and older history, what the meter shows at once, and a flag per quarter hour:
+    1 = an hour or more of nothing in high sun, kept because snow was forecast or a farm nearby stood still too;
+    2 = the same without such a reason, so taken for a broken farm and left out"""
+    y, live, cand, d = _series(i, sealed)
+    flag = pd.Series(0, y.index)
+    if cand.any():
+        days = d[cand.values].unique()
+        why = set(days[snowy(i, days)])
+        for g in NEAR:
+            for j in g if i in g else ():
+                if j != i and os.path.exists(f"{HOME}/farm/{j}.parquet"):
+                    c = _series(j, sealed)[2]
+                    why |= set((c[c].index - pd.Timedelta(hours=6)).normalize())
+        flag[cand] = np.where(d[cand.values].isin(why), 1, 2)
+    return y.where(flag != 2), live, flag
+
+
+def _series(i, sealed=False):
     x = load(i, sealed)
     c = CLOCK[i]
     a = x[x.index < SW - pd.Timedelta(days=1)]
@@ -166,10 +194,9 @@ def series(i, sealed=False):
     cand = (
         (run >= 4) & z & ~dz.isin(lo)
     )  # an hour or more of nothing in high sun, on a day that did produce
-    y = y.where(~cand)
     st = (y > 0.02) & (y.diff().abs() < 1e-7)
     run = st.groupby((~st).cumsum()).transform("sum")
-    return y.where(~(st & (run >= 8))), live
+    return y.where(~(st & (run >= 8))), live, cand, d
 
 
 if __name__ == "__main__":
