@@ -37,3 +37,7 @@
 {"at": "2026-12-23T03:11:16+00:00", "name": "c3s-base", "stations": "dev", "n": 19, "w": 0.05036, "u": 0.04435, "mae": 0.06271, "note": "zero-shot plain, 5745 of 5745 station-days"}
 {"at": "2026-12-23T03:13:36+00:00", "name": "s-trees-flat", "stations": "dev", "n": 19, "w": 0.05078, "u": 0.04367, "mae": 0.06218, "note": "zs=['c3s-base'] lean=0 [] "}
 {"at": "2026-12-23T03:14:22+00:00", "name": "s-trees-lean", "stations": "dev", "n": 19, "w": 0.04761, "u": 0.04686, "mae": 0.06648, "note": "zs=['c3s-base'] lean=1 [] "}
+{"at": "2026-12-23T06:17:53+00:00", "name": "c3s-base", "stations": "dev", "n": 19, "w": 0.04805, "u": 0.04783, "mae": 0.06715, "note": "zero-shot lean, 5745 of 5745 station-days, days shared by ['c3s-base', 'c3s-ft']"}
+{"at": "2026-12-23T06:17:53+00:00", "name": "c3s-base", "stations": "dev", "n": 19, "w": 0.05036, "u": 0.04435, "mae": 0.06271, "note": "zero-shot plain, 5745 of 5745 station-days, days shared by ['c3s-base', 'c3s-ft']"}
+{"at": "2026-12-23T06:17:53+00:00", "name": "c3s-ft", "stations": "dev", "n": 19, "w": 0.05201, "u": 0.04877, "mae": 0.06763, "note": "zero-shot lean, 5745 of 5745 station-days, days shared by ['c3s-base', 'c3s-ft']"}
+{"at": "2026-12-23T06:17:53+00:00", "name": "c3s-ft", "stations": "dev", "n": 19, "w": 0.05614, "u": 0.04729, "mae": 0.06575, "note": "zero-shot plain, 5745 of 5745 station-days, days shared by ['c3s-base', 'c3s-ft']"}

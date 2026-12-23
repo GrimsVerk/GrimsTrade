@@ -110,3 +110,24 @@ tables come from the processor's.
 stations, whole year, largest difference 2 in a million). The first training test ran out of graphics memory
 at 8 station-days a step. It now computes each step in parts of two; the gradient is the same (checked), so
 the settings above stand. No score has been looked at.
+
+**Try 3 failed: training made Chronos-3 small worse** (06:06 UTC run, 12 minutes on the card, settings as written
+above; 19 development stations, every day, practice)
+
+| | peak-weighted | unweighted |
+|---|---|---|
+| Chronos-3 small, plain | 0.05036 | 0.04435 |
+| trained further, plain | 0.05614 | 0.04729 |
+| Chronos-3 small, tilted | 0.04805 | 0.04783 |
+| trained further, tilted | 0.05201 | 0.04877 |
+
+- Tilted against tilted, peak-weighted: -8.2% (90% range -10.6% to -6.0%), better on 0 of 19. Plain against
+  plain, unweighted: -6.6% (-8.5% to -5.1%), better on 0 of 19.
+- Not a fault in the script, as far as checked: days before the first refit are unchanged, and the untrained
+  model has the same loss in training mode as in forecasting mode.
+- What happened: it memorised. The loss on its own training days fell from about 3.3 (untrained, 19 early
+  samples) to 1.9 in the first refit, while the error on new days rose in each of the ten four-week periods
+  after a refit. Its 5% to 95% range held 68% of the outcomes in the first period and 76% to 83% later;
+  untrained 85% to 89%.
+- A gentler version (lower learning rate, fewer steps) is a new try, not a repair of this one. It can only
+  be try 5, written down first.
