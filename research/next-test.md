@@ -17,7 +17,7 @@ A round is six tests.
 |---|---|---|
 | `today` | one test over its own pass line, or two weaker passes, the second on unused data | all data |
 | `machine` | the new rules of [`machine-1.md`](machine-1.md) | data that pass the reaction check |
-| `machine2` | the repaired rules | shows "not ready" until they are added |
+| `machine2` | the repaired rules of [`machine-2.md`](machine-2.md); they still have to pass a hidden test | all data |
 
 ## How to use it
 
@@ -56,7 +56,8 @@ than this:
 | Rule | Knows before a test | Reads outcomes early? |
 |---|---|---|
 | `today` | the order of the ideas, which data sets they have, which are unused | no |
-| `machine` | also: length, dates, tests left, and two numbers of the input: how slowly it moves and how much a test on it could show | **yes, through the check** |
+| `machine2` | also: length, dates, tests left, and two numbers of the input: how slowly it moves and how much a test on it could show | no |
+| `machine` | the same as `machine2` | **yes, through the check** |
 
 **The check is the one exception.** `machine` plans over the whole list, so it must know at the start
 which data sets it may use. The check therefore reads the outcomes of every listed data set before the first
@@ -72,10 +73,40 @@ It does tell something else: where inputs react, test scores are wilder in both 
 check is for.
 
 So a check does not count as a read, and the data stay "unused". Each data set is checked once, and its input
-cannot be swapped afterwards: a changed input is a new idea. When `today` leads, nothing is read early:
-the check runs together with the test.
+cannot be swapped afterwards: a changed input is a new idea. When `today` or `machine2`
+leads, nothing is read early: the check runs together with the test.
 
 The command cannot stop a person from opening the files. Nobody should.
+
+## When a "no" of `machine2` is not a no
+
+`machine2` takes out of the input what past outcomes of the same market made of it. That is how it avoids false
+finds. If the input is made of those outcomes, little is left to judge. The report then says **"cannot tell"** and how
+much of the evidence is left. It says so when less than half is left and the idea is no find.
+
+The table has 400 simulated tests per row, with real ideas of Sharpe ratio 0.5. "Kept" is the evidence left, as a share of
+what the rule had planned with.
+
+| Input | Kept | "Cannot tell" possible | `machine2` past 2 | `today` passes | `today` passes when nothing is real |
+|---|---|---|---|---|---|
+| nothing from past prices | 103% | 0% | 70% | 8% | 0% |
+| last month, turned (reversal) | 4% | 99% | 1% | 2% | 0% |
+| price over its 10-month average | 7% | 99% | 1% | 25% | 7% |
+| last 12 months (momentum) | 34% | 92% | 14% | 13% | 3% |
+| last 12 months without the last one | 36% | 90% | 9% | 6% | 0% |
+| valuation, 9/10 of its news is price | 56% | 42% | 6% | 0% | 0% |
+| valuation, half of its news is price | 95% | 1% | 35% | 1% | 0% |
+| last 12 months of another market, 0.6 alike | 77% | 3% | 63% | 18% | 1% |
+| months 13 to 60, turned (five-year reversal) | 101% | 0% | 49% | 0% | 0% |
+
+- **The planner does not know this before it spends the test.** It plans from the input alone, and would have to read past
+  outcomes to know. The person who writes the idea does know.
+- **So do not put these on a list that `machine2` leads:** an input made of the same market's last twelve months or less, such as
+  one-month reversal, momentum and trend, or price over an average. Test them in a round led by `today`. A "no" of `machine2` on them means "cannot tell".
+- `today` is no strong judge there either. It finds 2% to 25% of these ideas, and names 7% of the false ones for the price over
+  its average. A "yes" from it is a weak yes.
+- `machine` is worse than both. On such inputs its score is wrong by several points, in either direction. Its check throws most of them out.
+- Valuation ratios, five-year reversal and momentum measured on another market can stay with `machine2`.
 
 ## What the other two verdicts mean
 
@@ -114,7 +145,7 @@ count.
 
 Yes. We took 64 simulated markets of 8 kinds through the command, one test at a time, files and all. The outcome
 of a test was put in the folder only when it was needed. Then we gave each rule the whole market at once.
-Six forms were tried: four of today's rules, and `machine` with and without the check. In all 64
+Six forms were tried: four of today's rules, and `machine` with and without the check. REPLAY In all 64
 markets, all six ran the same tests in the same order and named the same finds. Scores differ by rounding only
 (at most 0.00004).
 
@@ -129,7 +160,7 @@ before it. `verify` finds a changed, removed or swapped line. A cut at the end s
 - Each data set of an idea must be listed before the first test. One added later is a new idea.
 - Spell a market the same way every time. Otherwise the command does not see that two tests share outcomes.
 - A rule that takes the lead later gets old results only as it asks for them. It does not start from them.
-- Data that fail the check wait for a round led by `today`. The report names those ideas.
+- With `machine` in the lead, data that fail the check wait for a round led by `today` or `machine2`. The report names those ideas.
 
 ## Adding a rule
 

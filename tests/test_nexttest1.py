@@ -68,6 +68,7 @@ def as_idea(w: Any, i: int) -> Line:
         "family": f"f{d.family}",
         "parent": parent,
         "hold": d.hold,
+        "past_prices": False,
         "legs": legs,
     }
 
@@ -399,7 +400,14 @@ def test_an_incomplete_idea_is_refused(tmp_path: Path, change: Line, says: str) 
     np.save(tmp_path / "a--s0.x.npy", np.random.default_rng(1).standard_normal(100))
     leg = {"set": "s0", "market": "m", "start": "1926-07", "months": 100}
     leg |= {"study_read": False, "test_read": False}
-    g: Line = {"idea": "a", "family": "f", "parent": None, "hold": 1, "legs": [leg]}
+    g: Line = {
+        "idea": "a",
+        "family": "f",
+        "parent": None,
+        "hold": 1,
+        "past_prices": False,
+        "legs": [leg],
+    }
     book = nt.Book(tmp_path / "r.jsonl", tmp_path)
     leg.pop("test_read")
     with pytest.raises(nt.Refused, match="missing `test_read`"):
@@ -502,6 +510,48 @@ def test_a_rule_can_join_later(begun: tuple[Any, Any], rules: dict[str, Any]) ->
     assert [e.z / 2 for e in old.seen.values()] == [e.z for e in new.seen.values()]
     run_named(book, w, 6)  # outcomes of other tests are not even in the folder
     assert "not ready" not in book.report()["cells"]["late"].values()
+
+
+def test_ideas_made_from_past_prices_are_left_to_today(tmp_path: Path) -> None:
+    """The person says so when the idea is added. machine2 plans no test on
+    them and judges none."""
+    w, _ = make("ordinary", 21, 0, **SMALL)
+    book = nt.Book(tmp_path / "r.jsonl", tmp_path)
+    for i in range(6):
+        for j in range(len(w.ideas[i].legs)):
+            put(tmp_path, w, f"i{i}/s{j}", "x")
+        book.add({**as_idea(w, i), "past_prices": i in (0, 2)})
+    book.round("machine2", 200)
+    seen = nt.Door(book.lines, "machine2")
+    assert [bool(s) for s in seen.sets] == [False, True, False, True, True, True]
+    assert all(nt.Door(book.lines, "today").sets)
+    for _ in range(nt.ROUND):
+        if named := book.next():
+            assert named["leg"].split("/")[0] not in ("i0", "i2")
+            put(tmp_path, w, named["leg"], "y")
+            book.result(named["leg"])
+    g = book.report()
+    assert g["left_out"] == ["i0", "i2"]
+    assert "Only a round led by `today` tests these, because they are made from past" in nt.table(
+        g, book.lines
+    )
+    book.round("today", 200)
+    leg = next(k for k in book.legs if k.startswith("i0/"))
+    put(tmp_path, w, leg, "y")
+    book.result(leg)
+    assert nt.verdicts(book.lines, "machine2", ["i0"]) == {
+        "i0": "cannot tell: made from past prices"
+    }
+
+
+def test_the_fingerprint_covers_the_claim_step(monkeypatch: pytest.MonkeyPatch) -> None:
+    read = Path.read_bytes
+    before = {k: r.code() for k, r in nt.RULES.items()}
+    for name in ("nexttest1.py", "machinerules1.py", "machinesim1.py", "machinerules2.py"):
+        monkeypatch.setattr(
+            Path, "read_bytes", lambda p, name=name: read(p) + b"#" * (p.name == name)
+        )
+        assert all(r.code() != before[k] for k, r in nt.RULES.items()), name
 
 
 def test_changed_rules_stop_a_running_round(begun: tuple[Any, Any], rules: dict[str, Any]) -> None:

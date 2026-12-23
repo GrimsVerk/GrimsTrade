@@ -111,6 +111,64 @@ def rows(names: list[tuple[str, Any]], truth: Any, work: Path) -> Iterator[tuple
                 yield f"{name.rsplit('-', 1)[0]} | unused by {sc.WORDS[u]}", k, row
 
 
+LEAD = ("today_best", "checked", "machine2", "any", "all", "side_any", "side_all")
+
+
+def extra(rows: dict[str, list[sc.Row]], boot: int, seed: int = 5) -> dict[str, Any]:
+    """What the machine-1 report leaves out: how many worlds have a claim, or a false one, and
+    machine2 against `machine` with its check. 90% ranges from resampling worlds."""
+    cv = {k: sc.Curve(rows[k]) for k in ("checked", "machine2")}
+    n = cv["checked"].n
+    rng = np.random.default_rng(seed)
+    bs = [np.ones(n)] + [np.bincount(rng.integers(0, n, n), minlength=n).astype(float)
+                         for _ in range(boot)]  # fmt: skip
+
+    def spread(f: Any) -> list[float]:
+        v = np.array([f(b) for b in bs])
+        lo, hi = (
+            np.nanpercentile(v[1:], [5, 95]) if boot and np.isfinite(v[1:]).any() else (v[0],) * 2
+        )
+        return [round(float(q), 4) for q in (v[0], lo, hi)]
+
+    def ratio(a: float, b: float) -> float:
+        return a / b if b > 0 else float("nan")
+
+    out: dict[str, Any] = {"claims": {}, "machine2 / checked": {}}
+    for k, r in rows.items():
+        some = np.array([f > 0 for _, f, _, _ in r], dtype=float)
+        false = np.array([f > t for _, f, t, _ in r], dtype=float)
+        out["claims"][k] = {
+            "worlds_with_a_claim": spread(lambda b, v=some: float(b @ v / b.sum())),
+            "worlds_with_a_false_claim": spread(lambda b, v=false: float(b @ v / b.sum())),
+        }
+    a, b0 = cv["machine2"], cv["checked"]
+    out["machine2 / checked"] = {
+        "own": spread(lambda b: ratio(a.own(b)[0], b0.own(b)[0])),
+        "both at 0.1": spread(lambda b: ratio(a.at_share(0.10, b), b0.at_share(0.10, b))),
+    }
+    return out
+
+
+def brief(name: str, r: dict[str, Any]) -> str:
+    """The lines that decide."""
+    f = lambda v: f"{v[0]:5.2f} [{v[1]:.2f} {v[2]:.2f}]"  # noqa: E731
+    heads = ("winners, own setting", "false share, own", "winners at 10% false",
+             "worlds with a claim", "with a false one")  # fmt: skip
+    out = [f"== {name}: {r['worlds']} worlds", " " * 15 + "".join(f"{h:23s}" for h in heads)]
+    for k in LEAD:
+        v, c = r["rules"][k], r["claims"][k]
+        cells = (v["winners"], v["false_share"], v["at_share"]["0.1"],
+                 c["worlds_with_a_claim"], c["worlds_with_a_false_claim"])  # fmt: skip
+        out.append(f"   {k:12s}" + "".join(f"{f(q):23s}" for q in cells))
+    for old, g in (
+        ("today_best", r["gain"]["machine2 / today_best"]),
+        ("checked", r["machine2 / checked"]),
+    ):
+        own, ten = f(g["own"]), f(g["both at 0.1"])
+        out.append(f"   machine2 / {old}: at own settings {own}, both at 10% false {ten}")
+    return "\n".join(out)
+
+
 def main(argv: list[str]) -> None:
     if len(argv) < 2 or argv[0] not in ("score", "dev") or (argv[0] == "dev" and len(argv) < 4):
         raise SystemExit(__doc__)
@@ -139,8 +197,9 @@ def main(argv: list[str]) -> None:
     groups: dict[str, dict[str, list[sc.Row]]] = {}
     for g, rule, row in rows(names, truth, work):
         groups.setdefault(g, {}).setdefault(rule, []).append(row)
-    res = {g: sc.report(v, int(opt.get("--boot", 1000))) for g, v in groups.items()}
-    print("\n".join(sc.show(g, v) for g, v in res.items()))
+    boot = int(opt.get("--boot", 1000))
+    res = {g: {**sc.report(v, boot), **extra(v, boot)} for g, v in groups.items()}
+    print("\n".join(brief(g, v) for g, v in res.items()))
     if "--json" in opt:
         Path(opt["--json"]).write_text(json.dumps(res, indent=1) + "\n")
 

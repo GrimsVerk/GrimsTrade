@@ -177,3 +177,60 @@ def test_no_is_cannot_tell_when_the_input_is_made_of_past_outcomes() -> None:
     lab.test(1, 0)
     out = nt.judge_machine2(lab)
     assert out.finds == [] and out.note[0].startswith("cannot tell") and 1 not in out.note
+
+
+ROW = np.random.default_rng(11).standard_normal((2, 300))
+
+
+def _only(*at: int) -> Any:
+    x = np.zeros(300)
+    x[list(at)] = 1.0
+    return ms.unit(x)
+
+
+# (input, outcome, hold, does the data set say anything?): files the format check lets through
+HARD = {
+    "events in the last 11 months only, yearly": (_only(292, 297), ROW[0], 12, False),
+    "one event, in the last month, yearly": (_only(299), ROW[0], 12, False),
+    "outcomes add up to the same every year": (
+        ROW[1], np.tile(np.r_[1.0, -1.0, np.zeros(10)], 25), 12, False),
+    "one event, monthly": (_only(150), ROW[0], 1, True),
+    "one event, in the first month": (_only(0), ROW[0], 1, True),
+    "one event, in the last month": (_only(299), ROW[0], 1, True),
+    "outcomes stand still for five years": (ROW[1], np.r_[np.zeros(80), ROW[0][80:]], 1, False),
+    "outcomes move in the last months only": (ROW[1], np.r_[np.zeros(296), ROW[0][296:]], 1, False),
+    "input is the last outcome": (ms.unit(st.later(ROW[0], 1)), ROW[0], 1, True),
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("name", HARD)
+def test_hard_data_sets_give_numbers_or_no_evidence(name: str) -> None:
+    x, y, hold, says = HARD[name]
+    idea = ms.Idea(-1, 0, 0.0, hold, [ms.Leg(x, y, 0, 0, True)])
+    for e in (m2.read1(TAB, idea, 0), m2.read2(TAB, idea, 0)):
+        assert np.isfinite([e.t, e.bar, e.bar_new, e.z_real, e.z, e.d]).all() and e.d > 0
+        assert says or (e.t, e.z_real, e.z, e.d) == (0.0, 0.0, 0.0, m2.NIL)
+    assert np.isfinite(m2.look(x, y).lean)
+
+
+def test_a_world_full_of_hard_data_sets_runs_through(world: Any, tmp_path: Path) -> None:
+    """One family has them all, on several markets; the other ideas are as before."""
+    hard = [ms.Leg(x, y, 90 + k % 3, 10 * k, True) for k, (x, y, _, _) in enumerate(HARD.values())]
+    holds = [h for _, _, h, _ in HARD.values()]
+    ideas = [ms.Idea(-1, 9000, -np.inf, h, [g]) for h, g in zip(holds, hard, strict=True)]
+    w = ms.World([*world.ideas[:40], *ideas], 60)
+    w.ideas = [d for d in w.ideas if d.parent < 40]
+    ms.save_world(tmp_path / "hard-0000", w, None)
+    got = s2.one(ms.load_world(tmp_path / "hard-0000.npz"), TAB)
+    for u in sc.UNUSED:
+        for _, scores, _ in got[u].values():
+            assert np.isfinite([v for _, v in scores]).all()
+
+
+def test_the_new_table_holds_the_old_numbers(world: Any, table: Any) -> None:
+    old = mr.tabulate(world, TAB)
+    for a, b in zip(old.ev, table.ev, strict=True):
+        for e, n in zip(a, b, strict=True):
+            assert (e.t, e.bar, e.bar_new, e.z_real, e.z, e.d) == (
+                n.t, n.bar, n.bar_new, n.z_real, n.z, n.d)  # fmt: skip
+    assert old.corr == table.corr and old.plans == table.plans and old.spans == table.spans

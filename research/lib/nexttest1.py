@@ -127,8 +127,8 @@ class Stat:
 
     name: str
     plan: Callable[..., Any] = mr.plan_leg
-    read: Callable[..., Any] = mr.read_leg
-    corr: Callable[..., float] = mr.leg_corr
+    read: Callable[..., Any] = m2.read1
+    corr: Callable[..., float] = m2.leg_corr
     planned: Callable[..., Any] = mr.Plan
     evidence: Callable[..., Any] = mr.Evidence
 
@@ -167,12 +167,14 @@ class Rule:
     why: str  # how it picks, in one sentence
     check: bool = False  # sees only data sets that passed the check
     stat: Stat = FIRST
+    own_past: bool = True  # False: leaves out ideas marked `past_prices`
 
     def code(self) -> str:
         """Fingerprint of the files the rule is made of."""
-        parts = (self.run, self.judge, self.stat.read, mr.believe, ms.sharp_z)
-        files = {inspect.getsourcefile(getattr(f, "func", f)) or "" for f in parts} - {__file__}
-        text = b"".join(Path(f).read_bytes() for f in sorted(files))
+        parts = (m2.read1, self.run, self.judge, self.stat.read, mr.believe, ms.sharp_z, mc.look)
+        files = {inspect.getsourcefile(getattr(f, "func", f)) or "" for f in parts} | {__file__}
+        paths = sorted({Path(f).resolve() for f in files}, key=lambda f: f.name)
+        text = b"".join(f.read_bytes() for f in paths)
         return hashlib.sha256(text).hexdigest()[:16]
 
 
@@ -184,7 +186,7 @@ RULES: dict[str, Rule | None] = {
                     "end in a real find.", check=True),
     "machine2": Rule(run_machine2, judge_machine2, "Of all waiting tests this one is the likeliest "
                      "to end in a real find. What past outcomes made of the input does not count.",
-                     stat=Stat("machine-2", read=m2.read2)),
+                     stat=Stat("machine-2", read=m2.read2), own_past=False),
 }  # fmt: skip
 
 
@@ -288,6 +290,8 @@ class Door(mr.Lab):
             self._spans[leg] = span = (m, a, a + s["months"])
             if self.rule.check and not self._ok.get(leg, False):
                 continue
+            if g["past_prices"] and not self.rule.own_past:
+                continue
             self._where[leg] = at = (i, len(self.sets[i]))
             self._at[at] = len(self._rows)
             self._rows.append((*span, t.family[i]))
@@ -350,7 +354,8 @@ def seal(before: str, body: Line) -> str:
 
 
 NAME = re.compile(r"[a-z0-9][a-z0-9.-]*")
-IDEA = {"idea": str, "family": str, "parent": (str, type(None)), "hold": int, "legs": list}
+IDEA = {"idea": str, "family": str, "parent": (str, type(None)), "hold": int, "past_prices": bool,
+        "legs": list}  # fmt: skip
 LEG = {
     "set": str,
     "market": str,
@@ -363,6 +368,8 @@ MEANS = {
     "family": "the mechanism; relatives and follow-ups share it",
     "parent": "null, or the idea whose result inspired this one",
     "hold": "1, or 12 if yearly outcomes overlap",
+    "past_prices": "is the input built from past prices of the market it is to predict, or from "
+    "their volatility? momentum, reversal, trend, valuation ratios, fear: true",
     "legs": "every data set the idea can be tested on, the one to test first at the top",
     "market": "whose outcomes these are, spelled the same way every time",
     "start": "first month, as 1926-07",
@@ -525,7 +532,7 @@ class Book:
         if any(g["leg"] == leg for g in self.of("check")):
             raise Refused(f"{leg} has been checked; a data set is checked once")
         y, mark = self.outcome(leg)
-        look = mc.look(self.input(leg)[0], y)
+        look = m2.look(self.input(leg)[0], y)
         return self.write(
             kind="check", leg=leg, use=bool(look.use), lean=round(look.lean, 1), y=mark
         )
@@ -646,10 +653,8 @@ class Book:
         ideas = list(dict.fromkeys(g["idea"] for g in self.of("result")))
         cells = {k: verdicts(self.lines, k, ideas) for k in RULES}
         finds = [i for i in ideas if cells[r["lead"]][i].startswith("yes")]
-        out = []  # ideas the lead cannot test, because every input reacts
-        if ready(r["lead"]).check:
-            seen = {k["leg"].split("/")[0] for k in self.of("check") if k["use"]}
-            out = [g["idea"] for g in self.of("idea") if g["idea"] not in {*seen, *ideas}]
+        door = Door(self.lines, r["lead"], judging=True)  # ideas the lead has no data set for
+        out = [i for i, s in zip(door.ids, door.sets, strict=True) if not s and i not in ideas]
         return self.write(kind="verdict", round=r["round"], lead=r["lead"], tests=r["tests"],
                           done=len(self.of("result")), finds=finds, cells=cells,
                           left_out=out)  # fmt: skip
@@ -669,12 +674,15 @@ def verdicts(lines: list[Line], name: str, ideas: list[str]) -> dict[str, str]:
     for i in sorted(res.finds, key=lambda i: -res.score[i]):
         top.setdefault(door.family(i), i)
     out = {}
+    past = {g["idea"] for g in lines if g["kind"] == "idea" and g["past_prices"]}
     for name in ideas:
         i = door.ids.index(name)
         if i in res.finds and top[door.family(i)] != i:
             out[name] = f"counted with {door.ids[top[door.family(i)]]}"
         elif i in res.finds:
             out[name] = "yes" + (f", {100 * false[i]:.0f} in 100 false" if i in false else "")
+        elif name in past and not door.rule.own_past:
+            out[name] = "cannot tell: made from past prices"
         elif not any(k[0] == i for k in door.seen):
             out[name] = "not judged: the input reacts to past outcomes"
         else:
@@ -697,12 +705,17 @@ def table(g: Line, lines: list[Line]) -> str:
         out.append(f"| {i} | {tests} | {cell} | {' | '.join(g['cells'][k][i] for k in rest)} |")
     if g["done"] < g["tests"]:
         out += ["", "Verdicts so far. The ones after the last planned test count."]
-    if g["left_out"]:
-        names = ", ".join(g["left_out"])
-        out += [
-            "",
-            f"Only a round led by `today` or `machine2` tests these: {names}. Their inputs react.",
-        ]
+    past = {k["idea"] for k in lines if k["kind"] == "idea" and k["past_prices"]}
+    for names, why in (
+        ([i for i in g["left_out"] if i in past],
+         "Only a round led by `today` tests these, because they are made from past prices"),
+        ([i for i in g["left_out"] if i not in past],
+         "Only a round led by `today` or `machine2` tests these, because their inputs react"),
+        ([i for i, c in g["cells"].get("today", {}).items() if i in past and c.startswith("yes")],
+         "`today` often says yes to inputs made from past prices when nothing is there. Doubt"),
+    ):  # fmt: skip
+        if names:
+            out += ["", f"{why}: {', '.join(names)}."]
     return "\n".join([*out, "", "A candidate must still pass the strategy bar (`BAR.md`)."])
 
 

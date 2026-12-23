@@ -19,13 +19,16 @@ It needs a table from `tabulate2`, which also carries what the older rules read:
 from __future__ import annotations
 
 import math
+import warnings
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from typing import Any
 
+import machinecheck1 as mc
 import machinerules1 as mr
 import numpy as np
-from machinecheck1 import look
-from machinesim1 import Idea, World
+from machinecheck1 import Look
+from machinesim1 import Idea, Leg, World
 from scipy.linalg import solve_toeplitz
 from scipy.signal import lfilter
 from scipy.special import ndtri, stdtr
@@ -136,7 +139,7 @@ def clean_z(x: np.ndarray, y: np.ndarray) -> tuple[float, float, np.ndarray]:
     vec = m @ g[0]  # how much each month moves the slope
     size = float(vec @ vec)
     if not (np.ptp(x) > 0 and float(x0.std()) > 1e-6 * float(x.std()) and size > 0):
-        return 0.0, 1e-3, np.zeros(n)  # nothing of the input is its own: no evidence either way
+        return 0.0, NIL, np.zeros(n)  # nothing of the input is its own: no evidence either way
     plain = float(r @ r) / (n - 2) * size
     hat = np.minimum(np.einsum("ij,jk,ik->i", m, g, m), 0.9)
     robust = float((vec**2 * r**2 / (1 - hat)).sum())  # wild months may fall where x is large
@@ -148,11 +151,59 @@ def clean_z(x: np.ndarray, y: np.ndarray) -> tuple[float, float, np.ndarray]:
     return z, 1 / (se * math.sqrt(12.0)), vec / math.sqrt(size)
 
 
+# ------------------------------------------------------------------ data that say nothing
+
+NIL = 1e-3  # d of a test without evidence: it moves no belief
+
+
+def _sound(f: Callable[..., Any], *a: Any) -> Any:
+    """f(*a), or None where it divides by zero or gives something that is no number."""
+    with np.errstate(all="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            v = f(*a)
+        except (ZeroDivisionError, ValueError, np.linalg.LinAlgError):
+            return None
+    parts = v if isinstance(v, tuple) else tuple(vars(v).values()) if hasattr(v, "t") else (v,)
+    return v if all(np.isfinite(p).all() for p in parts) else None
+
+
+def says_nothing(g: Leg, hold: int) -> bool:
+    """Input or outcome never moves in the months the house t uses: with yearly outcomes the last 11
+    months of input are not used, and outcomes can add up to the same every year. Or the outcome
+    stands still for its first 60 months, from which every rule takes the volatility to begin with.
+    """
+    y = np.convolve(g.y, np.ones(hold), "valid") if hold > 1 else g.y
+    still = float(g.y[:60].std()) <= 1e-6 * float(g.y.std())
+    return bool(still or np.ptp(g.x[: len(y)]) <= 1e-9 or np.ptp(y) <= 1e-9 * np.abs(g.y).max())
+
+
+def read1(tab: dict[str, Any], idea: Idea, j: int) -> mr.Evidence:
+    """`mr.read_leg`. Where one of its numbers cannot be worked out, the data set is no evidence for
+    any rule: t and z are 0. Every other number is the machine-1 one."""
+    g = idea.legs[j]
+    e = None if says_nothing(g, idea.hold) else _sound(mr.read_leg, tab, idea, j)
+    return e or mr.Evidence(0.0, mr.LINE, mr.LINE, 0.0, 0.0, NIL, np.zeros(len(g.y)))
+
+
 def read2(tab: dict[str, Any], idea: Idea, j: int) -> mr.Evidence:
-    """One test's numbers for the command that names the next test: `mr.read_leg` with the repaired
-    evidence in the place of the old."""
-    z, d, vec = clean_z(idea.legs[j].x, idea.legs[j].y)
-    return replace(mr.read_leg(tab, idea, j), z=z, d=d, vec=vec)
+    """`read1` with the repaired evidence in the place of the old."""
+    return repaired(read1(tab, idea, j), idea.legs[j])
+
+
+def repaired(e: mr.Evidence, g: Leg) -> mr.Evidence:
+    z, d, vec = (e.d != NIL and _sound(clean_z, g.x, g.y)) or (0.0, NIL, np.zeros(len(g.y)))
+    return replace(e, z=z, d=d, vec=vec)
+
+
+def leg_corr(a: Leg, b: Leg, va: np.ndarray, vb: np.ndarray) -> float:
+    """`mr.leg_corr`; 0 where an outcome does not move in the months two markets share."""
+    return float(_sound(mr.leg_corr, a, b, va, vb) or 0.0)
+
+
+def look(x: np.ndarray, y: np.ndarray) -> Look:
+    """The machine-1 check. What it cannot measure counts as reacting."""
+    return _sound(mc.look, x, y) or Look(0.0, 99.0, False)
 
 
 # ------------------------------------------------------------------ the table and the rule
@@ -171,29 +222,40 @@ class Table2(mr.Table):
 
 
 def tabulate2(w: World, tab: dict[str, Any]) -> Table2:
-    """The machine-1 table with the repaired evidence beside the old."""
-    t = mr.tabulate(w, tab)
+    """The machine-1 table (`mr.tabulate`) with the repaired evidence beside the old."""
+    fams: dict[int, list[tuple[int, int]]] = {}
     ev: list[list[mr.Evidence]] = []
-    vec: dict[tuple[int, int], np.ndarray] = {}
+    vecs: list[dict[tuple[int, int], np.ndarray]] = [{}, {}]
     for i, d in enumerate(w.ideas):
         row: list[mr.Evidence] = []
-        for j, (g, e) in enumerate(zip(d.legs, t.ev[i], strict=True)):
-            z, c, vec[(i, j)] = clean_z(g.x, g.y)
-            row.append(
-                Evidence2(e.t, e.bar, e.bar_new, e.z_real, e.z, e.d, None, z, c, look(g.x, g.y).use)
-            )
+        for j, g in enumerate(d.legs):
+            e = read1(tab, d, j)
+            n = repaired(e, g)
+            assert e.vec is not None and n.vec is not None
+            vecs[0][(i, j)], vecs[1][(i, j)] = e.vec, n.vec
+            row.append(Evidence2(e.t, e.bar, e.bar_new, e.z_real, e.z, e.d, None, n.z, n.d,
+                                 look(g.x, g.y).use))  # fmt: skip
+            fams.setdefault(d.family, []).append((i, j))
         ev.append(row)
-    fams: dict[int, list[tuple[int, int]]] = {}
-    for i, j in vec:
-        fams.setdefault(w.ideas[i].family, []).append((i, j))
-    corr = {}
+    corr: list[dict[tuple[int, int, int, int], float]] = [{}, {}]
     for legs in fams.values():
-        for n, b in enumerate(legs):
-            for a in legs[:n]:
-                c = mr.leg_corr(w.ideas[a[0]].legs[a[1]], w.ideas[b[0]].legs[b[1]], vec[a], vec[b])
-                if c:
-                    corr[(*a, *b)] = c
-    return Table2(t.budget, t.parent, t.family, t.open_t, t.plans, ev, t.corr, t.spans, corr)
+        for n2, b in enumerate(legs):
+            for a in legs[:n2]:
+                ga, gb = w.ideas[a[0]].legs[a[1]], w.ideas[b[0]].legs[b[1]]
+                for vec, out in zip(vecs, corr, strict=True):
+                    if c := leg_corr(ga, gb, vec[a], vec[b]):
+                        out[(*a, *b)] = c
+    return Table2(
+        w.budget,
+        [d.parent for d in w.ideas],
+        [d.family for d in w.ideas],
+        [d.open_t for d in w.ideas],
+        [[mr.plan_leg(g.x, g.fresh) for g in d.legs] for d in w.ideas],
+        ev,
+        corr[0],
+        [[(g.market, g.start, g.start + len(g.y)) for g in d.legs] for d in w.ideas],
+        corr[1],
+    )
 
 
 class _Clean(mr.Lab):
