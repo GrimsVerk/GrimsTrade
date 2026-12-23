@@ -16,6 +16,8 @@ ledger are not edited.
 4. **The numbers are small.** One programme of 134 tests ends with about 0.9 real winners, against 0.5 for today's rules.
 5. No past gate becomes a candidate. The least unlikely has a 92% chance of being false.
 
+**A repaired version exists**, beside this one and not yet through a hidden test: [`machine-2.md`](machine-2.md).
+
 What the owner has to choose, in plain words: [`machine-1-choice.md`](machine-1-choice.md).
 
 ## The hidden test

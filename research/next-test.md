@@ -146,6 +146,18 @@ row:
 | stale prices, half the inputs react | `today` | **0.8 (76%)** | 0.2 (3%) | 0.8 (75%) |
 | stale prices, half the inputs react | `machine` | 0.5 (7%) | **0.8 (4%)** | 0.8 (8%) |
 
+With `machine2` in the lead (100 to 200 programmes per row, seed 1701, "unused" as the project means it):
+
+| Market | Verdict of `machine2` | Verdict of `today` | Verdict of `machine` | If any yes counted |
+|---|---|---|---|---|
+| like our record | **1.7 (3%)** | 1.0 (16%) | 1.1 (2%) | 1.9 (12%) |
+| like our record, inputs react one month late | **1.7 (2%)** | 1.0 (50%) | 1.1 (2%) | 1.9 (36%) |
+| rougher | **1.8 (3%)** | 1.2 (28%) | 1.1 (0%) | 2.1 (19%) |
+| every input reacts | **1.2 (1%)** | 0.9 (41%) | 0.3 (0%) | 1.6 (30%) |
+| more real ideas | **5.2 (3%)** | 2.5 (3%) | 4.2 (1%) | 5.5 (4%) |
+
+With nothing real to find, `machine2` named something in 0 of 150 programmes, and "any yes" in 29%.
+
 - Who leads matters more than who judges. `machine` finds two to four times as many when it also picks the tests.
 - `today` looks better when `machine` leads, because it then gets better tests on checked data. That is not
   what today's rule achieves alone.
@@ -163,9 +175,13 @@ count.
 
 Yes. We took 64 simulated markets of 8 kinds through the command, one test at a time, files and all. The outcome
 of a test was put in the folder only when it was needed. Then we gave each rule the whole market at once.
-Six forms were tried: four of today's rules, and `machine` with and without the check. REPLAY In all 64
+Six forms were tried: four of today's rules, and `machine` with and without the check. In all 64
 markets, all six ran the same tests in the same order and named the same finds. Scores differ by rounding only
 (at most 0.00004).
+
+`machine2` was taken through 60 markets of the same 8 kinds, 134 tests each, with the same result: the same tests in the same order and
+the same finds in all 60. That was one step before the freeze. Since then only data sets that say nothing and the mark for past prices
+were added. The tests repeat the comparison for all seven forms on small markets.
 
 ## The record
 

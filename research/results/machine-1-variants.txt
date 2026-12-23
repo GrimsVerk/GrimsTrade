@@ -76,3 +76,6 @@ Design runs finished before 04:03 lack no. 24; read their own-setting shares as 
    no better than 62, or 3 to 6 points of winners lost where the input is slow
 66-68 outcomes divided more fully by their volatility (0.95; 0.9 with a faster one; twice) [1604]. Not kept: inputs that
    measure past volatility stay at 1% to 3% over 2.5
+69 a data set on which a statistic cannot be worked out is no evidence for any rule. A mend asked for by the critic, not a
+   choice by numbers: 34 earlier worlds give the same files byte for byte
+Confirmed once on fresh seeds 1701 (whole programmes) and 1801 (the evidence); nothing was chosen on them
