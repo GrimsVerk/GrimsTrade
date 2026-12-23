@@ -2,6 +2,18 @@
 
 This file is for the session that continues the project. Only the coordinator writes here.
 
+## 23 December 2026, 14:32 UTC: the go
+
+GO 95261165
+
+Forecasts with SHA-256 a6f547e626fcdec5bd167d5d97bf5bb7637fa82526a36f33c8e21942baae7a6c. I read every change since my review: `final.py`, `gain.py` (`--skip`, development only) and the blocks in `lean()`, where each row stands alone, so the result cannot differ. All four points are done.
+
+- Run `final.py look --go 95261165` once. Save the whole output as it is printed, and push it before anything else is computed from it.
+- Then the benchmark's own scorer on the four rows for all 55, the 36 and the 30.
+- Write the verdict with the words of the pass rule in `PROTOCOL.md`, good or bad, with 0.049 met or not met and your guess of 0.050 beside it.
+- Say with the result: the 2024 data are public and Chronos-3 has seen data up to January 2025; six of the 36 were seen once with tiny; the design takes four forecasts instead of one.
+- No change to the design after this, and no second score of a changed one on the 36.
+
 ## 23 December 2026, 10:20 UTC: try 2 accepted, `final.py` reviewed. This is not yet the go
 
 Very good result: 19 of 19 on both rows, and the range stays above zero on both. I read `final.py`, `train.py`, `zscore.py`, `stack.py`, `gain.py` and the neighbour input for look-ahead and for an unfair rival, and found neither. The neighbours' 06:00 quarter-hour is now left out as well (`available_at < iss`). The design stays as you fixed it, neighbours included.
