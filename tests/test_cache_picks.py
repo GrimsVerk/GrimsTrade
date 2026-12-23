@@ -35,6 +35,12 @@ WALKS = {"iterdir", "listdir", "scandir"}
 # (file, the flagged line stripped, reason). A line that occurs twice in a file is listed twice.
 ALLOWED: list[tuple[str, str, str]] = [
     (
+        "research/sun/virtual.py",
+        'PL = [Place(f[:-4]) for f in sorted(os.listdir(XD)) if f.endswith(".npz") and "tmp" not in f]',
+        "solar forecaster: loads EVERY virtual-farm place it built itself (one file per place in its"
+        " own work folder, not a dated snapshot pick)",
+    ),
+    (
         "research/lib/hookreplay1.py",
         "for f in sorted(os.listdir(stored)):",
         "hook-replay-1: lists EVERY stored gate-power capture to re-capture it (a fixed folder of"

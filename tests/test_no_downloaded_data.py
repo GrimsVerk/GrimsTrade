@@ -105,6 +105,7 @@ OWN_AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
 )
 OWN_PATHS = {
     "research/tries-shape.jsonl",  # moments of our own tries
+    "research/sun/tries.jsonl",  # our own practice scores of the solar forecaster
     "research/results/panic-words-counts.csv",  # our own monthly word counts (statistics)
     "research/results/news-pessimism-day-counts.csv",  # our own yearly word counts (statistics)
     "tests/fixtures/golden_simulate.json",  # our own simulator output
