@@ -139,7 +139,7 @@ def build(t, issues, cov, ctx, hor, tp, group_loads):
     for iss in issues:
         lo, hi = iss - ctx * STEP, iss + hor * STEP
         w = (
-            ds.filter_by_range(start=max(lo, iss - pd.Timedelta(days=60)), end=hi)
+            ds.filter_by_range(start=max(lo, iss - max(ctx * STEP, pd.Timedelta(days=60))), end=hi)
             .filter_by_available_before(iss)
             .select_version()
             .data
