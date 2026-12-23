@@ -93,5 +93,10 @@ Every later change is listed here with its effect.
     Sunday, so quarterly values cannot confirm one. One of them also gave 10% of its coins to a new
     trust in 2024. This leaves out funds that very likely do overpay.
 
+13. Checking against the funds' own prospectus pages showed that the filing data rounds fees to
+    0.01%. Finer fees were read for every fund in a pair (five differ, one pair falls under the
+    smallest gap). Calendar years filed as exactly zero, for years before a fund existed, are now
+    skipped.
+
 The sealed year is scored once, by the holder of the sealed folder, with
 `python -m fundtwins.sealed --data DIR --sealed DIR`. Its rule is at the top of that file.

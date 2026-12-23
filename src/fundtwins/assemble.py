@@ -64,6 +64,14 @@ HAND_FEES = {
     "BTCW": 0.0025, "GLTR": 0.0060, "PALL": 0.0060, "PPLT": 0.0060, "SGOL": 0.0017,
     "SIVR": 0.0030, "HODL": 0.0020, "ETHV": 0.0020,
 }  # fmt: skip
+# The filing data rounds fees to 0.01%. Finer fees, read in the prospectus of every fund in a pair.
+FINE_FEES = {
+    "C000100043": 0.00025,  # FXNAX
+    "C000103365": 0.00055,  # FSGGX
+    "C000173239": 0.00045,  # OGFAX
+    "C000014159": 0.00157,  # SVSPX
+    "C000143852": 0.00025,  # SSAFX
+}
 COINS = {"bitcoin", "ether"}
 DEBT = ("DBT", "ABS", "LON", "SN")
 NAV_TAGS = {"NetAssetValuePerShare", "TemporaryEquityRedemptionPricePerShare"}
@@ -121,6 +129,9 @@ def fees(data: Path) -> dict[str, float]:
     for c, (_, acc) in best.items():
         g = got[(c, acc)]
         out[c] = min(g["expensesoverassets"], g.get("netexpensesoverassets", 1.0))
+        fine = FINE_FEES.get(c, out[c])
+        if abs(fine - out[c]) < 0.000051:  # a fee that has changed since is left alone
+            out[c] = fine
     return out
 
 

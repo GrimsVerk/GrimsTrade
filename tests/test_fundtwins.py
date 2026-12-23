@@ -402,3 +402,13 @@ def test_rival_names_the_cheapest_fund_of_the_group() -> None:
     small = rec("SMALL", a, 0.0001, 1e6)
     got = build.same_group([*sticks, dear, small], sticks, cut)
     assert got == {"DEAR": "A"}
+
+
+def test_years_before_a_fund_existed_are_skipped(tmp_path: Path) -> None:
+    p = tmp_path / "x_num.csv"
+    p.write_text(
+        "acc,filed,cik,series,class,tag,ddate,measure,dims,value\n"
+        "1,20200101,1,S1,C1,AnnualReturn2017,20200101,,,0\n"
+        "1,20200101,1,S1,C1,AnnualReturn2018,20200101,,,0.05\n"
+    )
+    assert annual.read([p]) == {"S1": {"C1": {2018: 5.0}}}
