@@ -1,0 +1,40 @@
+55 stations, 1590996 quarter-hours, all four forecasts complete; SHA-256 a6f547e626fcdec5bd167d5d97bf5bb7637fa82526a36f33c8e21942baae7a6c
+
+all 55: 55 stations
+  Chronos-3 small, as published    peak-weighted 0.05412  unweighted 0.04743
+  Chronos-3 small, tilted          peak-weighted 0.05160  unweighted 0.05158
+  ours, without tilt               peak-weighted 0.05329  unweighted 0.04561
+  ours, tilted                     peak-weighted 0.04978  unweighted 0.04933
+
+held back 36: 36 stations
+  Chronos-3 small, as published    peak-weighted 0.05611  unweighted 0.04905
+  Chronos-3 small, tilted          peak-weighted 0.05347  unweighted 0.05356
+  ours, without tilt               peak-weighted 0.05500  unweighted 0.04712
+  ours, tilted                     peak-weighted 0.05150  unweighted 0.05121
+
+never seen 30: 30 stations
+  Chronos-3 small, as published    peak-weighted 0.05372  unweighted 0.04794
+  Chronos-3 small, tilted          peak-weighted 0.05073  unweighted 0.05185
+  ours, without tilt               peak-weighted 0.05274  unweighted 0.04641
+  ours, tilted                     peak-weighted 0.04926  unweighted 0.05005
+
+[all 55] final-lean against zs-c3s-gpu-lean: 55 stations, 45 weeks
+  peak-weighted  0.04978 against 0.05160: gain +3.5%, 90% range +2.6% to +4.6%, better on 55 of 55
+  unweighted     0.04933 against 0.05158: gain +4.4%, 90% range +3.4% to +5.4%, better on 53 of 55
+[all 55] final-flat against zs-c3s-gpu: 55 stations, 45 weeks
+  peak-weighted  0.05329 against 0.05412: gain +1.5%, 90% range +0.6% to +2.6%, better on 41 of 55
+  unweighted     0.04561 against 0.04743: gain +3.8%, 90% range +2.9% to +4.8%, better on 54 of 55
+
+[held back 36] final-lean against zs-c3s-gpu-lean: 36 stations, 45 weeks
+  peak-weighted  0.05150 against 0.05347: gain +3.7%, 90% range +2.6% to +4.9%, better on 36 of 36
+  unweighted     0.05121 against 0.05356: gain +4.4%, 90% range +3.2% to +5.6%, better on 34 of 36
+[held back 36] final-flat against zs-c3s-gpu: 36 stations, 45 weeks
+  peak-weighted  0.05500 against 0.05611: gain +2.0%, 90% range +1.0% to +3.0%, better on 29 of 36
+  unweighted     0.04712 against 0.04905: gain +3.9%, 90% range +2.9% to +5.1%, better on 35 of 36
+
+[never seen 30] final-lean against zs-c3s-gpu-lean: 30 stations, 45 weeks
+  peak-weighted  0.04926 against 0.05073: gain +2.9%, 90% range +2.0% to +3.9%, better on 30 of 30
+  unweighted     0.05005 against 0.05185: gain +3.5%, 90% range +2.5% to +4.5%, better on 28 of 30
+[never seen 30] final-flat against zs-c3s-gpu: 30 stations, 45 weeks
+  peak-weighted  0.05274 against 0.05372: gain +1.8%, 90% range +0.8% to +2.9%, better on 25 of 30
+  unweighted     0.04641 against 0.04794: gain +3.2%, 90% range +2.3% to +4.2%, better on 29 of 30

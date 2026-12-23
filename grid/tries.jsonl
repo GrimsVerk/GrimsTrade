@@ -69,3 +69,15 @@
 {"at": "2026-12-23T14:12:29+00:00", "name": "zs-c3s-gpu-lean", "stations": "dev", "n": 19, "w": 0.04805, "u": 0.04783, "mae": 0.06715, "note": "final table, development"}
 {"at": "2026-12-23T14:12:29+00:00", "name": "final-flat", "stations": "dev", "n": 19, "w": 0.05004, "u": 0.04275, "mae": 0.06098, "note": "final table, development"}
 {"at": "2026-12-23T14:12:29+00:00", "name": "final-lean", "stations": "dev", "n": 19, "w": 0.04654, "u": 0.04576, "mae": 0.06503, "note": "final table, development"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "zs-c3s-gpu", "stations": "final", "n": 55, "w": 0.05412, "u": 0.04743, "mae": 0.06688, "note": "final table, all 55"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "zs-c3s-gpu-lean", "stations": "final", "n": 55, "w": 0.0516, "u": 0.05158, "mae": 0.07227, "note": "final table, all 55"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "final-flat", "stations": "final", "n": 55, "w": 0.05329, "u": 0.04561, "mae": 0.06473, "note": "final table, all 55"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "final-lean", "stations": "final", "n": 55, "w": 0.04978, "u": 0.04933, "mae": 0.06978, "note": "final table, all 55"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "zs-c3s-gpu", "stations": "final", "n": 36, "w": 0.05611, "u": 0.04905, "mae": 0.06908, "note": "final table, held back 36"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "zs-c3s-gpu-lean", "stations": "final", "n": 36, "w": 0.05347, "u": 0.05356, "mae": 0.07497, "note": "final table, held back 36"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "final-flat", "stations": "final", "n": 36, "w": 0.055, "u": 0.04712, "mae": 0.06671, "note": "final table, held back 36"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "final-lean", "stations": "final", "n": 36, "w": 0.0515, "u": 0.05121, "mae": 0.07228, "note": "final table, held back 36"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "zs-c3s-gpu", "stations": "final", "n": 30, "w": 0.05372, "u": 0.04794, "mae": 0.06758, "note": "final table, never seen 30"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "zs-c3s-gpu-lean", "stations": "final", "n": 30, "w": 0.05073, "u": 0.05185, "mae": 0.07266, "note": "final table, never seen 30"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "final-flat", "stations": "final", "n": 30, "w": 0.05274, "u": 0.04641, "mae": 0.06572, "note": "final table, never seen 30"}
+{"at": "2026-12-23T14:32:21+00:00", "name": "final-lean", "stations": "final", "n": 30, "w": 0.04926, "u": 0.05005, "mae": 0.0707, "note": "final table, never seen 30"}
