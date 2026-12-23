@@ -531,6 +531,20 @@ def test_a_number_belongs_to_the_fund_in_its_own_label() -> None:
     assert tables.owner({**row, "dims": "LegalEntity=S000000002;"}) == ("S000000002", "")
 
 
+def test_waiting_file_holds_what_the_first_check_could_not_score(tmp_path: Path) -> None:
+    path = Path(__file__).parents[1] / "docs/fund-twins-waiting.json"
+    first = later.unpack(path, tmp_path)
+    counted = later.waiting([first], later.COUNTED)
+    assert len(counted) == 43 and first[later.COUNTED]["passed"] == 67
+    rows = later.pick(tmp_path / "pairs.csv", later.waiting([first], later.EVERY), False)
+    assert {r["name"] for r in rows if r["counted"] == "1"} == counted
+    assert len(later.pick(tmp_path / "rivals.csv", later.waiting([first], later.RIVAL), True)) == 26
+    changed = tmp_path / "changed.json"
+    changed.write_text(path.read_text().replace("0.0015", "0.0014", 1))
+    with pytest.raises(SystemExit):
+        later.unpack(changed, tmp_path)
+
+
 def test_later_check_scores_only_what_was_missing(tmp_path: Path) -> None:
     data, shut = tmp_path / "data", tmp_path / "sealed"
     for d in (data / "nport", data / "rr", data / "trusts", shut / "nport", shut / "rr"):

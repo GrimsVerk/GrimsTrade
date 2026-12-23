@@ -1,5 +1,8 @@
 # Cheaper near-copies among Swedish funds
 
+**Result: the method did not pass.** In the sealed year one of two named copies held up. Two pairs
+are too few to say more. Only Storebrand Sverige to Nordnet Sverige Index is still named.
+
 General information, never personal advice. The question: which funds registered in Sweden are
 near-copies of a cheaper one an ordinary buyer there can really get? US-listed funds do not count.
 
@@ -111,10 +114,23 @@ same data, so a pass says little. Both pairs held up. The rival, Avanza Zero for
 - Two pairs cannot prove a method. The sealed check tests these two names, not the rule at large.
 - Returns are worked out from holdings, not reported by the funds.
 
-## The sealed check
+## The sealed year, scored once (2026-12-23, October 2025 to September 2026)
 
-Frozen lists, first 16 characters of their SHA-256: pairs 8b4a11e3a99ea42d, rival 5ca9d63d2544b432. The scorer
-prints both. With two pairs, a single failure means the claim fails.
+Run once by the holder of the sealed folder. Both fingerprints matched (first 16 characters of
+SHA-256: pairs 8b4a11e3a99ea42d, rival 5ca9d63d2544b432).
+
+| Pair | Held up | Shared | Volatility gap | Wobble | Copy minus original |
+|---|---|---|---|---|---|
+| Storebrand Sverige to Nordnet Sverige Index | yes | 97% | 0.02 | 0.18% | +0.90 |
+| Handelsbanken Sverige Index Criteria to SEB Sverige Indexfond | **no** | 92% | 0.74 | 0.94% | -1.45 |
+
+**The claim failed: 1 of 2 failed, and at most one in ten may.** The SEB fund returned 1.45 points
+less than the original over the year, by the prices of their holdings; the rule allows 0.5. It is no
+longer named as a copy, and no other takes its place. The rival, Avanza Zero for both, failed both.
+
+What is left is one pair that held up for one year. Its money is the lower bound above: about 27
+million kronor a year, if owners of Storebrand Sverige paid only its cheapest class. No further
+search for Swedish pairs is planned.
 
     python -m fundtwins.sweden score --data DIR --sealed DIR
 

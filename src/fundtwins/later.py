@@ -5,6 +5,9 @@ Usage: python -m fundtwins.later --data DIR --sealed DIR --before RESULT.json [R
 The rule and the code are those of ``sealed`` untouched. That code is shown a folder in which the
 pair lists hold only names that every earlier result lists as missing. A pair scored before is
 never looked at again. Only the holder of the sealed folder runs this.
+
+On a fresh machine the frozen lists are gone. ``--waiting docs/fund-twins-waiting.json`` then stands
+in for them and for the first result: it holds the rows still to be scored, copied from them.
 """
 
 from __future__ import annotations
@@ -27,6 +30,7 @@ FROZEN = {
     "rivals.csv": "6022f8ad1515d462",
     "backwards.json": "e59bc2dd73c33c7c",
 }
+WAITING = "8662df51d839eaa3"  # the same for docs/fund-twins-waiting.json
 COUNTED = "counted pairs"
 EVERY = "every share class"
 RIVAL = "rival, same funds: cheapest in the group"
@@ -69,15 +73,33 @@ def put(path: Path, rows: Sequence[Mapping[str, str]]) -> None:
         w.writerows(rows)
 
 
-def run(data: Path, shut: Path, before: Sequence[Result]) -> dict[str, Any]:
-    every = pick(data / "pairs.csv", waiting(before, EVERY), only_counted=False)
-    rival = pick(data / "rivals.csv", waiting(before, RIVAL), only_counted=True)
+def unpack(path: Path, folder: Path) -> Result:
+    """Writes the rows still to be scored into ``folder`` and returns the first result."""
+    body = path.read_bytes()
+    if hashlib.sha256(body).hexdigest()[:16] != WAITING:
+        raise SystemExit(f"{path.name} has changed since it was written")
+    d = json.loads(body)
+    put(folder / "pairs.csv", d["pairs"])
+    put(folder / "rivals.csv", d["rivals"])
+    (folder / "backwards.json").write_text(json.dumps(d["backwards"]))
+    first: Result = d["first_result"]
+    return first
+
+
+def run(
+    data: Path, shut: Path, before: Sequence[Result], lists: Path | None = None
+) -> dict[str, Any]:
+    """``lists`` is the folder of the frozen lists, ``data`` unless they were unpacked elsewhere."""
+    lists = lists or data
+    every = pick(lists / "pairs.csv", waiting(before, EVERY), only_counted=False)
+    rival = pick(lists / "rivals.csv", waiting(before, RIVAL), only_counted=True)
     if {r["name"] for r in every if r["counted"] == "1"} != waiting(before, COUNTED):
         raise SystemExit("the earlier results do not agree on which counted pairs are missing")
     with tempfile.TemporaryDirectory() as tmp:
         view = Path(tmp)
-        for d in ("nport", "rr", "trusts", "backwards.json"):
+        for d in ("nport", "rr", "trusts"):
             (view / d).symlink_to((data / d).resolve())
+        (view / "backwards.json").symlink_to((lists / "backwards.json").resolve())
         put(view / "pairs.csv", every)
         put(view / "rivals.csv", rival)
         new: dict[str, Any] = dict(sealed.run(view, shut))
@@ -98,10 +120,18 @@ def main(argv: list[str]) -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--sealed", type=Path, required=True)
-    ap.add_argument("--before", type=Path, required=True, nargs="+")
+    ap.add_argument("--before", type=Path, nargs="+", default=[])
+    ap.add_argument("--waiting", type=Path)
     a = ap.parse_args(argv)
-    check_frozen(a.data, FROZEN)
     before = [json.loads(p.read_text(encoding="utf-8")) for p in a.before]
+    if a.waiting:
+        with tempfile.TemporaryDirectory() as tmp:
+            first = unpack(a.waiting, Path(tmp))
+            print(json.dumps(run(a.data, a.sealed, [first, *before], Path(tmp)), indent=1))
+        return
+    if not before:
+        ap.error("give --before or --waiting")
+    check_frozen(a.data, FROZEN)
     print(json.dumps(run(a.data, a.sealed, before), indent=1))
 
 

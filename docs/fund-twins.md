@@ -194,3 +194,5 @@ faulty months had raised it.
 keep the same copy. For one, WINDX to VTI, three months in 2019 changed. No fund in the pairs or
 among the counted rivals still wrote fractions in 2025. Two more copies turned up, WFIOX to SPYM and
 SPXE to BBUS. They are marked as found later and not tested, and are in no total.
+
+What is left, and how to do it on a fresh machine: `fund-twins-next.md`.

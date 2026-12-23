@@ -327,7 +327,8 @@ def trust(client: Client, data: Path, sealed: Path, ticker: str) -> str:
 
 
 def links(client: Client, data: Path, page: str, name: str) -> list[str]:
-    """Data-set addresses listed on one of the site's own index pages."""
+    """Data-set addresses listed on one of the site's own index pages, read afresh each time."""
+    (data / "raw" / name).unlink(missing_ok=True)
     html = client.save(page, data / "raw" / name).read_text(encoding="utf-8", errors="replace")
     return sorted({BASE + m for m in re.findall(r'href="(/files/dera/data/[^"]+\.zip)"', html)})
 
@@ -337,7 +338,8 @@ def main(argv: list[str]) -> None:
     ap.add_argument("step", choices=["nport", "holdings", "rr", "ncen", "trusts", "fetch"])
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--sealed", type=Path, required=True)
-    ap.add_argument("--only", default="", help="one quarter, such as 2025q2")
+    ap.add_argument("--only", default="", help="holdings: one quarter, such as 2025q2")
+    ap.add_argument("--since", default="", help="nport and rr: the oldest file wanted")
     a = ap.parse_args(argv)
     client = Client(a.data / "contact.txt")
 
@@ -348,6 +350,8 @@ def main(argv: list[str]) -> None:
     if a.step == "nport":
         for u in links(client, a.data, f"{index}/form-n-port-data-sets", "nport.htm"):
             q = u.split("/")[-1].split("_")[0]
+            if q < a.since:
+                continue
             say(q, nport(client, a.data, a.sealed, q))
     elif a.step == "ncen":
         for u in links(client, a.data, f"{index}/form-n-cen-data-sets", "ncen.htm"):
@@ -360,6 +364,8 @@ def main(argv: list[str]) -> None:
         page = f"{index}/mutual-fund-prospectus-riskreturn-summary-data-sets"
         for u in links(client, a.data, page, "rr.htm"):
             q = u.split("/")[-1].split("_")[0]
+            if q < a.since:
+                continue
             say(q, rr(client, a.data, a.sealed, q, u, text=q in TEXT_FROM))
     elif a.step == "fetch":
         for q in HOLDINGS_FROM:
