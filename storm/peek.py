@@ -86,8 +86,14 @@ def main(fmt, cut, days, assets, tag=""):
         Q = {a: scramble(px, e, rng) for a, px in P.items()}
         C = {a: State(Q[a], m.season(a), None, i0(px)) for a, px in P.items()}
         w = later(bv, P, e)
+        one = np.array([g])
         for a in assets:
-            same(m.fn(U[a])(P[a], fmt, int(g)), m.fn(m.prepare(a, np.array([g]), C, w, Q[a]))(Q[a], fmt, int(g)), f"our forecast {a} {stamp(g)}")
+            x = m.fn(m.prepare(a, one, A, bv, P[a]))(P[a], fmt, int(g))
+            same(x, m.fn(m.prepare(a, one, C, w, Q[a]))(Q[a], fmt, int(g)), f"our forecast {a} {stamp(g)}")
+            # many start times together, as the scoring runs do: the last digits of the arithmetic may differ, which can move a price by one step
+            y = m.fn(U[a])(P[a], fmt, int(g))
+            if np.abs(x - y).max() > 1.001 * U[a]["tick"].max() or (x != y).mean() > 0.001:
+                raise SystemExit(f"PEEK TEST FAILED: together and alone differ, {a} {stamp(g)}")
             for k in KINDS:
                 x = riv[k, a](P[a], fmt, int(g))
                 y = copy.copy(riv[k, a]).attach(Q[a])(Q[a], fmt, int(g))

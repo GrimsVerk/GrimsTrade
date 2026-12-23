@@ -101,7 +101,7 @@ def prompts(px, fmt, a, b, every, seed):
     g = g + rng.integers(0, every, len(g))
     i = g - px.t0
     H = f["steps"] * f["inc"]
-    g = g[(i > 1500) & (i + H < px.n)]
+    g = g[(i > 1500) & (i + H < px.n) & (g + H < b)]  # the jitter must not carry a path past b
     i = g - px.t0
     bad = np.r_[0, np.cumsum(~np.isfinite(px.c))]
     return g[(bad[i + H + 1] - bad[i - 1441]) == 0]
