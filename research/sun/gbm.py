@@ -32,6 +32,8 @@ EXTRA = (
 def cols(names, feats):
     if feats == "all":
         return list(range(len(names)))
+    if feats == "nov":  # everything but the virtual farms
+        return [i for i, n in enumerate(names) if n not in ("a_far", "a_near", "a_now")]
     return [i for i, n in enumerate(names) if n not in EXTRA and not n.startswith("a_")]
 
 

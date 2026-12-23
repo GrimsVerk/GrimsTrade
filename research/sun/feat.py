@@ -79,6 +79,16 @@ def load_day(mode, d, k):
     return (z, ks.index(k)) if k in ks else None
 
 
+def pct(a, q):  # np.nanpercentile along the first axis, a hundred times quicker
+    s = np.sort(a, 0)
+    n = np.isfinite(s).sum(0)
+    h = (n - 1) * q / 100
+    lo = np.clip(np.floor(h).astype(int), 0, None)
+    hi = np.minimum(lo + 1, np.maximum(n - 1, 0))
+    c = np.arange(s.shape[1])
+    return np.where(n > 0, s[lo, c] * (1 - (h - lo)) + s[hi, c] * (h - lo), np.nan)
+
+
 def interp(
     hv, V, h
 ):  # V[n_hours,...] at hours hv -> at fractional hours h; gaps filled from the nearest good hour within 3 h
@@ -414,11 +424,7 @@ def build(i, sealed=False):
                 ld = lead[s_] + 9
                 R_ = blue / max(cs, 0.08) if cs > 0.05 else np.full(4096, np.nan)
                 hb = hist.setdefault(int(h), [])
-                bg = (
-                    np.nanpercentile(np.stack(hb), 15, axis=0)
-                    if len(hb) >= 5
-                    else np.full(4096, 0.13)
-                )
+                bg = pct(np.stack(hb), 15) if len(hb) >= 5 else np.full(4096, 0.13)
                 if np.isfinite(R_).mean() > 0.9:
                     hb.append(R_.astype("f4"))
                     hb[:] = hb[-25:]

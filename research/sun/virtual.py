@@ -266,7 +266,7 @@ def real(
     return [np.concatenate(x) for x in zip(*o, strict=True)] if o else None
 
 
-def fit(cap=500000):
+def fit(cap=500000, folds=99):
     t0 = time.time()
     PL = [Place(f[:-4]) for f in sorted(os.listdir(XD)) if f.endswith(".npz") and "tmp" not in f]
     E = [p.eye() for p in PL]
@@ -284,14 +284,14 @@ def fit(cap=500000):
         5
     ):  # before the first refit: leave out every fifth week in turn, all of it older than any test
         J.append(("w", w))
-    J += [("f", f) for f in range(len(FOLDS) - 1) if FOLDS[f] <= last]
+    J += [("f", f) for f in range(min(len(FOLDS) - 1, folds)) if FOLDS[f] <= last]
     r = np.random.default_rng(0)
     for kind, f in J:
 
         def use(d, train):
             if kind == "w":
                 w = (d - lo).astype(int) // 7 % 5
-                return (d < FOLDS[0]) & ((w != f) if train else (w == f))  # noqa: B023
+                return (d < FOLDS[0] - 2 * D1) & ((w != f) if train else (w == f))  # noqa: B023
             return d < FOLDS[f] - 2 * D1 if train else (d >= FOLDS[f]) & (d < FOLDS[f + 1])  # noqa: B023
 
         X, y = [], []

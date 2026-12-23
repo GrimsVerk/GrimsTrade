@@ -1,0 +1,13 @@
+# own environment for research/sun; the repository's own environment stays as it is
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==27.0.0
+lightgbm==4.7.0
+eccodes==2.51.0
+requests==2.34.2
+urllib3==2.8.1
+numcodecs==0.17.1
+scipy==1.18.1
+scikit-learn==1.10.0
+jax==0.12.2
+optax==0.2.9

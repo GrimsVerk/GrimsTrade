@@ -14,6 +14,7 @@ from loc import HOME, SEALED
 
 OUT = HOME + "/farm/"
 SEAL = SEALED + "/farm/"
+os.makedirs(OUT, exist_ok=True)
 os.makedirs(SEAL, exist_ok=True)
 S = "https://oedi-data-lake.s3.amazonaws.com/"
 P = "pvdaq/2023-solar-data-prize/"
