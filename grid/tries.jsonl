@@ -30,3 +30,4 @@
 {"at": "2026-12-23T02:34:36+00:00", "name": "c3t-base", "stations": "dev", "n": 19, "w": 0.05495, "u": 0.04659, "mae": 0.06601, "note": "zero-shot plain, 491 of 5745 station-days, days shared by ['c3t-base', 'c3t-c300']"}
 {"at": "2026-12-23T02:34:36+00:00", "name": "c3t-c300", "stations": "dev", "n": 19, "w": 0.0499, "u": 0.04864, "mae": 0.06817, "note": "zero-shot lean, 491 of 5745 station-days, days shared by ['c3t-base', 'c3t-c300']"}
 {"at": "2026-12-23T02:34:36+00:00", "name": "c3t-c300", "stations": "dev", "n": 19, "w": 0.05423, "u": 0.04646, "mae": 0.06555, "note": "zero-shot plain, 491 of 5745 station-days, days shared by ['c3t-base', 'c3t-c300']"}
+{"at": "2026-12-23T02:43:18+00:00", "name": "trees-19", "stations": "dev", "n": 19, "w": 0.0496, "u": 0.04893, "mae": 0.06926, "note": "zs=['c3t-base'] lean=1 [] "}

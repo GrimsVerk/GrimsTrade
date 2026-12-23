@@ -78,6 +78,39 @@ def test_model_input_does_not_see_the_future(frames):
     np.testing.assert_array_equal(frames[0][1], frames[1][1])
 
 
+def test_model_input_equals_the_benchmarks_own(tmp_path):
+    from types import SimpleNamespace
+
+    from openstef_beam.backtesting.restricted_horizon_timeseries import RestrictedHorizonVersionedTimeSeries
+    from openstef_core.datasets import VersionedTimeSeriesDataset
+    from openstef_foundation_models.models.forecasting.chronos.common import ChronosEngine
+
+    root = tmp_path / "liander_dataset"
+    root.mkdir()
+    synth.main(root)
+    tp = gridlib.Liander2024TargetProvider(data_dir=root)
+    t = next(t for t in tp.get_targets() if t.group_name == "wind_park")
+    parts = [tp.get_measurements_for_target(t), tp.get_predictors_for_target(t)]
+    data = RestrictedHorizonVersionedTimeSeries(
+        VersionedTimeSeriesDataset.concat(parts, mode="outer"), ISSUE.to_pydatetime()
+    )
+    w = data.get_window(ISSUE - pd.Timedelta(days=10), ISSUE + pd.Timedelta(days=3), ISSUE).data
+    names = [c for c in w if c == "load" or c in zeroshot.BASE]
+    window = SimpleNamespace(
+        target_column="load",
+        feature_names=names[1:],
+        forecast_start=ISSUE,
+        sample_interval=zeroshot.STEP,
+        data=w,
+    )
+    engine = ChronosEngine(SimpleNamespace(metadata=SimpleNamespace(max_covariates=None)))
+    want, _ = engine.build_inputs([window], 960, 304)
+    got, _ = zeroshot.pack([m for _, m in zeroshot.build(t, [ISSUE], "base", 960, 304, tp, None)], 960, None)
+    assert names[0] == "load" and set(want) == set(got)
+    for k in want:
+        np.testing.assert_array_equal(want[k], got[k])
+
+
 def test_walk_forward_does_not_see_the_future():
     import train
 

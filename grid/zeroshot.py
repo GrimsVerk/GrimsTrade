@@ -159,8 +159,13 @@ def calendar_rows(idx: pd.DatetimeIndex) -> np.ndarray:
     return np.stack([np.maximum(weekend, free), free])
 
 
-def build(t, issues, cov, ctx, hor, tp, group_loads):
-    """Yield (issue, rows) with rows = target first, then covariates, over context + horizon."""
+def build(t, issues, cov, ctx, hor, tp, group_loads, days=3):
+    """Yield (issue, rows) with rows = target first, then covariates, over context + horizon.
+
+    With `cov` = base the rows equal the benchmark's own, value for value: covariates in the order of the
+    dataset, and none beyond `days` although the network's window is a patch longer. With another order and
+    a filled last patch, forecasts moved by 0.13% of the station's range on average (one feeder, tiny).
+    """
     load = tp.get_measurements_for_target(t)
     pred = tp.get_predictors_for_target(t)
     ds = VersionedTimeSeriesDataset.concat([load, pred], mode="outer")
@@ -172,8 +177,9 @@ def build(t, issues, cov, ctx, hor, tp, group_loads):
         }
         for part in cov.split("+"):
             names += [c for c in extra.get(part, []) if c in ds.feature_names]
+    names.sort(key=ds.feature_names.index)
     for iss in issues:
-        lo, hi = iss - ctx * STEP, iss + hor * STEP
+        lo, hi = iss - ctx * STEP, iss + min(hor, days * 96) * STEP
         w = (
             ds.filter_by_range(start=max(lo, iss - max(ctx * STEP, pd.Timedelta(days=60))), end=hi)
             .filter_by_available_before(iss)
@@ -225,7 +231,7 @@ def group_loader(tp):
         for name, d in cache[t.group_name].items():
             if name == t.name:
                 continue
-            s = d.loc[(d.index >= grid[0]) & (d["available_at"] <= iss), "load"]
+            s = d.loc[(d.index >= grid[0]) & (d["available_at"] < iss), "load"]
             s = s[~s.index.duplicated()].reindex(grid)
             out.append(((s - s.mean()) / (s.std() + 1e-9)).to_numpy("f4"))
         with np.errstate(all="ignore"):
@@ -313,7 +319,7 @@ def main() -> None:
             buf.clear()
             biss.clear()
 
-        for iss, m in build(t, issues, a.cov, ctx, hor, tp, gl):
+        for iss, m in build(t, issues, a.cov, ctx, hor, tp, gl, a.days):
             if a.flip:
                 m[0] *= -1
             buf.append(m)

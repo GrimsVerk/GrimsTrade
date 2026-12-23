@@ -26,5 +26,34 @@ solved:
 Because of 9 and the 06:00 change, `t1` and the mean-shift scores in the handover are not exactly
 comparable with new runs.
 
-**Next:** tiny on the 19 stations, our forecasts against the official ones one by one, the deciding
-tests, then Chronos-3 small on the 19.
+## 23 December 2026, second stage: our Chronos-3 forecasts were not quite the official ones
+
+**Critic's finding 3 was right to ask.** On one feeder (tiny, all 305 scored days) our forecasts differed from the
+official code's by 0.14% of the station's range on average. The engine was not the cause: with the official
+engine (ONNX Runtime) the gap stayed at 0.13%. Our inputs differed in two ways:
+- the three weather rows were in another order than in the benchmark;
+- the network's window is 16 quarter-hours longer than three days. The benchmark leaves those empty, we
+  filled them with weather forecasts.
+
+Both are fixed in `zeroshot.py`. On four dates every input value now equals the official one, and so does
+the output (largest difference 0.00000005 of the range). A new test in `test_leak.py` guards it. The
+effect on the score of that feeder was small: 0.03616 ours, 0.03612 official.
+
+All tiny forecasts are being made again, with full precision. The scores below come from the old
+forecasts and stand as tries.
+
+**Deciding tests, 19 development stations, practice, old inputs, tilted, peak-weighted**
+
+| Test | Score | Rival on the same days | Verdict |
+|---|---|---|---|
+| History 120 days instead of 60 (every third day) | 0.05019 | 0.05062 | 0.8% better; the bar was 1.5% |
+| History 300 days (every twelfth day) | 0.04990 | 0.05015 | 0.5% better |
+| Small network as corrector | 0.05276 | 0.05046 | worse |
+| The same with Chronos-3's inner state | 0.05319 | 0.05046 | worse |
+| Tree model as corrector (`trees-19`) | 0.04960 | 0.05046 | 1.7% better, unweighted 0.0489 against 0.0503 |
+
+Tests 1 and 2 both fail their bar. By the handover's own rule 0.049 is unlikely, unless Chronos-3 small
+lifts everything. The averages with extra inputs (`wide`, `neighbour`) are not scored yet.
+
+**Next:** tiny again; official against ours for the wind park and the transformer; the graphics-card check,
+waiting for its turn on the card; then Chronos-3 small on the 19 stations and the four rows.
