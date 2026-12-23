@@ -12,6 +12,10 @@ The key is cut out of every message this file prints or raises.
 The licence. Prices belong to the power exchanges and are not on ENTSO-E's free re-use list: use them, name the source, never publish
 them. So nothing here may be committed, put on a page or kept in a GitHub cache.
 
+Seen in the first real replies (2026-12-23): about 30 seconds a request whatever its size, and now and then a gateway error 599, hence several side by side;
+Bulgaria in leva until 21 January 2022 (converted at the legal rate); Romania in lei until 17 June 2021 (left out: that rate floats); no Irish prices for the
+autumn clock change of 2021, 2022 and 2023 (left empty); a second auction for DE and AT on every day, always with position 2.
+
 Prices from SEAL on are refused unless the caller passes sealed=True: only the sealed test and the live desk do."""
 import os,sys,re,io,time,json,threading,zipfile,random,datetime as D,xml.etree.ElementTree as ET,numpy as np
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +24,8 @@ URL='https://web-api.tp.entsoe.eu/api'; _u=os.environ.get('ENTSOE_FAKE',''); URL
 SEAL=D.date(2025,12,21)   # first sealed delivery day
 QUARTERS=D.datetime(2025,9,30,22,tzinfo=D.UTC)                    # from delivery day 1 October 2025 the common auction sells quarter-hours
 PER_MIN=int(os.environ.get('ENTSOE_PER_MIN',240))                 # the limit is 400 a minute per key; past it the key is shut out for minutes
+WIDE,MOST=(int(x) for x in os.environ.get('ENTSOE_WIDE','4 16').split())                                                    # requests side by side: at the start, and at most
+PEG={'BGN':1.95583}   # Bulgaria's prices were in leva until January 2022. The lev was tied to the euro by law at this rate, so the conversion is exact; no other currency is converted
 UTC=D.UTC; H=D.timedelta(hours=1)
 class EntsoeError(Exception): pass
 class KeyRefused(EntsoeError): pass
@@ -73,7 +79,7 @@ def parse(content):
     return out
 def hourly(series,eic,note=None):
     """{UTC hour: price}. One auction per hour: position 1, or the series without a position; never the exchange's own second auction (Austria and
-    Germany have one). Euro per MWh only. An hour needs all its parts. If the same hour is there in two steps, the one the common auction sells is used:
+    Germany have one). Euro per MWh, or leva at their fixed rate. An hour needs all its parts. If the same hour is there in two steps, the one the common auction sells is used:
     hours before 1 October 2025, the shortest step after. A later series replaces an earlier one with the same step."""
     note={} if note is None else note; best={}
     def say(k): note[k]=note.get(k,0)+1
@@ -81,12 +87,14 @@ def hourly(series,eic,note=None):
         if s['zone']!=eic: say('other zone'); continue
         if s['contract'] not in ('','A01'): say('not day-ahead'); continue
         if s['seq']>1: say(f"auction {s['seq']} left out"); continue
-        if s['currency']!='EUR' or s['unit'] not in ('MWH',''): say(f"{s['currency']} per {s['unit']} left out"); continue
+        per=1. if s['currency']=='EUR' else PEG.get(s['currency'])
+        if per is None or s['unit'] not in ('MWH',''): say(f"{s['currency']} per {s['unit']} left out"); continue
+        if per!=1: say(f"{s['currency']} turned into euro")
         hrs={}
         for t,x in s['points'].items(): hrs.setdefault(t.replace(minute=0),{})[t.minute]=x
         for h,parts in hrs.items():
             if len(parts)!=60//s['step']: say('hours with parts missing'); continue
-            rank=(s['seq']==1,(-s['step'] if h>=QUARTERS else s['step'])); x=sum(parts.values())/len(parts); old=best.get(h)
+            rank=(s['seq']==1,(-s['step'] if h>=QUARTERS else s['step'])); x=sum(parts.values())/len(parts)/per; old=best.get(h)
             if old and rank==old[0] and abs(old[1]-x)>.005: say('hours sent twice with two prices')
             if old is None or rank>=old[0]: best[h]=(rank,x,s['step'])
     return {h:v[1] for h,v in best.items()}
@@ -95,13 +103,31 @@ def hourly(series,eic,note=None):
 class Client:
     def __init__(self,session=None,sleep=time.sleep,clock=time.monotonic,until=None,per_min=PER_MIN,tries=8):
         import requests; self.rq=requests; self.s=session or requests.Session(); self.sleep,self.clock,self.until=sleep,clock,until; self.gap=60/per_min; self.next=0.; self.pause=0.; self.lock=threading.Lock(); self.tries=tries; self.mode='header' if token() else 'proxy'; self.asked=0
-        if session is None: self.s.mount('https://',requests.adapters.HTTPAdapter(pool_maxsize=8))
+        self.gate=threading.Condition(); self.open=0; self.wide=WIDE; self.raising=True; self.batch=[]; self.trouble=0; self.base=None; self.steps=[]
+        if session is None: self.s.mount('https://',requests.adapters.HTTPAdapter(pool_maxsize=MOST))
     def _wait(self,s):
         if self.until is not None and self.clock()+s>self.until: raise EntsoeError('no time left')
         if s>0: self.sleep(s)
     def _turn(self):   # one request per gap, for all threads together; a pause after "too many requests" holds them all
         with self.lock: now=self.clock(); t=max(now,self.next,self.pause); self.next=t+self.gap; self.asked+=1
         self._wait(t-now)
+    def _enter(self):
+        with self.gate:
+            while self.open>=self.wide: self.gate.wait()
+            self.open+=1
+    def _leave(self,seconds,trouble,refused):
+        """How many requests may run side by side. After each batch of good replies: two more while they come as fast as the first batch did; if they slow down by
+        a third, or more than a tenth of a batch fails, two fewer and never up again. "Too many requests": back to the start at once, and never up again."""
+        with self.gate:
+            self.open-=1; self.trouble+=trouble
+            if refused: self.wide,self.raising,self.batch,self.trouble=WIDE,False,[],0
+            elif not trouble: self.batch.append(seconds)
+            if len(self.batch)>=max(8,self.wide):
+                m=sorted(self.batch)[len(self.batch)//2]; self.base=self.base or m; slow=m>self.base*4/3 or self.trouble>len(self.batch)/10; self.steps.append((self.wide,round(m,1)))
+                if slow: self.wide,self.raising=max(WIDE,self.wide-2),False
+                elif self.raising: self.wide=min(MOST,self.wide+2)
+                self.batch,self.trouble=[],0
+            self.gate.notify_all()
     def ask(self,params):
         """The body of one good reply. Tries again on a lost connection, a server error, a cut reply and "too many requests"."""
         why=''
@@ -110,9 +136,11 @@ class Client:
             if mode=='header': h['SECURITY_TOKEN']=token()
             elif mode=='param': p['securityToken']=token()
             wait=min(2**(n+1),60)*(.8+.4*random.random())
-            try: r=self.s.get(URL,params=p,headers=h,timeout=(20,120),allow_redirects=False)   # a redirect would carry the key elsewhere
-            except self.rq.RequestException as e: why=f'no connection ({type(e).__name__})'; self._wait(wait); continue
-            code=r.status_code
+            self._enter(); t=self.clock(); code=0
+            try: r=self.s.get(URL,params=p,headers=h,timeout=(20,120),allow_redirects=False); code=r.status_code   # a redirect would carry the key elsewhere
+            except self.rq.RequestException as e: why=f'no connection ({type(e).__name__})'
+            finally: self._leave(self.clock()-t,code not in (200,400,401,403,429),code==429)
+            if not code: self._wait(wait); continue
             if code in (401,403):
                 if mode=='header' and self.mode=='header': self.mode='param'; continue   # one other way, once
                 if mode!=self.mode: continue                                             # another thread has just switched
@@ -151,7 +179,7 @@ def get(cl,zone,a,b,sealed=False):
     if b>=SEAL and not sealed: raise Sealed(f'{b} is in or after the sealed year')
     note={}; lo,hi=day0(a),day0(b+D.timedelta(1)); h=hourly(cl.series(ZONES[zone][0],lo,hi),ZONES[zone][0],note)
     return {t:x for t,x in h.items() if lo<=t<hi},note
-def load(first,last,zones=None,sealed=False,client=None,where=None,threads=4,fresh=0):
+def load(first,last,zones=None,sealed=False,client=None,where=None,fresh=0):
     """Fetch what is not stored yet. A file whose last days are still open is fetched again, and so are the files of the last `fresh` days. Returns the notes."""
     where=where or DIR; os.makedirs(where,exist_ok=True); cl=client or Client(); todo=[]; notes={}
     for z in zones or ZONES:
@@ -161,9 +189,9 @@ def load(first,last,zones=None,sealed=False,client=None,where=None,threads=4,fre
     def one(q):
         z,a,b,f=q; h,note=get(cl,z,a,b,sealed); t=sorted(h); np.savez(f+'.tmp.npz',hour=np.array([int(x.timestamp())//3600 for x in t],'i8'),price=np.array([h[x] for x in t],'f8')); os.replace(f+'.tmp.npz',f)
         want=round((day0(b+D.timedelta(1))-day0(a))/H); note.update(hours=len(t),missing=want-len(t)); json.dump(note,open(f[:-4]+'.json','w')); return f'{z} {a} {b}',note
-    with ThreadPoolExecutor(threads) as ex:
+    with ThreadPoolExecutor(MOST) as ex:
         for k,n in ex.map(one,todo): notes[k]=n
-    print(f'ENTSO-E: {len(todo)} files fetched with {cl.asked} requests, key sent as {cl.mode}',flush=True); return notes
+    print(f'ENTSO-E: {len(todo)} files fetched with {cl.asked} requests, key sent as {cl.mode}, side by side and seconds each: {cl.steps[:1]+cl.steps[-1:]}',flush=True); return notes
 def table(first,last,zones=None,where=None,sealed=False):
     """Stored prices as one array [day, zone, 24] of Brussels days first..last, and which hours are real. The clock change: the missing hour in spring stays empty,
     the doubled hour in autumn is the mean of the two."""

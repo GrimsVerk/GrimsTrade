@@ -17,12 +17,14 @@ def inputs(M,D,i,b):
     R=lambda x,k:np.roll(x,k,2); F+=[(R(b,k)-b)/S for k in (1,-1,2,-2)]+[np.argsort(np.argsort(b,2),2).astype(float),R(l1,1)/S,R(l1,-1)/S]     # the hours beside it, and its rank in the day
     F+=[back(rr,2)/S,back(rr,7)/S,g(l1[:,:,-4:].mean(2,keepdims=True)/S),(L1-L7)/S,g(S),g((L1.max(2,keepdims=True)-L1.min(2,keepdims=True))/S)] # older misses, size of the market's moves
     return np.stack([np.asarray(f,'f4') for f in F],-1),cat,S,r
-def run(M,D,i,base,warm=60,step=7,win=420,trees=250,nt=4,seeds=(1,2,3),first=None):
-    """returns [n,z,24]. first = skip fits whose block ends before this row (live needs only the last block)"""
+def run(M,D,i,base,warm=60,step=7,win=420,trees=250,nt=4,seeds=(1,2,3),first=None,part=None):
+    """returns [n,z,24]. first = skip fits whose block ends before this row (live needs only the last block).
+    part = (q,k): make only every k-th refit, starting with number q; rows of the other refits stay empty. The refits do not depend on each other."""
     K,n,Z,_=M.shape; b=base; out=b.copy(); X,cat,S,r=inputs(M,D,i,b); ok=np.isfinite(r).all(2); Y=np.arcsinh(r/S)
     for t in range(warm,n,step):
         e=min(t+step,n)
         if first is not None and e<=first: continue
+        if part and (t-warm)//step%part[1]!=part[0]: out[t:e]=np.nan; continue
         a=max(3,t-win); k=ok[a:t]; w=np.repeat(np.repeat(.5**((t-1-np.arange(a,t))/180.)[:,None],Z,1)[k],24)
         ds=lgb.Dataset(X[a:t][k].reshape(-1,X.shape[-1]),Y[a:t][k].reshape(-1),weight=w,categorical_feature=cat,params=dict(max_bin=127,cat_smooth=50,verbose=-1),free_raw_data=False); h=0.
         for sd in seeds: h=h+lgb.train(dict(objective='l1',learning_rate=.03,num_leaves=48,min_data_in_leaf=400,feature_fraction=.5,bagging_fraction=.6,bagging_freq=1,num_threads=nt,verbose=-1,seed=sd,max_bin=127,lambda_l2=20,cat_smooth=50,deterministic=True,force_row_wise=True),ds,trees).predict(X[t:e].reshape(-1,X.shape[-1]),num_threads=nt)/len(seeds)

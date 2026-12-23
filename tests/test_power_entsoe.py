@@ -249,6 +249,15 @@ def test_what_is_not_euro_day_ahead_or_this_zone_is_left_out(en: Any) -> None:
     assert note == {"PLN per MWH left out": 1, "not day-ahead": 1, "other zone": 1}
 
 
+def test_leva_become_euro_at_the_legal_rate(en: Any) -> None:
+    """Seen in the first real replies: Bulgaria was priced in leva until January 2022."""
+    note: dict[str, int] = {}
+    text = document(series(A, B, [195.583] * 24, currency="BGN"))
+    got = en.hourly(en.parse(text), DE, note)
+    assert len(got) == 24 and all(abs(x - 100) < 1e-9 for x in got.values())
+    assert note == {"BGN turned into euro": 1}
+
+
 def test_a_later_series_wins_and_the_difference_is_noted(en: Any) -> None:
     note: dict[str, int] = {}
     text = document(series(A, B, [1.0] * 24), series(A, B, [2.0] + [1.0] * 23))
@@ -465,3 +474,110 @@ def test_zone_table(en: Any) -> None:
     # The night the clocks change: the auction for 28 March 2027 closes the day before.
     assert close("CH", date(2027, 3, 28)).hour == 10 and close("CH", date(2027, 3, 29)).hour == 9
     assert all(math.isfinite(close(k, winter).timestamp()) for k in zones)
+
+
+# The shape of real replies (2026-12-23): which positions were sent, in which order the auctions
+# came, the period's ends. Every number is made up: a position's price is the position itself.
+
+
+def shape(sent: str) -> dict[int, float]:
+    """'1-73 75-79' -> the positions that were sent, each with its own number as the price."""
+    ranges = [[int(x) for x in part.split("-")] for part in sent.split()]
+    return {k: float(k) for a, b in ranges for k in range(a, b + 1)}
+
+
+def test_real_shape_quarter_hours_with_positions_left_out(en: Any) -> None:
+    """NO2, 12 November 2025: no auction number, positions 74 and 80 not sent."""
+    text = document(series(A, B, shape("1-73 75-79 81-96"), "PT15M", seq=None))
+    got = en.hourly(en.parse(text), DE)
+    assert len(got) == 24
+    assert got[A] == 2.5  # positions 1 to 4
+    assert got[A + timedelta(hours=18)] == (73 + 73 + 75 + 76) / 4
+    assert got[A + timedelta(hours=19)] == (77 + 78 + 79 + 79) / 4
+
+
+def test_real_shape_two_auctions_in_quarter_hours_the_second_one_first(en: Any) -> None:
+    """DE, 12 November 2025: position 2 comes before position 1, both complete."""
+    other = series(A, B, {k: 1000.0 + k for k in range(1, 97)}, "PT15M", seq=2)
+    text = document(other, series(A, B, shape("1-96"), "PT15M", seq=1))
+    note: dict[str, int] = {}
+    got = en.hourly(en.parse(text), DE, note)
+    assert [got[A + timedelta(hours=h)] for h in range(24)] == [4 * h + 2.5 for h in range(24)]
+    assert note == {"auction 2 left out": 1}
+
+
+def test_real_shape_autumn_clock_change_in_quarter_hours(en: Any, tmp_path: Path) -> None:
+    """NL, 26 October 2025: 100 quarter-hours in one period; 27, 28 and 56 not sent."""
+    day = date(2025, 10, 26)
+    text = document(series(*local(day), shape("1-26 29-55 57-100"), "PT15M", seq=None))
+    en.load(day, day, ["DE"], client=client(en, Server(Reply(text))), where=str(tmp_path))
+    prices, real = en.table(day, day, ["DE"], str(tmp_path))
+    assert real.all()
+    third, fourth = (9 + 10 + 11 + 12) / 4, (13 + 14 + 15 + 16) / 4
+    assert prices[0, 0, 2] == (third + fourth) / 2  # 02:00 comes twice: the mean
+    assert prices[0, 0, 5] == (25 + 26 + 26 + 26) / 4
+    assert prices[0, 0, 12] == (53 + 54 + 55 + 55) / 4
+    assert prices[0, 0, 23] == (97 + 98 + 99 + 100) / 4
+
+
+def test_real_shape_spring_clock_change(en: Any, tmp_path: Path) -> None:
+    """NL, 30 March 2025: 23 hours in one period; 13 and 14 not sent."""
+    day = date(2025, 3, 30)
+    text = document(series(*local(day), shape("1-12 15-23"), seq=None))
+    en.load(day, day, ["DE"], client=client(en, Server(Reply(text))), where=str(tmp_path))
+    prices, real = en.table(day, day, ["DE"], str(tmp_path))
+    assert [h for h in range(24) if not real[0, 0, h]] == [2]  # 02:00 does not exist
+    assert prices[0, 0, 1] == 2 and prices[0, 0, 3] == 3
+    assert list(prices[0, 0, 12:16]) == [12, 12, 12, 15] and prices[0, 0, 23] == 23
+
+
+def pace(en: Any, seconds: Callable[[int], float], status: Callable[[int], int]) -> Any:
+    """200 requests one after another, each with its own duration and status."""
+    clock = Clock()
+    count = [0]
+
+    def answer(params: dict[str, Any]) -> Reply:
+        count[0] += 1
+        clock.now += seconds(count[0])
+        return Reply(NOTHING, status(count[0]))
+
+    one = client(en, Server(by=answer), clock, tries=50)
+    for _ in range(200):
+        one.ask({})
+    return one
+
+
+def test_requests_side_by_side_grow_only_while_the_server_keeps_up(en: Any) -> None:
+    steady = pace(en, lambda n: 30.0, lambda n: 200)
+    assert steady.steps[0] == (en.WIDE, 30.0) and steady.wide == en.MOST and steady.raising
+    slower = pace(en, lambda n: 30.0 if n <= 30 else 60.0, lambda n: 200)
+    assert not slower.raising and en.WIDE <= slower.wide < en.MOST
+    failing = pace(en, lambda n: 30.0, lambda n: 599 if n > 30 and n % 4 == 0 else 200)
+    assert not failing.raising and failing.wide < en.MOST
+    refused = pace(en, lambda n: 30.0, lambda n: 429 if n == 60 else 200)
+    assert not refused.raising and refused.wide == en.WIDE
+
+
+def test_never_more_requests_side_by_side_than_allowed(en: Any) -> None:
+    import threading
+
+    now, most, lock = [0], [0], threading.Lock()
+    together = threading.Barrier(en.WIDE, timeout=30)  # opens once that many are inside
+
+    def answer(params: dict[str, Any]) -> Reply:
+        with lock:
+            now[0] += 1
+            most[0] = max(most[0], now[0])
+        together.wait()
+        with lock:
+            now[0] -= 1
+        return Reply(NOTHING)
+
+    one = client(en, Server(by=answer), per_min=10**9)
+    one.raising = False
+    threads = [threading.Thread(target=one.ask, args=({},)) for _ in range(40)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert most[0] == en.WIDE and one.open == 0

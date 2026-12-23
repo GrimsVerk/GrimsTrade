@@ -32,6 +32,17 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     of the free re-use list, so they are for our own use: never in the repo, the record, GitHub's
     cache or an artifact. The job therefore fetches what the models look back on (1,500 days) anew
     every night. Great Britain is dropped (no prices there any more).
+  - **What the first real replies showed (2026-12-23).** Bulgaria was priced in leva until January
+    2022 (converted at the legal fixed rate), Romania in lei until June 2021 (left empty: that rate
+    floats), three Irish autumn days are missing. Compared with the development prices, 25 zones
+    that are one country agree, once two mistakes of the *development* file are taken out: for
+    Germany and Austria it averaged the common auction with a second one from October 2025 on, and
+    Ireland's prices were dated one day late. Evidence in `power/retrain.py` (`corrected`). So the
+    first practice score had a wrong target in three countries. Open: from October 2025 the two
+    sources differ for Ireland by about 4 euro per MWh, cause unknown. Ireland stays in the test,
+    with ENTSO-E's price as published; decided before any score on it was seen.
+  - **ENTSO-E needs about 30 seconds a request**, so the loader asks several at once: 4 to begin
+    with, up to 16 while replies stay as fast, back down when they slow or fail.
   - **Price zones, not countries**: 43, on ENTSO-E's codes; a country average cannot be bought.
     Prices of days before a zone's own history starts are filled from its neighbours, as model
     input only: never scored.

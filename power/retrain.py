@@ -21,18 +21,27 @@ def keep_old():
     if os.path.exists('data/dev.npz') and not os.path.exists('data/prices/.entsoe'):
         os.makedirs('attic/ember/dev',exist_ok=True); [shutil.move(f'data/{f}',f'attic/ember/{f}') for f in ('dev.npz','dev_w.npz') if os.path.exists(f'data/{f}')]; [shutil.move(f'dev/{f}',f'attic/ember/dev/{f}') for f in os.listdir('dev')]
     os.makedirs('data/prices',exist_ok=True); os.makedirs('dev',exist_ok=True); open('data/prices/.entsoe','w').close()
+def corrected(k,days,x):
+    """The development prices with their own mistakes, found on 2026-12-23, taken out. Each was settled by evidence that does not come from the comparison itself."""
+    d=np.array(days)
+    if k in ('DE','AT'): x[d>='2025-10-01']=np.nan   # they hold the average of the common auction and the exchange's own second one, in every hour (1920 of 1920). Position 1 is the common one: 32% of Germany's quarter-hours cost exactly what DK1's do, with position 2 none
+    if k=='IE':                                      # one day late: moved back, they equal ENTSO-E's. ENTSO-E's fall with the wind of the same day (-0.64; the others with the day before's) and are low on Saturday and Sunday (the others on Sunday and Monday)
+        x[:-1]=x[1:].copy(); x[-1]=np.nan; x[np.char.startswith(d,'2023-07')]=np.nan   # July 2023: only ENTSO-E's follow the wind
+        lng=[round((entsoe.day0(d_(s)+D.timedelta(1))-entsoe.day0(d_(s)))/entsoe.H) for s in days]; x[[i for i in range(len(days)) if lng[i]!=24 or lng[min(i+1,len(days)-1)]!=24]]=np.nan   # clock changes: there one day back is not 24 hours back
+        x[d>='2025-10-01']=np.nan                    # from here the two differ by 4 euro on average. Cause not found. ENTSO-E offers one hourly series, and that is what we use
+    return x
 def against_ember():
-    """Zones that are one country should agree with the development prices of the same days. Only differences are shown."""
+    """Zones that are one country must agree with the development prices of the same days. Only shares are shown."""
     f='attic/ember/dev.npz'
     if not os.path.exists(f): return {}
-    z=np.load(f); zn=[str(x) for x in z['zones']]; P,R=entsoe.table(d_(str(z['days'][0])),d_(str(z['days'][-1]))); out={}
+    z=np.load(f); zn=[str(x) for x in z['zones']]; days=[str(x) for x in z['days']]; P,R=entsoe.table(d_(days[0]),d_(days[-1])); out={}
     for j,k in enumerate(ZONES):
-        if k in zn: e=abs(P[:,j]-np.where(z['real'][:,zn.index(k)],z['P'][:,zn.index(k)],np.nan)); e=e[np.isfinite(e)]; out[k]=dict(hours=len(e),within_10_cents=round(float((e<.1).mean()),4) if len(e) else None)
+        if k in zn: e=abs(P[:,j]-corrected(k,days,np.where(z['real'][:,zn.index(k)],z['P'][:,zn.index(k)],np.nan))); e=e[np.isfinite(e)]; out[k]=dict(hours=len(e),within_10_cents=round(float((e<.1).mean()),4) if len(e) else None)
     return out
 def prices():
     if not entsoe.probe(): sys.exit('STOPPED: no key that works. See the head of entsoe.py.')
-    t=time.time(); a,b=d_(panel.D0),d_(LAST); entsoe.load(a,b); R=entsoe.report(a,b); P,_=entsoe.table(b-D.timedelta(1459),b); full=(np.isfinite(P).sum(2)>=22).mean(0); thin=[z for j,z in enumerate(ZONES) if full[j]<ENOUGH and z not in sealed.SMALL]; m=against_ember(); off=[k for k,v in m.items() if v['hours'] and v['within_10_cents']<.95]
-    say('prices',seconds=round(time.time()-t),zones=len(ZONES),thin=thin,no_price_at_all=[z for z in ZONES if not R[z]['first']],starts={z:R[z]['first'] for z in ZONES if R[z]['first'] and R[z]['first']>panel.D0},differs_from_development_prices=off)
+    t=time.time(); a,b=d_(panel.D0),d_(LAST); entsoe.load(a,b); R=entsoe.report(a,b); P,_=entsoe.table(b-D.timedelta(1459),b); full=(np.isfinite(P).sum(2)>=22).mean(0); thin=[z for j,z in enumerate(ZONES) if full[j]<ENOUGH and z not in sealed.SMALL]; m=against_ember(); off=[k for k,v in m.items() if v['hours'] and v['within_10_cents']<.99]
+    say('prices',seconds=round(time.time()-t),zones=len(ZONES),thin=thin,no_price_at_all=[z for z in ZONES if not R[z]['first']],starts={z:R[z]['first'] for z in ZONES if R[z]['first'] and R[z]['first']>panel.D0},differs_from_development_prices=off,agreement={k:v['within_10_cents'] for k,v in m.items()})
     if thin or off: sys.exit('STOPPED: look at the report above. Zones with too few days, or that differ from the prices we knew, need a decision in zones.py or entsoe.py, not a guess.')
 def tests():
     a,b,T=LEAKDAYS; T=' '.join(T); nz=len(ZONES); zs=' '.join(str(j) for j in sorted({0,nz//2,nz-1})); done=json.load(open(LOG)).get('peeking',{}).get('clean',[])

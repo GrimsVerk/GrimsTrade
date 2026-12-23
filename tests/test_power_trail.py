@@ -531,6 +531,49 @@ def load(name: str, monkeypatch: pytest.MonkeyPatch, **stubs: Any) -> ModuleType
     return module
 
 
+def test_the_last_step_in_parts_equals_the_last_step_in_one_go(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The refits do not depend on each other, so long runs share them out. The trees are replaced
+    by something that still depends on every training row, every input and the seed."""
+
+    class Data:
+        def __init__(self, x: Any, y: Any, weight: Any, **more: Any) -> None:
+            self.x, self.y, self.weight = x, y, weight
+
+    def train(settings: dict[str, Any], data: Data, trees: int) -> SimpleNamespace:
+        level = float((data.y * data.weight).sum() / data.weight.sum()) + settings["seed"] / 100
+
+        def predict(x: Any, **more: Any) -> Any:
+            return level + 0.01 * np.nan_to_num(x).sum(1) / (1 + abs(np.nan_to_num(x)).max())
+
+        return SimpleNamespace(predict=predict)
+
+    stub = SimpleNamespace(Dataset=Data, train=train)
+    stack = load("stack", monkeypatch, lightgbm=stub)
+    r, days, zones, start = np.random.default_rng(0), 110, 3, 10
+    prices = r.normal(50, 20, (start + days, zones, 24))
+    inputs = {
+        "P": prices,
+        "Pf": prices,
+        "W": r.normal(0, 1, (start + days, zones, 3, 24)),
+        "nb": [[1, 2], [0], [0, 1]],
+        "dow": np.arange(start + days) % 7,
+        "hol": np.zeros((start + days, zones)),
+    }
+    members = prices[start:] + r.normal(0, 5, (4, days, zones, 24))
+    mix = members.mean(0)
+    whole = stack.run(members, inputs, start, mix)
+    assert not np.allclose(whole[60:], mix[60:]) and np.array_equal(whole[:60], mix[:60])
+    parts = [stack.run(members, inputs, start, mix, part=(q, 3)) for q in range(3)]
+    made = np.stack([np.isfinite(x).all((1, 2)) for x in parts])
+    assert (made[:, :60].all()) and (made[:, 60:].sum(0) == 1).all()  # each day once
+    joined = parts[0].copy()
+    for x in parts[1:]:
+        joined = np.where(np.isfinite(joined), joined, x)
+    assert np.array_equal(joined, whole)
+
+
 def test_live_itself_refuses_from_the_same_deadline(monkeypatch: pytest.MonkeyPatch) -> None:
     live = load("live", monkeypatch, zones=load("zones", monkeypatch))
 
