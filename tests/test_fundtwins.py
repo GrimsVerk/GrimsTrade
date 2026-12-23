@@ -412,3 +412,11 @@ def test_years_before_a_fund_existed_are_skipped(tmp_path: Path) -> None:
         "1,20200101,1,S1,C1,AnnualReturn2018,20200101,,,0.05\n"
     )
     assert annual.read([p]) == {"S1": {"C1": {2018: 5.0}}}
+
+
+def test_a_number_belongs_to_the_fund_in_its_own_label() -> None:
+    row = {"series": "S000000001", "class": "C000000001", "dims": ""}
+    assert tables.owner(row) == ("S000000001", "C000000001")
+    other = {**row, "dims": "LegalEntity=S000000002;ProspectusShareClass=C000000003;"}
+    assert tables.owner(other) == ("S000000002", "C000000003")
+    assert tables.owner({**row, "dims": "LegalEntity=S000000002;"}) == ("S000000002", "")

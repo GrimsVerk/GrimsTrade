@@ -119,12 +119,13 @@ def fees(data: Path) -> dict[str, float]:
             if tag not in ("expensesoverassets", "netexpensesoverassets"):
                 continue
             v = tables.number(r["value"])
-            if v is None or not r["class"] or not 0 <= v < 0.2:
+            cls = tables.owner(r)[1]
+            if v is None or not cls or not 0 <= v < 0.2:
                 continue
-            k = (r["class"], r["acc"])
+            k = (cls, r["acc"])
             got[k][tag] = v
             if tag == "expensesoverassets":
-                best[r["class"]] = max(best.get(r["class"], ("", "")), (r["filed"], r["acc"]))
+                best[cls] = max(best.get(cls, ("", "")), (r["filed"], r["acc"]))
     out = {}
     for c, (_, acc) in best.items():
         g = got[(c, acc)]

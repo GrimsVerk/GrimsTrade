@@ -46,9 +46,10 @@ def read(paths: Sequence[Path]) -> dict[str, dict[str, dict[int, float]]]:
                     continue
                 v = tables.number(r["value"])
                 if v is not None and -1 < v < 5 and r["series"] and not r["measure"]:
+                    fund, cls = tables.owner(r)
                     if v == 0:  # filed for years before the fund existed
                         continue
-                    seen[r["series"], r["class"], year].append(v * 100)
+                    seen[fund, cls, year].append(v * 100)
     out: dict[str, dict[str, dict[int, float]]] = defaultdict(lambda: defaultdict(dict))
     for (s, c, y), vs in seen.items():
         out[s][c][y] = median(vs)

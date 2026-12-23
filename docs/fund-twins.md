@@ -98,5 +98,10 @@ Every later change is listed here with its effect.
     smallest gap). Calendar years filed as exactly zero, for years before a fund existed, are now
     skipped.
 
+14. Of 203 randomly drawn funds, one (a target-date fund for 2070) had returns from before its
+    start: in filings that cover many funds, a number's own label can name another fund than the
+    column beside it. The label is now used; where both could be checked it was right 14,658
+    times and the column 656 times.
+
 The sealed year is scored once, by the holder of the sealed folder, with
 `python -m fundtwins.sealed --data DIR --sealed DIR`. Its rule is at the top of that file.

@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import csv
 import io
-from collections.abc import Iterable, Iterator
+import re
+from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path
 
 _NAMES = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC"
@@ -91,3 +92,17 @@ class Split:
     def close(self) -> None:
         for f in self._files:
             f.close()
+
+
+FUND = re.compile(r"LegalEntity=(S\d{9})")
+CLASS = re.compile(r"ShareClass=(C\d{9})")
+
+
+def owner(row: Mapping[str, str]) -> tuple[str, str]:
+    """Fund and share class a prospectus number belongs to. One filing covers many funds, and the
+    number's own label is right far more often than the columns beside it."""
+    f, c = FUND.search(row["dims"]), CLASS.search(row["dims"])
+    fund = f[1] if f else row["series"]
+    if c:
+        return fund, c[1]
+    return fund, row["class"] if fund == row["series"] else ""
