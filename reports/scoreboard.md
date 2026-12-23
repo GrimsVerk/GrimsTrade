@@ -4,22 +4,22 @@ Forward paper trading on real prices, fake money (10,000 USD start per strategy)
 
 | Strategy | Since | Days | Equity (USD) | Return | Beats yardsticks | Sharpe | Deflated Sharpe | Max drawdown | Turnover/yr |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| own_vol_70 (fixed 70%) | 2026-11-25 | 28 | 10,191 | +1.9% | - | - | - | 1.6% | 3.01 |
-| crypto_mean_reversion | 2026-11-12 | 41 | 10,030 | +0.3% | 4 of 4 | - | - | 0.0% | 0.00 |
-| ts_momentum | 2026-11-12 | 41 | 9,989 | -0.1% | 4 of 4 | -0.30 ±3.0 | 0% | 3.4% | 3.30 |
-| preset_middle | 2026-11-13 | 40 | 9,939 | -0.6% | 4 of 4 | -0.60 ±3.0 | 0% | 4.2% | 4.05 |
-| preset_careful | 2026-11-13 | 40 | 9,919 | -0.8% | 4 of 4 | -1.07 ±3.0 | 0% | 3.3% | 4.19 |
-| vol_target_spy | 2026-11-12 | 41 | 9,872 | -1.3% | 4 of 4 | -1.28 ±3.0 | 0% | 4.0% | 6.39 |
-| sixty_forty | 2026-11-11 | 42 | 9,840 | -1.6% | - | -1.14 ±3.0 | 0% | 4.8% | 9.52 |
-| buy_hold_spy | 2026-11-11 | 42 | 9,731 | -2.7% | - | -0.88 ±2.9 | 0% | 9.1% | 9.05 |
-| xs_momentum | 2026-11-12 | 41 | 9,394 | -6.1% | 2 of 4 | -1.60 ±3.0 | 0% | 12.6% | 11.87 |
-| risk_parity | 2026-11-12 | 41 | 9,317 | -6.8% | 2 of 4 | -3.43 ±3.0 | 0% | 8.7% | 10.28 |
-| equal_weight | 2026-11-11 | 42 | 8,622 | -13.8% | - | -4.23 ±3.0 | 0% | 16.6% | 11.20 |
-| buy_hold_btc | 2026-11-11 | 42 | 6,035 | -39.6% | - | -5.57 ±3.0 | 0% | 42.3% | 11.70 |
+| own_vol_70 (fixed 70%) | 2026-11-25 | 29 | 10,170 | +1.7% | - | - | - | 1.6% | 2.90 |
+| crypto_mean_reversion | 2026-11-12 | 42 | 10,031 | +0.3% | 4 of 4 | - | - | 0.0% | 0.00 |
+| ts_momentum | 2026-11-12 | 42 | 9,962 | -0.4% | 4 of 4 | -0.53 ±2.9 | 0% | 3.4% | 3.22 |
+| preset_middle | 2026-11-13 | 41 | 9,906 | -0.9% | 4 of 4 | -0.84 ±3.0 | 0% | 4.2% | 3.95 |
+| preset_careful | 2026-11-13 | 41 | 9,899 | -1.0% | 4 of 4 | -1.26 ±3.0 | 0% | 3.3% | 4.26 |
+| vol_target_spy | 2026-11-12 | 42 | 9,860 | -1.4% | 4 of 4 | -1.37 ±3.0 | 0% | 4.0% | 6.24 |
+| sixty_forty | 2026-11-11 | 43 | 9,812 | -1.9% | - | -1.31 ±2.9 | 0% | 4.8% | 9.30 |
+| buy_hold_spy | 2026-11-11 | 43 | 9,694 | -3.1% | - | -1.00 ±2.9 | 0% | 9.1% | 8.84 |
+| xs_momentum | 2026-11-12 | 42 | 9,390 | -6.1% | 2 of 4 | -1.59 ±3.0 | 0% | 12.6% | 11.59 |
+| risk_parity | 2026-11-12 | 42 | 9,347 | -6.5% | 2 of 4 | -3.24 ±3.0 | 0% | 8.7% | 10.04 |
+| equal_weight | 2026-11-11 | 43 | 8,734 | -12.7% | - | -3.76 ±2.9 | 0% | 16.6% | 10.94 |
+| buy_hold_btc | 2026-11-11 | 43 | 6,433 | -35.7% | - | -4.53 ±3.0 | 0% | 42.3% | 11.45 |
 
 Rows started on different days, and Return runs from each row's own start: compare rows by "Beats yardsticks" (each yardstick restarted with fresh cash at that row's start), not by Return.
 
-Prices through: BTC 2026-12-21, ETH 2026-12-21, SPY 2026-12-21, QQQ 2026-12-21, GLD 2026-12-21, TLT 2026-12-21.
+Prices through: BTC 2026-12-22, ETH 2026-12-22, SPY 2026-12-22, QQQ 2026-12-22, GLD 2026-12-22, TLT 2026-12-22.
 
 Strategies tried so far (the record's plus the research lane's): 6114. Sharpe: daily, 365 days/yr, above what idle cash earned in the gym (the 13-week T-bill rate; zero before the first stored rate, and in the live record a rate counts only from the day after it was stored), with its standard error (±): the true value lies within about two of those, 19 times in 20. Deflated Sharpe: how confident we can be that the Sharpe beats the best that luck alone would give across all the strategies tried (Bailey & López de Prado 2014). Both are shown after 30 days; before that they mean nothing. The deflated Sharpe is strict: with 6114 strategies tried, 95% needs a Sharpe ratio (return for the risk taken) above about 7.7 after six months, 5.4 after one year, 3.1 after three and 2.4 after five; a very good strategy has about 1. A low number is not a verdict against a strategy; it says the record is still too short.
 
