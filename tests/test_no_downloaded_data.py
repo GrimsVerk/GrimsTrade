@@ -112,6 +112,9 @@ OWN_PATHS = {
     # the power desk's own weights: which weather grid cells speak for which price zone, computed by
     # power/masks.py from open map shapes and hand-typed city sizes. No prices, no weather.
     "power/masks.json",
+    # the result of the power desk's one sealed test: our own error averages per price zone and
+    # year, and the paper battery's yearly results. No price of any hour or day.
+    "power/SEALED.json",
 }
 
 # Metadata, not data: these files describe downloads (where from, when, how many rows, digests)

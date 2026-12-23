@@ -19,14 +19,41 @@ start between 03:00 and 10:00 UTC does the work; the others stop within seconds.
 The next day it scores the finished days: forecast error, and what the battery would have earned
 after fees, for us and for each rival.
 
+## Result of the sealed test (passed, 2026-12-23)
+
+One run on a year no model had seen: delivery days 2025-12-21 to 2026-12-20, 41 price zones. The
+code was frozen first, and the pass rule was written down before any price of that year was loaded.
+
+| | Rule | Practice year | Sealed year |
+|---|---|---|---|
+| Error below the better published method, mean of zones | reported | 17.4% | **20.0%** |
+| Zones where it is at least 5% below | all 41 | 41 | **41** |
+| Weakest zone | at least 5% | 10.4% (IT-CS, NO3) | 10.3% (IT-N) |
+| Average error, euro per MWh: desk / strongest rival | reported | 12.1 / 14.7 | 16.4 / 20.8 |
+| Paper battery after fees, euro per MW and year | above 0 | 46,400 | **54,400** |
+
+The published methods (LEAR, DNN and their average) got the same prices, weather and calendar and
+were retrained as often. The same battery made 53,500 with the best rival's forecasts, 47,100 with
+the simple rule and would have made 61,200 with perfect foresight. So much better forecasts are
+worth only about 2% more to this small battery.
+
+- **Weaker months**, against the average of the two rivals: January 13%; the first 20 days of
+  December 2026, when prices were at their highest, 11% (34 of 41 zones ahead).
+- **Missing prices**: ENTSO-E has none for 20 November 2026 in 14 zones, 19 December 2026 in 7 and
+  29 October 2026 in Ireland. Those days are skipped for every method alike.
+- **Checked after the score**: with later prices, weather and forecasts scrambled, the recorded
+  forecasts came out identical (the last step on 3 days, each forecaster on 2). A second scoring
+  script gave the same 20.0%.
+- Montenegro and North Macedonia have short histories, are shown apart and decided nothing.
+- It is a test on past days. The proof that a forecast came first is the live record, not started.
+
 ## What is where
 
 - `*.py`, `RULES.md`: the desk itself, byte-for-byte copies. `SHA256SUMS` lists their fingerprints.
   **Never edit them here.** Change the desk folder, then run `scripts/sync-power.sh DESK_FOLDER`.
   `RULES.md` has the auction deadlines, fees, battery settings and their sources.
-- `FROZEN.json`: the fingerprints from the moment the models were frozen. `SEALED.json`: the result
-  of the one test on the sealed year. Without both the robot refuses to forecast. Neither exists
-  yet: the models still have to be trained on ENTSO-E's prices.
+- `FROZEN.json`: the fingerprints from the moment the models were frozen (2026-12-23). `SEALED.json`:
+  the result of the one test on the sealed year. Without both the robot refuses to forecast.
 - `zones.py`, `masks.json`: the price zones, and which weather cells speak for each. `entsoe.py`: the
   price loader. `retrain.py`: one command from an API key to frozen models.
 - `requirements.txt`: exact package versions with hashes, Python 3.13. Kept apart from the rest of

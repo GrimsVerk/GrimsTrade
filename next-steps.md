@@ -80,7 +80,7 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    only a person may fetch them. None blocks a running lane; value low to medium (order as listed).
 
 4. Power desk (branch `claude/power-desk`, section "Power desk" below). (a) The ENTSO-E API key:
-   asked for on 2026-12-22. Once it is there, save it as the repository secret `ENTSOE_TOKEN`. (b) Say
+   it works (2026-12-23). Save it as the repository secret `ENTSOE_TOKEN`. (b) Say
    yes or no to the merge and to pushing the record branch `power-trail` (about 0.1 GB, once;
    public). (c) After the first push, in Settings > Rules > Rulesets, add a branch ruleset for
    `power-trail` that blocks force pushes and deletions.
@@ -94,14 +94,10 @@ the terms allow). A lane adds an entry here only when it needs the owner's hands
 
 A paper-only forecaster of Europe's day-ahead power prices with a paper battery (`power/README.md`,
 DECISIONS 2026-12-22). The ENTSO-E loader, 43 price zones and the night job are built and tested
-offline; `power.yml` has never run. Waiting for the ENTSO-E key. Then, in this order:
+offline; `power.yml` has never run. In this order:
 
-1. **Retrain**: `retrain.py` in the desk folder, one command: loads prices up to 2025-12-20 only,
-   trains, scores the practice year, runs the peeking tests, freezes. Look at its data report first:
-   the loader has only seen hand-made replies.
-2. **Sealed test**: `sealed.py run`, once. No change to the models after it. Copy `FROZEN.json` and
-   `SEALED.json` here with `scripts/sync-power.sh`. `SEALED.json` (our own scores) then needs its
-   line in `OWN_PATHS` of `tests/test_no_downloaded_data.py`.
+1. **Retrain**: done 2026-12-23, frozen 17:17 UTC.
+2. **Sealed test**: done 2026-12-23, **passed** (`power/README.md`). No change to the models now.
 3. **Seed** `power-trail` (`power/README.md`, "Start the record"), after the owner's yes; set the
    secret `ENTSOE_TOKEN`; merge.
 4. **Watch the first night.** Expected: prices fetched by 04:00 UTC, weather complete at 07:34, push

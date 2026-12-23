@@ -56,11 +56,15 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     the keeper and `live.py` refuse to lock without `SEALED.json`.
   - **Practice score, on Ember's prices** (2024-12-21 to 2025-12-20, a year the design could be adjusted on): error 17%
     below the best published method per country on average, at least 5% in all 27 live countries.
-    The sealed year (2025-12-21 to 2026-12-20) has not been opened.
+    The sealed year (2025-12-21 to 2026-12-20) was still closed then.
   - **Practice score on ENTSO-E's prices, frozen 2026-12-23** (same year, 41 zones): error 17.4%
     below the best published method per zone, at least 10% in every zone. On the 20 countries that
     are one zone and whose target did not change: 18.1%, against 16.3% before. All peeking tests
-    clean. The sealed year is still unopened.
+    clean.
+  - **Sealed test, run once on 2026-12-23: passed.** 2025-12-21 to 2026-12-20, 41 zones: error 20.0%
+    below the best published method per zone, at least 10% in every zone (rule: 5% in all 41). Paper
+    battery 54,400 euro per MW and year after fees, best rival 53,500, simple rule 47,100. Numbers,
+    weaker months and missing days in `power/README.md`. The models are not changed after this.
   - **Changes to the models since, all judged on practice prices** (Ember's, 30 countries, so not yet
     on zones): weather weighted by people and wind farms instead of plain country averages (the
     wide linear model's error 0.8% to 7.2% lower in the four countries tried, the trees' 0.4% to
