@@ -115,8 +115,9 @@ def main() -> None:
             tot.append(loss.item())
         serve(np.flatnonzero(served & (iss >= start) & (iss < start + a.every * DAY)))
         half = len(tot) // 2
+        day = np.datetime64(int(start), "ns").astype("datetime64[D]")
         print(
-            f"{np.datetime64(int(start), 'ns').astype('datetime64[D]')}: {len(ok)} samples, {n} steps, loss "
+            f"{day}: {len(ok)} samples, {n} steps, loss "
             f"{np.mean(tot[:half] or [0]):.4f} then {np.mean(tot[half:] or [0]):.4f}, {time.time() - t0:.0f} s",
             flush=True,
         )
