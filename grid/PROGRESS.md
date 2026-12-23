@@ -1,7 +1,7 @@
 # Progress
 
-Practice scores only. The design is frozen (last section); the 36 held-back stations are closed until the
-coordinator's go.
+**Result: pass.** The one look at the 36 held-back stations was taken on 23 December 2026 (last section). All
+scores above that section are practice, on development stations.
 
 ## 23 December 2026, first stage: set-up and the critic's no-core fixes
 
@@ -226,7 +226,7 @@ So choosing the average on the other third did not flatter it. The pass rule for
 
 FROZEN 95261165 SHA-256 a6f547e626fcdec5bd167d5d97bf5bb7637fa82526a36f33c8e21942baae7a6c
 
-Waiting for the coordinator's go for 95261165. No score of a held-back station was made, printed or looked at.
+At the freeze: no score of a held-back station was made, printed or looked at.
 
 **Rehearsal: 19 development stations, every day, practice, trees trained on all 55**
 
@@ -252,3 +252,41 @@ The bar of 2% is passed. Trained on the 19 only it was +2.9% and +3.4%.
   before any score, in the tilt (`lean` in `stack.py`). It now works in blocks of 50,000 rows. Old and new give
   identical numbers on all 611,040 quarter-hours of the 19 stations.
 - The guess for all 55 stays as written before: 0.050.
+
+## 23 December 2026, sixth stage: the one look. Pass
+
+Taken once, at 14:32 UTC, after the go for 95261165. Output as printed: `final-look.txt`. The table is from the
+benchmark's own scorer; `fast_scores` gives the same numbers to five decimals for every row and group.
+
+| Peak-weighted / unweighted, lower is better | 36 held back | 30 never seen | all 55 |
+|---|---|---|---|
+| Chronos-3 small, as published | 0.05611 / 0.04905 | 0.05372 / 0.04794 | 0.05412 / 0.04743 |
+| the same, tilted (strongest rival) | 0.05347 / 0.05356 | 0.05073 / 0.05185 | 0.05160 / 0.05158 |
+| ours, without tilt | 0.05500 / **0.04712** | 0.05274 / **0.04641** | 0.05329 / **0.04561** |
+| ours, tilted | **0.05150** / 0.05121 | **0.04926** / 0.05005 | **0.04978** / 0.04933 |
+
+| Gain (90% range) | 36 held back | 30 never seen | all 55 |
+|---|---|---|---|
+| tilted against tilted, peak-weighted | **+3.7% (+2.6 to +4.9), 36 of 36 better** | +2.9% (+2.0 to +3.9), 30 of 30 | +3.5% (+2.6 to +4.6), 55 of 55 |
+| without tilt against as published, unweighted | +3.9% (+2.9 to +5.1), 35 of 36 | +3.2% (+2.3 to +4.2), 29 of 30 | +3.8% (+2.9 to +4.8), 54 of 55 |
+
+**Verdict by the pass rule in `PROTOCOL.md`**
+- Main question, the 36: gain of 2% or more and the lower end of the range above 0. **Pass.**
+- The 30 never seen gain 2.9%, above 1%, so the headline stays the number of the 36.
+- Second opinion, without tilt, unweighted: points the same way.
+- **Old goal, 0.049 or lower on all 55: not met.** It is 0.0498. The guess written before the look was 0.050.
+
+**Against the published scores on all 55:** Chronos-3 small 0.054 (reproduced here: 0.0541), OpenSTEF's ensemble
+0.067 (not reproduced on all 55, only on the ten parks). Ours at 0.0498 is 8.0% below 0.0541. More than half of
+that is the tilt alone (0.0516, 4.7%), which serves this metric: it makes the unweighted score worse. The rest
+(3.5%) comes from the average of four and the trees.
+
+**Say this with the result**
+- The 2024 data are public, and Chronos-3 was trained on data up to January 2025. Its list of sources names no Dutch
+  grid data, but Belgian, Danish and British grid data are in it.
+- Six of the 36 were seen once before, with Chronos-3 tiny only. The 30 leave them out.
+- Ours takes four forecasts and a set of tree models instead of one forecast.
+- One year, one grid company. Neighbours' load added nothing on the development stations.
+- The trees learn from the published past of all 55 stations, also the held-back ones, as they would in use.
+
+The design does not change after this, and no changed one is scored on the 36.

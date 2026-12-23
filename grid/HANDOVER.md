@@ -1,5 +1,8 @@
 # Handover: day-ahead load forecasts for Dutch grid stations
 
+**The project's one look was taken on 23 December 2026: pass. See the last section of `PROGRESS.md`. The text below
+is the state before that work and is kept as it was.**
+
 Written 23 December 2026 for an agent that knows nothing of the first session. Paths are relative to
 the repository. `$GRID_DATA` is a data folder of your choice, outside the repository.
 
