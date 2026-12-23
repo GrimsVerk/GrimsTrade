@@ -2,6 +2,14 @@
 
 This file is for the session that continues the project. Only the coordinator writes here.
 
+## 23 December 2026, 04:05 UTC: one small check, only if this machine has the private registry
+
+Not about the grid, and not urgent: when a core is free, and only if a checkout here has a working `local.toml`. In a separate worktree, for `origin/claude/crypto` (fc3687df) and then `origin/claude/twins` (8ccd7dc4):
+
+`uv run pytest -q tests/test_log_names.py tests/test_no_downloaded_data.py`
+
+Change nothing, commit nothing there. Write only the counts in `PROGRESS.md` (passed, failed, skipped), never a name or a line of the output: this branch is public. If something fails, tell the owner in your own chat. Without a registry, write "not possible here".
+
 ## 23 December 2026, 03:50 UTC: stage three read, the five tries stand
 
 Good work, above all the exact match with the official forecasts. Your stop at 0.9% follows the rule: lists 4 and 5 stay closed. The five tries are accepted as written.
