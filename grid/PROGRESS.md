@@ -150,3 +150,26 @@ over plain Chronos-3 small on the same days, 90% range in brackets)
 equal average of all four, nothing else, judged on every day of the 19 stations against tilted small on every
 day (0.04805). Try 2 is the tree model on that same average, with the settings of `s-trees-lean` and
 `s-trees-flat`. The average of four was the best of seven looked at here, so expect the full year a little lower.
+
+## 23 December 2026, fourth stage: tries 1 and 2 pass the bar
+
+**19 development stations, every day (5,745 station-days), practice.** "Average" = equal average of Chronos-3
+small and the same with extra weather and calendar, with 120 days of history, and with neighbours' load.
+
+| | peak-weighted | unweighted |
+|---|---|---|
+| Chronos-3 small, as published | 0.05036 | 0.04435 |
+| the same, tilted | 0.04805 | 0.04783 |
+| try 1, average, without tilt | 0.04949 | 0.04354 |
+| try 1, average, tilted | 0.04708 | 0.04695 |
+| try 2, trees on the average, without tilt | 0.04990 | **0.04285** |
+| try 2, trees on the average, tilted | **0.04666** | 0.04601 |
+
+| Gain (90% range) | tilted against tilted, peak-weighted | without tilt against plain, unweighted |
+|---|---|---|
+| try 1 | +2.0% (+1.4 to +2.8), 19 of 19 better | +1.8% (+1.3 to +2.5), 19 of 19 |
+| try 2 | **+2.9% (+1.7 to +4.1), 19 of 19** | **+3.4% (+2.3 to +4.5), 19 of 19** |
+
+The bar was 2%, so lists 4 and 5 may start. Tries 4 and 5 are not used: the rule is to freeze once the bar is
+passed, and try 4 would add the model that failed. One caution: the average of four was chosen on a third of
+these same days, after seven combinations. The 36 closed stations are the honest test.
