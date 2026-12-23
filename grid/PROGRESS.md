@@ -1,6 +1,7 @@
 # Progress
 
-Practice scores only. Nothing is frozen; the 36 held-back stations are closed.
+Practice scores only. The design is frozen (last section); the 36 held-back stations are closed until the
+coordinator's go.
 
 ## 23 December 2026, first stage: set-up and the critic's no-core fixes
 
@@ -219,4 +220,35 @@ the other 28,239. The other 45 stations were not run, so the published 0.067 its
 | try 2 | +3.1% (+1.8 to +4.5) | +3.5% (+2.3 to +4.9) |
 
 So choosing the average on the other third did not flatter it. The pass rule for the one look is in
-`PROTOCOL.md`. Still to come: forecasts for all 55 (waiting for the graphics card), the rehearsal, the freeze.
+`PROTOCOL.md`.
+
+## 23 December 2026, fifth stage: rehearsal and freeze
+
+FROZEN 95261165 SHA-256 a6f547e626fcdec5bd167d5d97bf5bb7637fa82526a36f33c8e21942baae7a6c
+
+Waiting for the coordinator's go for 95261165. No score of a held-back station was made, printed or looked at.
+
+**Rehearsal: 19 development stations, every day, practice, trees trained on all 55**
+
+| | peak-weighted | unweighted |
+|---|---|---|
+| Chronos-3 small, as published | 0.05036 | 0.04435 |
+| the same, tilted | 0.04805 | 0.04783 |
+| ours, without tilt | 0.05004 | **0.04275** |
+| ours, tilted | **0.04654** | 0.04576 |
+
+| Gain (90% range) | peak-weighted | unweighted |
+|---|---|---|
+| ours tilted against small tilted | **+3.2% (+1.9 to +4.5), 19 of 19 better** | +4.3% (+3.0 to +5.6), 19 of 19 |
+| ours without tilt against small as published | +0.6% (-1.1 to +2.3), 12 of 19 | **+3.6% (+2.5 to +4.8), 19 of 19** |
+
+The bar of 2% is passed. Trained on the 19 only it was +2.9% and +3.4%.
+
+- **Forecasts:** all four versions for all 55 stations were made on the graphics card, which was checked before
+  against the processor. Complete: 55 stations, 1,590,996 scored quarter-hours, none missing in any row.
+- **Leak test of the whole chain, 55 stations** (`trials/chain_leak.py 2024-07-12 final-lean final-flat`): PASS.
+  For each model none of the 707,520 forecasts issued up to 12 July 06:00 moved, and all 902,880 later ones did.
+- **One change to the code since the review:** the first run on all 55 stopped at its own memory limit of 10 GB,
+  before any score, in the tilt (`lean` in `stack.py`). It now works in blocks of 50,000 rows. Old and new give
+  identical numbers on all 611,040 quarter-hours of the 19 stations.
+- The guess for all 55 stays as written before: 0.050.
