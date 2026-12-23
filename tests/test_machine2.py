@@ -1,0 +1,154 @@
+"""Lane machine-2: the repaired rules (research/lib/machinerules2.py). Made-up data only."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+
+LIB = Path(__file__).resolve().parents[1] / "research" / "lib"
+sys.path.insert(0, str(LIB))
+import machinecheck1 as mc  # type: ignore[import-not-found]  # noqa: E402
+import machinerules1 as mr  # type: ignore[import-not-found]  # noqa: E402
+import machinerules2 as m2  # type: ignore[import-not-found]  # noqa: E402
+import machinescore1 as sc  # type: ignore[import-not-found]  # noqa: E402
+import machinescore2 as s2  # type: ignore[import-not-found]  # noqa: E402
+import machinesim1 as ms  # type: ignore[import-not-found]  # noqa: E402
+import machinesim2 as mw  # type: ignore[import-not-found]  # noqa: E402
+import machinestudy2 as st  # type: ignore[import-not-found]  # noqa: E402
+
+TAB = mr.own_bar_table()
+
+
+@pytest.fixture(scope="module")
+def world() -> Any:
+    return mw.make_world(np.random.default_rng([1402, 1]), {"_des": ms.designs()})[0]
+
+
+@pytest.fixture(scope="module")
+def table(world: Any) -> Any:
+    return m2.tabulate2(world, TAB)
+
+
+def test_the_machine_1_code_is_the_code_that_passed_the_hidden_test() -> None:
+    """Commit 4a4c0fd4: rules, scorer and check byte for byte; the statistic line for line."""
+    old = json.loads((LIB.parent / "results" / "machine-1-code.json").read_text())
+    for name, want in old["files"].items():
+        assert hashlib.sha256((LIB / name).read_bytes()).hexdigest() == want, name
+
+
+@pytest.mark.parametrize("unused", sc.UNUSED)
+def test_old_rules_find_the_same_on_the_new_table(world: Any, table: Any, unused: str) -> None:
+    old = mr.tabulate(world, TAB)
+    for name, rule in mr.RULES.items():
+        a, b = rule(mr.Lab(old, unused)), rule(mr.Lab(table, unused))
+        assert (a.finds, a.score, a.tests) == (b.finds, b.score, b.tests), name
+
+
+def test_old_finds_are_the_recorded_ones() -> None:
+    old = json.loads((LIB.parent / "results" / "machine-1-code.json").read_text())
+    for case in old["finds"]:
+        rng = np.random.default_rng(case["seed"])
+        w, _ = ms.make_world(rng, {**ms.KINDS[case["kind"]], "_des": ms.designs()})
+        t = m2.tabulate2(w, TAB)
+        for u in sc.UNUSED:
+            assert mr.machine(mr.Lab(t, u)).finds == case[u]
+
+
+@pytest.mark.parametrize("unused", sc.UNUSED)
+def test_the_checked_table_is_the_world_without_the_data_sets_turned_away(
+    world: Any, table: Any, unused: str
+) -> None:
+    less = ms.World([ms.Idea(d.parent, d.family, d.open_t, d.hold,
+                             [g for g in d.legs if mc.look(g.x, g.y).use])
+                     for d in world.ideas], world.budget)  # fmt: skip
+    a = mr.machine(mr.Lab(mr.tabulate(less, TAB), unused))
+    b = mr.machine(mr.Lab(m2.checked(table), unused))
+    assert (a.finds, a.score) == (b.finds, b.score)
+
+
+def test_side_by_side_verdict_is_the_rules_own_on_its_own_tests(table: Any) -> None:
+    lab = mr.Lab(
+        m2.Table2(
+            **{
+                **table.__dict__,
+                "ev": [[m2.Evidence2(**{**e.__dict__, "use": True}) for e in r] for r in table.ev],
+            }
+        ),
+        "project",
+    )
+    a, b = mr.machine(lab), m2.judge(lab, new=False)  # fmt: skip
+    assert a.finds == b.finds
+    assert a.score == pytest.approx(b.score)
+
+
+def test_machine2_pays_for_its_tests_and_repeats(table: Any) -> None:
+    lab = mr.Lab(table, "project")
+    a = m2.machine2(lab)
+    assert a.tests == len(lab.seen) <= table.budget and lab.left == table.budget - a.tests
+    b = m2.machine2(mr.Lab(table, "project"))
+    assert (a.finds, a.score) == (b.finds, b.score)
+
+
+def test_machine2_refuses_a_table_without_the_new_evidence(world: Any) -> None:
+    with pytest.raises(TypeError):
+        m2.machine2(mr.Lab(mr.tabulate(world, TAB)))
+
+
+@pytest.mark.parametrize("pull", [0.7, -0.7])
+@pytest.mark.parametrize("lag", [0, 2])
+def test_evidence_is_right_when_nothing_is_real(pull: float, lag: int) -> None:
+    """Stale prices, slow drift, wild months and an input that reacts: the old statistic is far off
+    in at least one of these cells, the new one in none."""
+
+    def make(r: Any, y: Any, news: Any, vol: Any, phi: float) -> Any:
+        return st.pulled(r, st.later(y, lag + 1), pull, phi)
+
+    c = st.cell(300, [77, lag], make, echo=0.3, slow=0.1, rough=True)["new"]
+    assert abs(c["mean"]) < 0.3 and 0.8 < c["sd"] < 1.2 and c["over_2.5"] < 0.025
+
+
+def test_a_real_effect_still_shows() -> None:
+    rng, z = np.random.default_rng(5), []
+    for _ in range(150):
+        y, _, _ = st.outcome(rng, 360, 0.1, 0.05, True)
+        x = ms.unit(ms.ar1(rng, 0.9, 360))
+        y = y[-360:] + 0.5 / np.sqrt(12) * y[-360:].std() * x
+        a = m2.clean_z(x, y)
+        z.append((a[0], 0.5 * a[1]))
+    got, want = np.mean(z, axis=0)
+    assert want > 2 and abs(got / want - 1) < 0.2
+
+
+def test_no_outcome_is_seen_early() -> None:
+    """The part of the input that is kept uses past outcomes only."""
+    rng = np.random.default_rng(3)
+    y, x = rng.standard_normal(300), ms.ar1(rng, 0.9, 300)
+    b = y.copy()
+    b[-1] += 3.0
+    u = y / y.std()
+    v = b / y.std()
+    assert np.allclose(m2.own_part(x, y, u), m2.own_part(x, b, v))
+
+
+def test_votes() -> None:
+    def r(*f: int) -> Any:
+        return mr.Result(list(f), {i: 1.0 for i in f}, 9)
+
+    three = [r(1, 2), r(2, 3), r(2, 4)]
+    assert sorted(m2.votes(three, 1, three[2]).finds) == [1, 2, 3, 4]
+    assert m2.votes(three, 3, three[2]).finds == [2]
+
+
+def test_score_command_stops_goes_on_and_agrees(tmp_path: Path, capsys: Any) -> None:
+    d = tmp_path / "w"
+    mw.main(["make", str(d), "rough", "2", "9"])
+    s2.main(["score", str(d), "--minutes", "0", "--boot", "5"])
+    assert "0 of 2" in capsys.readouterr().out
+    s2.main(["score", str(d), "--boot", "5"])
+    assert "machine2" in capsys.readouterr().out

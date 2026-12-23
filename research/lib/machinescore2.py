@@ -1,0 +1,132 @@
+"""Lane machine-2: score worlds with today's rules, the present rules and the repaired ones.
+
+    uv run python research/lib/machinescore2.py score DIR [--json OUT] [--boot 1000]
+        [--work FOLDER] [--part 1/4] [--minutes 18]
+    uv run python research/lib/machinescore2.py dev KIND N SEED [--json OUT] [--work FOLDER] ...
+
+`score` reads worlds from files (research/machine-format.md), opens the answers only when every
+world is done, and goes on where it stopped when the same command is given again. `dev` makes the
+worlds itself: a kind of machinesim2, or "old:KIND" for one of machinesim1.
+
+What is reported, under both meanings of "unused":
+- today_best, today_run, machine: as in machinescore1, to the last digit.
+- checked: `machine` with its check, that is, without the data sets machinecheck1 turns away.
+- machine2: the repaired rules.
+- any, all: each of today_best, checked and machine2 runs its own programme; an idea counts if one
+  of them, or if all three, call it a find.
+- side_today, side_checked, side_any, side_all: machine2 chooses the tests, and all three give their
+  verdict on those same tests. This is what three verdicts side by side means in practice.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import time
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+import machinerules1 as mr
+import machinerules2 as m2
+import machinescore1 as sc
+import machinesim1 as ms
+import machinesim2 as mw
+import numpy as np
+
+
+def run(table: m2.Table2, unused: str) -> dict[str, mr.Result]:
+    out = {k: mr.RULES[k](mr.Lab(table, unused)) for k in ("today_best", "today_run", "machine")}
+    out["checked"] = mr.machine(mr.Lab(m2.checked(table), unused))
+    lab = mr.Lab(table, unused)
+    lead = out["machine2"] = m2.machine2(lab)
+    three = [out["today_best"], out["checked"], lead]
+    out["any"], out["all"] = m2.votes(three, 1, lead), m2.votes(three, 3, lead)
+    out["side_today"], out["side_checked"] = m2.judge_today(lab), m2.judge(lab, new=False)
+    side = [out["side_today"], out["side_checked"], lead]
+    out["side_any"], out["side_all"] = m2.votes(side, 1, lead), m2.votes(side, 3, lead)
+    return out
+
+
+def one(world: ms.World, tab: dict[str, Any]) -> dict[str, Any]:
+    table = m2.tabulate2(world, tab)
+    got: dict[str, Any] = {"family": table.family}
+    for u in sc.UNUSED:
+        res = run(table, u)
+        got[u] = {k: [r.finds, list(r.score.items()), r.tests] for k, r in res.items()}
+    return got
+
+
+def source(argv: list[str]) -> tuple[list[tuple[str, Any]], Any, str]:
+    """(name, how to make or read it) of every world, how to get its answer, the default folder."""
+    if argv[0] == "score":
+        d = Path(argv[1])
+        ps = sorted(p for p in d.glob("*.npz") if not p.name.endswith(".truth.npz"))
+        if not ps:
+            raise SystemExit(f"no worlds in {d}")
+
+        def truth(p: Path) -> np.ndarray:
+            return ms.load_truth(p.with_name(p.stem + ".truth.npz")).real
+
+        return [(p.stem, p) for p in ps], truth, str(d).rstrip("/") + "-scored2"
+    kind, n, seed = argv[1], int(argv[2]), int(argv[3])
+    names = [(f"{kind.replace(':', '_')}-{i:04d}", (kind, seed, i)) for i in range(n)]
+    return names, lambda how: make(how)[1].real, ""
+
+
+def make(how: Any) -> tuple[ms.World, ms.Truth]:
+    if isinstance(how, Path):
+        return ms.load_world(how), ms.Truth(np.zeros(0), np.zeros(0))
+    kind, seed, i = how
+    rng, des = np.random.default_rng([seed, i]), ms.designs()
+    if kind.startswith("old:"):
+        return ms.make_world(rng, {**ms.KINDS[kind[4:]], "_des": des})
+    return mw.make_world(rng, {**mw.KINDS[kind], "_des": des})
+
+
+def rows(names: list[tuple[str, Any]], truth: Any, work: Path) -> Iterator[tuple[str, str, Any]]:
+    for name, how in names:
+        real = truth(how)
+        done = json.loads((work / f"{name}.json").read_text())
+        for u in sc.UNUSED:
+            for k, (finds, scores, tests) in done[u].items():
+                row = sc.mark(mr.Result(finds, dict(scores), tests), real, done["family"])
+                yield f"{name.rsplit('-', 1)[0]} | unused by {sc.WORDS[u]}", k, row
+
+
+def main(argv: list[str]) -> None:
+    if len(argv) < 2 or argv[0] not in ("score", "dev") or (argv[0] == "dev" and len(argv) < 4):
+        raise SystemExit(__doc__)
+    first = 2 if argv[0] == "score" else 4
+    opt = dict(zip(argv[first::2], argv[first + 1 :: 2], strict=True))
+    names, truth, folder = source(argv)
+    work = Path(opt.get("--work", folder or "machine2-dev"))
+    if argv[0] == "dev":
+        work = work / f"{argv[1].replace(':', '_')}-{argv[3]}"
+    work.mkdir(parents=True, exist_ok=True)
+    k, n = (int(v) for v in opt.get("--part", "1/1").split("/"))
+    end, tab = time.monotonic() + 60 * float(opt.get("--minutes", 1e9)), mr.own_bar_table()
+    for name, how in names[k - 1 :: n]:
+        out = work / f"{name}.json"
+        if out.exists():
+            continue
+        if time.monotonic() > end:
+            break
+        half = out.with_suffix(f".part{k}")
+        half.write_text(json.dumps(one(make(how)[0], tab)))
+        half.replace(out)
+    left = sum(not (work / f"{name}.json").exists() for name, _ in names)
+    if left:
+        print(f"{len(names) - left} of {len(names)} worlds done; run the same command again")
+        return
+    groups: dict[str, dict[str, list[sc.Row]]] = {}
+    for g, rule, row in rows(names, truth, work):
+        groups.setdefault(g, {}).setdefault(rule, []).append(row)
+    res = {g: sc.report(v, int(opt.get("--boot", 1000))) for g, v in groups.items()}
+    print("\n".join(sc.show(g, v) for g, v in res.items()))
+    if "--json" in opt:
+        Path(opt["--json"]).write_text(json.dumps(res, indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

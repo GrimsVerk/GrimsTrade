@@ -57,3 +57,16 @@ Design runs finished before 04:03 lack no. 24; read their own-setting shares as 
 28-29 two stricter pre-test checks compared on seed 505 (echo limit 0.05; reaction alone). Reaction alone kept and
    measured once on seed 808. The first check had been measured on seed 606: 15% false was left when inputs react
    one month late, so it was dropped
+=== machine-2, the repair. Practice on made-up worlds; seeds in brackets
+30-32 evidence: outcomes made unpredictable from their own past, with the next surprise as a control; the same with a
+   self-made instrument (IVX, residual-augmented); the input without what past outcomes made of it ("own part") [1101]
+33-38 own part: outcomes cut at 4 or 3 spreads; volatility from both sides; past outcomes as further controls; twelve
+   months of reaction instead of six; four, in units of volatility only [1101, 1201, 1301]. Kept: cut at 3, six months
+39-45 against the two weak spots left (inputs that measure volatility; trend inputs in strong slow drift): robust spread;
+   with the reaction part, with slow averages of past outcomes, or both, as controls; corrected memory of the input;
+   slow averages inside the reaction fit [1601]. Kept: robust spread
+46-50 few-months correction at full or half count; input cut at 3 or 2.5 spreads, with or without it [1602].
+   Kept: half count, no cut
+51-61 claim lines on the repaired evidence: average chance 0.05/0.10/0.15/0.20, single chance 0.15 to 0.5, evidence lines
+   3.2 and 1.65, 2.6 and 1.3, 2.0 and 1.0, none [1404]. Kept: 0.10, 0.40, 2.0 and 1.0. Bolder ones reached 9% to 12%
+   false where data was searched and nobody knows it
