@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skill or luck</title>
+<meta name="claude:search" content="Look up a US fund or ETF and get a plain verdict: skill, luck or cannot tell, plus the cheaper fund that holds nearly the same thing. Has a calculator for the tax and trading cost of switching, a list of the largest yearly overpayments, and the method. Black, white and mint; also called a fund checker, fund comparison or ETF replacement tool.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f3f3f1);--dim:light-dark(#55585a,#a9adab);--line:light-dark(#d9dbda,#2e3130);--field:light-dark(#b8f5d0,#12291c);--fink:light-dark(#0b0b0b,#b8f5d0);--bad:light-dark(#b3261e,#ff8f86);--in:light-dark(#fff,#0b0b0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}
+.scroll{overflow-x:auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,34px);margin-bottom:14px}h3{font-size:19px}
+p{margin:.6em 0;max-width:68ch}small,.sm{font-size:14px;color:var(--dim)}
+.top{background:var(--field);color:var(--fink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.top p{font-size:17px}.top .sm{color:inherit}
+form{position:relative;margin:22px 0 12px;max-width:640px}
+label{display:block;font-weight:500;font-size:14px;margin-bottom:5px}
+input,select{font:16px Inter,sans-serif;width:100%;height:46px;padding:0 13px;border:2px solid var(--ink);border-radius:4px;background:var(--in);color:var(--ink)}
+.top input{border-color:var(--fink)}
+:focus-visible{outline:3px solid #2b7fff;outline-offset:2px}
+#hits{position:absolute;z-index:5;left:0;right:0;top:100%;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-top:0;max-height:340px;overflow:auto}
+#hits button{display:grid;grid-template-columns:5.2em 1fr;gap:10px;width:100%;text-align:left;padding:10px 13px;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:15px/1.35 Inter,sans-serif;cursor:pointer}
+#hits button:hover,#hits button.on{background:var(--field);color:var(--fink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.more{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:2px solid currentColor;border-radius:4px;background:none;color:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--fink);color:var(--field)}
+.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,60px)}
+.card>*{align-self:start}
+.verdict{font:700 clamp(30px,4vw,46px)/1.05 "Space Grotesk",Inter,sans-serif;margin:8px 0 10px}
+.big{font:700 30px/1.1 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px 22px;margin:16px 0}
+.facts div{border-top:2px solid var(--ink);padding-top:8px}
+.facts span{display:block;font-size:14px;color:var(--dim)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.out{background:var(--field);color:var(--fink);padding:16px 18px;border-radius:4px}.out p{margin:.35em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:14px;color:var(--dim)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td button{font:600 15px Inter,sans-serif;background:none;border:0;padding:6px 0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.tally{display:flex;height:54px;margin:16px 0 6px;border:2px solid var(--ink)}.tally i{display:block;border-right:2px solid var(--ink)}.tally i:last-child{border:0}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px}
+.key b{font:700 26px "Space Grotesk",Inter,sans-serif;display:block}
+.cols{columns:2 420px;column-gap:48px}.cols h3{margin-top:0}.cols section{break-inside:avoid;margin-bottom:22px}
+svg{display:block;width:100%;height:120px;overflow:visible}svg text{font:13px Inter,sans-serif;fill:var(--ink)}
+.note{border-top:2px solid var(--ink);padding-top:12px;margin-top:26px}
+@media(max-width:820px){.card{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<div class="band top"><div class="in">
+<h1>Is your fund skill or luck, and is there a cheaper copy?</h1>
+<p id="lead">US funds with five or more years of results, closed ones too, judged from their own public filings.</p>
+<form id="find" autocomplete="off"><label for="q">Fund name or ticker</label><input id="q" type="search" placeholder="Try SPY, Magellan or gold" role="combobox" aria-expanded="false" aria-controls="hits"><div id="hits" role="listbox" hidden></div></form>
+<div class="chips" id="chips"></div>
+<p class="sm" id="load">Loading the fund list.</p>
+</div></div>
+<div class="band"><div class="in card" id="card" aria-live="polite"></div></div>
+<div class="band" style="border-top:2px solid var(--ink)"><div class="in"><h2 id="tallyh">What the test says about all funds</h2><div class="tally" id="tally"></div><div class="key" id="key"></div><p id="tallyp"></p></div></div>
+<div class="band" style="border-top:2px solid var(--ink)"><div class="in"><h2 id="toph">Where the most money goes</h2><p id="topp"></p>
+<table class="stack"><thead><tr><th>Fund</th><th>Cheaper near-copy</th><th class="n">Fee</th><th class="n">Copy's fee</th><th class="n">Overpaid a year</th></tr></thead><tbody id="top"></tbody></table><p><button class="more" id="more">Show 25 more</button></p></div></div>
+<div class="band" style="border-top:2px solid var(--ink)"><div class="in"><h2>How this works, and what it cannot tell you</h2><div class="cols" id="how"></div>
+<p class="note">General information from public filings, not personal advice. It does not know your taxes, your plans or your other holdings. Past returns do not tell you what comes next.</p></div></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const V={S:['Skill','It beat a mix of cheap index funds by more than luck can explain, even after counting every fund we tested.'],W:['Costs more than it gives','It fell behind a mix of cheap index funds by more than bad luck can explain.'],C:['Cannot tell','Its results fit luck as well as skill. That is the honest answer for most funds.'],I:['No skill needed','It follows an index. The only question is what it charges.'],N:['Not judged','']};
+const Skip={s:['Too short to judge','The filings hold less than five years of usable results.'],g:['Not judged','It is built to multiply or reverse daily moves, so a yearly comparison says little.'],p:['Not judged','It is not sold to the public through a prospectus, or its managers price what it owns themselves.'],c:['Not judged','It works like a savings account, so there is no skill to test. Compare its fee and yield instead.'],h:['No skill needed','It only holds the metal or coin. The only question is what it charges.']};
+let F=[],by={},M={},cur,shown=25;
+const pct=(x,d=2)=>(x<0?'−':'')+Math.abs(x).toFixed(d)+'%',usd=x=>x>=1e9?'$'+(x/1e9).toFixed(x<1e10?2:1)+' billion':x>=1e6?'$'+(x/1e6).toFixed(x<1e7?1:0)+' million':'$'+Math.round(x).toLocaleString('en-US');
+const fee=x=>pct(x,Math.abs(x*100-Math.round(x*100))>.05?3:2);
+const name=f=>f.t?f.t:f.n;
+function csv(t){const L=t.trim().split('\n'),h=L[0].split('\t');return L.slice(1).map(l=>{const c=l.split('\t'),o={};h.forEach((k,i)=>o[k]=c[i]??'');for(const k of['fee','assets','edge','lo','hi','months','tfee','te','overlap','drift','real','over','price','tprice','need'])o[k]=o[k]===''?null:+o[k];return o})}
+function range(f){if(f.edge==null)return'';const m=Math.max(1,Math.abs(f.lo),Math.abs(f.hi))*1.15,X=v=>6+(v+m)/(2*m)*88;
+return`<svg role="img" aria-label="Yearly edge ${pct(f.edge)}, likely range ${pct(f.lo)} to ${pct(f.hi)}"><line x1="6%" x2="94%" y1="62" y2="62" stroke="var(--line)" stroke-width="2"/><line x1="50%" x2="50%" y1="22" y2="86" stroke="var(--ink)" stroke-width="2"/><line x1="${X(f.lo)}%" x2="${X(f.hi)}%" y1="62" y2="62" stroke="var(--ink)" stroke-width="12"/><circle cx="${X(f.edge)}%" cy="62" r="11" fill="var(--field)" stroke="var(--ink)" stroke-width="3"/><text x="50%" y="14" text-anchor="middle">same as cheap index funds</text>${X(f.hi)-X(f.lo)<16?`<text x="${Math.min(80,Math.max(20,X(f.edge)))}%" y="106" text-anchor="middle">${pct(f.lo,1)} to ${pct(f.hi,1)}</text>`:`<text x="${X(f.lo)}%" y="106" text-anchor="${X(f.lo)<14?'start':'middle'}">${pct(f.lo,1)}</text><text x="${X(f.hi)}%" y="106" text-anchor="${X(f.hi)>86?'end':'middle'}">${pct(f.hi,1)}</text>`}</svg>`}
+function years(gap,g,r,cost,later){const G=.05,s=1-g*r-cost,b=1-g,a=t=>{const st=(1+G)**t,mv=s*(1+G+gap)**t;return mv-later*Math.max(0,mv-s)-(st-later*Math.max(0,st-b))};if(a(0)>=0&&a(.01)>=0)return 0;if(a(100)<0)return null;let l=0,h=100;for(let i=0;i<50;i++){const m=(l+h)/2;a(m)>=0?h=m:l=m}return h}
+function sum(){const f=cur,o=$('out');if(!o)return;const A=Math.max(0,+$('amt').value||0),g=Math.min(1,Math.max(0,(+$('gain').value||0)/100)),r=Math.min(.6,Math.max(0,(+$('rate').value||0)/100)),sell=$('sell').value==='y';const gap=(f.fee-f.tfee)/100,sp=((f.price?.01/f.price:0)+(f.tprice?.01/f.tprice:0))/2,tax=A*g*r,y=years(gap,g,r,sp,sell?r:0);
+o.innerHTML=`<p><span class="big">${usd(A*gap)}</span> saved a year in fees</p><p><b>${usd(tax)}</b> tax to pay now, if this is a taxable account</p><p><b>${f.price!=null&&f.tprice?'$'+(A*sp).toFixed(2):'Unknown'}</b> trading cost at the very least</p><p><b>${y==null?'Never, within 100 years':y===0?'From day one':y<1?'In under a year':'After about '+Math.round(y)+(Math.round(y)==1?' year':' years')}</b> you are ahead</p>`}
+function show(id,push){const f=by[id];if(!f)return;cur=f;const v=f.v==='N'?Skip[f.skip]||Skip.s:V[f.v],t=by[f.twin];document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+const mix=(f.mix||'').split(';').filter(Boolean).map(x=>x.split(':')).map(([k,w])=>`${Math.round(w*100)}% ${esc(k)}`).join(', ');
+let h=`<div><h3>${esc(f.t?f.t+', ':'')}${esc(f.n)}</h3><small>${esc([f.c,f.fam,f.closed?'closed '+f.closed:'',f.idx?'follows the '+f.idx:''].filter(Boolean).join(' · '))}</small><p class="verdict">${v[0]}</p><p>${v[1]}</p>${range(f)}`;
+if(f.edge!=null)h+=`<p>After fees it did <b>${pct(Math.abs(f.edge))} a year ${f.edge<0?'worse':'better'}</b> than ${mix?'its own mix of cheap funds, '+mix:'cash'}, over ${f.basis==='y'?Math.round(f.months/12)+' calendar years':f.months+' months'}. The bar shows where its true edge most likely lies.${f.v==='C'&&(f.lo>0||f.hi<0)?' It misses the middle line, but with thousands of funds many do by chance alone, so that is not proof.':''}</p>`;
+if(f.v==='C'&&f.need)h+=`<p class="sm">With swings like these, proving 1% a year of skill takes about ${f.need>200?'200 years or more':Math.max(1,Math.round(f.need))+' years'}.</p>`;
+h+=`<div class="facts"><div><span>Fee a year</span><b class="big">${f.fee==null?'Unknown':fee(f.fee)}</b></div><div><span>Fund size</span><b class="big" style="font-size:22px">${f.assets?usd(f.assets):'Unknown'}</b></div></div></div><div>`;
+if(t){h+=`<h2>Cheaper near-copy: ${esc(t.t)}</h2><p>${esc(t.n)} charges ${fee(t.fee)} where ${esc(name(f))} charges ${fee(f.fee)}. ${esc(f.why)}</p>${f.cap==='1'?'<p><b>You may not be free to switch.</b> This fund is held through an insurance contract, a pension plan or another fund.</p>':''}<div class="facts">${f.over?`<div><span>All owners together overpay</span><b class="big" style="font-size:22px">${usd(f.over)} a year</b></div>`:''}<div><span>Copy did, a year, 3 years</span><b class="big">${f.real==null?'?':(f.real>=0?'+':'')+pct(f.real)}</b></div><div><span>Wobble between them</span><b class="big">${f.te==null?'?':pct(f.te)}</b></div></div>
+<h3>What switching would cost you</h3><div class="calc"><div><label for="amt">Amount in dollars</label><input id="amt" type="number" min="0" value="10000" inputmode="decimal"></div><div><label for="gain">Of which profit, %</label><input id="gain" type="number" min="0" max="100" value="40" inputmode="decimal"></div><div><label for="rate">Tax on profit, %</label><input id="rate" type="number" min="0" max="60" value="15" inputmode="decimal"></div><div><label for="sell">Will you sell one day?</label><select id="sell"><option value="y">Yes</option><option value="n">No, never</option></select></div></div><div class="out" id="out"></div><p class="sm">Trading cost is the smallest step the exchange allows on each side. Real costs are higher at busy moments and for large orders. Big traders also pay for the easy trading and options of the larger fund, so its higher fee is not all waste. In a tax-free account, set profit to 0.</p>`}
+else h+=`<h2>${f.closed?'This fund has closed':'No cheaper near-copy found'}</h2><p>${f.closed?'We keep closed funds in the list, because leaving out failures makes the rest look better than they were.':esc(f.why||'No cheaper fund passed every check: same holdings, same countries, same kind of fund, and returns that move together.')}</p>`;
+$('card').innerHTML=h+'</div>';for(const i of['amt','gain','rate','sell'])$(i)?.addEventListener('input',sum);sum();if(push){try{history.replaceState(null,'','#'+(f.t||id).toLowerCase())}catch{}$('card').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+let on=-1,hits=[];
+function find(){const q=$('q').value.trim().toLowerCase(),b=$('hits');on=-1;if(!q||!F.length){b.hidden=true;$('q').setAttribute('aria-expanded','false');return}const w=q.split(/\s+/);hits=[];const s=[[],[],[]];for(const f of F){const t=f.t.toLowerCase();if(t===q)s[0].push(f);else if(t&&t.startsWith(q))s[1].push(f);else if(w.every(x=>f.key.includes(x)))s[2].push(f);if(s[2].length>400)break}hits=[...s[0],...s[1],...s[2].sort((a,b)=>(b.assets||0)-(a.assets||0))].slice(0,30);b.innerHTML=hits.length?hits.map((f,i)=>`<button type="button" role="option" data-i="${i}"><b>${esc(f.t||'none')}</b><span>${esc(f.n)}${f.c?', '+esc(f.c):''}${f.closed?' (closed)':''}</span></button>`).join(''):'<p style="padding:0 13px">No fund by that name. Try fewer words.</p>';b.hidden=false;$('q').setAttribute('aria-expanded','true')}
+const pick=i=>{if(!hits[i])return;$('hits').hidden=true;$('q').setAttribute('aria-expanded','false');$('q').value='';show(hits[i].id,1)};
+$('q').addEventListener('input',find);$('hits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});$('find').addEventListener('submit',e=>{e.preventDefault();pick(Math.max(0,on))});
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape')$('hits').hidden=true;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const B=$('hits').querySelectorAll('button');if(!B.length)return;on=(on+(e.key==='ArrowDown'?1:-1)+B.length)%B.length;B.forEach((b,i)=>b.classList.toggle('on',i===on));B[on].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',e=>{if(!e.target.closest('#find'))$('hits').hidden=true;const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,1)});
+function top(){const T=F.filter(f=>f.over&&f.twin).sort((a,b)=>b.over-a.over);$('top').innerHTML=T.slice(0,shown).map(f=>{const t=by[f.twin];return`<tr><td><button data-go="${esc(f.id)}">${esc(f.t||f.n)}</button><br><small>${esc(f.n)}</small></td><td><b>${esc(t.t)}</b><br><small>${esc(t.n)}</small></td><td class="n">${fee(f.fee)}</td><td class="n">${fee(t.fee)}</td><td class="n"><b>${usd(f.over)}</b></td></tr>`}).join('');$('more').hidden=shown>=T.length}
+$('more').addEventListener('click',()=>{shown+=25;top()});
+Promise.all([fetch('meta.json').then(r=>r.json()),fetch('funds.csv').then(r=>r.text())]).then(([m,t])=>{M=m;F=csv(t);for(const f of F){by[f.id]=f;f.key=(f.t+' '+f.n+' '+f.c+' '+f.fam).toLowerCase()}
+$('load').textContent=m.line;$('lead').textContent=m.lead;$('chips').innerHTML=m.featured.map(i=>`<button data-go="${esc(i)}" data-id="${esc(i)}" aria-pressed="false">${esc(by[i].t)}</button>`).join('');
+const K=[['S','var(--field)'],['W','var(--bad)'],['C','var(--bg)'],['I','var(--ink)']],n=k=>F.filter(f=>f.v===k&&f.rep==='1').length,N=K.map(([k])=>n(k)),S=N.reduce((a,b)=>a+b,0);$('tally').innerHTML=K.map(([k,c],i)=>N[i]?`<i style="background:${c};width:${100*N[i]/S}%;min-width:4px" title="${V[k][0]}"></i>`:'').join('');$('key').innerHTML=K.map(([k,c],i)=>`<div><b>${N[i].toLocaleString('en-US')}</b><span style="display:inline-block;width:14px;height:14px;border:2px solid var(--ink);background:${c};margin-right:7px;vertical-align:-1px"></span>${V[k][0]}</div>`).join('');
+$('tallyh').textContent=m.tally;$('tallyp').textContent=m.tallynote;$('toph').textContent=m.top;$('topp').textContent=m.topnote;$('how').innerHTML=m.how.map(([h,p])=>`<section><h3>${esc(h)}</h3><p>${esc(p)}</p></section>`).join('');top();
+const go=()=>{const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const f=h&&F.find(f=>f.t.toLowerCase()===h||f.id.toLowerCase()===h);show(f?f.id:m.featured[0],0)};go();addEventListener('hashchange',go)}).catch(()=>{$('load').textContent='The fund list did not load. Reload the page to try again.'});
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i);if(h?.ready)h.ready(d=>{let n=0;const go=()=>{if(!$('amt')){if(n++<60)setTimeout(go,200);return}for(const[i,v]of Object.entries(d?.v||{}))if($(i)&&$(i).value!==v){$(i).value=v;$(i).dispatchEvent(new Event('input',{bubbles:true}))}};go()});addEventListener('input',()=>h?.snapshot?.(()=>({v:Object.fromEntries(['amt','gain','rate','sell'].filter(i=>$(i)).map(i=>[i,$(i).value]))})),true)</script>
+</body>
+</html>

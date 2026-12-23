@@ -105,3 +105,20 @@ Every later change is listed here with its effect.
 
 The sealed year is scored once, by the holder of the sealed folder, with
 `python -m fundtwins.sealed --data DIR --sealed DIR`. Its rule is at the top of that file.
+
+## Frozen for the sealed year (2026-12-23)
+
+Practice results, filings up to 2025-06-30. The rules above were changed fourteen times, most of
+them after seeing results, so nothing below is a test.
+
+- 14,108 funds rated, 5,209 of them closed: no skill, 4 worse than bad luck explains, 2,054 index
+  funds, the rest cannot tell. The looser list (one in ten false) has 44 better and 232 worse.
+- 116 funds have a cheaper near-copy: $2.25 billion a year on $2.5 trillion. Ten funds are 72% of it.
+- Over the last three years 98 of the 116 copies returned more. 18 did not, despite lower fees.
+- The sealed rule, tried on July 2024 to June 2025: our copies pass 115 of 116, the rival (cheapest
+  fund of the same group) 67 of 110. Our rule had already used those months, the rival's had not.
+- Against the funds' own prospectus pages, 202 funds drawn: 152 documents could be read by program.
+  Fees agree for 146 of 150, 1-year and 5-year returns for 126 of 137.
+
+Files the sealed check uses, first 16 characters of SHA-256: pairs `c53c399f7244e91b`, rivals
+`6022f8ad1515d462`, funds with months listed backwards `e59bc2dd73c33c7c`.
