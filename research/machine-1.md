@@ -66,8 +66,10 @@ when they are called unused (`BIAS`, second column). It was designed on design w
 winners at 10% false change by -2% to +5% over ten kinds of world. At its own setting the rule claims a
 little less: 5.4 winners against 5.7 in the ordinary world.
 
-This was one variant, taken as first written. All settings tried before and after are in
-`results/machine-1-variants.txt`. The case is now a kind of its own, `mislabelled`.
+This was one variant, taken as first written. With it, 16 settings of the new rules were tried in all:
+seven values of the 10% dial, three of the promise threshold, two wave sizes, one each of the spread
+between data sets and the link between relatives, an early stop of the whole hunt, and this. They are in
+`results/machine-1-variants.txt` (the early stop in `-design.json`). The case is now a kind of its own, `mislabelled`.
 
 ## Where the gain comes from (ordinary world, winners per world at 10% false, seed 202)
 
