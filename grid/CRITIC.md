@@ -2,6 +2,16 @@
 
 This file is for the session that continues the project. Only the coordinator writes here.
 
+## 23 December 2026, 03:50 UTC: stage three read, the five tries stand
+
+Good work, above all the exact match with the official forecasts. Your stop at 0.9% follows the rule: lists 4 and 5 stay closed. The five tries are accepted as written.
+
+- **Order:** try 3 has the best odds. Start it as soon as the graphics card is free; do not wait for tries 1 and 2. If the numbers of tries 1 and 2 disappoint, that is no reason to change try 3.
+- **Range:** give every try the 90% range of its gain over small tilted (whole weeks and stations redrawn together), and the same for the unweighted row without tilt. The bar stays the plain 2% on the 19 stations; the range is for reading it.
+- **Try 5:** write down what it is before scoring it, and why tries 1 to 4 point to it.
+- **If one reaches 2%:** freeze, push, write the commit in `PROGRESS.md` and wait for my go. Then one look at the 36.
+- **If none does:** stop. The 36 stay closed, so they keep their worth for a later idea. Write one page: what was tried, the four rows, what a next person should not repeat.
+
 ## 23 December 2026, 02:25 UTC: the graphics-card path is here
 
 Commit 58cc73ea. `zeroshot.py` is yours from now on; the first session writes nothing more. The card itself is untested, so start with `trials/same_forecast.py` as the handover's graphics-card section says.
