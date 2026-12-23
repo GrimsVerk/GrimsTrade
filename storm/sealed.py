@@ -12,7 +12,10 @@ if __name__ == "__main__":
     base = os.path.abspath(base)
     if os.environ.get("SEALED_STEP") != "2":
         sys.path.insert(0, here)
-        import bars, pandas as pd
+        import bars, pandas as pd, lock
+
+        if os.environ.get("REHEARSAL") != "1":
+            print("frozen files that match:", lock.check(cut, base))
 
         bars.merge(base, folder, out, list(dict.fromkeys(["BTC", "ETH"] + assets)), int(pd.Timestamp(first).timestamp() // 60))
         sys.exit(
@@ -35,7 +38,7 @@ if __name__ == "__main__":
             P, S = states(As, m.season, end, minute(first) - 75 * 1440)
             for a in As:
                 px = P[a]
-                g = board(px, fmt, first, last if fmt == "24h" else str(stamp(end))[:10], 60)
+                g = board(px, fmt, first, str(stamp(end))[:10], 60)
                 bv = {b: bvol_state(b, px.t0, px.n) for b in ("BTC", "ETH")}
                 sc = {"storm": run("storm", a, fmt, m.fn(m.prepare(a, g, S, bv, px)), px, g)}
                 sc["sample"] = run("sample", a, fmt, rivals.sample_entry(a), px, g)

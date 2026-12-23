@@ -64,7 +64,12 @@ class Storm:
             with open(f"{W}/calib_{fmt}_{cut}{tag}.pkl", "rb") as h:
                 self.C = pickle.load(h)
         except FileNotFoundError:
-            self.C = None
+            one = np.array([0.0, 0.0, 1.0, 0.0])  # no extra calibration: every interval gets the width and tails the steps imply, evenly sampled
+            self.C = dict(
+                b={(i, k): one for i in range(len(self.M["assets"])) for k in LV[fmt]},
+                g={(i, k): one for i in range(len(self.M["assets"])) for k in GAPS[fmt]},
+                mix=dict(p=0.45, pg=0.0, b=0.45, half=60.0),
+            )
 
     def season(self, a):
         if a not in self.sea:

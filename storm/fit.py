@@ -8,7 +8,7 @@ from feats import *
 import shape
 
 W = f"{DATA}/fit"
-EV = {"1h": 20, "24h": 40}
+EV = {k: v * int(os.environ.get("STORM_THIN", 1)) for k, v in {"1h": 20, "24h": 40}.items()}  # minutes between learning examples
 
 
 def build(cut, train_from, test_to, assets, fmts=("1h", "24h")):
@@ -84,10 +84,14 @@ NOLIN = ("b", "hr", "dw", "sN", "sT", "asset")
 def lin_x(K, A, mu=None, sd=None, na=1):
     """linear inputs: standardised numbers, session and asset flags"""
     j = [i for i, k in enumerate(K) if k not in NOLIN]
-    X = np.nan_to_num(A[:, j]).astype("f4")
+    X = A[:, j].astype("f4")
     if mu is None:
-        mu, sd = X.mean(0), X.std(0) + 1e-6
-    X = np.clip((X - mu) / sd, -6, 6)
+        ok = np.isfinite(X)
+        n0 = np.maximum(ok.sum(0), 1)
+        mu = np.where(ok, X, 0).sum(0, dtype=float) / n0  # a missing input counts as an average one
+        sd = np.sqrt(np.where(ok, X - mu, 0).astype(float).__pow__(2).sum(0) / n0) + 1e-6
+        mu, sd = mu.astype("f4"), sd.astype("f4")
+    X = np.nan_to_num(np.clip((X - mu) / sd, -6, 6))
     s = A[:, K.index("sT")]
     n = A[:, K.index("sN")]
     a = A[:, K.index("asset")]
