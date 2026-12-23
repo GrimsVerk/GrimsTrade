@@ -84,11 +84,6 @@ Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the P1 term
 no owner action left), and sites that refuse scripts (fetched by the CoS browser agent where
 the terms allow). A lane adds an entry here only when it needs the owner's hands.
 
-## In flight: solar park forecaster (branch `claude/sun` only, since 2026-12-23)
-
-Practice-stage research apart from the daily runner. State, scores and what is left:
-`research/sun/PROGRESS.md` on that branch. The locked last year of each farm stays closed.
-
 ## Fetch list for the CoS browser agent
 
 Current list, rebuilt by lane `browser-list-1` (2026-12-08 ~17:00 UTC) from the older items 1-18,

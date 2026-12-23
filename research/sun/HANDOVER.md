@@ -1,5 +1,9 @@
 # Solar forecaster: handover, 23 December 2026
 
+> **Closed the same day.** The decision point was reached and the test failed: gain about 0.1%, bar 3%. Results in
+> `PROGRESS.md`. The points under "Do these first" are done, except 5 (seal check) and 6 (live use), which were only for a pass.
+> The state and scores below are from before that and kept as history. Do not go on tuning.
+
 For an agent that knows nothing of the earlier work. Read `README.md` here first (what it is, sources, licences), then this.
 All paths are relative to the repository unless they start with `$SUN_HOME`.
 
@@ -99,13 +103,13 @@ $P $S/ranges.py id mix n1
 10. A private page where the owner can try a practice day: forecast, range, what to sell, when to switch off.
 
 ## Traps
-- **Pretend score by row changes.** `data()` stacks whatever is in `$SUN_HOME/feat`. Rebuild any farm and every older `out/*.npy` is void. Compare only with `compare`, which uses rows both have.
+- **Pretend score by row changes.** `data()` stacks whatever is in `$SUN_HOME/feat`. Rebuild any farm and every older `out/*.npz` is void; `core.load` refuses it.
 - **`$SUN_HOME/virt` switches inputs on.** When it exists, `core.data` adds the virtual-farm columns; the rival drops them through `feats=std` or `nov`.
 - **Archive switch on 4 August 2018.** Several farms change from kW (or 100 W) to W and from fixed to local clocks that day. Handled in `clean.py`; the day is dropped.
 - **Farm oddities.** 1403: one of two inverters failed, the other stands for both. 9069: sum of 40 inverters, its meters cover parts of the time. 9068: from 2024 inverters only. 1239 (Maine) lies under snow for months. 1367 has few usable hours. 1283 and 1332 keep one fixed clock all year.
 - **Weather gaps.** Some HRRR days in 2018 and GEFS 13 to 27 July 2018 are missing at the source. `hrrrzarr` has no sunlight fields before late 2024, so sunlight comes from the GRIB files. GEFS changes version on 23 September 2020, HRRR on 3 December 2020. GOES-19 replaces GOES-16 on 7 April 2025. ECMWF open data has sunlight only since late 2024: too short to use here.
 - **Farms far from the satellite** (California, Nevada) have stretched pictures; cloud motion is weaker there.
-- **Learning output directly beats learning the ratio to clear sky** by about 2% for trees. The net still learns the ratio; `lvl=1` makes the farm level an input.
+- **Direct or ratio:** on the final rows, learning the ratio to clear sky was slightly better for trees (0.5% day-ahead, 2.6% intraday). An earlier note here said the opposite. The net still learns the ratio; `lvl=1` makes the farm level an input.
 - `peek_virtual.py` with a cut inside a fold cannot see a refit that learns from its own test days. Use the evening before a refit.
 
 ## What needs the owner
