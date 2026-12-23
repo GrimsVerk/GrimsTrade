@@ -86,6 +86,6 @@ def best_tail(l, Z, U, w):
     """tail number with the lowest score for given log sizes: a grid, then a parabola through its lowest point"""
     T = np.linspace(0, 1.2, 13)
     v = [loss_grad(l, np.full(len(l), x), Z, U, w, G, DG, YG)[0].mean() for x in T]
-    i = max(0, int(np.argmin(v)) - 1)
+    i = min(max(0, int(np.argmin(v)) - 1), len(T) - 3)
     o = np.polyfit(T[i:][:3], v[i:][:3], 2)
     return float(np.clip(-o[1] / (2 * o[0]) if o[0] > 0 else T[int(np.argmin(v))], 0, 1.2))

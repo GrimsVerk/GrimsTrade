@@ -103,6 +103,21 @@ def test_the_future_cannot_change_what_was_learned_or_measured(
     assert np.array_equal(before, q.attach(later)(later, "1h", g))
 
 
+@pytest.mark.filterwarnings("error")
+def test_the_tail_number_is_found_even_at_the_end_of_its_range(mods: dict[str, Any]) -> None:
+    s = mods["shape"]
+    one, steps = np.ones(40_000), np.ones((40_000, 1))
+    rng = np.random.default_rng(1)
+    bell = np.abs(rng.normal(size=(40_000, 1)))
+    wide = np.exp(rng.normal(size=(40_000, 1)))
+    # a bell curve whose width varies: tail number 0.5 is found, 1.6 lies outside the range
+    found = [
+        s.best_tail(0 * one, bell * wide**k * np.exp(-(k**2) / 2), steps, one) for k in (0.5, 1.6)
+    ]
+    assert abs(found[0] - 0.5) < 0.1
+    assert 1.1 < found[1] <= 1.2
+
+
 def test_rivals_use_our_path_maker(mods: dict[str, Any], px: Any) -> None:
     s, tau = np.full(60, 4e-4), np.full(60, 0.4)
     x = mods["storm"].fan(100.0, s, tau, 0.01, "1h", 123)
