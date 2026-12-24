@@ -7,9 +7,10 @@ name: Power desk (paper)
 # orders. It never touches paper-trail (docs/DECISIONS.md, 2026-12-22).
 on:
   schedule:
-    # Every hour, because GitHub starts scheduled jobs 3 to 23 hours late. A start between 03:00
-    # and the deadline does the work, the first one waits for the weather (07:34 UTC); all others
-    # stop within seconds. Earlier starts would meet the 6-hour limit of a job.
+    # Every hour, because GitHub starts scheduled jobs 3 to 23 hours late and skips most of them. A
+    # start between 03:00 and the deadline does the work, the first one waits for the weather
+    # (07:34 UTC). A start from 22:00 on first waits for 03:00 in the small job "time": a job may
+    # last 6 hours, so one job cannot do both waits. All others stop within seconds.
     - cron: "17 * * * *"
   workflow_dispatch:
 
@@ -18,8 +19,13 @@ permissions:
 
 jobs:
   time:
+    if: github.ref == 'refs/heads/main'
+    # One start waits, the others queue behind it and then find the day locked.
+    concurrency:
+      group: power-time
+      cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 310
     outputs:
       go: ${{ steps.hour.outputs.go }}
     steps:
@@ -27,6 +33,10 @@ jobs:
         # The same hours as grimstrade.power_trail (EARLIEST, DEADLINE), which decides.
         run: |
           hour=$((10#$(date -u +%H)))
+          if [ "$hour" -ge 22 ] || [ "$hour" -lt 3 ]; then
+            sleep $(( (86400 + 3 * 3600 + 60 - $(date -u +%s) % 86400) % 86400 ))
+            hour=$((10#$(date -u +%H)))
+          fi
           if [ "$hour" -ge 3 ] && [ "$hour" -lt 10 ]; then echo "go=yes"; else echo "go=no"; fi >> "$GITHUB_OUTPUT"
 
   run:

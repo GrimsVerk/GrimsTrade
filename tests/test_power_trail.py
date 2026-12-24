@@ -314,6 +314,37 @@ def test_the_workflow_starts_often_and_lets_the_same_hours_through_as_the_keeper
     assert (int(first), int(end)) == (pt.EARLIEST.hour, pt.DEADLINE.hour)
 
 
+@pytest.mark.parametrize(
+    ("start", "waited", "go"),
+    [
+        ("21:59", 0, "no"),
+        ("22:00", 5 * 3600 + 60, "yes"),
+        ("02:59", 120, "yes"),
+        ("03:00", 0, "yes"),
+        ("09:59", 0, "yes"),
+        ("10:00", 0, "no"),
+    ],
+)
+def test_a_start_in_the_evening_waits_for_the_night(
+    tmp_path: Path, start: str, waited: int, go: str
+) -> None:
+    """Runs the workflow's own lines with a pretend clock."""
+    text = (ROOT / ".github/workflows/power.yml").read_text()
+    script = text.split("        run: |\n", 1)[1].split("\n\n", 1)[0]
+    limit = int(text.split("timeout-minutes: ", 1)[1].split()[0])
+    hour, minute = map(int, start.split(":"))
+    fakes = f"""T={(hour * 60 + minute) * 60 + 86400 * 20000}
+date() {{ command date -u -d "@$T" "${{@: -1}}"; }}
+sleep() {{ T=$((T + $1)); echo "$1" > slept; }}
+"""
+    env = {"PATH": os.environ["PATH"], "GITHUB_OUTPUT": "out"}
+    subprocess.run(["bash", "-ec", fakes + script], cwd=tmp_path, env=env, check=True)
+    assert (tmp_path / "out").read_text() == f"go={go}\n"
+    slept = tmp_path / "slept"
+    assert (int(slept.read_text()) if slept.exists() else 0) == waited
+    assert waited < limit * 60 - 300
+
+
 def waiting(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, start: datetime, ready: dict[str, datetime]
 ) -> tuple[list[str], datetime]:
@@ -593,6 +624,52 @@ def test_live_itself_refuses_from_the_same_deadline(monkeypatch: pytest.MonkeyPa
     monkeypatch.setattr(live, "now", lambda: pt.deadline(DAY))
     with pytest.raises(AssertionError, match="too late"):
         live.lock(str(DAY))
+
+
+def test_live_asks_again_only_for_zones_that_still_lack_prices(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The night's first load may take an hour. Before the forecast nothing of it is asked twice,
+    and a price server that fails then does not cost the night."""
+    zones = load("zones", monkeypatch)
+    there = set(zones.ZONES) - {"CH"}
+    calls: list[Any] = []
+    broken = False
+
+    class EntsoeError(Exception):
+        pass
+
+    def fake_load(first: date, last: date, zones: Any = None, **_: Any) -> None:
+        calls.append(zones)
+        if zones and broken:
+            there.update(zones[:-1])
+            raise EntsoeError("down")
+        there.update(zones or ())
+
+    def table(first: date, last: date, **_: Any) -> tuple[Any, None]:
+        return np.array([[[1.0 if z in there else np.nan] * 24 for z in zones.ZONES]]), None
+
+    fake = SimpleNamespace(load=fake_load, table=table, EntsoeError=EntsoeError, hide=str)
+    live = load("live", monkeypatch, zones=zones, entsoe=fake)
+    assert set(live.fetch(str(DAY))) == set(zones.ZONES)
+    assert calls == [None, ["CH"]]
+    assert set(live.fetch(str(DAY))) == set(zones.ZONES)
+    assert calls == [None, ["CH"], None]
+
+    broken = True
+    there -= {"AT", "NL"}  # AT comes back before the server fails
+    assert set(live.fetch(str(DAY))) == set(zones.ZONES) - {"NL"}
+    monkeypatch.setattr(fake, "table", lambda *a, **k: (np.full((1, 43, 24), np.nan), None))
+    with pytest.raises(EntsoeError):
+        live.fetch(str(DAY))
+
+
+def test_the_packages_are_the_ones_the_models_were_tested_with() -> None:
+    """Without pyarrow, pandas hands the dates over in a form the forecasters refuse to read. No
+    file imports it, so a list made from the imports leaves it out: the first night failed on it."""
+    text = (ROOT / "power/requirements.txt").read_text()
+    for package in ("pyarrow==27.0.0", "pandas==3.0.5", "numpy==2.5.3"):
+        assert f"\n{package} " in text
 
 
 def test_live_leaves_out_each_zone_from_its_own_closing_time_on(

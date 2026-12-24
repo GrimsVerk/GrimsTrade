@@ -12,7 +12,15 @@ now=lambda:D.datetime.now(D.UTC); day_=D.date.fromisoformat
 def opened(): assert os.path.exists('SEALED.json') and os.path.exists('FROZEN.json'),'no live day before the sealed test: FROZEN.json or SEALED.json is missing'
 def fetch(day,sealed=True):
     import entsoe
-    last=day_(day)-D.timedelta(1); first=last-D.timedelta(BACK); entsoe.load(first,last,sealed=sealed,fresh=8); P,_=entsoe.table(last,last,sealed=sealed); have=[z for j,z in enumerate(ZONES) if np.isfinite(P[0,j]).sum()>=22]
+    last=day_(day)-D.timedelta(1); first=last-D.timedelta(BACK); entsoe.load(first,last,sealed=sealed)
+    def there(): P,_=entsoe.table(last,last,sealed=sealed); return [z for j,z in enumerate(ZONES) if np.isfinite(P[0,j]).sum()>=22]
+    have=there(); lack=[z for z in ZONES if z not in have]   # a file is named after its last day, so what is stored was fetched for this same night: only zones still without prices are asked for again
+    if lack:
+        try: entsoe.load(first,last,zones=lack,sealed=sealed,fresh=8); have=there()
+        except entsoe.EntsoeError as e:
+            have=there()   # some may have come before it failed
+            if not have: raise
+            print('no second look at',' '.join(lack),'-',entsoe.hide(e))
     print('prices of',last,'for',len(have),'of',len(ZONES),'zones'+(', missing '+' '.join(z for z in ZONES if z not in have) if len(have)<len(ZONES) else '')); return have
 def forecast(day,have,od,sealed=True):
     """Every model's forecast for `day`. Days since the last lock are caught up. Returns the record, without the times."""
