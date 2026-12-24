@@ -19,6 +19,7 @@ permissions:
 
 jobs:
   time:
+    if: github.ref == 'refs/heads/main'
     # One start waits, the others queue behind it and then find the day locked.
     concurrency:
       group: power-time
