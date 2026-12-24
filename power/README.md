@@ -14,7 +14,8 @@ Every night a robot on GitHub:
    on (09:50 in summer time) nothing is locked.
 
 GitHub starts scheduled jobs 3 to 23 hours late, so the workflow is started every hour. The first
-start between 03:00 and 10:00 UTC does the work; the others stop within seconds.
+start between 03:00 and 10:00 UTC does the work, and one from 22:00 on waits for 03:00 first; the
+others stop within seconds.
 
 The next day it scores the finished days: forecast error, and what the battery would have earned
 after fees, for us and for each rival.

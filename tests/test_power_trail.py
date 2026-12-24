@@ -314,6 +314,37 @@ def test_the_workflow_starts_often_and_lets_the_same_hours_through_as_the_keeper
     assert (int(first), int(end)) == (pt.EARLIEST.hour, pt.DEADLINE.hour)
 
 
+@pytest.mark.parametrize(
+    ("start", "waited", "go"),
+    [
+        ("21:59", 0, "no"),
+        ("22:00", 5 * 3600 + 60, "yes"),
+        ("02:59", 120, "yes"),
+        ("03:00", 0, "yes"),
+        ("09:59", 0, "yes"),
+        ("10:00", 0, "no"),
+    ],
+)
+def test_a_start_in_the_evening_waits_for_the_night(
+    tmp_path: Path, start: str, waited: int, go: str
+) -> None:
+    """Runs the workflow's own lines with a pretend clock."""
+    text = (ROOT / ".github/workflows/power.yml").read_text()
+    script = text.split("        run: |\n", 1)[1].split("\n\n", 1)[0]
+    limit = int(text.split("timeout-minutes: ", 1)[1].split()[0])
+    hour, minute = map(int, start.split(":"))
+    fakes = f"""T={(hour * 60 + minute) * 60 + 86400 * 20000}
+date() {{ command date -u -d "@$T" "${{@: -1}}"; }}
+sleep() {{ T=$((T + $1)); echo "$1" > slept; }}
+"""
+    env = {"PATH": os.environ["PATH"], "GITHUB_OUTPUT": "out"}
+    subprocess.run(["bash", "-ec", fakes + script], cwd=tmp_path, env=env, check=True)
+    assert (tmp_path / "out").read_text() == f"go={go}\n"
+    slept = tmp_path / "slept"
+    assert (int(slept.read_text()) if slept.exists() else 0) == waited
+    assert waited < limit * 60 - 300
+
+
 def waiting(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, start: datetime, ready: dict[str, datetime]
 ) -> tuple[list[str], datetime]:

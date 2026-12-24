@@ -22,7 +22,8 @@ the proof that it came before the auction.
 
 One night: any start from EARLIEST on fetches the prices, waits for the weather (out at 07:34 UTC),
 forecasts and pushes before 08:00. GitHub ends a job after 6 hours, so an earlier start stops at
-once and leaves the night to the next one; the workflow starts every hour.
+once and leaves the night to the next one; the workflow starts every hour, and a start from 22:00
+on waits for EARLIEST in a small job of its own.
 
     python -m grimstrade.power_trail COMMAND --trail power-trail
 

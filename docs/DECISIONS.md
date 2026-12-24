@@ -53,7 +53,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   - **A night job that is started every hour.** GitHub started 41 scheduled runs 2.8 to 23.2 hours
     late, 13 of them over 8 hours. Applied to those 41 nights (the same delay for every start of a
     night), a start in time existed on 28 with one start at 01:17 UTC, on 41 with hourly starts. A
-    start before 03:00 UTC stops at once: waiting for the weather (07:34 UTC on 109 of 110 days)
+    start before 03:00 UTC stops at once (since 24 December one from 22:00 on waits instead): waiting for the weather (07:34 UTC on 109 of 110 days)
     would meet the 6-hour limit of a job. After 08:10 UTC one weather model is enough.
   - **One secret, `ENTSOE_TOKEN`**, in the two steps that download, nowhere else (tested).
   - **No live day before the sealed test**: the live desk must read prices of the sealed year, so
