@@ -405,6 +405,7 @@ def test_a_book_that_leaves_live_gets_one_close_line_then_nothing(
 ) -> None:
     from grimstrade.strategies import DISCRETE, LIVE
 
+    monkeypatch.delenv("GITHUB_SHA", raising=False)  # on GitHub each line also names the commit
     trail, code = record
     live = {k: v for k, v in LIVE.items() if k != "risk_parity"}
     monkeypatch.setattr(run_daily, "LIVE", live)
