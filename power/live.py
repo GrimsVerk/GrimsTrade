@@ -18,6 +18,7 @@ def fetch(day,sealed=True):
     if lack:
         try: entsoe.load(first,last,zones=lack,sealed=sealed,fresh=8); have=there()
         except entsoe.EntsoeError as e:
+            have=there()   # some may have come before it failed
             if not have: raise
             print('no second look at',' '.join(lack),'-',entsoe.hide(e))
     print('prices of',last,'for',len(have),'of',len(ZONES),'zones'+(', missing '+' '.join(z for z in ZONES if z not in have) if len(have)<len(ZONES) else '')); return have

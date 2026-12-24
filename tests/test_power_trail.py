@@ -611,6 +611,7 @@ def test_live_asks_again_only_for_zones_that_still_lack_prices(
     def fake_load(first: date, last: date, zones: Any = None, **_: Any) -> None:
         calls.append(zones)
         if zones and broken:
+            there.update(zones[:-1])
             raise EntsoeError("down")
         there.update(zones or ())
 
@@ -625,9 +626,9 @@ def test_live_asks_again_only_for_zones_that_still_lack_prices(
     assert calls == [None, ["CH"], None]
 
     broken = True
-    there.discard("CH")
-    assert set(live.fetch(str(DAY))) == set(zones.ZONES) - {"CH"}
-    there.clear()
+    there -= {"AT", "NL"}  # AT comes back before the server fails
+    assert set(live.fetch(str(DAY))) == set(zones.ZONES) - {"NL"}
+    monkeypatch.setattr(fake, "table", lambda *a, **k: (np.full((1, 43, 24), np.nan), None))
     with pytest.raises(EntsoeError):
         live.fetch(str(DAY))
 
