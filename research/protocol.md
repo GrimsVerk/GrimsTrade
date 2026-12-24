@@ -412,15 +412,18 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
 - **Exact duplicate rows count once** (identical in every cell); the register file keeps them
   and `BAR.md` reports how many were ignored. Details and numbers: `research/eng-register-n.md`.
 
-## Choosing tests, and when to stop (added 2026-12-23, machine-1; PROPOSED, for later tests only)
+## Choosing tests, and when to stop (added 2026-12-23, machine-1; for new tests only)
 
-Not in force until the owner accepts it. The rules passed hidden worlds made by someone else, narrowly
-(9.5% false finds, 10% allowed). No past gate is re-scored and no recorded verdict changes. Evidence
+In force for new tests since the owner's yes of 2026-12-24 (PR 644). How to use the rules, and which
+verdict counts: [`next-test.md`](next-test.md); where this section differs, that page is right. The rules
+passed hidden worlds made by someone else, narrowly without the check (9.5% false finds, 10% allowed),
+clearly with it (1% to 3%). No past gate is re-scored and no recorded verdict changes. Evidence
 and limits: [`machine-1.md`](machine-1.md) (made-up worlds only). The choice in plain words:
 [`machine-1-choice.md`](machine-1-choice.md).
 
 - **First, the check:** `research/lib/machinecheck1.py`, `look(x, y).use`, on every data set. If the input
-  reacts to past outcomes these rules are not used on it; today's rule is.
+  reacts to past outcomes these rules are not used on it. Today's rule still gives its verdict there,
+  shown to compare; it makes no candidate.
 - **"Unused" keeps its meaning** (`docs/DECISIONS.md`, 2026-12-15): a data set is unused only if no
   gate of ours read its outcomes, for any idea and in either direction. The looser meaning, "unused
   for this mechanism", would be a change of that rule. `machine-1.md` shows both; this section does not

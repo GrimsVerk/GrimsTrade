@@ -16,7 +16,7 @@ never turns a "no" into a candidate. A candidate must still pass the strategy ba
 | `machine2` | the repaired rules of [`machine-2.md`](machine-2.md), on all data except ideas made from past prices | **11% to 37%: failed** | no |
 
 The false shares are those in the three groups that decided: worlds like our record, rougher ones, and ones where most inputs answer prices. The line was 10%, fixed before.
-In worlds like our record `machine` with its check found 0.9 real winners per 134 tests, 1.3 to 1.4 times as many as today's rules. With both held to 10% false it is 4.2 to 4.7
+In worlds like our record `machine` with its check found 0.9 real winners per 134 tests, 1.3 to 1.4 times as many as today's rules. With both held to 10% false it is 4.2 to 4.6
 times. Those 1,800 worlds have been opened since, so nothing tuned on them can be called tested.
 
 `machine` also picks the tests, unless `round --pick RULE` says otherwise. Who picks can change between rounds, never inside one. Who picks changes nothing about

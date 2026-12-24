@@ -24,12 +24,12 @@ false share of finds in brackets, each rule at its own setting. First number: un
 | Needed, both meanings, first three rows decide | `machine2` | `machine` with its check |
 |---|---|---|
 | at most 10% false in all three | **no**: 11% to 37% | yes: 1% to 3% |
-| at 10% false, 1.5 times today's winners in worlds like our record | yes: 2.05 / 2.04 | yes: 4.2 / 4.7 |
+| at 10% false, 1.5 times today's winners in worlds like our record | yes: 2.05 / 2.04 | yes: 4.2 / 4.6 |
 | 0.9 times the winners of `machine` with its check | yes: 1.05 / 1.04 | - |
 
 - `machine2` finds no more than `machine` with its check in worlds like our record (0.96 against 0.92), with 7 to 10 times the false share. Its surest finds are the false ones: at 10% false it keeps 0.00
   to 0.02 winners in the second and third row.
-- The gain of `machine` with its check over today's rules is 4.2 [2.6, 6.4] and 4.7 [2.5, 6.9] at 10% false, but 1.3 and 1.4 at own settings, in worlds like our record. Where most inputs answer prices
+- The gain of `machine` with its check over today's rules is 4.2 [2.6, 6.4] and 4.6 [2.5, 6.9] at 10% false, but 1.3 and 1.4 at own settings, in worlds like our record. Where most inputs answer prices
   it is 1.0 at own settings: the check throws most of those data sets out.
 - If any yes of the three counted, each rule on its own tests: 14% to 34% false. If all three must say yes: 0% to 2% false, and about 70% to 80% of the winners of `machine` with its check are lost (first three rows).
 - Numbers: `results/machine-2-hidden.json`.
