@@ -1,0 +1,5089 @@
+{
+ "commit": "75088303",
+ "worlds": 1800,
+ "run": "once, 2026-12-23",
+ "groups": {
+  "null | unused by this mechanism": {
+   "worlds": 200,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.115,
+      0.08,
+      0.155
+     ],
+     "worlds_with_a_false_claim": [
+      0.115,
+      0.08,
+      0.155
+     ]
+    },
+    "machine": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.14,
+      0.1,
+      0.18
+     ],
+     "worlds_with_a_false_claim": [
+      0.14,
+      0.1,
+      0.18
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.195,
+      0.15,
+      0.245
+     ],
+     "worlds_with_a_false_claim": [
+      0.195,
+      0.15,
+      0.245
+     ]
+    },
+    "any": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.295,
+      0.245,
+      0.355
+     ],
+     "worlds_with_a_false_claim": [
+      0.295,
+      0.245,
+      0.355
+     ]
+    },
+    "all": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.06,
+      0.03,
+      0.09
+     ],
+     "worlds_with_a_false_claim": [
+      0.06,
+      0.03,
+      0.09
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_any": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.245,
+      0.195,
+      0.3
+     ],
+     "worlds_with_a_false_claim": [
+      0.245,
+      0.195,
+      0.3
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "equal": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.01": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.02": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.05": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.1": [
+      NaN,
+      NaN,
+      NaN
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "equal": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.01": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.02": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.05": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.1": [
+      NaN,
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "both at 0.1": [
+     NaN,
+     NaN,
+     NaN
+    ]
+   }
+  },
+  "null | unused by any test of ours": {
+   "worlds": 200,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.09,
+      0.06,
+      0.125
+     ],
+     "worlds_with_a_false_claim": [
+      0.09,
+      0.06,
+      0.125
+     ]
+    },
+    "machine": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.155,
+      0.115,
+      0.2
+     ],
+     "worlds_with_a_false_claim": [
+      0.155,
+      0.115,
+      0.2
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      0.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.005,
+      0.0,
+      0.015
+     ],
+     "worlds_with_a_false_claim": [
+      0.005,
+      0.0,
+      0.015
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.2,
+      0.155,
+      0.25
+     ],
+     "worlds_with_a_false_claim": [
+      0.2,
+      0.155,
+      0.25
+     ]
+    },
+    "any": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.285,
+      0.235,
+      0.34
+     ],
+     "worlds_with_a_false_claim": [
+      0.285,
+      0.235,
+      0.34
+     ]
+    },
+    "all": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.05,
+      0.025,
+      0.0752
+     ],
+     "worlds_with_a_false_claim": [
+      0.05,
+      0.025,
+      0.0752
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_any": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.25,
+      0.2,
+      0.305
+     ],
+     "worlds_with_a_false_claim": [
+      0.25,
+      0.2,
+      0.305
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_claim": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "equal": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.01": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.02": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.05": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.1": [
+      NaN,
+      NaN,
+      NaN
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "equal": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.01": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.02": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.05": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "both at 0.1": [
+      NaN,
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "both at 0.1": [
+     NaN,
+     NaN,
+     NaN
+    ]
+   }
+  },
+  "other | unused by this mechanism": {
+   "worlds": 200,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.51,
+      0.42,
+      0.605
+     ],
+     "false_share": [
+      0.2093,
+      0.1533,
+      0.275
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.245,
+      0.15,
+      0.505
+     ],
+     "worlds_with_a_claim": [
+      0.47,
+      0.4148,
+      0.53
+     ],
+     "worlds_with_a_false_claim": [
+      0.13,
+      0.095,
+      0.175
+     ]
+    },
+    "machine": {
+     "winners": [
+      0.71,
+      0.5747,
+      0.8552
+     ],
+     "false_share": [
+      0.034,
+      0.012,
+      0.0592
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.16,
+      0.94,
+      1.445
+     ],
+     "worlds_with_a_claim": [
+      0.365,
+      0.31,
+      0.42
+     ],
+     "worlds_with_a_false_claim": [
+      0.025,
+      0.01,
+      0.045
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.63,
+      0.5048,
+      0.76
+     ],
+     "false_share": [
+      0.0079,
+      0.0,
+      0.0216
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.185,
+      0.98,
+      1.4
+     ],
+     "worlds_with_a_claim": [
+      0.335,
+      0.28,
+      0.39
+     ],
+     "worlds_with_a_false_claim": [
+      0.005,
+      0.0,
+      0.015
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.765,
+      0.61,
+      0.9152
+     ],
+     "false_share": [
+      0.0783,
+      0.0428,
+      0.1164
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.015,
+      0.4433,
+      1.395
+     ],
+     "worlds_with_a_claim": [
+      0.395,
+      0.335,
+      0.45
+     ],
+     "worlds_with_a_false_claim": [
+      0.05,
+      0.025,
+      0.075
+     ]
+    },
+    "any": {
+     "winners": [
+      1.16,
+      0.975,
+      1.335
+     ],
+     "false_share": [
+      0.1502,
+      0.1159,
+      0.1925
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.04,
+      0.845,
+      1.2202
+     ],
+     "worlds_with_a_claim": [
+      0.645,
+      0.59,
+      0.705
+     ],
+     "worlds_with_a_false_claim": [
+      0.18,
+      0.14,
+      0.225
+     ]
+    },
+    "all": {
+     "winners": [
+      0.145,
+      0.095,
+      0.2
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.145,
+      0.095,
+      0.2
+     ],
+     "worlds_with_a_claim": [
+      0.12,
+      0.08,
+      0.16
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.605,
+      0.49,
+      0.7102
+     ],
+     "false_share": [
+      0.1418,
+      0.0935,
+      0.1985
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.54,
+      0.225,
+      0.7
+     ],
+     "worlds_with_a_claim": [
+      0.45,
+      0.395,
+      0.51
+     ],
+     "worlds_with_a_false_claim": [
+      0.085,
+      0.055,
+      0.12
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.5,
+      0.39,
+      0.61
+     ],
+     "false_share": [
+      0.0099,
+      0.0,
+      0.0267
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.105,
+      0.8898,
+      1.325
+     ],
+     "worlds_with_a_claim": [
+      0.29,
+      0.235,
+      0.34
+     ],
+     "worlds_with_a_false_claim": [
+      0.005,
+      0.0,
+      0.015
+     ]
+    },
+    "side_any": {
+     "winners": [
+      1.015,
+      0.845,
+      1.185
+     ],
+     "false_share": [
+      0.1435,
+      0.1062,
+      0.1847
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.99,
+      0.78,
+      1.155
+     ],
+     "worlds_with_a_claim": [
+      0.575,
+      0.52,
+      0.6302
+     ],
+     "worlds_with_a_false_claim": [
+      0.135,
+      0.1,
+      0.175
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.28,
+      0.205,
+      0.355
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.28,
+      0.205,
+      0.355
+     ],
+     "worlds_with_a_claim": [
+      0.19,
+      0.14,
+      0.235
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      1.5,
+      1.2475,
+      1.7883
+     ],
+     "equal": [
+      3.3846,
+      2.4585,
+      3.9678
+     ],
+     "both at 0.01": [
+      1.2308,
+      0.3243,
+      4.0
+     ],
+     "both at 0.02": [
+      1.2308,
+      0.3043,
+      5.0
+     ],
+     "both at 0.05": [
+      0.9756,
+      0.3142,
+      8.2839
+     ],
+     "both at 0.1": [
+      4.1429,
+      1.2473,
+      6.9477
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      1.2353,
+      1.0148,
+      1.4896
+     ],
+     "equal": [
+      2.7981,
+      2.2177,
+      3.362
+     ],
+     "both at 0.01": [
+      9.0,
+      2.724,
+      17.0042
+     ],
+     "both at 0.02": [
+      10.6923,
+      2.856,
+      20.7514
+     ],
+     "both at 0.05": [
+      4.7805,
+      3.3057,
+      20.4631
+     ],
+     "both at 0.1": [
+      4.8367,
+      2.4557,
+      7.5557
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.2143,
+     1.0439,
+     1.4123
+    ],
+    "both at 0.1": [
+     0.8565,
+     0.4222,
+     1.1341
+    ]
+   }
+  },
+  "other | unused by any test of ours": {
+   "worlds": 200,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.425,
+      0.3448,
+      0.515
+     ],
+     "false_share": [
+      0.2202,
+      0.1593,
+      0.2931
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.185,
+      0.105,
+      0.395
+     ],
+     "worlds_with_a_claim": [
+      0.41,
+      0.35,
+      0.47
+     ],
+     "worlds_with_a_false_claim": [
+      0.12,
+      0.085,
+      0.165
+     ]
+    },
+    "machine": {
+     "winners": [
+      0.635,
+      0.505,
+      0.765
+     ],
+     "false_share": [
+      0.0451,
+      0.0153,
+      0.0809
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.95,
+      0.7598,
+      1.12
+     ],
+     "worlds_with_a_claim": [
+      0.35,
+      0.2948,
+      0.405
+     ],
+     "worlds_with_a_false_claim": [
+      0.025,
+      0.01,
+      0.045
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.595,
+      0.47,
+      0.73
+     ],
+     "false_share": [
+      0.0165,
+      0.0,
+      0.0376
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.95,
+      0.7848,
+      1.135
+     ],
+     "worlds_with_a_claim": [
+      0.335,
+      0.28,
+      0.39
+     ],
+     "worlds_with_a_false_claim": [
+      0.01,
+      0.0,
+      0.025
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.735,
+      0.58,
+      0.895
+     ],
+     "false_share": [
+      0.1091,
+      0.0718,
+      0.1481
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.86,
+      0.5998,
+      1.1
+     ],
+     "worlds_with_a_claim": [
+      0.385,
+      0.325,
+      0.44
+     ],
+     "worlds_with_a_false_claim": [
+      0.08,
+      0.05,
+      0.11
+     ]
+    },
+    "any": {
+     "winners": [
+      1.05,
+      0.87,
+      1.225
+     ],
+     "false_share": [
+      0.1732,
+      0.1375,
+      0.2149
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.905,
+      0.665,
+      1.08
+     ],
+     "worlds_with_a_claim": [
+      0.6,
+      0.545,
+      0.66
+     ],
+     "worlds_with_a_false_claim": [
+      0.2,
+      0.155,
+      0.245
+     ]
+    },
+    "all": {
+     "winners": [
+      0.145,
+      0.095,
+      0.2
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.145,
+      0.095,
+      0.2
+     ],
+     "worlds_with_a_claim": [
+      0.12,
+      0.085,
+      0.16
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.535,
+      0.4348,
+      0.64
+     ],
+     "false_share": [
+      0.1301,
+      0.0815,
+      0.1897
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.465,
+      0.345,
+      0.695
+     ],
+     "worlds_with_a_claim": [
+      0.415,
+      0.355,
+      0.475
+     ],
+     "worlds_with_a_false_claim": [
+      0.075,
+      0.045,
+      0.11
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.51,
+      0.4,
+      0.625
+     ],
+     "false_share": [
+      0.0097,
+      0.0,
+      0.025
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.985,
+      0.7748,
+      1.15
+     ],
+     "worlds_with_a_claim": [
+      0.31,
+      0.255,
+      0.365
+     ],
+     "worlds_with_a_false_claim": [
+      0.005,
+      0.0,
+      0.015
+     ]
+    },
+    "side_any": {
+     "winners": [
+      0.955,
+      0.79,
+      1.1202
+     ],
+     "false_share": [
+      0.1511,
+      0.1139,
+      0.1948
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.905,
+      0.645,
+      1.065
+     ],
+     "worlds_with_a_claim": [
+      0.565,
+      0.505,
+      0.625
+     ],
+     "worlds_with_a_false_claim": [
+      0.15,
+      0.11,
+      0.195
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.245,
+      0.18,
+      0.3102
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.245,
+      0.18,
+      0.3102
+     ],
+     "worlds_with_a_claim": [
+      0.185,
+      0.1398,
+      0.23
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      1.7294,
+      1.432,
+      2.0846
+     ],
+     "equal": [
+      3.6897,
+      2.4453,
+      4.5737
+     ],
+     "both at 0.01": [
+      0.2,
+      0.0,
+      4.5
+     ],
+     "both at 0.02": [
+      0.2,
+      0.0,
+      9.0083
+     ],
+     "both at 0.05": [
+      1.6333,
+      0.0285,
+      15.45
+     ],
+     "both at 0.1": [
+      4.6486,
+      2.0372,
+      8.4661
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      1.4,
+      1.129,
+      1.6988
+     ],
+     "equal": [
+      2.8506,
+      2.1958,
+      3.5776
+     ],
+     "both at 0.01": [
+      13.4,
+      3.2597,
+      22.5125
+     ],
+     "both at 0.02": [
+      13.5,
+      3.5272,
+      24.675
+     ],
+     "both at 0.05": [
+      5.3,
+      3.5111,
+      24.5036
+     ],
+     "both at 0.1": [
+      5.1351,
+      2.4928,
+      8.7647
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.2353,
+     1.0877,
+     1.4123
+    ],
+    "both at 0.1": [
+     0.9053,
+     0.6609,
+     1.1226
+    ]
+   }
+  },
+  "picked | unused by this mechanism": {
+   "worlds": 200,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.645,
+      0.53,
+      0.7502
+     ],
+     "false_share": [
+      0.267,
+      0.2105,
+      0.3377
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.28,
+      0.1,
+      0.4302
+     ],
+     "worlds_with_a_claim": [
+      0.545,
+      0.49,
+      0.605
+     ],
+     "worlds_with_a_false_claim": [
+      0.2,
+      0.155,
+      0.25
+     ]
+    },
+    "machine": {
+     "winners": [
+      0.725,
+      0.59,
+      0.88
+     ],
+     "false_share": [
+      0.0881,
+      0.0515,
+      0.127
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.905,
+      0.03,
+      1.4352
+     ],
+     "worlds_with_a_claim": [
+      0.4,
+      0.34,
+      0.455
+     ],
+     "worlds_with_a_false_claim": [
+      0.065,
+      0.04,
+      0.095
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.6,
+      0.48,
+      0.73
+     ],
+     "false_share": [
+      0.0164,
+      0.0,
+      0.0376
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.08,
+      0.88,
+      1.4
+     ],
+     "worlds_with_a_claim": [
+      0.35,
+      0.29,
+      0.41
+     ],
+     "worlds_with_a_false_claim": [
+      0.01,
+      0.0,
+      0.025
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.675,
+      0.54,
+      0.83
+     ],
+     "false_share": [
+      0.1346,
+      0.0814,
+      0.189
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.245,
+      0.1,
+      0.805
+     ],
+     "worlds_with_a_claim": [
+      0.385,
+      0.33,
+      0.44
+     ],
+     "worlds_with_a_false_claim": [
+      0.09,
+      0.0598,
+      0.125
+     ]
+    },
+    "any": {
+     "winners": [
+      1.24,
+      1.05,
+      1.445
+     ],
+     "false_share": [
+      0.2152,
+      0.1686,
+      0.2649
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.63,
+      0.5,
+      1.19
+     ],
+     "worlds_with_a_claim": [
+      0.635,
+      0.58,
+      0.69
+     ],
+     "worlds_with_a_false_claim": [
+      0.275,
+      0.225,
+      0.325
+     ]
+    },
+    "all": {
+     "winners": [
+      0.115,
+      0.075,
+      0.16
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.115,
+      0.075,
+      0.16
+     ],
+     "worlds_with_a_claim": [
+      0.105,
+      0.07,
+      0.1402
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.625,
+      0.515,
+      0.745
+     ],
+     "false_share": [
+      0.1776,
+      0.1266,
+      0.2336
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.5,
+      0.37,
+      0.66
+     ],
+     "worlds_with_a_claim": [
+      0.5,
+      0.445,
+      0.555
+     ],
+     "worlds_with_a_false_claim": [
+      0.135,
+      0.095,
+      0.18
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.5,
+      0.385,
+      0.61
+     ],
+     "false_share": [
+      0.0099,
+      0.0,
+      0.0278
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.015,
+      0.8197,
+      1.235
+     ],
+     "worlds_with_a_claim": [
+      0.295,
+      0.24,
+      0.35
+     ],
+     "worlds_with_a_false_claim": [
+      0.005,
+      0.0,
+      0.015
+     ]
+    },
+    "side_any": {
+     "winners": [
+      1.0,
+      0.8347,
+      1.175
+     ],
+     "false_share": [
+      0.1903,
+      0.1461,
+      0.2383
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.625,
+      0.51,
+      1.125
+     ],
+     "worlds_with_a_claim": [
+      0.61,
+      0.555,
+      0.665
+     ],
+     "worlds_with_a_false_claim": [
+      0.22,
+      0.17,
+      0.27
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.23,
+      0.17,
+      0.295
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.23,
+      0.17,
+      0.295
+     ],
+     "worlds_with_a_claim": [
+      0.18,
+      0.135,
+      0.225
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      1.0465,
+      0.8467,
+      1.2757
+     ],
+     "equal": [
+      2.4729,
+      1.9148,
+      3.0849
+     ],
+     "both at 0.01": [
+      0.7647,
+      0.333,
+      2.4502
+     ],
+     "both at 0.02": [
+      0.7647,
+      0.2622,
+      2.6
+     ],
+     "both at 0.05": [
+      1.45,
+      0.224,
+      3.2169
+     ],
+     "both at 0.1": [
+      0.875,
+      0.3455,
+      3.329
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      0.9302,
+      0.7734,
+      1.1095
+     ],
+     "equal": [
+      2.3876,
+      1.8999,
+      2.9837
+     ],
+     "both at 0.01": [
+      3.9412,
+      2.1528,
+      11.4008
+     ],
+     "both at 0.02": [
+      9.0588,
+      2.5814,
+      13.2557
+     ],
+     "both at 0.05": [
+      9.2,
+      2.9165,
+      15.0802
+     ],
+     "both at 0.1": [
+      3.8571,
+      2.6144,
+      10.7525
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.125,
+     0.9362,
+     1.3482
+    ],
+    "both at 0.1": [
+     0.2269,
+     0.0929,
+     0.6862
+    ]
+   }
+  },
+  "picked | unused by any test of ours": {
+   "worlds": 200,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.6,
+      0.5,
+      0.7
+     ],
+     "false_share": [
+      0.2405,
+      0.184,
+      0.3072
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.345,
+      0.225,
+      0.455
+     ],
+     "worlds_with_a_claim": [
+      0.51,
+      0.455,
+      0.57
+     ],
+     "worlds_with_a_false_claim": [
+      0.165,
+      0.125,
+      0.21
+     ]
+    },
+    "machine": {
+     "winners": [
+      0.785,
+      0.63,
+      0.96
+     ],
+     "false_share": [
+      0.0819,
+      0.0479,
+      0.1191
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.93,
+      0.0595,
+      1.411
+     ],
+     "worlds_with_a_claim": [
+      0.41,
+      0.35,
+      0.47
+     ],
+     "worlds_with_a_false_claim": [
+      0.065,
+      0.04,
+      0.095
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.635,
+      0.49,
+      0.785
+     ],
+     "false_share": [
+      0.0078,
+      0.0,
+      0.0211
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.23,
+      0.965,
+      1.4752
+     ],
+     "worlds_with_a_claim": [
+      0.33,
+      0.275,
+      0.385
+     ],
+     "worlds_with_a_false_claim": [
+      0.005,
+      0.0,
+      0.015
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.705,
+      0.575,
+      0.85
+     ],
+     "false_share": [
+      0.1188,
+      0.0725,
+      0.1667
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.315,
+      0.135,
+      0.9655
+     ],
+     "worlds_with_a_claim": [
+      0.42,
+      0.365,
+      0.475
+     ],
+     "worlds_with_a_false_claim": [
+      0.085,
+      0.055,
+      0.115
+     ]
+    },
+    "any": {
+     "winners": [
+      1.265,
+      1.06,
+      1.4702
+     ],
+     "false_share": [
+      0.1865,
+      0.1454,
+      0.2349
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.0,
+      0.495,
+      1.22
+     ],
+     "worlds_with_a_claim": [
+      0.64,
+      0.585,
+      0.695
+     ],
+     "worlds_with_a_false_claim": [
+      0.245,
+      0.195,
+      0.295
+     ]
+    },
+    "all": {
+     "winners": [
+      0.135,
+      0.0948,
+      0.18
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.135,
+      0.0948,
+      0.18
+     ],
+     "worlds_with_a_claim": [
+      0.12,
+      0.08,
+      0.155
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.62,
+      0.515,
+      0.7302
+     ],
+     "false_share": [
+      0.1268,
+      0.0848,
+      0.1779
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.565,
+      0.3948,
+      0.81
+     ],
+     "worlds_with_a_claim": [
+      0.45,
+      0.39,
+      0.505
+     ],
+     "worlds_with_a_false_claim": [
+      0.09,
+      0.06,
+      0.125
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.515,
+      0.4,
+      0.63
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.085,
+      0.85,
+      1.29
+     ],
+     "worlds_with_a_claim": [
+      0.295,
+      0.24,
+      0.345
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_any": {
+     "winners": [
+      1.05,
+      0.885,
+      1.225
+     ],
+     "false_share": [
+      0.1498,
+      0.1106,
+      0.1947
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.95,
+      0.495,
+      1.1752
+     ],
+     "worlds_with_a_claim": [
+      0.595,
+      0.54,
+      0.65
+     ],
+     "worlds_with_a_false_claim": [
+      0.17,
+      0.125,
+      0.215
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.23,
+      0.175,
+      0.29
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.23,
+      0.175,
+      0.29
+     ],
+     "worlds_with_a_claim": [
+      0.195,
+      0.15,
+      0.24
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      1.175,
+      0.9773,
+      1.4099
+     ],
+     "equal": [
+      2.5917,
+      1.9217,
+      3.4198
+     ],
+     "both at 0.01": [
+      0.2778,
+      0.0455,
+      2.5
+     ],
+     "both at 0.02": [
+      0.2778,
+      0.0408,
+      2.6846
+     ],
+     "both at 0.05": [
+      0.6863,
+      0.0588,
+      2.7228
+     ],
+     "both at 0.1": [
+      0.913,
+      0.4109,
+      3.0
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      1.0583,
+      0.8384,
+      1.2871
+     ],
+     "equal": [
+      2.7,
+      2.0675,
+      3.204
+     ],
+     "both at 0.01": [
+      9.3333,
+      3.0176,
+      14.2317
+     ],
+     "both at 0.02": [
+      10.0556,
+      2.936,
+      15.0831
+     ],
+     "both at 0.05": [
+      4.098,
+      2.8266,
+      13.9292
+     ],
+     "both at 0.1": [
+      3.5652,
+      2.654,
+      5.4083
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.1102,
+     0.9304,
+     1.3366
+    ],
+    "both at 0.1": [
+     0.2561,
+     0.116,
+     0.7779
+    ]
+   }
+  },
+  "react | unused by this mechanism": {
+   "worlds": 300,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.6933,
+      0.6,
+      0.7867
+     ],
+     "false_share": [
+      0.2031,
+      0.1624,
+      0.2462
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.1933,
+      0.0633,
+      0.4903
+     ],
+     "worlds_with_a_claim": [
+      0.5367,
+      0.49,
+      0.58
+     ],
+     "worlds_with_a_false_claim": [
+      0.1667,
+      0.1333,
+      0.2033
+     ]
+    },
+    "machine": {
+     "winners": [
+      1.1567,
+      1.0,
+      1.3267
+     ],
+     "false_share": [
+      0.2323,
+      0.1976,
+      0.2683
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.08,
+      0.02,
+      0.1433
+     ],
+     "worlds_with_a_claim": [
+      0.58,
+      0.5333,
+      0.63
+     ],
+     "worlds_with_a_false_claim": [
+      0.26,
+      0.2167,
+      0.3033
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.69,
+      0.5767,
+      0.8067
+     ],
+     "false_share": [
+      0.0282,
+      0.0096,
+      0.0508
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.3,
+      1.04,
+      1.5333
+     ],
+     "worlds_with_a_claim": [
+      0.39,
+      0.3433,
+      0.4333
+     ],
+     "worlds_with_a_false_claim": [
+      0.0167,
+      0.0067,
+      0.03
+     ]
+    },
+    "machine2": {
+     "winners": [
+      1.1733,
+      1.02,
+      1.3433
+     ],
+     "false_share": [
+      0.3658,
+      0.3239,
+      0.4102
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0067,
+      0.0,
+      0.03
+     ],
+     "worlds_with_a_claim": [
+      0.63,
+      0.5833,
+      0.6767
+     ],
+     "worlds_with_a_false_claim": [
+      0.4,
+      0.3533,
+      0.45
+     ]
+    },
+    "any": {
+     "winners": [
+      1.7367,
+      1.5267,
+      1.95
+     ],
+     "false_share": [
+      0.3312,
+      0.2952,
+      0.3691
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.7033,
+      0.6,
+      0.84
+     ],
+     "worlds_with_a_claim": [
+      0.7867,
+      0.7467,
+      0.8233
+     ],
+     "worlds_with_a_false_claim": [
+      0.5067,
+      0.46,
+      0.5567
+     ]
+    },
+    "all": {
+     "winners": [
+      0.1467,
+      0.1067,
+      0.1867
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.1467,
+      0.1067,
+      0.1867
+     ],
+     "worlds_with_a_claim": [
+      0.13,
+      0.0967,
+      0.16
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.7867,
+      0.6967,
+      0.8833
+     ],
+     "false_share": [
+      0.0781,
+      0.0514,
+      0.1079
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.8833,
+      0.4487,
+      1.08
+     ],
+     "worlds_with_a_claim": [
+      0.5133,
+      0.4665,
+      0.56
+     ],
+     "worlds_with_a_false_claim": [
+      0.0667,
+      0.0433,
+      0.0933
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.4667,
+      0.3833,
+      0.5433
+     ],
+     "false_share": [
+      0.0071,
+      0.0,
+      0.0211
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.0433,
+      0.8732,
+      1.22
+     ],
+     "worlds_with_a_claim": [
+      0.3033,
+      0.26,
+      0.3433
+     ],
+     "worlds_with_a_false_claim": [
+      0.0033,
+      0.0,
+      0.01
+     ]
+    },
+    "side_any": {
+     "winners": [
+      1.48,
+      1.3198,
+      1.6567
+     ],
+     "false_share": [
+      0.3303,
+      0.292,
+      0.3693
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.7267,
+      0.62,
+      0.8468
+     ],
+     "worlds_with_a_claim": [
+      0.76,
+      0.72,
+      0.8
+     ],
+     "worlds_with_a_false_claim": [
+      0.4367,
+      0.3867,
+      0.4833
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.2433,
+      0.1933,
+      0.2933
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.2433,
+      0.1933,
+      0.2933
+     ],
+     "worlds_with_a_claim": [
+      0.1967,
+      0.16,
+      0.2333
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      1.6923,
+      1.484,
+      1.9513
+     ],
+     "equal": [
+      0.0094,
+      0.0,
+      0.0987
+     ],
+     "both at 0.01": [
+      0.1429,
+      0.0,
+      0.4286
+     ],
+     "both at 0.02": [
+      0.1429,
+      0.0,
+      0.4286
+     ],
+     "both at 0.05": [
+      0.08,
+      0.0,
+      0.3333
+     ],
+     "both at 0.1": [
+      0.0345,
+      0.0,
+      0.2002
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      0.9952,
+      0.8519,
+      1.1512
+     ],
+     "equal": [
+      2.3208,
+      1.9067,
+      2.8624
+     ],
+     "both at 0.01": [
+      10.4286,
+      3.1328,
+      19.0
+     ],
+     "both at 0.02": [
+      13.2857,
+      4.1874,
+      23.0045
+     ],
+     "both at 0.05": [
+      11.8,
+      4.1871,
+      29.1192
+     ],
+     "both at 0.1": [
+      6.7241,
+      2.652,
+      20.2625
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.7005,
+     1.5158,
+     1.9474
+    ],
+    "both at 0.1": [
+     0.0051,
+     0.0,
+     0.0231
+    ]
+   }
+  },
+  "react | unused by any test of ours": {
+   "worlds": 300,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.6267,
+      0.5365,
+      0.7133
+     ],
+     "false_share": [
+      0.2068,
+      0.1639,
+      0.2531
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.1767,
+      0.06,
+      0.4533
+     ],
+     "worlds_with_a_claim": [
+      0.5067,
+      0.46,
+      0.5533
+     ],
+     "worlds_with_a_false_claim": [
+      0.1567,
+      0.1233,
+      0.19
+     ]
+    },
+    "machine": {
+     "winners": [
+      1.1767,
+      1.0265,
+      1.3468
+     ],
+     "false_share": [
+      0.2208,
+      0.1886,
+      0.254
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0533,
+      0.0233,
+      0.2267
+     ],
+     "worlds_with_a_claim": [
+      0.5867,
+      0.54,
+      0.6333
+     ],
+     "worlds_with_a_false_claim": [
+      0.2333,
+      0.1967,
+      0.2733
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.6567,
+      0.5567,
+      0.76
+     ],
+     "false_share": [
+      0.0248,
+      0.0089,
+      0.0422
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.2367,
+      1.0233,
+      1.46
+     ],
+     "worlds_with_a_claim": [
+      0.3833,
+      0.34,
+      0.4267
+     ],
+     "worlds_with_a_false_claim": [
+      0.0167,
+      0.0067,
+      0.03
+     ]
+    },
+    "machine2": {
+     "winners": [
+      1.25,
+      1.0867,
+      1.4135
+     ],
+     "false_share": [
+      0.3644,
+      0.32,
+      0.4075
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0,
+      0.0,
+      0.02
+     ],
+     "worlds_with_a_claim": [
+      0.64,
+      0.5933,
+      0.6833
+     ],
+     "worlds_with_a_false_claim": [
+      0.3933,
+      0.3433,
+      0.4367
+     ]
+    },
+    "any": {
+     "winners": [
+      1.7133,
+      1.51,
+      1.9233
+     ],
+     "false_share": [
+      0.341,
+      0.3028,
+      0.3809
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.66,
+      0.5567,
+      0.79
+     ],
+     "worlds_with_a_claim": [
+      0.7833,
+      0.7433,
+      0.8233
+     ],
+     "worlds_with_a_false_claim": [
+      0.4933,
+      0.4433,
+      0.5367
+     ]
+    },
+    "all": {
+     "winners": [
+      0.1733,
+      0.13,
+      0.2133
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.1733,
+      0.13,
+      0.2133
+     ],
+     "worlds_with_a_claim": [
+      0.1467,
+      0.1133,
+      0.1767
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.7,
+      0.6133,
+      0.79
+     ],
+     "false_share": [
+      0.0708,
+      0.0435,
+      0.1
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.8333,
+      0.6398,
+      1.0002
+     ],
+     "worlds_with_a_claim": [
+      0.4967,
+      0.45,
+      0.5467
+     ],
+     "worlds_with_a_false_claim": [
+      0.0533,
+      0.0333,
+      0.0767
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.4733,
+      0.3867,
+      0.56
+     ],
+     "false_share": [
+      0.034,
+      0.0136,
+      0.0581
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.9967,
+      0.86,
+      1.1533
+     ],
+     "worlds_with_a_claim": [
+      0.2967,
+      0.2533,
+      0.34
+     ],
+     "worlds_with_a_false_claim": [
+      0.0167,
+      0.0067,
+      0.03
+     ]
+    },
+    "side_any": {
+     "winners": [
+      1.49,
+      1.3232,
+      1.6602
+     ],
+     "false_share": [
+      0.3417,
+      0.3001,
+      0.3812
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.7033,
+      0.6,
+      0.8233
+     ],
+     "worlds_with_a_claim": [
+      0.7567,
+      0.7133,
+      0.7967
+     ],
+     "worlds_with_a_false_claim": [
+      0.4267,
+      0.3767,
+      0.4733
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.2467,
+      0.1933,
+      0.3033
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.2467,
+      0.1933,
+      0.3033
+     ],
+     "worlds_with_a_claim": [
+      0.1833,
+      0.1467,
+      0.22
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      1.9947,
+      1.7753,
+      2.2824
+     ],
+     "equal": [
+      0.0,
+      0.0,
+      0.1028
+     ],
+     "both at 0.01": [
+      0.0,
+      0.0,
+      0.3
+     ],
+     "both at 0.02": [
+      0.0,
+      0.0,
+      0.2864
+     ],
+     "both at 0.05": [
+      0.0,
+      0.0,
+      0.1818
+     ],
+     "both at 0.1": [
+      0.0,
+      0.0,
+      0.0909
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      1.0479,
+      0.9067,
+      1.2265
+     ],
+     "equal": [
+      2.6198,
+      2.1892,
+      3.1837
+     ],
+     "both at 0.01": [
+      9.7692,
+      2.8331,
+      19.7309
+     ],
+     "both at 0.02": [
+      14.5385,
+      3.6863,
+      25.0
+     ],
+     "both at 0.05": [
+      12.3636,
+      4.1427,
+      30.0
+     ],
+     "both at 0.1": [
+      7.0,
+      2.7713,
+      18.9649
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.9036,
+     1.7272,
+     2.139
+    ],
+    "both at 0.1": [
+     0.0,
+     0.0,
+     0.0154
+    ]
+   }
+  },
+  "record | unused by this mechanism": {
+   "worlds": 400,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.6975,
+      0.6175,
+      0.7825
+     ],
+     "false_share": [
+      0.1622,
+      0.1262,
+      0.1976
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.3875,
+      0.2475,
+      0.6426
+     ],
+     "worlds_with_a_claim": [
+      0.5025,
+      0.4625,
+      0.5425
+     ],
+     "worlds_with_a_false_claim": [
+      0.1225,
+      0.095,
+      0.15
+     ]
+    },
+    "machine": {
+     "winners": [
+      1.01,
+      0.8875,
+      1.145
+     ],
+     "false_share": [
+      0.0713,
+      0.0491,
+      0.0953
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.285,
+      1.0349,
+      1.56
+     ],
+     "worlds_with_a_claim": [
+      0.4525,
+      0.41,
+      0.4975
+     ],
+     "worlds_with_a_false_claim": [
+      0.0675,
+      0.0475,
+      0.09
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.9225,
+      0.8025,
+      1.0475
+     ],
+     "false_share": [
+      0.0107,
+      0.0027,
+      0.0207
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.635,
+      1.4499,
+      1.85
+     ],
+     "worlds_with_a_claim": [
+      0.41,
+      0.3675,
+      0.455
+     ],
+     "worlds_with_a_false_claim": [
+      0.01,
+      0.0025,
+      0.02
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.965,
+      0.8399,
+      1.1001
+     ],
+     "false_share": [
+      0.1147,
+      0.0879,
+      0.1447
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.795,
+      0.2374,
+      1.2525
+     ],
+     "worlds_with_a_claim": [
+      0.45,
+      0.41,
+      0.4925
+     ],
+     "worlds_with_a_false_claim": [
+      0.105,
+      0.08,
+      0.1301
+     ]
+    },
+    "any": {
+     "winners": [
+      1.51,
+      1.3474,
+      1.6825
+     ],
+     "false_share": [
+      0.1493,
+      0.1228,
+      0.1736
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.24,
+      0.855,
+      1.44
+     ],
+     "worlds_with_a_claim": [
+      0.6375,
+      0.5975,
+      0.6751
+     ],
+     "worlds_with_a_false_claim": [
+      0.2175,
+      0.1825,
+      0.25
+     ]
+    },
+    "all": {
+     "winners": [
+      0.2625,
+      0.2175,
+      0.315
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.2625,
+      0.2175,
+      0.315
+     ],
+     "worlds_with_a_claim": [
+      0.21,
+      0.1775,
+      0.2475
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.7925,
+      0.7024,
+      0.885
+     ],
+     "false_share": [
+      0.0758,
+      0.0531,
+      0.0983
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.895,
+      0.7449,
+      1.06
+     ],
+     "worlds_with_a_claim": [
+      0.51,
+      0.4675,
+      0.5525
+     ],
+     "worlds_with_a_false_claim": [
+      0.065,
+      0.045,
+      0.085
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.8075,
+      0.7,
+      0.925
+     ],
+     "false_share": [
+      0.0122,
+      0.0031,
+      0.0223
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.4625,
+      1.24,
+      1.6525
+     ],
+     "worlds_with_a_claim": [
+      0.3875,
+      0.3475,
+      0.43
+     ],
+     "worlds_with_a_false_claim": [
+      0.01,
+      0.0025,
+      0.02
+     ]
+    },
+    "side_any": {
+     "winners": [
+      1.2775,
+      1.1325,
+      1.4251
+     ],
+     "false_share": [
+      0.131,
+      0.1044,
+      0.1584
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.155,
+      0.8424,
+      1.38
+     ],
+     "worlds_with_a_claim": [
+      0.6075,
+      0.565,
+      0.65
+     ],
+     "worlds_with_a_false_claim": [
+      0.16,
+      0.13,
+      0.19
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.4675,
+      0.3975,
+      0.54
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.4675,
+      0.3975,
+      0.54
+     ],
+     "worlds_with_a_claim": [
+      0.3,
+      0.2625,
+      0.3375
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      1.3835,
+      1.2182,
+      1.5595
+     ],
+     "equal": [
+      2.3011,
+      1.486,
+      2.7249
+     ],
+     "both at 0.01": [
+      0.5806,
+      0.1922,
+      1.2337
+     ],
+     "both at 0.02": [
+      0.3529,
+      0.1529,
+      1.2693
+     ],
+     "both at 0.05": [
+      0.299,
+      0.1343,
+      2.4795
+     ],
+     "both at 0.1": [
+      2.0516,
+      0.6543,
+      3.785
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      1.3226,
+      1.1733,
+      1.4768
+     ],
+     "equal": [
+      2.6559,
+      2.2693,
+      2.9223
+     ],
+     "both at 0.01": [
+      10.6129,
+      3.3368,
+      17.1118
+     ],
+     "both at 0.02": [
+      8.3529,
+      3.9511,
+      19.0772
+     ],
+     "both at 0.05": [
+      5.7835,
+      3.9928,
+      8.7607
+     ],
+     "both at 0.1": [
+      4.2194,
+      2.6013,
+      6.3891
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.0461,
+     0.9747,
+     1.1254
+    ],
+    "both at 0.1": [
+     0.4862,
+     0.163,
+     0.7294
+    ]
+   }
+  },
+  "record | unused by any test of ours": {
+   "worlds": 400,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.6325,
+      0.5525,
+      0.7125
+     ],
+     "false_share": [
+      0.151,
+      0.1129,
+      0.1889
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.345,
+      0.2224,
+      0.6476
+     ],
+     "worlds_with_a_claim": [
+      0.46,
+      0.42,
+      0.5025
+     ],
+     "worlds_with_a_false_claim": [
+      0.1,
+      0.075,
+      0.125
+     ]
+    },
+    "machine": {
+     "winners": [
+      0.9775,
+      0.8525,
+      1.11
+     ],
+     "false_share": [
+      0.0822,
+      0.0587,
+      0.109
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.2175,
+      0.8074,
+      1.5701
+     ],
+     "worlds_with_a_claim": [
+      0.4475,
+      0.405,
+      0.4925
+     ],
+     "worlds_with_a_false_claim": [
+      0.0775,
+      0.055,
+      0.1025
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.8875,
+      0.775,
+      1.0101
+     ],
+     "false_share": [
+      0.0193,
+      0.0089,
+      0.0317
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.5975,
+      1.3949,
+      1.7901
+     ],
+     "worlds_with_a_claim": [
+      0.415,
+      0.375,
+      0.4575
+     ],
+     "worlds_with_a_false_claim": [
+      0.0175,
+      0.0075,
+      0.03
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.925,
+      0.8075,
+      1.0525
+     ],
+     "false_share": [
+      0.1294,
+      0.101,
+      0.1612
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.7025,
+      0.105,
+      1.0576
+     ],
+     "worlds_with_a_claim": [
+      0.4425,
+      0.4025,
+      0.485
+     ],
+     "worlds_with_a_false_claim": [
+      0.1175,
+      0.0924,
+      0.145
+     ]
+    },
+    "any": {
+     "winners": [
+      1.46,
+      1.31,
+      1.6151
+     ],
+     "false_share": [
+      0.1536,
+      0.1271,
+      0.1798
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.94,
+      0.7825,
+      1.3475
+     ],
+     "worlds_with_a_claim": [
+      0.6225,
+      0.5825,
+      0.665
+     ],
+     "worlds_with_a_false_claim": [
+      0.21,
+      0.175,
+      0.2425
+     ]
+    },
+    "all": {
+     "winners": [
+      0.2375,
+      0.1925,
+      0.29
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.2375,
+      0.1925,
+      0.29
+     ],
+     "worlds_with_a_claim": [
+      0.18,
+      0.15,
+      0.215
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.6925,
+      0.605,
+      0.7825
+     ],
+     "false_share": [
+      0.0828,
+      0.0567,
+      0.1101
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.8275,
+      0.58,
+      1.0051
+     ],
+     "worlds_with_a_claim": [
+      0.4425,
+      0.4,
+      0.485
+     ],
+     "worlds_with_a_false_claim": [
+      0.06,
+      0.04,
+      0.08
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.73,
+      0.6275,
+      0.8301
+     ],
+     "false_share": [
+      0.0234,
+      0.0086,
+      0.0399
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.38,
+      1.215,
+      1.5875
+     ],
+     "worlds_with_a_claim": [
+      0.37,
+      0.3275,
+      0.4101
+     ],
+     "worlds_with_a_false_claim": [
+      0.015,
+      0.005,
+      0.025
+     ]
+    },
+    "side_any": {
+     "winners": [
+      1.1975,
+      1.0674,
+      1.335
+     ],
+     "false_share": [
+      0.1492,
+      0.1207,
+      0.1775
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.9225,
+      0.7625,
+      1.2327
+     ],
+     "worlds_with_a_claim": [
+      0.575,
+      0.535,
+      0.6175
+     ],
+     "worlds_with_a_false_claim": [
+      0.175,
+      0.1425,
+      0.2075
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.4,
+      0.3375,
+      0.465
+     ],
+     "false_share": [
+      0.0062,
+      0.0,
+      0.018
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.4,
+      0.3375,
+      0.465
+     ],
+     "worlds_with_a_claim": [
+      0.2675,
+      0.2325,
+      0.305
+     ],
+     "worlds_with_a_false_claim": [
+      0.0025,
+      0.0,
+      0.0075
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      1.4625,
+      1.2962,
+      1.6345
+     ],
+     "equal": [
+      2.2604,
+      1.1721,
+      2.8097
+     ],
+     "both at 0.01": [
+      0.4138,
+      0.1549,
+      1.5265
+     ],
+     "both at 0.02": [
+      0.4138,
+      0.12,
+      1.8524
+     ],
+     "both at 0.05": [
+      0.5476,
+      0.0975,
+      1.7577
+     ],
+     "both at 0.1": [
+      2.0362,
+      0.2575,
+      3.4712
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      1.4032,
+      1.236,
+      1.5736
+     ],
+     "equal": [
+      2.6453,
+      2.2699,
+      3.0136
+     ],
+     "both at 0.01": [
+      11.6552,
+      4.2295,
+      16.402
+     ],
+     "both at 0.02": [
+      13.7586,
+      3.9797,
+      17.8785
+     ],
+     "both at 0.05": [
+      6.119,
+      3.7633,
+      14.8901
+     ],
+     "both at 0.1": [
+      4.6304,
+      2.5249,
+      6.9341
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.0423,
+     0.9654,
+     1.1225
+    ],
+    "both at 0.1": [
+     0.4397,
+     0.0682,
+     0.6385
+    ]
+   }
+  },
+  "rough | unused by this mechanism": {
+   "worlds": 300,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.5333,
+      0.45,
+      0.62
+     ],
+     "false_share": [
+      0.2157,
+      0.1676,
+      0.262
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.22,
+      0.0067,
+      0.2935
+     ],
+     "worlds_with_a_claim": [
+      0.4267,
+      0.38,
+      0.4733
+     ],
+     "worlds_with_a_false_claim": [
+      0.1433,
+      0.11,
+      0.1767
+     ]
+    },
+    "machine": {
+     "winners": [
+      0.91,
+      0.77,
+      1.0633
+     ],
+     "false_share": [
+      0.1752,
+      0.1345,
+      0.2128
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.07,
+      0.0,
+      0.6935
+     ],
+     "worlds_with_a_claim": [
+      0.45,
+      0.4033,
+      0.4967
+     ],
+     "worlds_with_a_false_claim": [
+      0.15,
+      0.1167,
+      0.1833
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.7667,
+      0.6533,
+      0.8835
+     ],
+     "false_share": [
+      0.0254,
+      0.011,
+      0.042
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.24,
+      1.0633,
+      1.4433
+     ],
+     "worlds_with_a_claim": [
+      0.3833,
+      0.3367,
+      0.43
+     ],
+     "worlds_with_a_false_claim": [
+      0.02,
+      0.0098,
+      0.0333
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.9467,
+      0.8133,
+      1.0867
+     ],
+     "false_share": [
+      0.2642,
+      0.221,
+      0.3101
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.02,
+      0.01,
+      0.06
+     ],
+     "worlds_with_a_claim": [
+      0.5467,
+      0.4967,
+      0.5902
+     ],
+     "worlds_with_a_false_claim": [
+      0.2333,
+      0.1933,
+      0.2733
+     ]
+    },
+    "any": {
+     "winners": [
+      1.3833,
+      1.2133,
+      1.56
+     ],
+     "false_share": [
+      0.2616,
+      0.226,
+      0.3
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.71,
+      0.5733,
+      0.8235
+     ],
+     "worlds_with_a_claim": [
+      0.7133,
+      0.6733,
+      0.7533
+     ],
+     "worlds_with_a_false_claim": [
+      0.3467,
+      0.3033,
+      0.39
+     ]
+    },
+    "all": {
+     "winners": [
+      0.2,
+      0.1567,
+      0.2433
+     ],
+     "false_share": [
+      0.0164,
+      0.0,
+      0.0462
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.2,
+      0.1567,
+      0.2433
+     ],
+     "worlds_with_a_claim": [
+      0.16,
+      0.1267,
+      0.1933
+     ],
+     "worlds_with_a_false_claim": [
+      0.0033,
+      0.0,
+      0.01
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.6667,
+      0.5767,
+      0.7633
+     ],
+     "false_share": [
+      0.1342,
+      0.098,
+      0.1713
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.4567,
+      0.2433,
+      0.7502
+     ],
+     "worlds_with_a_claim": [
+      0.4533,
+      0.4033,
+      0.5033
+     ],
+     "worlds_with_a_false_claim": [
+      0.0967,
+      0.0667,
+      0.1233
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.6267,
+      0.53,
+      0.7233
+     ],
+     "false_share": [
+      0.0208,
+      0.0054,
+      0.0372
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.1567,
+      0.9298,
+      1.3533
+     ],
+     "worlds_with_a_claim": [
+      0.3433,
+      0.2998,
+      0.39
+     ],
+     "worlds_with_a_false_claim": [
+      0.0133,
+      0.0033,
+      0.0233
+     ]
+    },
+    "side_any": {
+     "winners": [
+      1.2067,
+      1.0633,
+      1.36
+     ],
+     "false_share": [
+      0.2657,
+      0.2281,
+      0.3079
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.7533,
+      0.62,
+      0.8567
+     ],
+     "worlds_with_a_claim": [
+      0.66,
+      0.6167,
+      0.7067
+     ],
+     "worlds_with_a_false_claim": [
+      0.3,
+      0.26,
+      0.34
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.33,
+      0.2667,
+      0.3933
+     ],
+     "false_share": [
+      0.0198,
+      0.0,
+      0.0443
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.33,
+      0.2667,
+      0.3933
+     ],
+     "worlds_with_a_claim": [
+      0.2233,
+      0.1865,
+      0.26
+     ],
+     "worlds_with_a_false_claim": [
+      0.0067,
+      0.0,
+      0.0135
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      1.775,
+      1.533,
+      2.0458
+     ],
+     "equal": [
+      0.0719,
+      0.0242,
+      1.7678
+     ],
+     "both at 0.01": [
+      1.5,
+      0.2667,
+      5.0
+     ],
+     "both at 0.02": [
+      1.5,
+      0.2345,
+      5.0
+     ],
+     "both at 0.05": [
+      1.5,
+      0.0924,
+      5.0
+     ],
+     "both at 0.1": [
+      0.0909,
+      0.0497,
+      3.5
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      1.4375,
+      1.239,
+      1.6623
+     ],
+     "equal": [
+      2.9701,
+      2.4422,
+      3.4837
+     ],
+     "both at 0.01": [
+      41.5,
+      7.6587,
+      105.65
+     ],
+     "both at 0.02": [
+      54.0,
+      10.3847,
+      141.15
+     ],
+     "both at 0.05": [
+      78.0,
+      4.6829,
+      179.05
+     ],
+     "both at 0.1": [
+      5.6364,
+      4.303,
+      177.0
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.2348,
+     1.1306,
+     1.3578
+    ],
+    "both at 0.1": [
+     0.0161,
+     0.0068,
+     0.0496
+    ]
+   }
+  },
+  "rough | unused by any test of ours": {
+   "worlds": 300,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.48,
+      0.4,
+      0.5633
+     ],
+     "false_share": [
+      0.2,
+      0.153,
+      0.2513
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.18,
+      0.0033,
+      0.3035
+     ],
+     "worlds_with_a_claim": [
+      0.39,
+      0.3433,
+      0.4367
+     ],
+     "worlds_with_a_false_claim": [
+      0.1167,
+      0.0867,
+      0.1467
+     ]
+    },
+    "machine": {
+     "winners": [
+      0.9133,
+      0.7833,
+      1.0567
+     ],
+     "false_share": [
+      0.1917,
+      0.1536,
+      0.2296
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.0833,
+      0.0,
+      0.5868
+     ],
+     "worlds_with_a_claim": [
+      0.4833,
+      0.4367,
+      0.53
+     ],
+     "worlds_with_a_false_claim": [
+      0.1733,
+      0.1367,
+      0.21
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.8367,
+      0.7067,
+      0.9768
+     ],
+     "false_share": [
+      0.0309,
+      0.0152,
+      0.0469
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.29,
+      1.0,
+      1.51
+     ],
+     "worlds_with_a_claim": [
+      0.3867,
+      0.3433,
+      0.4333
+     ],
+     "worlds_with_a_false_claim": [
+      0.0267,
+      0.0133,
+      0.0433
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.96,
+      0.8332,
+      1.1
+     ],
+     "false_share": [
+      0.2941,
+      0.2488,
+      0.3406
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.01,
+      0.0033,
+      0.06
+     ],
+     "worlds_with_a_claim": [
+      0.5667,
+      0.52,
+      0.6133
+     ],
+     "worlds_with_a_false_claim": [
+      0.2667,
+      0.2267,
+      0.31
+     ]
+    },
+    "any": {
+     "winners": [
+      1.3967,
+      1.22,
+      1.59
+     ],
+     "false_share": [
+      0.2751,
+      0.238,
+      0.3139
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.74,
+      0.6033,
+      0.8667
+     ],
+     "worlds_with_a_claim": [
+      0.7033,
+      0.66,
+      0.7467
+     ],
+     "worlds_with_a_false_claim": [
+      0.3567,
+      0.3133,
+      0.4033
+     ]
+    },
+    "all": {
+     "winners": [
+      0.19,
+      0.1433,
+      0.2367
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.19,
+      0.1433,
+      0.2367
+     ],
+     "worlds_with_a_claim": [
+      0.1533,
+      0.12,
+      0.1867
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.5867,
+      0.5,
+      0.6702
+     ],
+     "false_share": [
+      0.0928,
+      0.0585,
+      0.1309
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.65,
+      0.45,
+      0.78
+     ],
+     "worlds_with_a_claim": [
+      0.41,
+      0.36,
+      0.4567
+     ],
+     "worlds_with_a_false_claim": [
+      0.0567,
+      0.0367,
+      0.08
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.6433,
+      0.5432,
+      0.74
+     ],
+     "false_share": [
+      0.0203,
+      0.0052,
+      0.0379
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      1.05,
+      0.8798,
+      1.2867
+     ],
+     "worlds_with_a_claim": [
+      0.35,
+      0.3065,
+      0.3933
+     ],
+     "worlds_with_a_false_claim": [
+      0.0133,
+      0.0033,
+      0.0233
+     ]
+    },
+    "side_any": {
+     "winners": [
+      1.18,
+      1.04,
+      1.3267
+     ],
+     "false_share": [
+      0.2761,
+      0.2361,
+      0.3179
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.7367,
+      0.6133,
+      0.8533
+     ],
+     "worlds_with_a_claim": [
+      0.6667,
+      0.62,
+      0.71
+     ],
+     "worlds_with_a_false_claim": [
+      0.2933,
+      0.2532,
+      0.3367
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.3033,
+      0.2467,
+      0.3633
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.3033,
+      0.2467,
+      0.3633
+     ],
+     "worlds_with_a_claim": [
+      0.2133,
+      0.1767,
+      0.25
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      2.0,
+      1.7133,
+      2.3534
+     ],
+     "equal": [
+      0.08,
+      0.007,
+      1.5605
+     ],
+     "both at 0.01": [
+      1.0,
+      0.0837,
+      5.0
+     ],
+     "both at 0.02": [
+      1.0,
+      0.0706,
+      5.0
+     ],
+     "both at 0.05": [
+      1.0,
+      0.0331,
+      5.0
+     ],
+     "both at 0.1": [
+      0.0556,
+      0.0182,
+      3.8333
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      1.7431,
+      1.4839,
+      2.0576
+     ],
+     "equal": [
+      3.1267,
+      2.6024,
+      3.6931
+     ],
+     "both at 0.01": [
+      67.3333,
+      9.9092,
+      201.35
+     ],
+     "both at 0.02": [
+      83.0,
+      12.2472,
+      245.05
+     ],
+     "both at 0.05": [
+      102.3333,
+      5.4062,
+      299.4
+     ],
+     "both at 0.1": [
+      7.1667,
+      4.1959,
+      225.25
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.1474,
+     1.0439,
+     1.2705
+    ],
+    "both at 0.1": [
+     0.0078,
+     0.0024,
+     0.0489
+    ]
+   }
+  },
+  "scarce | unused by this mechanism": {
+   "worlds": 200,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.39,
+      0.3,
+      0.49
+     ],
+     "false_share": [
+      0.1522,
+      0.0909,
+      0.2234
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.205,
+      0.115,
+      0.505
+     ],
+     "worlds_with_a_claim": [
+      0.3,
+      0.25,
+      0.35
+     ],
+     "worlds_with_a_false_claim": [
+      0.07,
+      0.04,
+      0.1
+     ]
+    },
+    "machine": {
+     "winners": [
+      0.435,
+      0.3148,
+      0.5552
+     ],
+     "false_share": [
+      0.0745,
+      0.033,
+      0.1171
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.54,
+      0.365,
+      0.9452
+     ],
+     "worlds_with_a_claim": [
+      0.235,
+      0.185,
+      0.285
+     ],
+     "worlds_with_a_false_claim": [
+      0.03,
+      0.01,
+      0.05
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.31,
+      0.205,
+      0.43
+     ],
+     "false_share": [
+      0.0159,
+      0.0,
+      0.0421
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.69,
+      0.51,
+      0.91
+     ],
+     "worlds_with_a_claim": [
+      0.155,
+      0.115,
+      0.195
+     ],
+     "worlds_with_a_false_claim": [
+      0.005,
+      0.0,
+      0.015
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.365,
+      0.2498,
+      0.485
+     ],
+     "false_share": [
+      0.1609,
+      0.0888,
+      0.241
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.15,
+      0.015,
+      0.6
+     ],
+     "worlds_with_a_claim": [
+      0.21,
+      0.165,
+      0.26
+     ],
+     "worlds_with_a_false_claim": [
+      0.06,
+      0.035,
+      0.09
+     ]
+    },
+    "any": {
+     "winners": [
+      0.71,
+      0.55,
+      0.885
+     ],
+     "false_share": [
+      0.1598,
+      0.1085,
+      0.2162
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.315,
+      0.2198,
+      0.745
+     ],
+     "worlds_with_a_claim": [
+      0.405,
+      0.35,
+      0.46
+     ],
+     "worlds_with_a_false_claim": [
+      0.12,
+      0.08,
+      0.16
+     ]
+    },
+    "all": {
+     "winners": [
+      0.09,
+      0.05,
+      0.135
+     ],
+     "false_share": [
+      0.0526,
+      0.0,
+      0.1502
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.09,
+      0.05,
+      0.135
+     ],
+     "worlds_with_a_claim": [
+      0.065,
+      0.035,
+      0.095
+     ],
+     "worlds_with_a_false_claim": [
+      0.005,
+      0.0,
+      0.015
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.505,
+      0.41,
+      0.605
+     ],
+     "false_share": [
+      0.0818,
+      0.0416,
+      0.1296
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.57,
+      0.3448,
+      0.725
+     ],
+     "worlds_with_a_claim": [
+      0.37,
+      0.315,
+      0.43
+     ],
+     "worlds_with_a_false_claim": [
+      0.045,
+      0.025,
+      0.0702
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.31,
+      0.205,
+      0.42
+     ],
+     "false_share": [
+      0.0159,
+      0.0,
+      0.0429
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.73,
+      0.53,
+      0.9402
+     ],
+     "worlds_with_a_claim": [
+      0.165,
+      0.125,
+      0.21
+     ],
+     "worlds_with_a_false_claim": [
+      0.005,
+      0.0,
+      0.015
+     ]
+    },
+    "side_any": {
+     "winners": [
+      0.7,
+      0.56,
+      0.855
+     ],
+     "false_share": [
+      0.1358,
+      0.0899,
+      0.1883
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.355,
+      0.26,
+      0.83
+     ],
+     "worlds_with_a_claim": [
+      0.435,
+      0.3798,
+      0.495
+     ],
+     "worlds_with_a_false_claim": [
+      0.1,
+      0.065,
+      0.135
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.15,
+      0.095,
+      0.21
+     ],
+     "false_share": [
+      0.0323,
+      0.0,
+      0.087
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.15,
+      0.095,
+      0.21
+     ],
+     "worlds_with_a_claim": [
+      0.105,
+      0.07,
+      0.14
+     ],
+     "worlds_with_a_false_claim": [
+      0.005,
+      0.0,
+      0.015
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      0.9359,
+      0.6559,
+      1.286
+     ],
+     "equal": [
+      1.1368,
+      0.0694,
+      2.9904
+     ],
+     "both at 0.01": [
+      0.1667,
+      0.0667,
+      0.9504
+     ],
+     "both at 0.02": [
+      0.1667,
+      0.0667,
+      1.0599
+     ],
+     "both at 0.05": [
+      0.1667,
+      0.0624,
+      1.6806
+     ],
+     "both at 0.1": [
+      0.7317,
+      0.0561,
+      3.033
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      0.7949,
+      0.5361,
+      1.1233
+     ],
+     "equal": [
+      2.0,
+      1.2176,
+      2.9375
+     ],
+     "both at 0.01": [
+      1.8667,
+      1.3269,
+      3.693
+     ],
+     "both at 0.02": [
+      2.3667,
+      1.5262,
+      4.118
+     ],
+     "both at 0.05": [
+      3.6333,
+      1.8146,
+      4.9007
+     ],
+     "both at 0.1": [
+      3.3659,
+      1.3541,
+      5.8864
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.1774,
+     0.923,
+     1.5385
+    ],
+    "both at 0.1": [
+     0.2174,
+     0.0213,
+     0.8111
+    ]
+   }
+  },
+  "scarce | unused by any test of ours": {
+   "worlds": 200,
+   "rules": {
+    "today_best": {
+     "winners": [
+      0.35,
+      0.265,
+      0.445
+     ],
+     "false_share": [
+      0.1026,
+      0.047,
+      0.1618
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.365,
+      0.12,
+      0.545
+     ],
+     "worlds_with_a_claim": [
+      0.25,
+      0.2,
+      0.3
+     ],
+     "worlds_with_a_false_claim": [
+      0.04,
+      0.02,
+      0.065
+     ]
+    },
+    "machine": {
+     "winners": [
+      0.43,
+      0.305,
+      0.56
+     ],
+     "false_share": [
+      0.0947,
+      0.0416,
+      0.155
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.385,
+      0.14,
+      0.86
+     ],
+     "worlds_with_a_claim": [
+      0.22,
+      0.17,
+      0.265
+     ],
+     "worlds_with_a_false_claim": [
+      0.035,
+      0.015,
+      0.055
+     ]
+    },
+    "checked": {
+     "winners": [
+      0.315,
+      0.215,
+      0.425
+     ],
+     "false_share": [
+      0.0308,
+      0.0,
+      0.0667
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.74,
+      0.5598,
+      0.99
+     ],
+     "worlds_with_a_claim": [
+      0.16,
+      0.12,
+      0.205
+     ],
+     "worlds_with_a_false_claim": [
+      0.01,
+      0.0,
+      0.025
+     ]
+    },
+    "machine2": {
+     "winners": [
+      0.375,
+      0.25,
+      0.515
+     ],
+     "false_share": [
+      0.1935,
+      0.1294,
+      0.2718
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.07,
+      0.005,
+      0.26
+     ],
+     "worlds_with_a_claim": [
+      0.21,
+      0.165,
+      0.26
+     ],
+     "worlds_with_a_false_claim": [
+      0.085,
+      0.055,
+      0.12
+     ]
+    },
+    "any": {
+     "winners": [
+      0.69,
+      0.5398,
+      0.855
+     ],
+     "false_share": [
+      0.1687,
+      0.1223,
+      0.2207
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.29,
+      0.2,
+      0.6552
+     ],
+     "worlds_with_a_claim": [
+      0.405,
+      0.345,
+      0.46
+     ],
+     "worlds_with_a_false_claim": [
+      0.135,
+      0.095,
+      0.175
+     ]
+    },
+    "all": {
+     "winners": [
+      0.085,
+      0.045,
+      0.13
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.085,
+      0.045,
+      0.13
+     ],
+     "worlds_with_a_claim": [
+      0.06,
+      0.035,
+      0.09
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "side_today": {
+     "winners": [
+      0.47,
+      0.375,
+      0.57
+     ],
+     "false_share": [
+      0.0693,
+      0.0306,
+      0.1112
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.565,
+      0.3598,
+      0.735
+     ],
+     "worlds_with_a_claim": [
+      0.34,
+      0.285,
+      0.395
+     ],
+     "worlds_with_a_false_claim": [
+      0.035,
+      0.015,
+      0.055
+     ]
+    },
+    "side_checked": {
+     "winners": [
+      0.315,
+      0.215,
+      0.4302
+     ],
+     "false_share": [
+      0.0156,
+      0.0,
+      0.0484
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.76,
+      0.53,
+      0.96
+     ],
+     "worlds_with_a_claim": [
+      0.16,
+      0.12,
+      0.205
+     ],
+     "worlds_with_a_false_claim": [
+      0.005,
+      0.0,
+      0.015
+     ]
+    },
+    "side_any": {
+     "winners": [
+      0.71,
+      0.555,
+      0.88
+     ],
+     "false_share": [
+      0.1548,
+      0.1132,
+      0.2043
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.335,
+      0.23,
+      0.7652
+     ],
+     "worlds_with_a_claim": [
+      0.43,
+      0.37,
+      0.49
+     ],
+     "worlds_with_a_false_claim": [
+      0.125,
+      0.09,
+      0.165
+     ]
+    },
+    "side_all": {
+     "winners": [
+      0.145,
+      0.09,
+      0.21
+     ],
+     "false_share": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tests": 134.0,
+     "winners_at_10%_false": [
+      0.145,
+      0.09,
+      0.21
+     ],
+     "worlds_with_a_claim": [
+      0.095,
+      0.065,
+      0.13
+     ],
+     "worlds_with_a_false_claim": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "gain": {
+    "machine2 / today_best": {
+     "own": [
+      1.0714,
+      0.7645,
+      1.4718
+     ],
+     "equal": [
+      0.1772,
+      0.0103,
+      1.2695
+     ],
+     "both at 0.01": [
+      0.08,
+      0.0,
+      0.7751
+     ],
+     "both at 0.02": [
+      0.08,
+      0.0,
+      0.7728
+     ],
+     "both at 0.05": [
+      0.0667,
+      0.0,
+      0.8084
+     ],
+     "both at 0.1": [
+      0.1918,
+      0.0093,
+      1.0
+     ]
+    },
+    "checked / today_best": {
+     "own": [
+      0.9,
+      0.6172,
+      1.2309
+     ],
+     "equal": [
+      1.8734,
+      1.2332,
+      2.8196
+     ],
+     "both at 0.01": [
+      2.12,
+      1.3333,
+      4.8578
+     ],
+     "both at 0.02": [
+      2.76,
+      1.4,
+      5.5567
+     ],
+     "both at 0.05": [
+      3.8,
+      1.4156,
+      5.9568
+     ],
+     "both at 0.1": [
+      2.0274,
+      1.2988,
+      6.2107
+     ]
+    }
+   },
+   "machine2 / checked": {
+    "own": [
+     1.1905,
+     0.9215,
+     1.5858
+    ],
+    "both at 0.1": [
+     0.0946,
+     0.0055,
+     0.3333
+    ]
+   }
+  }
+ }
+}

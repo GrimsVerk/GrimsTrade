@@ -411,3 +411,32 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
   exactly once as `counts as <N> tries`; the register stops on a `search` row without it.
 - **Exact duplicate rows count once** (identical in every cell); the register file keeps them
   and `BAR.md` reports how many were ignored. Details and numbers: `research/eng-register-n.md`.
+
+## Choosing tests, and when to stop (added 2026-12-23, machine-1; for new tests only)
+
+In force for new tests since the owner's yes of 2026-12-24 (PR 644). How to use the rules, and which
+verdict counts: [`next-test.md`](next-test.md); where this section differs, that page is right. The rules
+passed hidden worlds made by someone else, narrowly without the check (9.5% false finds, 10% allowed),
+clearly with it (1% to 3%). No past gate is re-scored and no recorded verdict changes. Evidence
+and limits: [`machine-1.md`](machine-1.md) (made-up worlds only). The choice in plain words:
+[`machine-1-choice.md`](machine-1-choice.md).
+
+- **First, the check:** `research/lib/machinecheck1.py`, `look(x, y).use`, on every data set. If the input
+  reacts to past outcomes these rules are not used on it. Today's rule still gives its verdict there,
+  shown to compare; it makes no candidate.
+- **"Unused" keeps its meaning** (`docs/DECISIONS.md`, 2026-12-15): a data set is unused only if no
+  gate of ours read its outcomes, for any idea and in either direction. The looser meaning, "unused
+  for this mechanism", would be a change of that rule. `machine-1.md` shows both; this section does not
+  ask for the change.
+- **Before a card:** list every data set on which the idea could be tested, with its length, and say
+  for each whether a study behind the idea, or any gate of ours, used it.
+- **Order:** while unused data is scarcer than tests, try an idea on used data first and keep the
+  unused data to confirm it.
+- **After each result:** run the test that is likeliest to end in a true find
+  (`research/lib/machinerules1.py`, `machine`). An idea that disappoints waits.
+- **One mechanism, one judgment:** an idea, its relatives and its follow-ups are judged together
+  and count once.
+- **Claims:** an idea may be claimed if its tests on unused data clear the second-test line by
+  themselves, or if one test clears R1's line. Of those, the surest are claimed while their average
+  chance of being false is at most 10%. A claim is a candidate for a strategy test, not a pick; the
+  strategy bar is unchanged.

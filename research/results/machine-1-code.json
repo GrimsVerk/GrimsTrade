@@ -1,0 +1,98 @@
+{
+ "commit": "4a4c0fd4",
+ "files": {
+  "machinerules1.py": "f1fb7caaf14bc3dd60293606552470e75d10b903cb9426a296778b3703227628",
+  "machinescore1.py": "27a449bc9035c3bd977a53824637ce2650cb0a71d1295533a1e9940287c4ac22",
+  "machinecheck1.py": "a5471a710ff2099842c8b33239a1ed8b0512fabd23bcde4d3744feaa160fa5a4",
+  "machinesim1.py": "6e9498d98120bb4780ec79a748da89e88c06fe3a6a014b951ff163d37f1d91e1"
+ },
+ "finds": [
+  {
+   "kind": "ordinary",
+   "seed": [
+    404,
+    0
+   ],
+   "mechanism": [
+    15,
+    165,
+    147,
+    297,
+    148,
+    57,
+    17,
+    207,
+    227,
+    77,
+    72,
+    84,
+    115
+   ],
+   "project": [
+    165,
+    15,
+    297,
+    147,
+    148,
+    17,
+    57,
+    207,
+    227,
+    77
+   ]
+  },
+  {
+   "kind": "sparse",
+   "seed": [
+    404,
+    3
+   ],
+   "mechanism": [
+    85,
+    235,
+    96,
+    114
+   ],
+   "project": [
+    96,
+    114
+   ]
+  },
+  {
+   "kind": "worst",
+   "seed": [
+    404,
+    1
+   ],
+   "mechanism": [
+    57,
+    68
+   ],
+   "project": [
+    57,
+    70
+   ]
+  },
+  {
+   "kind": "reacting",
+   "seed": [
+    404,
+    2
+   ],
+   "mechanism": [
+    44,
+    297,
+    147,
+    11,
+    161
+   ],
+   "project": [
+    44,
+    297,
+    147,
+    11,
+    161
+   ]
+  }
+ ]
+}
