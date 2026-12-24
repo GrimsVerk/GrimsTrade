@@ -537,10 +537,21 @@ def committed(trail: Path, name: str) -> datetime:
     return datetime.fromtimestamp(int(stamp[-1]), UTC)
 
 
+def blunt(scores: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
+    """Errors to 0.1 euro per MWh, profits to whole euros. The forecasts and plans are public, so
+    exact scores of several forecasts (and of zones that clear at one price) are equations for the
+    real hourly prices, which belong to the exchanges. A review solved them to the cent."""
+    return {
+        "err": {k: round(v, 1) for k, v in scores["err"].items()},
+        "pnl": {k: round(v) + 0.0 for k, v in scores["pnl"].items()},
+    }
+
+
 def settle(trail: Path, desk: Path, now: Clock = utcnow) -> list[date]:
     """Score every open day whose prices are out, one new file per day, written once. A day waits
     for missing zones for GIVE_UP. A zone whose auction was about to close when the forecast was
-    committed is named as late and left out. The real prices themselves are never stored."""
+    committed is named as late and left out. The real prices themselves are never stored, and the
+    scores are rounded so that they do not give them away (`blunt`)."""
     verify(trail)
     today = now().date()
     todo = open_days(trail, today)
@@ -569,11 +580,7 @@ def settle(trail: Path, desk: Path, now: Clock = utcnow) -> list[date]:
             "settled_at": ledger.iso(now()),
             "missing": missing,
             "late": late,
-            "zones": {
-                k: {"err": v["err"], "pnl": v["pnl"]}
-                for k, v in sorted(zones.items())
-                if k not in late
-            },
+            "zones": {k: blunt(v) for k, v in sorted(zones.items()) if k not in late},
         }
         (trail / "settled").mkdir(exist_ok=True)
         with (trail / f"settled/{day}.json").open("x") as f:
@@ -598,6 +605,8 @@ TRAIL_README = """# Power desk record
 
 Written by the workflow `power.yml` on `main`. Paper only: fake money, no orders.
 Append-only: no file here changes once committed, except that `ledger/chain.txt` grows.
+Errors are rounded to 0.1 euro per MWh and profits to whole euros on purpose: exact ones would give
+the real prices away, which are not ours to publish.
 What each folder holds: `src/grimstrade/power_trail.py` on `main`. To check the whole record:
 
     git clone https://github.com/GrimsVerk/GrimsTrade && cd GrimsTrade

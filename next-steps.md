@@ -79,15 +79,12 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    item names; the CoS then adds the manifest lines. Why: these sources are open for our use but
    only a person may fetch them. None blocks a running lane; value low to medium (order as listed).
 
-4. Power desk (branch `claude/power-desk`, section "Power desk" below). (a) The ENTSO-E API key:
-   done, saved as the secret `ENTSOE_TOKEN` and tested from GitHub's servers (2026-12-24). (b) Say
-   yes or no to the merge and to pushing the record branch `power-trail` (about 0.1 GB, once;
-   public). (c) After the first push, in Settings > Rules > Rulesets, add a branch ruleset for
-   `power-trail` that blocks force pushes and deletions.
-5. Paper record of the three-signal mix (branch `claude/crypto`, `perpmix/README.md`; NOT running).
-   Say yes or no to the merge. Then one manual start of `perp.yml`, which only asks whether the
-   publisher answers GitHub's machines; if it does, the commands under "Start the record" and the
-   repository variable `PERP_TRAIL` = `on`. Settled by the lead on 2026-12-23: the job may read the
+4. Power desk (section "Power desk" below): in Settings > Rules > Rulesets, add a branch ruleset for
+   `power-trail` that blocks force pushes and deletions. The key, the merge and the record branch
+   are done (2026-12-24).
+5. Paper record of the three-signal mix (`perpmix/README.md`; merged 2026-12-24, NOT running). The
+   publisher answers GitHub's machines (checked 2026-12-24). Say yes or no to starting the record:
+   the commands under "Start the record" and the repository variable `PERP_TRAIL` = `on`. Settled by the lead on 2026-12-23: the job may read the
    December 2026 bars as inputs, and any sealed test covers only days before its first live day.
 
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the P1 terms
@@ -95,19 +92,20 @@ Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the P1 term
 no owner action left), and sites that refuse scripts (fetched by the CoS browser agent where
 the terms allow). A lane adds an entry here only when it needs the owner's hands.
 
-## Power desk (2026-12-22, branch `claude/power-desk`; NOT running)
+## Power desk (started 2026-12-24, PR 643)
 
 A paper-only forecaster of Europe's day-ahead power prices with a paper battery (`power/README.md`,
-DECISIONS 2026-12-22). The ENTSO-E loader, 43 price zones and the night job are built and tested
-offline; `power.yml` has never run. In this order:
+DECISIONS 2026-12-22). In this order:
 
 1. **Retrain**: done 2026-12-23, frozen 17:17 UTC.
 2. **Sealed test**: done 2026-12-23, **passed** (`power/README.md`). No change to the models now.
-3. **Seed** `power-trail` (`power/README.md`, "Start the record"), after the owner's yes; set the
-   secret `ENTSOE_TOKEN`; merge.
+3. **Seed** `power-trail`, secret `ENTSOE_TOKEN`, merge: done 2026-12-24 on the owner's yes.
 4. **Watch the first night.** Expected: prices fetched by 04:00 UTC, weather complete at 07:34, push
    before 08:00. Starts: with the delays of 41 recorded nights an hourly schedule had a start in
-   time on every one, a single start at 01:17 on 28.
+   time on every one, a single start at 01:17 on 28. A useful start is needed by about 08:00 UTC.
+   Known weak spots: if ENTSO-E is down after the weather arrives, the night is lost (`live.py`
+   asks for recent prices again); nothing warns if no start came in time; in summer North Macedonia
+   closes too early (07:50 UTC) and Montenegro often does (08:05).
 5. Register the tries listed in DECISIONS 2026-12-22.
 
 ## Fetch list for the CoS browser agent

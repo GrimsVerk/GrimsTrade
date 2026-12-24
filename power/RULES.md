@@ -74,7 +74,7 @@ Day-ahead-only revenue, 1 MW / 2 MWh, k EUR per MW per year (before exchange fee
 - `https://web-api.tp.entsoe.eu/api`, document A44. The token goes in the HTTP header `SECURITY_TOKEN` or the parameter `securityToken`; `entsoe.py` does both.
 - At most 400 requests a minute [S30, O31]; the loader keeps to 240. One year and 100 series a reply.
 - Licence: day-ahead prices are not on ENTSO-E's free re-use list; they belong to the exchanges. So: own use, source named, and never a raw price on
-  GitHub, in its cache or on a page. Forecasts, errors and paper profit are ours.
+  GitHub, in its cache or on a page. Forecasts, errors and paper profit are ours; published errors and profits are rounded, because exact ones give the prices away.
 ## 5. Published accuracy to compare against (all self-reported; no live public leaderboard found)
 | Zone, test period | MAE EUR/MWh | rMAE vs naive | Source |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
-- 2026-12-22 (decided by the agents; branch `claude/power-desk`, **not merged, not running**): **a
+- 2026-12-22 (decided by the agents; merged 2026-12-24 on the owner's yes, PR 643): **a
   paper-only power desk lives in `power/`, with its own workflow, packages and record branch.** It
   forecasts Europe's day-ahead power prices and plans a paper battery (`power/README.md`). Why
   apart: power has negative prices, many zones and a morning deadline, which fit neither the gym
@@ -21,9 +21,13 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     daily job's `fetch-depth: 0` checkout included (some seconds of its 20-minute limit).
   - **No downloaded price is stored in the record**: only our forecasts, errors and paper profit.
     The "yesterday" and "naive" yardsticks *are* published prices, so the desk rebuilds them when it
-    scores a day and never writes them. The base still holds weather averages per zone (GFS and
-    ECMWF open data). **Open: the owner's rule of 2026-12-08 says downloaded data never goes on
-    GitHub; are zone averages of open weather data allowed?**
+    scores a day and never writes them. Exact scores would give the prices away (public forecasts
+    make each score an equation; a review recovered up to 17 of 24 hours to the cent), so errors
+    are rounded to 0.1 euro per MWh and profits to whole euros (`blunt`, 2026-12-24). Rough prices
+    can still be guessed from them.
+  - **Weather averages per zone may be public (owner, 2026-12-24)**, although the rule of 2026-12-08
+    keeps downloaded data off GitHub: they are averages we make from open data (GFS, public domain;
+    ECMWF, CC BY 4.0), never the original files. This covers the power record only.
   - **No fuel prices.** They came from the Yahoo chart API, which entry 2026-12-07 rules out, so the
     input was dropped and every model retrained before the freeze of 2026-12-22.
   - **Price source: ENTSO-E (owner, 2026-12-22).** The practice runs used Ember's file (CC BY 4.0),
@@ -80,7 +84,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     judged on price error and paper battery profit against `power_lear_dnn`, no Sharpe". Model
     settings tried and dropped while building count too: the desk's builder must list them.
     `naive` and `yesterday` are yardsticks, not tries.
-- 2026-12-23 (decided by the agents; branch `claude/crypto`, **not merged, not running**): **the
+- 2026-12-23 (decided by the agents; merged 2026-12-24, PR 642, **not running**): **the
   three-signal mix on perpetual contracts gets its own paper record: `perpmix/`, `perp.yml`, branch
   `perp-trail`** (pattern: the power desk's). `daily.yml`, `paper-trail`, `ledger/` and `data/bars/`
   are untouched.

@@ -60,7 +60,7 @@ elif sys.argv[1] == "lock":
     link = hashlib.sha256((p + h).encode()).hexdigest()
     open(c, "a").write(f"{day} {rec['locked_at']} {h} {link}\\n")
 else:
-    one = dict(err=dict(DESK=1.), pnl=dict(DESK=2.))
+    one = dict(err=dict(DESK=1.0449), pnl=dict(DESK=2.4321))
     days = [f[:10] for f in os.listdir("ledger")]
     json.dump({d: dict(AT=one, CH=one) for d in days}, open("settled.json", "w"))
 '''
