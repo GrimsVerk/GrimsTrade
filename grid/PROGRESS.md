@@ -293,7 +293,7 @@ The design does not change after this, and no changed one is scored on the 36.
 
 ## 23 December 2026, seventh stage: the coordinator's last four jobs
 
-**1. Scores per station:** made, 55 rows, from the benchmark's own scorer. The table is not in the repository yet.
+**1. Scores per station:** made, 55 rows, from the benchmark's own scorer. Table: `results/final-stations.csv`.
 
 **2. Extra megawatts** (`headroom.py`), one run on the four rows, nothing tuned afterwards. The limits in this dataset
 are made from the year's own load and are not real limits, so no megawatt below is real spare capacity. Before the run

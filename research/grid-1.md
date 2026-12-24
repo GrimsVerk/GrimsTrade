@@ -20,6 +20,8 @@ or lower on all 55, was **not met**: 0.0498.
 
 OpenSTEF's own best model is published at 0.067; that was reproduced here on the ten solar and wind parks only.
 
+Scores for each of the 55 stations: `grid/results/final-stations.csv`.
+
 **Design.** The equal average of four forecasts by Chronos-3 small (as published; with extra weather and calendar;
 with 120 days of history; with neighbours' load), then tree models that learn the correction walk-forward from
 what was already published. The tilt weighs each forecast the way the metric weighs the hours.

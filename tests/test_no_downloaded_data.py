@@ -110,6 +110,7 @@ OWN_PATHS = {
     "tests/fixtures/golden_simulate.json",  # our own simulator output
     "grid/tries.jsonl",  # grid-1: log of our own scores
     "grid/results/tiny-dev.json",  # grid-1: our own scores per station
+    "grid/results/final-stations.csv",  # grid-1: our own scores per station
     ".claude/settings.json",  # tool config
 }
 
