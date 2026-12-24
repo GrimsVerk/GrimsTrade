@@ -66,6 +66,10 @@ than this:
 | `machine2` | the same as `machine` | no |
 | `today` | the order of the ideas, which data sets they have, which are unused | no |
 
+**Ties.** When two next tests are worth exactly the same to `machine`, the last bit of a float decides,
+and that bit can differ between computers. Either choice is valid. What counts is the choice the
+record holds: keep one record, and don't work it out again on another computer.
+
 ## The check: what it reads, and when
 
 **What.** The full outcome file of every data set you list, for every idea, also those that will never be tested.

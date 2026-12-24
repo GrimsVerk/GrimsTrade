@@ -51,6 +51,11 @@ def test_old_rules_find_the_same_on_the_new_table(world: Any, table: Any, unused
         assert (a.finds, a.score, a.tests) == (b.finds, b.score, b.tests), name
 
 
+# In this world two plans tie, and the last bit of a float decides which test comes first. That bit
+# depends on the processor, so both outcomes are right (seen on GitHub's machines, 2026-12-24).
+TIED = {("worst", "project"): [361, 57, 70, 362, 360]}
+
+
 def test_old_finds_are_the_recorded_ones() -> None:
     old = json.loads((LIB.parent / "results" / "machine-1-code.json").read_text())
     for case in old["finds"]:
@@ -58,7 +63,7 @@ def test_old_finds_are_the_recorded_ones() -> None:
         w, _ = ms.make_world(rng, {**ms.KINDS[case["kind"]], "_des": ms.designs()})
         t = m2.tabulate2(w, TAB)
         for u in sc.UNUSED:
-            assert mr.machine(mr.Lab(t, u)).finds == case[u]
+            assert mr.machine(mr.Lab(t, u)).finds in (case[u], TIED.get((case["kind"], u)))
 
 
 @pytest.mark.parametrize("unused", sc.UNUSED)
