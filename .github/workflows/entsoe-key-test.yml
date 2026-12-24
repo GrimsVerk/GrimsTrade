@@ -1,0 +1,33 @@
+name: ENTSO-E key test (temporary)
+
+# One small question about one day of June 2025: is the secret there, and does ENTSO-E accept it from
+# GitHub's servers? Prints yes or no and a count of hours, never the key or a price.
+# Only on this test branch; not meant for main.
+on:
+  push:
+    branches: [claude/entsoe-key-test]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - name: Install the desk's packages
+        run: |
+          uv venv --python 3.13 .venv-power
+          uv pip sync --python .venv-power --require-hashes power/requirements.txt
+      - name: Is the secret there?
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: if [ -n "$ENTSOE_TOKEN" ]; then echo "secret is there"; else echo "secret is missing"; exit 1; fi
+      - name: Does ENTSO-E accept it?
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: .venv-power/bin/python power/entsoe.py probe
