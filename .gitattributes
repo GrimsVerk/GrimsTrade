@@ -3,3 +3,5 @@ research/register/tries.jsonl merge=union
 research/tries-shape.jsonl merge=union
 # Fingerprinted copies (scripts/sync-power.sh): git must never change a byte.
 power/* -text
+# Fingerprinted copies (perpmix/FROZEN.json): git must never change a byte.
+perpmix/* -text

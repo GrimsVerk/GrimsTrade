@@ -1,0 +1,1021 @@
+{
+ "note": "made-up worlds; frozen rules b27cf5ea; one difference at a time on seed 505; the check (reaction alone) on seed 808; the dropped first check on seed 606",
+ "one_at_a_time": {
+  "base": {
+   "change": "none (few real ideas, 8% real)",
+   "knobs": {
+    "pi": 0.08
+   },
+   "project": {
+    "winners": [
+     1.81,
+     1.63,
+     1.975
+    ],
+    "false_share": [
+     0.0243,
+     0.0125,
+     0.037
+    ]
+   },
+   "mechanism": {
+    "winners": [
+     1.82,
+     1.625,
+     2.0
+    ],
+    "false_share": [
+     0.0293,
+     0.0158,
+     0.0449
+    ]
+   }
+  },
+  "slow3": {
+   "change": "slow noise three times larger",
+   "knobs": {
+    "pi": 0.08,
+    "w_slow": 0.3
+   },
+   "project": {
+    "winners": [
+     1.515,
+     1.3547,
+     1.675
+    ],
+    "false_share": [
+     0.0162,
+     0.0062,
+     0.0287
+    ]
+   },
+   "mechanism": {
+    "winners": [
+     1.525,
+     1.365,
+     1.685
+    ],
+    "false_share": [
+     0.0379,
+     0.0211,
+     0.0571
+    ]
+   }
+  },
+  "stale": {
+   "change": "stale prices in 7 of 10 markets",
+   "knobs": {
+    "pi": 0.08,
+    "stale": 0.7
+   },
+   "project": {
+    "winners": [
+     1.64,
+     1.475,
+     1.8002
+    ],
+    "false_share": [
+     0.052,
+     0.036,
+     0.0692
+    ]
+   },
+   "mechanism": {
+    "winners": [
+     1.57,
+     1.405,
+     1.73
+    ],
+    "false_share": [
+     0.0338,
+     0.0195,
+     0.0506
+    ]
+   }
+  },
+  "tails": {
+   "change": "fatter tails",
+   "knobs": {
+    "pi": 0.08,
+    "df": 3.0
+   },
+   "project": {
+    "winners": [
+     1.86,
+     1.665,
+     2.045
+    ],
+    "false_share": [
+     0.0133,
+     0.0052,
+     0.023
+    ]
+   },
+   "mechanism": {
+    "winners": [
+     1.94,
+     1.75,
+     2.125
+    ],
+    "false_share": [
+     0.0177,
+     0.0074,
+     0.0287
+    ]
+   }
+  },
+  "wild": {
+   "change": "wilder volatility",
+   "knobs": {
+    "pi": 0.08,
+    "vol_sd": 0.7,
+    "vol_phi": 0.985
+   },
+   "project": {
+    "winners": [
+     2.39,
+     2.1898,
+     2.58
+    ],
+    "false_share": [
+     0.0205,
+     0.0111,
+     0.032
+    ]
+   },
+   "mechanism": {
+    "winners": [
+     2.525,
+     2.3,
+     2.735
+    ],
+    "false_share": [
+     0.0232,
+     0.0121,
+     0.0352
+    ]
+   }
+  },
+  "slower": {
+   "change": "slower inputs",
+   "knobs": {
+    "pi": 0.08,
+    "phi_up": 0.5
+   },
+   "project": {
+    "winners": [
+     1.515,
+     1.34,
+     1.6852
+    ],
+    "false_share": [
+     0.0319,
+     0.0162,
+     0.0484
+    ]
+   },
+   "mechanism": {
+    "winners": [
+     1.52,
+     1.35,
+     1.685
+    ],
+    "false_share": [
+     0.0318,
+     0.0169,
+     0.0469
+    ]
+   }
+  },
+  "react3": {
+   "change": "half the inputs react to past outcomes",
+   "knobs": {
+    "pi": 0.08,
+    "react": 0.5,
+    "react_two": true,
+    "react_lag": 3
+   },
+   "project": {
+    "winners": [
+     1.5,
+     1.3347,
+     1.6602
+    ],
+    "false_share": [
+     0.0291,
+     0.0155,
+     0.0456
+    ]
+   },
+   "mechanism": {
+    "winners": [
+     1.515,
+     1.345,
+     1.6752
+    ],
+    "false_share": [
+     0.0411,
+     0.0216,
+     0.0601
+    ]
+   }
+  },
+  "pair": {
+   "change": "stale prices and reacting inputs",
+   "knobs": {
+    "pi": 0.08,
+    "stale": 0.7,
+    "react": 0.5,
+    "react_two": true,
+    "react_lag": 3
+   },
+   "project": {
+    "winners": [
+     1.9,
+     1.74,
+     2.075
+    ],
+    "false_share": [
+     0.6481,
+     0.6195,
+     0.676
+    ]
+   },
+   "mechanism": {
+    "winners": [
+     1.535,
+     1.36,
+     1.705
+    ],
+    "false_share": [
+     0.5829,
+     0.5453,
+     0.6203
+    ]
+   }
+  },
+  "allbutstale": {
+   "change": "everything except stale prices",
+   "knobs": {
+    "pi": 0.08,
+    "w_slow": 0.3,
+    "df": 3.0,
+    "vol_sd": 0.7,
+    "vol_phi": 0.985,
+    "phi_up": 0.5,
+    "react": 0.5,
+    "react_two": true,
+    "react_lag": 3
+   },
+   "project": {
+    "winners": [
+     1.18,
+     1.035,
+     1.335
+    ],
+    "false_share": [
+     0.0958,
+     0.062,
+     0.128
+    ]
+   },
+   "mechanism": {
+    "winners": [
+     1.185,
+     1.0347,
+     1.34
+    ],
+    "false_share": [
+     0.1319,
+     0.0942,
+     0.1694
+    ]
+   }
+  },
+  "all": {
+   "change": "everything",
+   "knobs": {
+    "pi": 0.08,
+    "w_slow": 0.3,
+    "stale": 0.7,
+    "df": 3.0,
+    "vol_sd": 0.7,
+    "vol_phi": 0.985,
+    "phi_up": 0.5,
+    "react": 0.5,
+    "react_two": true,
+    "react_lag": 3
+   },
+   "project": {
+    "winners": [
+     1.67,
+     1.4997,
+     1.83
+    ],
+    "false_share": [
+     0.6033,
+     0.57,
+     0.6347
+    ]
+   },
+   "mechanism": {
+    "winners": [
+     1.225,
+     1.055,
+     1.3852
+    ],
+    "false_share": [
+     0.4754,
+     0.4236,
+     0.5218
+    ]
+   }
+  }
+ },
+ "check": {
+  "neither": {
+   "case": "neither",
+   "seed": 808,
+   "worlds": 200,
+   "legs_flagged": 0.017240593969208344,
+   "mechanism, no check": {
+    "winners": 1.825,
+    "false_share": [
+     0.02144772117962468,
+     0.01041666666666663,
+     0.03371329316615097
+    ]
+   },
+   "mechanism, check": {
+    "winners": 1.815,
+    "false_share": [
+     0.018918918918918948,
+     0.008521520087561185,
+     0.03049119241192414
+    ]
+   },
+   "project, no check": {
+    "winners": 1.85,
+    "false_share": [
+     0.013333333333333308,
+     0.005181347150259086,
+     0.022236111111111127
+    ]
+   },
+   "project, check": {
+    "winners": 1.785,
+    "false_share": [
+     0.008333333333333304,
+     0.0025442063522816472,
+     0.01666666666666672
+    ]
+   }
+  },
+  "like the record": {
+   "case": "like the record",
+   "seed": 808,
+   "worlds": 200,
+   "legs_flagged": 0.40453733422152244,
+   "mechanism, no check": {
+    "winners": 1.64,
+    "false_share": [
+     0.038123167155425186,
+     0.02166848220769792,
+     0.0570613470613471
+    ]
+   },
+   "mechanism, check": {
+    "winners": 1.53,
+    "false_share": [
+     0.02547770700636942,
+     0.010067114093959773,
+     0.040473204663466274
+    ]
+   },
+   "project, no check": {
+    "winners": 1.685,
+    "false_share": [
+     0.06388888888888888,
+     0.04284496753246749,
+     0.08495317527984814
+    ]
+   },
+   "project, check": {
+    "winners": 1.48,
+    "false_share": [
+     0.02631578947368418,
+     0.012694406889990446,
+     0.041245321426226236
+    ]
+   }
+  },
+  "like the record, one month late": {
+   "case": "like the record, one month late",
+   "seed": 808,
+   "worlds": 200,
+   "legs_flagged": 0.40481741658087567,
+   "mechanism, no check": {
+    "winners": 1.61,
+    "false_share": [
+     0.2796420581655481,
+     0.24137931034482762,
+     0.3125117041198502
+    ]
+   },
+   "mechanism, check": {
+    "winners": 1.53,
+    "false_share": [
+     0.02547770700636942,
+     0.010067114093959773,
+     0.040473204663466274
+    ]
+   },
+   "project, no check": {
+    "winners": 1.71,
+    "false_share": [
+     0.27542372881355937,
+     0.23663449671718415,
+     0.31134337131488515
+    ]
+   },
+   "project, check": {
+    "winners": 1.48,
+    "false_share": [
+     0.02631578947368418,
+     0.012692422881102084,
+     0.041302003865324
+    ]
+   }
+  },
+  "reacting only, one month late": {
+   "case": "reacting only, one month late",
+   "seed": 808,
+   "worlds": 200,
+   "legs_flagged": 0.6436151612363736,
+   "mechanism, no check": {
+    "winners": 1.295,
+    "false_share": [
+     0.07168458781362008,
+     0.045585850055629304,
+     0.09643339768339768
+    ]
+   },
+   "mechanism, check": {
+    "winners": 0.955,
+    "false_share": [
+     0.030456852791878153,
+     0.011173184357541888,
+     0.049023984593837576
+    ]
+   },
+   "project, no check": {
+    "winners": 1.475,
+    "false_share": [
+     0.1348973607038123,
+     0.10263155498078361,
+     0.16391171463943047
+    ]
+   },
+   "project, check": {
+    "winners": 0.94,
+    "false_share": [
+     0.015706806282722474,
+     0.00456414388727045,
+     0.030458400396186684
+    ]
+   }
+  },
+  "both": {
+   "case": "both",
+   "seed": 808,
+   "worlds": 200,
+   "legs_flagged": 0.6462484103433659,
+   "mechanism, no check": {
+    "winners": 1.65,
+    "false_share": [
+     0.5985401459854014,
+     0.5652173913043479,
+     0.6312811607531826
+    ]
+   },
+   "mechanism, check": {
+    "winners": 0.95,
+    "false_share": [
+     0.045226130653266305,
+     0.022720852593733933,
+     0.06818736141906878
+    ]
+   },
+   "project, no check": {
+    "winners": 1.965,
+    "false_share": [
+     0.6620808254514188,
+     0.6343347829945859,
+     0.6900980965666202
+    ]
+   },
+   "project, check": {
+    "winners": 0.91,
+    "false_share": [
+     0.021505376344086002,
+     0.005289612921191922,
+     0.038639723414401514
+    ]
+   }
+  },
+  "both, one month late": {
+   "case": "both, one month late",
+   "seed": 808,
+   "worlds": 200,
+   "legs_flagged": 0.6461424332344213,
+   "mechanism, no check": {
+    "winners": 1.59,
+    "false_share": [
+     0.642294713160855,
+     0.6087304403196193,
+     0.6747560807526858
+    ]
+   },
+   "mechanism, check": {
+    "winners": 0.935,
+    "false_share": [
+     0.03608247422680411,
+     0.01594904815229563,
+     0.05715029761904763
+    ]
+   },
+   "project, no check": {
+    "winners": 1.705,
+    "false_share": [
+     0.6372340425531915,
+     0.6042651371857267,
+     0.6659999342508985
+    ]
+   },
+   "project, check": {
+    "winners": 0.91,
+    "false_share": [
+     0.01621621621621616,
+     0.0,
+     0.031754474839581215
+    ]
+   }
+  },
+  "all rough": {
+   "case": "all rough",
+   "seed": 808,
+   "worlds": 200,
+   "legs_flagged": 0.6395646217080225,
+   "mechanism, no check": {
+    "winners": 1.09,
+    "false_share": [
+     0.49065420560747663,
+     0.4437207045827736,
+     0.5386721088435373
+    ]
+   },
+   "mechanism, check": {
+    "winners": 0.875,
+    "false_share": [
+     0.04371584699453557,
+     0.016853932584269704,
+     0.07369565217391304
+    ]
+   },
+   "project, no check": {
+    "winners": 1.645,
+    "false_share": [
+     0.6278280542986425,
+     0.5924655517369347,
+     0.6592522099705338
+    ]
+   },
+   "project, check": {
+    "winners": 0.82,
+    "false_share": [
+     0.03529411764705881,
+     0.013587421723656363,
+     0.060012048192771124
+    ]
+   }
+  }
+ },
+ "single_data_sets": [
+  {
+   "echo": 0.0,
+   "months_late": 1,
+   "reaction": 0.0,
+   "legs": 983,
+   "flagged": 0.01627670396744659,
+   "mean_z_without_effect": -0.04067502462884571
+  },
+  {
+   "echo": 0.0,
+   "months_late": 1,
+   "reaction": 0.15,
+   "legs": 952,
+   "flagged": 0.4317226890756303,
+   "mean_z_without_effect": 0.056951317297748556
+  },
+  {
+   "echo": 0.0,
+   "months_late": 1,
+   "reaction": -0.15,
+   "legs": 952,
+   "flagged": 0.4726890756302521,
+   "mean_z_without_effect": -0.06531452921501912
+  },
+  {
+   "echo": 0.0,
+   "months_late": 1,
+   "reaction": 0.3,
+   "legs": 952,
+   "flagged": 0.9149159663865546,
+   "mean_z_without_effect": 0.16912216806817
+  },
+  {
+   "echo": 0.0,
+   "months_late": 1,
+   "reaction": -0.3,
+   "legs": 952,
+   "flagged": 0.9233193277310925,
+   "mean_z_without_effect": -0.18330246967897731
+  },
+  {
+   "echo": 0.0,
+   "months_late": 1,
+   "reaction": 0.7,
+   "legs": 952,
+   "flagged": 1.0,
+   "mean_z_without_effect": 0.8607229034609563
+  },
+  {
+   "echo": 0.0,
+   "months_late": 1,
+   "reaction": -0.7,
+   "legs": 952,
+   "flagged": 1.0,
+   "mean_z_without_effect": -0.8820867823235184
+  },
+  {
+   "echo": 0.0,
+   "months_late": 2,
+   "reaction": 0.0,
+   "legs": 983,
+   "flagged": 0.01627670396744659,
+   "mean_z_without_effect": -0.04067502462884571
+  },
+  {
+   "echo": 0.0,
+   "months_late": 2,
+   "reaction": 0.15,
+   "legs": 952,
+   "flagged": 0.4338235294117647,
+   "mean_z_without_effect": -0.028461969306227974
+  },
+  {
+   "echo": 0.0,
+   "months_late": 2,
+   "reaction": -0.15,
+   "legs": 952,
+   "flagged": 0.4695378151260504,
+   "mean_z_without_effect": 0.020999660475009493
+  },
+  {
+   "echo": 0.0,
+   "months_late": 2,
+   "reaction": 0.3,
+   "legs": 952,
+   "flagged": 0.9275210084033614,
+   "mean_z_without_effect": -0.052731606427493395
+  },
+  {
+   "echo": 0.0,
+   "months_late": 2,
+   "reaction": -0.3,
+   "legs": 952,
+   "flagged": 0.9254201680672269,
+   "mean_z_without_effect": 0.041113628741631915
+  },
+  {
+   "echo": 0.0,
+   "months_late": 2,
+   "reaction": 0.7,
+   "legs": 952,
+   "flagged": 1.0,
+   "mean_z_without_effect": -0.078385868991804
+  },
+  {
+   "echo": 0.0,
+   "months_late": 2,
+   "reaction": -0.7,
+   "legs": 952,
+   "flagged": 1.0,
+   "mean_z_without_effect": 0.04846090207268403
+  },
+  {
+   "echo": 0.3,
+   "months_late": 1,
+   "reaction": 0.0,
+   "legs": 982,
+   "flagged": 0.013238289205702648,
+   "mean_z_without_effect": -0.021212267858036364
+  },
+  {
+   "echo": 0.3,
+   "months_late": 1,
+   "reaction": 0.15,
+   "legs": 1012,
+   "flagged": 0.4762845849802372,
+   "mean_z_without_effect": 0.19264504227725285
+  },
+  {
+   "echo": 0.3,
+   "months_late": 1,
+   "reaction": -0.15,
+   "legs": 1012,
+   "flagged": 0.4792490118577075,
+   "mean_z_without_effect": -0.1303368073514435
+  },
+  {
+   "echo": 0.3,
+   "months_late": 1,
+   "reaction": 0.3,
+   "legs": 1012,
+   "flagged": 0.9209486166007905,
+   "mean_z_without_effect": 0.44730488398335844
+  },
+  {
+   "echo": 0.3,
+   "months_late": 1,
+   "reaction": -0.3,
+   "legs": 1012,
+   "flagged": 0.932806324110672,
+   "mean_z_without_effect": -0.3880983236853925
+  },
+  {
+   "echo": 0.3,
+   "months_late": 1,
+   "reaction": 0.7,
+   "legs": 1012,
+   "flagged": 1.0,
+   "mean_z_without_effect": 1.6392012700555643
+  },
+  {
+   "echo": 0.3,
+   "months_late": 1,
+   "reaction": -0.7,
+   "legs": 1012,
+   "flagged": 1.0,
+   "mean_z_without_effect": -1.6140079799132752
+  },
+  {
+   "echo": 0.3,
+   "months_late": 2,
+   "reaction": 0.0,
+   "legs": 982,
+   "flagged": 0.013238289205702648,
+   "mean_z_without_effect": -0.021212267858036364
+  },
+  {
+   "echo": 0.3,
+   "months_late": 2,
+   "reaction": 0.15,
+   "legs": 1012,
+   "flagged": 0.48616600790513836,
+   "mean_z_without_effect": -0.4179835504662865
+  },
+  {
+   "echo": 0.3,
+   "months_late": 2,
+   "reaction": -0.15,
+   "legs": 1012,
+   "flagged": 0.4881422924901186,
+   "mean_z_without_effect": 0.4810024831387324
+  },
+  {
+   "echo": 0.3,
+   "months_late": 2,
+   "reaction": 0.3,
+   "legs": 1012,
+   "flagged": 0.9397233201581028,
+   "mean_z_without_effect": -0.8050576077860385
+  },
+  {
+   "echo": 0.3,
+   "months_late": 2,
+   "reaction": -0.3,
+   "legs": 1012,
+   "flagged": 0.9189723320158103,
+   "mean_z_without_effect": 0.8679338949511735
+  },
+  {
+   "echo": 0.3,
+   "months_late": 2,
+   "reaction": 0.7,
+   "legs": 1012,
+   "flagged": 1.0,
+   "mean_z_without_effect": -1.1205132190536913
+  },
+  {
+   "echo": 0.3,
+   "months_late": 2,
+   "reaction": -0.7,
+   "legs": 1012,
+   "flagged": 1.0,
+   "mean_z_without_effect": 1.1737574594339013
+  }
+ ],
+ "dropped_first_check": {
+  "neither": {
+   "case": "neither",
+   "seed": 606,
+   "worlds": 200,
+   "legs_flagged": 0.0012688812570282345,
+   "mechanism, no check": {
+    "winners": 1.69,
+    "false_share": [
+     0.020289855072463725,
+     0.00866927087671367,
+     0.032912529371636426
+    ]
+   },
+   "mechanism, check": {
+    "winners": 1.685,
+    "false_share": [
+     0.02034883720930236,
+     0.008717160377990769,
+     0.03296703296703296
+    ]
+   },
+   "project, no check": {
+    "winners": 1.615,
+    "false_share": [
+     0.03003003003003002,
+     0.01557150159621153,
+     0.04616223014043172
+    ]
+   },
+   "project, check": {
+    "winners": 1.61,
+    "false_share": [
+     0.030120481927710885,
+     0.015617743808049533,
+     0.04616223014043172
+    ]
+   }
+  },
+  "like the record": {
+   "case": "like the record",
+   "seed": 606,
+   "worlds": 200,
+   "legs_flagged": 0.12037022999135827,
+   "mechanism, no check": {
+    "winners": 1.62,
+    "false_share": [
+     0.041420118343195256,
+     0.024723578890245578,
+     0.060175371975006026
+    ]
+   },
+   "mechanism, check": {
+    "winners": 1.575,
+    "false_share": [
+     0.01869158878504673,
+     0.006777378302802034,
+     0.03076923076923077
+    ]
+   },
+   "project, no check": {
+    "winners": 1.56,
+    "false_share": [
+     0.04587155963302747,
+     0.025842850867559847,
+     0.06705628244329094
+    ]
+   },
+   "project, check": {
+    "winners": 1.505,
+    "false_share": [
+     0.016339869281045805,
+     0.005948017036726694,
+     0.028848932859048472
+    ]
+   }
+  },
+  "both": {
+   "case": "both",
+   "seed": 606,
+   "worlds": 200,
+   "legs_flagged": 0.44050091723646506,
+   "mechanism, no check": {
+    "winners": 1.56,
+    "false_share": [
+     0.6050632911392405,
+     0.5687264818126018,
+     0.6377486981808346
+    ]
+   },
+   "mechanism, check": {
+    "winners": 1.105,
+    "false_share": [
+     0.030701754385964897,
+     0.012497406639004106,
+     0.05150919825102262
+    ]
+   },
+   "project, no check": {
+    "winners": 1.895,
+    "false_share": [
+     0.675513698630137,
+     0.6464341998937448,
+     0.7027927935507664
+    ]
+   },
+   "project, check": {
+    "winners": 1.08,
+    "false_share": [
+     0.027027027027026973,
+     0.009801530368244826,
+     0.04485089686098656
+    ]
+   }
+  },
+  "both, one month late": {
+   "case": "both, one month late",
+   "seed": 606,
+   "worlds": 200,
+   "legs_flagged": 0.4405236586364257,
+   "mechanism, no check": {
+    "winners": 1.52,
+    "false_share": [
+     0.6529680365296804,
+     0.6255660618451315,
+     0.6784131214894945
+    ]
+   },
+   "mechanism, check": {
+    "winners": 0.96,
+    "false_share": [
+     0.11520737327188935,
+     0.08151805036395832,
+     0.1494282497926295
+    ]
+   },
+   "project, no check": {
+    "winners": 1.675,
+    "false_share": [
+     0.6564102564102564,
+     0.6306565636538275,
+     0.68327271053446
+    ]
+   },
+   "project, check": {
+    "winners": 0.985,
+    "false_share": [
+     0.1471861471861472,
+     0.11249515503875973,
+     0.18431462907743743
+    ]
+   }
+  },
+  "all rough": {
+   "case": "all rough",
+   "seed": 606,
+   "worlds": 200,
+   "legs_flagged": 0.4213677811550152,
+   "mechanism, no check": {
+    "winners": 1.17,
+    "false_share": [
+     0.5224489795918368,
+     0.480571427234397,
+     0.5602629928211323
+    ]
+   },
+   "mechanism, check": {
+    "winners": 1.0,
+    "false_share": [
+     0.05213270142180093,
+     0.027894116386239443,
+     0.08020466901183244
+    ]
+   },
+   "project, no check": {
+    "winners": 1.715,
+    "false_share": [
+     0.6291891891891892,
+     0.5999794661190965,
+     0.655385788856116
+    ]
+   },
+   "project, check": {
+    "winners": 1.03,
+    "false_share": [
+     0.05936073059360736,
+     0.03349182198554579,
+     0.08801176470588232
+    ]
+   }
+  }
+ }
+}

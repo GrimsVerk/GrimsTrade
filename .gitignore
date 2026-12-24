@@ -9,6 +9,8 @@ dist/
 /trail/
 /power-trail/
 /.venv-power/
+/perp-trail/
+/.venv-perp/
 # Machine-specific settings (copy local.toml.example)
 /local.toml
 /intraday/

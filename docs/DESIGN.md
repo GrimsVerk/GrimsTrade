@@ -44,6 +44,9 @@ keeps score per strategy against the benchmarks.
 - `power_trail.py`, `power_weather.py`: the keeper of the separate paper power desk in `power/`
   (branch `power-trail`, workflow `power.yml`; `power/README.md`). The daily runner never imports
   them.
+- `perp_trail.py`, `perp_desk.py`: the keeper of the separate paper record of the frozen three-signal
+  mix in `perpmix/` (branch `perp-trail`, workflow `perp.yml`, off; `perpmix/README.md`). The daily
+  runner never imports them.
 - `gym_env.py`: a Gymnasium environment for RL agents over the same replay, train data only by
   default (`docs/gym-env.md`; optional `rl` dependency group, never imported by the runner).
 

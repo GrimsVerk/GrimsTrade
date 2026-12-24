@@ -1,0 +1,652 @@
+{
+ "false_finds_by_input": {
+  "record + rough + react, project": {
+   "no answer of its own, relative of an earlier idea": {
+    "tested_false_ideas": 17549,
+    "false_finds": 43
+   },
+   "answers, event or yearly": {
+    "tested_false_ideas": 8995,
+    "false_finds": 1
+   },
+   "no answer, no relative": {
+    "tested_false_ideas": 31768,
+    "false_finds": 2
+   },
+   "falls after gains, same month": {
+    "tested_false_ideas": 6492,
+    "false_finds": 310
+   },
+   "falls after gains, later": {
+    "tested_false_ideas": 12809,
+    "false_finds": 29
+   },
+   "rises after gains, later": {
+    "tested_false_ideas": 10482,
+    "false_finds": 4
+   },
+   "volatility only": {
+    "tested_false_ideas": 6233,
+    "false_finds": 1
+   },
+   "rises after gains, same month": {
+    "tested_false_ideas": 5500,
+    "false_finds": 0
+   }
+  },
+  "record, project": {
+   "no answer of its own, relative of an earlier idea": {
+    "tested_false_ideas": 8105,
+    "false_finds": 10
+   },
+   "answers, event or yearly": {
+    "tested_false_ideas": 2128,
+    "false_finds": 0
+   },
+   "no answer, no relative": {
+    "tested_false_ideas": 17648,
+    "false_finds": 0
+   },
+   "falls after gains, same month": {
+    "tested_false_ideas": 1708,
+    "false_finds": 37
+   },
+   "falls after gains, later": {
+    "tested_false_ideas": 4065,
+    "false_finds": 8
+   },
+   "rises after gains, later": {
+    "tested_false_ideas": 2913,
+    "false_finds": 0
+   },
+   "volatility only": {
+    "tested_false_ideas": 2589,
+    "false_finds": 0
+   },
+   "rises after gains, same month": {
+    "tested_false_ideas": 1246,
+    "false_finds": 0
+   }
+  },
+  "rough, project": {
+   "no answer of its own, relative of an earlier idea": {
+    "tested_false_ideas": 5104,
+    "false_finds": 12
+   },
+   "rises after gains, same month": {
+    "tested_false_ideas": 1113,
+    "false_finds": 0
+   },
+   "volatility only": {
+    "tested_false_ideas": 2933,
+    "false_finds": 0
+   },
+   "no answer, no relative": {
+    "tested_false_ideas": 8977,
+    "false_finds": 1
+   },
+   "rises after gains, later": {
+    "tested_false_ideas": 2883,
+    "false_finds": 3
+   },
+   "answers, event or yearly": {
+    "tested_false_ideas": 3289,
+    "false_finds": 1
+   },
+   "falls after gains, later": {
+    "tested_false_ideas": 4061,
+    "false_finds": 11
+   },
+   "falls after gains, same month": {
+    "tested_false_ideas": 1573,
+    "false_finds": 92
+   }
+  },
+  "react, project": {
+   "rises after gains, same month": {
+    "tested_false_ideas": 3141,
+    "false_finds": 0
+   },
+   "no answer of its own, relative of an earlier idea": {
+    "tested_false_ideas": 4340,
+    "false_finds": 21
+   },
+   "no answer, no relative": {
+    "tested_false_ideas": 5143,
+    "false_finds": 1
+   },
+   "falls after gains, same month": {
+    "tested_false_ideas": 3211,
+    "false_finds": 181
+   },
+   "rises after gains, later": {
+    "tested_false_ideas": 4686,
+    "false_finds": 1
+   },
+   "volatility only": {
+    "tested_false_ideas": 711,
+    "false_finds": 1
+   },
+   "answers, event or yearly": {
+    "tested_false_ideas": 3578,
+    "false_finds": 0
+   },
+   "falls after gains, later": {
+    "tested_false_ideas": 4683,
+    "false_finds": 10
+   }
+  },
+  "record + rough + react, mechanism": {
+   "no answer of its own, relative of an earlier idea": {
+    "tested_false_ideas": 17257,
+    "false_finds": 38
+   },
+   "answers, event or yearly": {
+    "tested_false_ideas": 8962,
+    "false_finds": 1
+   },
+   "no answer, no relative": {
+    "tested_false_ideas": 31965,
+    "false_finds": 3
+   },
+   "falls after gains, same month": {
+    "tested_false_ideas": 6494,
+    "false_finds": 282
+   },
+   "falls after gains, later": {
+    "tested_false_ideas": 12719,
+    "false_finds": 28
+   },
+   "rises after gains, later": {
+    "tested_false_ideas": 10522,
+    "false_finds": 2
+   },
+   "volatility only": {
+    "tested_false_ideas": 6311,
+    "false_finds": 1
+   },
+   "rises after gains, same month": {
+    "tested_false_ideas": 5512,
+    "false_finds": 0
+   }
+  },
+  "record, mechanism": {
+   "no answer of its own, relative of an earlier idea": {
+    "tested_false_ideas": 7909,
+    "false_finds": 10
+   },
+   "answers, event or yearly": {
+    "tested_false_ideas": 2136,
+    "false_finds": 1
+   },
+   "no answer, no relative": {
+    "tested_false_ideas": 17774,
+    "false_finds": 1
+   },
+   "falls after gains, same month": {
+    "tested_false_ideas": 1712,
+    "false_finds": 29
+   },
+   "falls after gains, later": {
+    "tested_false_ideas": 4036,
+    "false_finds": 9
+   },
+   "rises after gains, later": {
+    "tested_false_ideas": 2947,
+    "false_finds": 0
+   },
+   "volatility only": {
+    "tested_false_ideas": 2624,
+    "false_finds": 0
+   },
+   "rises after gains, same month": {
+    "tested_false_ideas": 1243,
+    "false_finds": 0
+   }
+  },
+  "rough, mechanism": {
+   "no answer of its own, relative of an earlier idea": {
+    "tested_false_ideas": 5090,
+    "false_finds": 13
+   },
+   "rises after gains, same month": {
+    "tested_false_ideas": 1126,
+    "false_finds": 0
+   },
+   "volatility only": {
+    "tested_false_ideas": 2950,
+    "false_finds": 0
+   },
+   "no answer, no relative": {
+    "tested_false_ideas": 9048,
+    "false_finds": 1
+   },
+   "rises after gains, later": {
+    "tested_false_ideas": 2881,
+    "false_finds": 2
+   },
+   "answers, event or yearly": {
+    "tested_false_ideas": 3251,
+    "false_finds": 0
+   },
+   "falls after gains, later": {
+    "tested_false_ideas": 4007,
+    "false_finds": 9
+   },
+   "falls after gains, same month": {
+    "tested_false_ideas": 1556,
+    "false_finds": 77
+   }
+  },
+  "react, mechanism": {
+   "rises after gains, same month": {
+    "tested_false_ideas": 3143,
+    "false_finds": 0
+   },
+   "no answer of its own, relative of an earlier idea": {
+    "tested_false_ideas": 4258,
+    "false_finds": 15
+   },
+   "no answer, no relative": {
+    "tested_false_ideas": 5143,
+    "false_finds": 1
+   },
+   "falls after gains, same month": {
+    "tested_false_ideas": 3226,
+    "false_finds": 176
+   },
+   "rises after gains, later": {
+    "tested_false_ideas": 4694,
+    "false_finds": 0
+   },
+   "volatility only": {
+    "tested_false_ideas": 737,
+    "false_finds": 1
+   },
+   "answers, event or yearly": {
+    "tested_false_ideas": 3575,
+    "false_finds": 0
+   },
+   "falls after gains, later": {
+    "tested_false_ideas": 4676,
+    "false_finds": 10
+   }
+  }
+ },
+ "false data sets, first 45 worlds of record, rough and react": {
+  "falls, weak, same month, not stale": {
+   "data_sets": 429,
+   "plain_t": 0.07,
+   "repaired_z": 0.14,
+   "repaired_z_over_2.5": 0.0023,
+   "passes_check": 0.322
+  },
+  "falls, weak, same month, stale": {
+   "data_sets": 346,
+   "plain_t": 0.1,
+   "repaired_z": 0.53,
+   "repaired_z_over_2.5": 0.0289,
+   "passes_check": 0.48
+  },
+  "falls, weak, one month later, not stale": {
+   "data_sets": 363,
+   "plain_t": -0.01,
+   "repaired_z": 0.04,
+   "repaired_z_over_2.5": 0.0028,
+   "passes_check": 0.322
+  },
+  "falls, weak, one month later, stale": {
+   "data_sets": 293,
+   "plain_t": 0.09,
+   "repaired_z": 0.19,
+   "repaired_z_over_2.5": 0.0205,
+   "passes_check": 0.403
+  },
+  "falls, weak, later, not stale": {
+   "data_sets": 513,
+   "plain_t": 0.06,
+   "repaired_z": 0.09,
+   "repaired_z_over_2.5": 0.0019,
+   "passes_check": 0.388
+  },
+  "falls, weak, later, stale": {
+   "data_sets": 467,
+   "plain_t": 0.11,
+   "repaired_z": 0.01,
+   "repaired_z_over_2.5": 0.0107,
+   "passes_check": 0.533
+  },
+  "falls, middle, same month, not stale": {
+   "data_sets": 322,
+   "plain_t": 0.1,
+   "repaired_z": 0.15,
+   "repaired_z_over_2.5": 0.0093,
+   "passes_check": 0.04
+  },
+  "falls, middle, same month, stale": {
+   "data_sets": 294,
+   "plain_t": 0.23,
+   "repaired_z": 1.2,
+   "repaired_z_over_2.5": 0.1463,
+   "passes_check": 0.095
+  },
+  "falls, middle, one month later, not stale": {
+   "data_sets": 320,
+   "plain_t": 0.05,
+   "repaired_z": 0.26,
+   "repaired_z_over_2.5": 0.0187,
+   "passes_check": 0.056
+  },
+  "falls, middle, one month later, stale": {
+   "data_sets": 247,
+   "plain_t": 0.14,
+   "repaired_z": 0.3,
+   "repaired_z_over_2.5": 0.0162,
+   "passes_check": 0.093
+  },
+  "falls, middle, later, not stale": {
+   "data_sets": 366,
+   "plain_t": 0.15,
+   "repaired_z": 0.2,
+   "repaired_z_over_2.5": 0.0164,
+   "passes_check": 0.249
+  },
+  "falls, middle, later, stale": {
+   "data_sets": 353,
+   "plain_t": -0.02,
+   "repaired_z": 0.03,
+   "repaired_z_over_2.5": 0.0085,
+   "passes_check": 0.365
+  },
+  "falls, strong, same month, not stale": {
+   "data_sets": 301,
+   "plain_t": 0.22,
+   "repaired_z": 0.51,
+   "repaired_z_over_2.5": 0.0399,
+   "passes_check": 0.003
+  },
+  "falls, strong, same month, stale": {
+   "data_sets": 260,
+   "plain_t": 0.27,
+   "repaired_z": 2.1,
+   "repaired_z_over_2.5": 0.3808,
+   "passes_check": 0.008
+  },
+  "falls, strong, one month later, not stale": {
+   "data_sets": 271,
+   "plain_t": 0.31,
+   "repaired_z": 0.6,
+   "repaired_z_over_2.5": 0.0295,
+   "passes_check": 0.004
+  },
+  "falls, strong, one month later, stale": {
+   "data_sets": 206,
+   "plain_t": 0.36,
+   "repaired_z": 0.54,
+   "repaired_z_over_2.5": 0.034,
+   "passes_check": 0.01
+  },
+  "falls, strong, later, not stale": {
+   "data_sets": 321,
+   "plain_t": 0.32,
+   "repaired_z": 0.53,
+   "repaired_z_over_2.5": 0.0218,
+   "passes_check": 0.184
+  },
+  "falls, strong, later, stale": {
+   "data_sets": 244,
+   "plain_t": 0.07,
+   "repaired_z": 0.08,
+   "repaired_z_over_2.5": 0.0123,
+   "passes_check": 0.25
+  },
+  "rises, weak, same month, not stale": {
+   "data_sets": 339,
+   "plain_t": -0.15,
+   "repaired_z": -0.14,
+   "repaired_z_over_2.5": 0.0059,
+   "passes_check": 0.236
+  },
+  "rises, weak, same month, stale": {
+   "data_sets": 328,
+   "plain_t": -0.13,
+   "repaired_z": -0.56,
+   "repaired_z_over_2.5": 0.0,
+   "passes_check": 0.457
+  },
+  "rises, weak, one month later, not stale": {
+   "data_sets": 299,
+   "plain_t": -0.14,
+   "repaired_z": -0.15,
+   "repaired_z_over_2.5": 0.0033,
+   "passes_check": 0.278
+  },
+  "rises, weak, one month later, stale": {
+   "data_sets": 267,
+   "plain_t": 0.04,
+   "repaired_z": -0.09,
+   "repaired_z_over_2.5": 0.0075,
+   "passes_check": 0.393
+  },
+  "rises, weak, later, not stale": {
+   "data_sets": 389,
+   "plain_t": 0.03,
+   "repaired_z": -0.03,
+   "repaired_z_over_2.5": 0.0051,
+   "passes_check": 0.429
+  },
+  "rises, weak, later, stale": {
+   "data_sets": 369,
+   "plain_t": -0.08,
+   "repaired_z": -0.02,
+   "repaired_z_over_2.5": 0.0054,
+   "passes_check": 0.566
+  },
+  "rises, middle, same month, not stale": {
+   "data_sets": 336,
+   "plain_t": -0.12,
+   "repaired_z": -0.26,
+   "repaired_z_over_2.5": 0.006,
+   "passes_check": 0.045
+  },
+  "rises, middle, same month, stale": {
+   "data_sets": 295,
+   "plain_t": -0.01,
+   "repaired_z": -1.05,
+   "repaired_z_over_2.5": 0.0,
+   "passes_check": 0.075
+  },
+  "rises, middle, one month later, not stale": {
+   "data_sets": 273,
+   "plain_t": -0.14,
+   "repaired_z": -0.3,
+   "repaired_z_over_2.5": 0.0037,
+   "passes_check": 0.026
+  },
+  "rises, middle, one month later, stale": {
+   "data_sets": 210,
+   "plain_t": -0.13,
+   "repaired_z": -0.31,
+   "repaired_z_over_2.5": 0.0095,
+   "passes_check": 0.138
+  },
+  "rises, middle, later, not stale": {
+   "data_sets": 332,
+   "plain_t": -0.01,
+   "repaired_z": -0.11,
+   "repaired_z_over_2.5": 0.0,
+   "passes_check": 0.175
+  },
+  "rises, middle, later, stale": {
+   "data_sets": 269,
+   "plain_t": -0.09,
+   "repaired_z": -0.03,
+   "repaired_z_over_2.5": 0.0037,
+   "passes_check": 0.29
+  },
+  "rises, strong, same month, not stale": {
+   "data_sets": 241,
+   "plain_t": -0.17,
+   "repaired_z": -0.66,
+   "repaired_z_over_2.5": 0.0,
+   "passes_check": 0.004
+  },
+  "rises, strong, same month, stale": {
+   "data_sets": 178,
+   "plain_t": -0.35,
+   "repaired_z": -1.95,
+   "repaired_z_over_2.5": 0.0,
+   "passes_check": 0.011
+  },
+  "rises, strong, one month later, not stale": {
+   "data_sets": 220,
+   "plain_t": -0.17,
+   "repaired_z": -0.46,
+   "repaired_z_over_2.5": 0.0,
+   "passes_check": 0.005
+  },
+  "rises, strong, one month later, stale": {
+   "data_sets": 156,
+   "plain_t": -0.17,
+   "repaired_z": -0.55,
+   "repaired_z_over_2.5": 0.0,
+   "passes_check": 0.026
+  },
+  "rises, strong, later, not stale": {
+   "data_sets": 293,
+   "plain_t": -0.31,
+   "repaired_z": -0.44,
+   "repaired_z_over_2.5": 0.0,
+   "passes_check": 0.14
+  },
+  "rises, strong, later, stale": {
+   "data_sets": 217,
+   "plain_t": 0.03,
+   "repaired_z": -0.07,
+   "repaired_z_over_2.5": 0.0092,
+   "passes_check": 0.184
+  }
+ },
+ "own small worlds, seed 1901": {
+  "nothing late, answers the whole, -0.75": {
+   "plain t": 0.0946057521942645,
+   "repaired": {
+    "mean": 0.059145588202958406,
+    "sd": 0.8750295512524026,
+    "over_1.645": 0.03166666666666667,
+    "over_2.5": 0.0016666666666666668,
+    "over_3.2": 0.0
+   }
+  },
+  "nothing late, answers the whole, +0.75": {
+   "plain t": -0.02248306653248415,
+   "repaired": {
+    "mean": 0.041895330205265056,
+    "sd": 0.8864081216189734,
+    "over_1.645": 0.03333333333333333,
+    "over_2.5": 0.0033333333333333335,
+    "over_3.2": 0.0
+   }
+  },
+  "nothing late, answers the new part, -0.75": {
+   "plain t": 0.028879080305604852,
+   "repaired": {
+    "mean": -0.028380693244506705,
+    "sd": 0.8854481952701744,
+    "over_1.645": 0.021666666666666667,
+    "over_2.5": 0.0,
+    "over_3.2": 0.0
+   }
+  },
+  "nothing late, answers the new part, +0.75": {
+   "plain t": -0.12252038394059263,
+   "repaired": {
+    "mean": -0.051195789889104275,
+    "sd": 0.9008755984150205,
+    "over_1.645": 0.03333333333333333,
+    "over_2.5": 0.006666666666666667,
+    "over_3.2": 0.0016666666666666668
+   }
+  },
+  "priced late, answers the whole, -0.75": {
+   "plain t": -6.06335117562982,
+   "repaired": {
+    "mean": -0.04303518398273861,
+    "sd": 0.9620451144087699,
+    "over_1.645": 0.03833333333333333,
+    "over_2.5": 0.005,
+    "over_3.2": 0.0
+   }
+  },
+  "priced late, answers the whole, +0.75": {
+   "plain t": 6.096977467939573,
+   "repaired": {
+    "mean": 0.04596302041334778,
+    "sd": 0.9697919576727112,
+    "over_1.645": 0.051666666666666666,
+    "over_2.5": 0.005,
+    "over_3.2": 0.0
+   }
+  },
+  "priced late, answers the new part, -0.75": {
+   "plain t": 0.06192946305410918,
+   "repaired": {
+    "mean": 5.430640307183253,
+    "sd": 0.8398262639127164,
+    "over_1.645": 1.0,
+    "over_2.5": 0.9983333333333333,
+    "over_3.2": 0.9966666666666667
+   }
+  },
+  "priced late, answers the new part, +0.75": {
+   "plain t": -0.05719738242910156,
+   "repaired": {
+    "mean": -5.460664641925263,
+    "sd": 0.7727742143295087,
+    "over_1.645": 0.0,
+    "over_2.5": 0.0,
+    "over_3.2": 0.0
+   }
+  },
+  "drift, answers the whole, -0.75": {
+   "plain t": -1.8025898108520995,
+   "repaired": {
+    "mean": 0.04528925906984359,
+    "sd": 0.9398817245513811,
+    "over_1.645": 0.04,
+    "over_2.5": 0.0033333333333333335,
+    "over_3.2": 0.0016666666666666668
+   }
+  },
+  "drift, answers the whole, +0.75": {
+   "plain t": 1.7138819345228606,
+   "repaired": {
+    "mean": 0.004836842872008275,
+    "sd": 0.9765355714638287,
+    "over_1.645": 0.043333333333333335,
+    "over_2.5": 0.0016666666666666668,
+    "over_3.2": 0.0016666666666666668
+   }
+  },
+  "drift, answers the new part, -0.75": {
+   "plain t": 0.08539748292843169,
+   "repaired": {
+    "mean": 1.5627050798544604,
+    "sd": 0.9426936757370609,
+    "over_1.645": 0.49333333333333335,
+    "over_2.5": 0.16833333333333333,
+    "over_3.2": 0.041666666666666664
+   }
+  },
+  "drift, answers the new part, +0.75": {
+   "plain t": -0.036684209796385175,
+   "repaired": {
+    "mean": -1.5459831501138444,
+    "sd": 0.9332523277976486,
+    "over_1.645": 0.0,
+    "over_2.5": 0.0,
+    "over_3.2": 0.0
+   }
+  }
+ }
+}

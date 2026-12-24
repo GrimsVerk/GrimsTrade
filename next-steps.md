@@ -80,10 +80,15 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    only a person may fetch them. None blocks a running lane; value low to medium (order as listed).
 
 4. Power desk (branch `claude/power-desk`, section "Power desk" below). (a) The ENTSO-E API key:
-   it works (2026-12-23). Save it as the repository secret `ENTSOE_TOKEN`. (b) Say
+   done, saved as the secret `ENTSOE_TOKEN` and tested from GitHub's servers (2026-12-24). (b) Say
    yes or no to the merge and to pushing the record branch `power-trail` (about 0.1 GB, once;
    public). (c) After the first push, in Settings > Rules > Rulesets, add a branch ruleset for
    `power-trail` that blocks force pushes and deletions.
+5. Paper record of the three-signal mix (branch `claude/crypto`, `perpmix/README.md`; NOT running).
+   Say yes or no to the merge. Then one manual start of `perp.yml`, which only asks whether the
+   publisher answers GitHub's machines; if it does, the commands under "Start the record" and the
+   repository variable `PERP_TRAIL` = `on`. Settled by the lead on 2026-12-23: the job may read the
+   December 2026 bars as inputs, and any sealed test covers only days before its first live day.
 
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the P1 terms
 (accepted), the contact for hosts that require one (a project address in the private folder;

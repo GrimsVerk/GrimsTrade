@@ -115,6 +115,10 @@ OWN_PATHS = {
     # the result of the power desk's one sealed test: our own error averages per price zone and
     # year, and the paper battery's yearly results. No price of any hour or day.
     "power/SEALED.json",
+    # per contract, two counts of hours and two rounded sums of USD volume since listing, computed
+    # from the publisher's bars (perpmix/README.md). No price, and no bar can be recovered.
+    "perpmix/history.json",
+    "perpmix/FROZEN.json",  # code fingerprints
 }
 
 # Metadata, not data: these files describe downloads (where from, when, how many rows, digests)

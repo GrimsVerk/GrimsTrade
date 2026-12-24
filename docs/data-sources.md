@@ -525,7 +525,9 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 - **Licence:** Binance Terms of Use; local research use is the intended use, re-publishing raw data
   is not granted. **Do not commit raw.**
 - **US runner:** **unknown.** The archive is S3/CloudFront, not `api.binance.com` (which returns 451
-  to US IPs). Not testable from here. Not needed: backfill is a one-off local run.
+  to US IPs). Not testable from here. Not needed: backfill is a one-off local run. 2026-12-23: the
+  publisher's README, terms (v1.1) and FAQ name no blocked region or cloud, but say blocks may exist
+  and must not be got around. A manual start of `perp.yml` tests it once that file is on `main`.
 - **Reliability:** high; files are immutable, with checksums.
 - **Probe 2026-11-12:** `HEAD .../spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2017-08.zip` -> 200,
   595,271 bytes, AmazonS3.

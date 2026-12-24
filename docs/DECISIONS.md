@@ -80,6 +80,28 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     judged on price error and paper battery profit against `power_lear_dnn`, no Sharpe". Model
     settings tried and dropped while building count too: the desk's builder must list them.
     `naive` and `yesterday` are yardsticks, not tries.
+- 2026-12-23 (decided by the agents; branch `claude/crypto`, **not merged, not running**): **the
+  three-signal mix on perpetual contracts gets its own paper record: `perpmix/`, `perp.yml`, branch
+  `perp-trail`** (pattern: the power desk's). `daily.yml`, `paper-trail`, `ledger/` and `data/bars/`
+  are untouched.
+  - **The frozen files run as they are**, so `perpmix/*.py` is left out of ruff. On five November
+    2026 days, with all files at hand, the weights equal the frozen run's to the 6th decimal. Live,
+    this month's funding must be rebuilt from the premium: practice score 1.11 instead of 1.17.
+  - **Window 06:00 to 11:55 UTC.** The fill bar opens at 12:00. Yesterday's files were out by 11:40 on
+    162 of 183 days. No decision on the others: the old weights stay and are scored.
+  - **Older days the publisher still owes do not stop a decision**; the record names them (`holes`).
+  - **Two scores per day**: at once with funding rebuilt from the premium, later with the published
+    rates. Both stay.
+  - **Off by a repository variable**, `PERP_TRAIL`, so a merge alone starts nothing.
+  - **Only a fingerprint of the weights is published** (lead, 2026-12-23). It hides nothing: anyone can
+    run the code. It is the careful reading of the publisher's terms, which allow sharing derived work
+    for free but bar giving strategy output to others under the personal-trading permission.
+    `PERP_WEIGHTS=public` publishes the weights later; the other way round could not be undone.
+  - **Scoring computes the weights again** from the files the record names. Tested: the weights stay
+    the same to the byte with and without a processor's newest instructions. A day whose files were
+    changed since is marked as not scored.
+  - **Not registered as a try yet** (`ledger/tries.jsonl` is on `paper-trail`): one line,
+    `perp_mix3`, when it goes live.
 
 - 2026-12-15 (CoS ruling on lead 4's Q3 recommendation; records #614 `r1-persistence-map-1`
   sections 3-4, #618): **R1's guard keeps "the lower of two readings", and reading (ii), the direct

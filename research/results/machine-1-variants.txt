@@ -1,0 +1,81 @@
+n40 q.08 lam.25 w6 || ordinary: 6.42 f0.034 m0.028 @5 6.70 @10 7.12 | sparse: 1.07 f0.044 m0.019 @5 1.23 @10 1.45
+n40 lam.1 || ordinary: 6.10 f0.039 m0.034 @5 6.58 @10 7.00 | sparse: 1.00 f0.048 m0.021 @5 1.20 @10 1.35
+n40 lam.4 || ordinary: 6.30 f0.042 m0.033 @5 6.75 @10 7.22 | sparse: 1.07 f0.044 m0.019 @5 1.23 @10 1.35
+n40 wave12 || ordinary: 6.30 f0.042 m0.034 @5 6.80 @10 7.22 | sparse: 1.05 f0.045 m0.019 @5 1.23 @10 1.43
+n40 q.08 lam.25 w6 || worst: 1.50 f0.016 m0.006 @5 1.68 @10 1.68 | empty: 0.00 f0.000 m0.000 @5 0.00 @10 0.00 | ideal-10-: 0.40 f0.000 m0.000 @5 1.23 @10 2.02 | fickle: 4.95 f0.034 m0.025 @5 5.50 @10 5.80
+n40 q.15 || worst: 1.70 f0.171 m0.109 @5 1.68 @10 1.68 | empty: 0.00 f0.000 m0.000 @5 0.00 @10 0.00 | ideal-10-: 0.62 f0.038 m0.003 @5 1.23 @10 2.02 | fickle: 5.53 f0.109 m0.088 @5 5.50 @10 5.80
+v3 q-scan n100 ordinary:  q0.08: 5.39 f0.054 any0.27 q0.1: 5.70 f0.079 any0.39 q0.12: 5.96 f0.098 any0.47 q0.14: 6.26 f0.106 any0.50 q0.16: 6.48 f0.128 any0.55 q0.2: 6.96 f0.164 any0.67
+v3 q-scan n100 sparse:  q0.08: 1.09 f0.009 any0.01 q0.1: 1.15 f0.009 any0.01 q0.12: 1.22 f0.032 any0.04 q0.14: 1.27 f0.052 any0.07 q0.16: 1.30 f0.065 any0.09 q0.2: 1.39 f0.120 any0.15
+v3 q-scan n100 leaky:  q0.08: 2.58 f0.030 any0.08 q0.1: 2.75 f0.055 any0.16 q0.12: 2.87 f0.080 any0.24 q0.14: 3.05 f0.111 any0.32 q0.16: 3.14 f0.125 any0.38 q0.2: 3.34 f0.197 any0.55
+v3 q-scan n100 live-size:  q0.08: 1.78 f0.033 any0.06 q0.1: 2.07 f0.033 any0.07 q0.12: 2.24 f0.047 any0.10 q0.14: 2.52 f0.056 any0.12 q0.16: 2.75 f0.077 any0.15 q0.2: 3.30 f0.103 any0.22
+v3 q-scan n100 strange:  q0.08: 3.30 f0.041 any0.14 q0.1: 3.59 f0.048 any0.18 q0.12: 3.78 f0.067 any0.25 q0.14: 3.94 f0.084 any0.29 q0.16: 4.14 f0.104 any0.33 q0.2: 4.36 f0.162 any0.50
+v3 q-scan n100 worst:  q0.08: 1.32 f0.015 any0.02 q0.1: 1.39 f0.028 any0.04 q0.12: 1.44 f0.059 any0.09 q0.14: 1.47 f0.120 any0.19 q0.16: 1.49 f0.139 any0.22 q0.2: 1.52 f0.187 any0.31
+v3 q-scan n100 scarce:  q0.08: 3.26 f0.047 any0.14 q0.1: 3.56 f0.061 any0.19 q0.12: 3.83 f0.068 any0.22 q0.14: 4.06 f0.086 any0.27 q0.16: 4.27 f0.103 any0.31 q0.2: 4.72 f0.137 any0.39
+v3 q-scan n100 empty:  q0.08: 0.00 f1.000 any0.00 q0.1: 0.00 f1.000 any0.00 q0.12: 0.00 f1.000 any0.00 q0.14: 0.00 f1.000 any0.00 q0.16: 0.00 f1.000 any0.00 q0.2: 0.00 f1.000 any0.00
+v3 n60 base || ordinary: 5.55 f0.075 m0.053 @5 5.83 @10 6.82 | sparse: 1.38 f0.012 m0.003 @5 1.55 @10 1.65 | leaky: 2.98 f0.048 m0.034 @5 3.17 @10 3.57 | live-size: 2.10 f0.023 m0.006 @5 2.92 @10 4.08
+v3 n60 lam.5 || ordinary: 5.78 f0.067 m0.048 @5 5.98 @10 6.83 | sparse: 1.33 f0.012 m0.003 @5 1.60 @10 1.60 | leaky: 2.95 f0.048 m0.033 @5 3.37 @10 3.63 | live-size: 2.08 f0.031 m0.016 @5 2.98 @10 4.40
+v3 n60 wave3 || ordinary: 5.48 f0.073 m0.052 @5 6.13 @10 6.78 | sparse: 1.37 f0.000 m0.000 @5 1.55 @10 1.68 | leaky: 3.03 f0.052 m0.033 @5 3.42 @10 3.68 | live-size: 2.00 f0.032 m0.015 @5 2.98 @10 4.22
+v3 n60 TAU.6 || ordinary: 5.30 f0.054 m0.037 @5 6.02 @10 6.57 | sparse: 1.38 f0.024 m0.012 @5 1.58 @10 1.68 | leaky: 2.87 f0.039 m0.026 @5 3.23 @10 3.52 | live-size: 1.83 f0.035 m0.014 @5 3.17 @10 4.13
+v3 n60 MATE.5 || ordinary: 5.47 f0.060 m0.042 @5 6.03 @10 6.68 | sparse: 1.38 f0.012 m0.003 @5 1.58 @10 1.62 | leaky: 2.83 f0.034 m0.021 @5 3.25 @10 3.60 | live-size: 1.75 f0.028 m0.009 @5 3.08 @10 4.32
+v4 n100 frozen1 || sparse.bl: 1.26 f0.053 m0.015 @5 1.46 @10 1.54
+v4 n100 learned-first-bias || sparse.bl: 1.15 f0.034 m0.008 @5 1.43 @10 1.62
+v4 n100 frozen1 || fickle.bl: 7.97 f0.158 m0.152 @5 6.81 @10 7.58
+v4 n100 learned-first-bias || fickle.bl: 6.43 f0.042 m0.034 @5 6.85 @10 7.56
+v4 n100 frozen1 || leaky.bli: 3.00 f0.091 m0.073 @5 2.87 @10 3.24
+v4 n100 learned-first-bias || leaky.bli: 2.80 f0.067 m0.053 @5 2.92 @10 3.28
+v4 n100 frozen1 || ordinary.: 6.53 f0.087 m0.072 @5 6.36 @10 7.20
+v4 n100 learned-first-bias || ordinary.: 5.86 f0.053 m0.044 @5 6.48 @10 7.05
+v4 n100 frozen1 || sparse: 1.15 f0.009 m0.002 @5 1.36 @10 1.48
+v4 n100 learned-first-bias || sparse: 1.14 f0.009 m0.002 @5 1.38 @10 1.51
+v4 n100 frozen1 || ordinary: 5.70 f0.079 m0.063 @5 5.89 @10 6.67
+v4 n100 learned-first-bias || ordinary: 5.42 f0.070 m0.054 @5 5.97 @10 6.54
+v4 n100 frozen1 || live-size: 2.07 f0.033 m0.012 @5 3.02 @10 3.88
+v4 n100 learned-first-bias || live-size: 1.76 f0.028 m0.009 @5 2.99 @10 4.01
+v4 n100 frozen1 || fickle: 5.96 f0.054 m0.042 @5 6.33 @10 6.70
+v4 n100 learned-first-bias || fickle: 5.84 f0.050 m0.040 @5 6.28 @10 6.63
+v4 n100 frozen1 || worst: 1.39 f0.028 m0.012 @5 1.49 @10 1.53
+v4 n100 learned-first-bias || worst: 1.36 f0.022 m0.009 @5 1.52 @10 1.55
+v4 n100 frozen1 || scarce: 3.56 f0.061 m0.036 @5 3.83 @10 5.01
+v4 n100 learned-first-bias || scarce: 3.09 f0.034 m0.020 @5 3.89 @10 4.97
+--- after 210ef353 (critic's findings); all on design worlds, seed 101, practice
+17 statistic: two-sided slow-noise filter with a control for past outcomes (dropped: picks up drift)
+18 statistic: one-sided filter with the control (dropped: bias left without drift)
+19 statistic: unfiltered with a fixed 0.87 average (dropped: null too wide)
+20 statistic: filtered input, matched past average, small-sample factor (kept)
+21 learned lifts, with their spread, also for later legs called unused (kept)
+22 price for unused data; a single strong test may claim, as today's first route does (kept)
+23 a claim on unused data needs that evidence to stand alone (kept)
+24 no single claim with a chance of being false above 0.25 (kept). Chosen after seeing 14.5% false in the
+   design group "worst"; it gave 3.1% there
+25 MEASURE, not rule: the dial for comparisons loosens the claim lines too, as it already did for today's
+   rules. In "ordinary", project meaning, it moved the gain at 10% false from 1.97 to 2.74; under the
+   mechanism meaning it stayed 1.83
+Design runs finished before 04:03 lack no. 24; read their own-setting shares as the version before it.
+--- after the hidden test; the frozen rules did not change
+26 diagnosis only: last month's outcome as a further control in the statistic (not adopted)
+27 limits of the pre-test check: six pairs looked at on seed 505, one kept (echo 0.10, lean 3)
+28-29 two stricter pre-test checks compared on seed 505 (echo limit 0.05; reaction alone). Reaction alone kept and
+   measured once on seed 808. The first check had been measured on seed 606: 15% false was left when inputs react
+   one month late, so it was dropped
+=== machine-2, the repair. Practice on made-up worlds; seeds in brackets
+30-32 evidence: outcomes made unpredictable from their own past, with the next surprise as a control; the same with a
+   self-made instrument (IVX, residual-augmented); the input without what past outcomes made of it ("own part") [1101]
+33-38 own part: outcomes cut at 4 or 3 spreads; volatility from both sides; past outcomes as further controls; twelve
+   months of reaction instead of six; four, in units of volatility only [1101, 1201, 1301]. Kept: cut at 3, six months
+39-45 against the two weak spots left (inputs that measure volatility; trend inputs in strong slow drift): robust spread;
+   with the reaction part, with slow averages of past outcomes, or both, as controls; corrected memory of the input;
+   slow averages inside the reaction fit [1601]. Kept: robust spread
+46-50 few-months correction at full or half count; input cut at 3 or 2.5 spreads, with or without it [1602].
+   Kept: half count, no cut
+51-61 claim lines on the repaired evidence: average chance 0.05/0.10/0.15/0.20, single chance 0.15 to 0.5, evidence lines
+   3.2 and 1.65, 2.6 and 1.3, 2.0 and 1.0, none [1404]. Kept: 0.10, 0.40, 2.0 and 1.0. Bolder ones reached 9% to 12%
+   false where data was searched and nobody knows it
+62 noise model with a third slow memory, 0.995 a month [1603]. Kept: straight lines in time 4.7% to 0.3% over 2.5 in very
+   long swings, steps 2.4% to 0.3%, nothing lost on real effects
+63-65 filter of 120 months; a straight line in time taken out of input and outcomes, with and without 62 [1603]. Not kept:
+   no better than 62, or 3 to 6 points of winners lost where the input is slow
+66-68 outcomes divided more fully by their volatility (0.95; 0.9 with a faster one; twice) [1604]. Not kept: inputs that
+   measure past volatility stay at 1% to 3% over 2.5
+69 a data set on which a statistic cannot be worked out is no evidence for any rule. A mend asked for by the critic, not a
+   choice by numbers: 34 earlier worlds give the same files byte for byte
+Confirmed once on fresh seeds 1701 (whole programmes) and 1801 (the evidence); nothing was chosen on them
