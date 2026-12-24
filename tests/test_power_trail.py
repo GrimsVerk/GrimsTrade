@@ -595,6 +595,51 @@ def test_live_itself_refuses_from_the_same_deadline(monkeypatch: pytest.MonkeyPa
         live.lock(str(DAY))
 
 
+def test_live_asks_again_only_for_zones_that_still_lack_prices(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The night's first load may take an hour. Before the forecast nothing of it is asked twice,
+    and a price server that fails then does not cost the night."""
+    zones = load("zones", monkeypatch)
+    there = set(zones.ZONES) - {"CH"}
+    calls: list[Any] = []
+    broken = False
+
+    class EntsoeError(Exception):
+        pass
+
+    def fake_load(first: date, last: date, zones: Any = None, **_: Any) -> None:
+        calls.append(zones)
+        if zones and broken:
+            raise EntsoeError("down")
+        there.update(zones or ())
+
+    def table(first: date, last: date, **_: Any) -> tuple[Any, None]:
+        return np.array([[[1.0 if z in there else np.nan] * 24 for z in zones.ZONES]]), None
+
+    fake = SimpleNamespace(load=fake_load, table=table, EntsoeError=EntsoeError, hide=str)
+    live = load("live", monkeypatch, zones=zones, entsoe=fake)
+    assert set(live.fetch(str(DAY))) == set(zones.ZONES)
+    assert calls == [None, ["CH"]]
+    assert set(live.fetch(str(DAY))) == set(zones.ZONES)
+    assert calls == [None, ["CH"], None]
+
+    broken = True
+    there.discard("CH")
+    assert set(live.fetch(str(DAY))) == set(zones.ZONES) - {"CH"}
+    there.clear()
+    with pytest.raises(EntsoeError):
+        live.fetch(str(DAY))
+
+
+def test_the_packages_are_the_ones_the_models_were_tested_with() -> None:
+    """Without pyarrow, pandas hands the dates over in a form the forecasters refuse to read. No
+    file imports it, so a list made from the imports leaves it out: the first night failed on it."""
+    text = (ROOT / "power/requirements.txt").read_text()
+    for package in ("pyarrow==27.0.0", "pandas==3.0.5", "numpy==2.5.3"):
+        assert f"\n{package} " in text
+
+
 def test_live_leaves_out_each_zone_from_its_own_closing_time_on(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

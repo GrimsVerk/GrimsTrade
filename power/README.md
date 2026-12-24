@@ -57,7 +57,8 @@ worth only about 2% more to this small battery.
 - `zones.py`, `masks.json`: the price zones, and which weather cells speak for each. `entsoe.py`: the
   price loader. `retrain.py`: one command from an API key to frozen models.
 - `requirements.txt`: exact package versions with hashes, Python 3.13. Kept apart from the rest of
-  the repo, which never imports this folder.
+  the repo, which never imports this folder. `pyarrow` is needed though no file imports it: without
+  it pandas stores the dates in a form the forecasters refuse (the first night, 24 December 2026).
 - The keeper of the record: `src/grimstrade/power_trail.py` (append-only check, hash chain,
   deadline, scoring) and `power_weather.py` (recent weather, and the wait for
   last night's). The schedule:
