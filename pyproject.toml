@@ -40,9 +40,10 @@ packages = ["src/grimstrade"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-# Byte-for-byte copies of the frozen three-signal mix (perpmix/FROZEN.json, DECISIONS 2026-12-23):
-# a formatter would break their fingerprints.
-extend-exclude = ["perpmix/*.py"]
+# Byte-for-byte copies of frozen files: the power desk's (scripts/sync-power.sh, DECISIONS 2026-12-22)
+# and the three-signal mix's (perpmix/FROZEN.json, DECISIONS 2026-12-23). A formatter would break
+# their fingerprints.
+extend-exclude = ["power/*.py", "perpmix/*.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]

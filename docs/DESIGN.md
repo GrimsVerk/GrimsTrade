@@ -41,6 +41,9 @@ keeps score per strategy against the benchmarks.
 - `divcheck.py`: flags expected ETF distributions the record lacks (cadence learned from the
   stored history); the daily run prints its WARNING / NOTE lines in its log (never a stop), and
   `scripts/check-distributions.py` runs it by hand.
+- `power_trail.py`, `power_weather.py`: the keeper of the separate paper power desk in `power/`
+  (branch `power-trail`, workflow `power.yml`; `power/README.md`). The daily runner never imports
+  them.
 - `perp_trail.py`, `perp_desk.py`: the keeper of the separate paper record of the frozen three-signal
   mix in `perpmix/` (branch `perp-trail`, workflow `perp.yml`, off; `perpmix/README.md`). The daily
   runner never imports them.

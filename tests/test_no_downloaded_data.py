@@ -109,6 +109,12 @@ OWN_PATHS = {
     "research/results/news-pessimism-day-counts.csv",  # our own yearly word counts (statistics)
     "tests/fixtures/golden_simulate.json",  # our own simulator output
     ".claude/settings.json",  # tool config
+    # the power desk's own weights: which weather grid cells speak for which price zone, computed by
+    # power/masks.py from open map shapes and hand-typed city sizes. No prices, no weather.
+    "power/masks.json",
+    # the result of the power desk's one sealed test: our own error averages per price zone and
+    # year, and the paper battery's yearly results. No price of any hour or day.
+    "power/SEALED.json",
     # per contract, two counts of hours and two rounded sums of USD volume since listing, computed
     # from the publisher's bars (perpmix/README.md). No price, and no bar can be recovered.
     "perpmix/history.json",
@@ -119,6 +125,8 @@ OWN_PATHS = {
 # and hold no downloaded values. Allowed by path; the price-bar header check still applies, and a
 # CSV here must carry a sha256 column (`test_metadata_csvs_are_manifests`).
 METADATA_PATHS = {
+    # fingerprints of the power desk's frozen files (scripts/sync-power.sh); no values.
+    "power/FROZEN.json": "code fingerprints",
     # paper-trail provenance log: source, first/last day and row count per run (no values).
     data.SOURCES_LOG.as_posix(): "sources log",
     # digests of the private-mode state files (publish.allowed_paths; hashes only).

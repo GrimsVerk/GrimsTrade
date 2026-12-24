@@ -2,7 +2,89 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
-- 2026-12-23 (decided by the agents; branch `claude/crypto`, **not merged, not running**): **the
+- 2026-12-22 (decided by the agents; merged 2026-12-24 on the owner's yes, PR 643): **a
+  paper-only power desk lives in `power/`, with its own workflow, packages and record branch.** It
+  forecasts Europe's day-ahead power prices and plans a paper battery (`power/README.md`). Why
+  apart: power has negative prices, many zones and a morning deadline, which fit neither the gym
+  nor the 22:30 UTC run; `daily.yml`, `paper-trail`, `ledger/` and `data/bars/` are untouched.
+  - **Fingerprinted files.** `power/*.py` and `power/RULES.md` are byte-for-byte copies made by
+    `scripts/sync-power.sh`; every forecast names their SHA-256. So `power/*.py` is left out of ruff
+    (`extend-exclude`: a formatter would break the fingerprints) and nothing else is; mypy never
+    looked outside `src` and `tests`. Everything that is ours (the keeper
+    `src/grimstrade/power_trail.py`, `power_weather.py`, tests) is checked as usual.
+  - **Record branch `power-trail`.** No committed file may change; only `ledger/chain.txt` may grow.
+    Checked over the whole history before every commit. A forecast is refused from 10:00 UTC (in
+    summer 09:50) the day before delivery, at the lock and again before every push attempt: the push is the proof.
+  - **The models' memory** (past expert forecasts, weather per zone) is one base plus one file a
+    day with only the rows that day added or changed. Estimated from the desk's arrays, compressed:
+    about 0.1 MB a day; the base about 0.1 GB, once. Cost: every full clone gets the base, the
+    daily job's `fetch-depth: 0` checkout included (some seconds of its 20-minute limit).
+  - **No downloaded price is stored in the record**: only our forecasts, errors and paper profit.
+    The "yesterday" and "naive" yardsticks *are* published prices, so the desk rebuilds them when it
+    scores a day and never writes them. Exact scores would give the prices away (public forecasts
+    make each score an equation; a review recovered up to 17 of 24 hours to the cent), so errors
+    are rounded to 0.1 euro per MWh and profits to whole euros (`blunt`, 2026-12-24). Rough prices
+    can still be guessed from them.
+  - **Weather averages per zone may be public (owner, 2026-12-24)**, although the rule of 2026-12-08
+    keeps downloaded data off GitHub: they are averages we make from open data (GFS, public domain;
+    ECMWF, CC BY 4.0), never the original files. This covers the power record only.
+  - **No fuel prices.** They came from the Yahoo chart API, which entry 2026-12-07 rules out, so the
+    input was dropped and every model retrained before the freeze of 2026-12-22.
+  - **Price source: ENTSO-E (owner, 2026-12-22).** The practice runs used Ember's file (CC BY 4.0),
+    whose host's robots.txt disallows scripts; seen only after the first download, not fetched
+    since, and deleted once ENTSO-E's prices replace it. ENTSO-E's terms leave day-ahead prices out
+    of the free re-use list, so they are for our own use: never in the repo, the record, GitHub's
+    cache or an artifact. The job therefore fetches what the models look back on (1,500 days) anew
+    every night. Great Britain is dropped (no prices there any more).
+  - **What the first real replies showed (2026-12-23).** Bulgaria was priced in leva until January
+    2022 (converted at the legal fixed rate), Romania in lei until June 2021 (left empty: that rate
+    floats), three Irish autumn days are missing. Compared with the development prices, 25 zones
+    that are one country agree, once two mistakes of the *development* file are taken out: for
+    Germany and Austria it averaged the common auction with a second one from October 2025 on, and
+    Ireland's prices were dated one day late. Evidence in `power/retrain.py` (`corrected`). So the
+    first practice score had a wrong target in three countries. Open: from October 2025 the two
+    sources differ for Ireland by about 4 euro per MWh, cause unknown. Ireland stays in the test,
+    with ENTSO-E's price as published; decided before any score on it was seen.
+  - **ENTSO-E needs about 30 seconds a request**, so the loader asks several at once: 4 to begin
+    with, up to 16 while replies stay as fast, back down when they slow or fail.
+  - **Price zones, not countries**: 43, on ENTSO-E's codes; a country average cannot be bought.
+    Prices of days before a zone's own history starts are filled from its neighbours, as model
+    input only: never scored.
+  - **A night job that is started every hour.** GitHub started 41 scheduled runs 2.8 to 23.2 hours
+    late, 13 of them over 8 hours. Applied to those 41 nights (the same delay for every start of a
+    night), a start in time existed on 28 with one start at 01:17 UTC, on 41 with hourly starts. A
+    start before 03:00 UTC stops at once: waiting for the weather (07:34 UTC on 109 of 110 days)
+    would meet the 6-hour limit of a job. After 08:10 UTC one weather model is enough.
+  - **One secret, `ENTSOE_TOKEN`**, in the two steps that download, nowhere else (tested).
+  - **No live day before the sealed test**: the live desk must read prices of the sealed year, so
+    the keeper and `live.py` refuse to lock without `SEALED.json`.
+  - **Practice score, on Ember's prices** (2024-12-21 to 2025-12-20, a year the design could be adjusted on): error 17%
+    below the best published method per country on average, at least 5% in all 27 live countries.
+    The sealed year (2025-12-21 to 2026-12-20) was still closed then.
+  - **Practice score on ENTSO-E's prices, frozen 2026-12-23** (same year, 41 zones): error 17.4%
+    below the best published method per zone, at least 10% in every zone. On the 20 countries that
+    are one zone and whose target did not change: 18.1%, against 16.3% before. All peeking tests
+    clean.
+  - **Sealed test, run once on 2026-12-23: passed.** 2025-12-21 to 2026-12-20, 41 zones: error 20.0%
+    below the best published method per zone, at least 10% in every zone (rule: 5% in all 41). Paper
+    battery 54,400 euro per MW and year after fees, best rival 53,500, simple rule 47,100. Numbers,
+    weaker months and missing days in `power/README.md`. The models are not changed after this.
+  - **Changes to the models since, all judged on practice prices** (Ember's, 30 countries, so not yet
+    on zones): weather weighted by people and wind farms instead of plain country averages (the
+    wide linear model's error 0.8% to 7.2% lower in the four countries tried, the trees' 0.4% to
+    5.1% in three); neighbours, nearby hours and older misses as inputs of the correcting model (lead
+    over the best published method 17.8% against 16.5%, one seed each); history before a neighbour's
+    first price filled in (Greece 1.6% lower, no effect on countries without such a neighbour).
+    A larger correcting model did worse than the plain one (17.4%) and was dropped. The practice
+    year has now been looked at more often, so its score flatters; the sealed year decides.
+  - **Tries, not registered yet** (`ledger/tries.jsonl` is on `paper-trail`, which this branch does
+    not touch). To register with `ledger.register_try` when it goes live, one line each:
+    `power_desk` (the mix), its own models `power_learx`, `power_gbm`, `power_pool`, and the
+    published rivals `power_lear`, `power_dnn`, `power_lear_dnn`; note: "Europe day-ahead power,
+    judged on price error and paper battery profit against `power_lear_dnn`, no Sharpe". Model
+    settings tried and dropped while building count too: the desk's builder must list them.
+    `naive` and `yesterday` are yardsticks, not tries.
+- 2026-12-23 (decided by the agents; merged 2026-12-24, PR 642, **not running**): **the
   three-signal mix on perpetual contracts gets its own paper record: `perpmix/`, `perp.yml`, branch
   `perp-trail`** (pattern: the power desk's). `daily.yml`, `paper-trail`, `ledger/` and `data/bars/`
   are untouched.

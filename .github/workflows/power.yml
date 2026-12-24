@@ -1,0 +1,92 @@
+name: Power desk (paper)
+
+# Every night: fetch the day's power prices (ENTSO-E publishes them the afternoon before), wait for
+# the 00Z weather, forecast tomorrow's prices, plan a paper battery, and push both to the
+# power-trail branch before Europe's power auctions close. The time GitHub received that push is
+# the proof that the forecast came first. Then score finished days. Plain Python, no LLM, no
+# orders. It never touches paper-trail (docs/DECISIONS.md, 2026-12-22).
+on:
+  schedule:
+    # Every hour, because GitHub starts scheduled jobs 3 to 23 hours late. A start between 03:00
+    # and the deadline does the work, the first one waits for the weather (07:34 UTC); all others
+    # stop within seconds. Earlier starts would meet the 6-hour limit of a job.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.hour.outputs.go }}
+    steps:
+      - id: hour
+        # The same hours as grimstrade.power_trail (EARLIEST, DEADLINE), which decides.
+        run: |
+          hour=$((10#$(date -u +%H)))
+          if [ "$hour" -ge 3 ] && [ "$hour" -lt 10 ]; then echo "go=yes"; else echo "go=no"; fi >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: time
+    # Only code that is on main may write the record (a manual start can pick any branch).
+    if: github.ref == 'refs/heads/main' && needs.time.outputs.go == 'yes'
+    # A second start waits for the first one, then finds the day locked.
+    concurrency:
+      group: power
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: true
+      # A branch that is missing or cannot be fetched stops the run: never start a new record here.
+      # Its whole history is needed to check that nothing was rewritten.
+      - name: Check out the record into power-trail/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags origin refs/heads/power-trail:refs/heads/power-trail
+          git worktree add power-trail power-trail
+      - name: Check the record and see what is left to do
+        id: plan
+        run: uv run --locked --no-dev python -m grimstrade.power_trail plan --trail power-trail >> "$GITHUB_OUTPUT"
+      # The desk's own packages, in their own environment, every file checked by hash.
+      - name: Install the desk's packages
+        if: steps.plan.outputs.lock == 'yes' || steps.plan.outputs.settle == 'yes'
+        run: |
+          uv venv --python 3.13 .venv-power
+          uv pip sync --python .venv-power --require-hashes power/requirements.txt
+      # Prices are used and thrown away with the machine: no cache, no artifact (their licence).
+      # ENTSOE_WIDE: requests side by side, at the start and at most. The first number is also how far
+      # the loader drops back when ENTSO-E slows down or fails, so "8 8" would never drop back.
+      # Measured on 2026-12-23: the whole load took 89 minutes with 4, 55 with 8.
+      - name: Lock tomorrow
+        id: lock
+        if: steps.plan.outputs.lock == 'yes'
+        env:
+          PYTHONPATH: src
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+          ENTSOE_WIDE: "4 8"
+        run: .venv-power/bin/python -m grimstrade.power_trail lock --trail power-trail
+      - name: Push the forecast (refused from the deadline on)
+        id: publish
+        if: steps.lock.outcome == 'success'
+        run: uv run --locked --no-dev python -m grimstrade.power_trail publish --trail power-trail --message "Lock"
+      # After the push, so that scoring can never delay a forecast. Also when no forecast was made.
+      - name: Score finished days
+        if: >-
+          !cancelled() && steps.plan.outputs.settle == 'yes' && steps.publish.outcome != 'failure'
+        env:
+          PYTHONPATH: src
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+          ENTSOE_WIDE: "4 8"
+        run: |
+          .venv-power/bin/python -m grimstrade.power_trail settle --trail power-trail
+          uv run --locked --no-dev python -m grimstrade.power_trail publish --trail power-trail --message "Settle"
