@@ -1,0 +1,108 @@
+name: Three-signal mix (paper)
+
+# Once a day: fetch the public files of the perpetual coin contracts, let the frozen mix decide,
+# and push a fingerprint of its weights to the perp-trail branch before the bar it fills on opens
+# (12:00 UTC). The time GitHub received that push is the proof that the decision came first. Then
+# score finished days. Plain Python, no LLM, no secrets, no orders. It never touches paper-trail.
+#
+# Off until a person sets the repository variable PERP_TRAIL to "on" and makes the branch
+# (perpmix/README.md, "Start the record").
+on:
+  schedule:
+    # Every hour, because GitHub starts scheduled jobs hours late. The first start between 06:00
+    # and the deadline does the work: it waits for yesterday's files (out between 07:26 and, on 9
+    # days in 10, 11:40 UTC). All others stop within seconds. Earlier starts would meet the
+    # 6-hour limit of a job.
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # A manual start also asks whether the publisher answers GitHub's machines, with two old files.
+  # It works while the record is off, and stores nothing.
+  reach:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          file=data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-10-01.zip
+          for host in https://data.binance.vision https://s3-ap-northeast-1.amazonaws.com/data.binance.vision; do
+            code=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' "$host/$file" || true)
+            echo "$host: HTTP $code"
+            [ "$code" = 200 ] || bad=yes
+          done
+          [ -z "$bad" ]
+
+  time:
+    if: vars.PERP_TRAIL == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.hour.outputs.go }}
+    steps:
+      - id: hour
+        # The same hours as grimstrade.perp_trail (EARLIEST, DEADLINE), which decides.
+        run: |
+          hour=$((10#$(date -u +%H)))
+          if [ "$hour" -ge 6 ] && [ "$hour" -lt 12 ]; then echo "go=yes"; else echo "go=no"; fi >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: time
+    # Only code that is on main may write the record (a manual start can pick any branch).
+    if: github.ref == 'refs/heads/main' && needs.time.outputs.go == 'yes'
+    # A second start waits for the first one, then finds the day decided.
+    concurrency:
+      group: perp
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: true
+      # A branch that is missing or cannot be fetched stops the run: never start a new record here.
+      # Its whole history is needed to check that nothing was rewritten.
+      - name: Check out the record into perp-trail/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags origin refs/heads/perp-trail:refs/heads/perp-trail
+          git worktree add perp-trail perp-trail
+      - name: Check the record and see what is left to do
+        id: plan
+        run: uv run --locked --no-dev python -m grimstrade.perp_trail plan --trail perp-trail >> "$GITHUB_OUTPUT"
+      # The mix's own packages, in their own environment, every file checked by hash.
+      - name: Install the mix's packages
+        if: steps.plan.outputs.lock == 'yes' || steps.plan.outputs.score == 'yes'
+        run: |
+          uv venv --python 3.13 .venv-perp
+          uv pip sync --python .venv-perp --require-hashes perpmix/requirements.txt
+      # Files are used and thrown away with the machine: no cache, no artifact (their licence).
+      - name: Decide today
+        id: lock
+        if: steps.plan.outputs.lock == 'yes'
+        env:
+          PYTHONPATH: src
+          # The record gets a fingerprint of the weights. "public" publishes the weights as well.
+          PERP_WEIGHTS: ${{ vars.PERP_WEIGHTS }}
+        run: .venv-perp/bin/python -m grimstrade.perp_trail lock --trail perp-trail --store "$RUNNER_TEMP/files"
+      - name: Push the decision (refused from the deadline on)
+        id: publish
+        if: steps.lock.outcome == 'success'
+        run: uv run --locked --no-dev python -m grimstrade.perp_trail publish --trail perp-trail --message "Decide"
+      # After the push, so that scoring can never delay a decision. Also when none was made.
+      - name: Score finished days
+        if: >-
+          !cancelled() && steps.plan.outputs.score == 'yes' && steps.publish.outcome != 'failure'
+        env:
+          PYTHONPATH: src
+        run: |
+          .venv-perp/bin/python -m grimstrade.perp_trail score --trail perp-trail --store "$RUNNER_TEMP/files"
+          uv run --locked --no-dev python -m grimstrade.perp_trail publish --trail perp-trail --message "Score"
+          uv run --locked --no-dev python -m grimstrade.perp_trail report --trail perp-trail

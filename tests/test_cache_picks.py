@@ -35,6 +35,31 @@ WALKS = {"iterdir", "listdir", "scandir"}
 # (file, the flagged line stripped, reason). A line that occurs twice in a file is listed twice.
 ALLOWED: list[tuple[str, str, str]] = [
     (
+        "src/grimstrade/perp_trail.py",
+        'if any(p.name != ".git" for p in trail.iterdir()):',
+        "asks whether a new record folder is empty; reads no data",
+    ),
+    (
+        "research/lib/perplearn1/build_panel.py",
+        "for f in sorted(os.listdir(D)):",
+        "perp-learn-1: every file of the one folder named on the command line, no pick",
+    ),
+    (
+        "research/lib/perplearn1/extend.py",
+        "for f in sorted(os.listdir(F)):",
+        "perp-learn-1: every file of the one folder named on the command line, no pick",
+    ),
+    (
+        "research/lib/perplearn1/sealed_score.py",
+        'd = sorted({f[-14:-4] for f in os.listdir(F) if f.startswith("klines__")})',
+        "perp-learn-1: every file of the one folder named on the command line, no pick",
+    ),
+    (
+        "research/lib/perplearn1/sealed_score.py",
+        'm = {f[-11:-4] for f in os.listdir(F) if f.startswith("fundingRate__")}',
+        "perp-learn-1: every file of the one folder named on the command line, no pick",
+    ),
+    (
         "research/lib/hookreplay1.py",
         "for f in sorted(os.listdir(stored)):",
         "hook-replay-1: lists EVERY stored gate-power capture to re-capture it (a fixed folder of"
