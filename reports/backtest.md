@@ -8,18 +8,18 @@ Strategies that need a year of history sit in cash at first.
 
 | Strategy | Since | Days | Equity (USD) | Return | Sharpe | Deflated Sharpe | Max drawdown | Turnover/yr |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| buy_hold_spy | 2024-12-12 | 742 | 12,409 | +24.1% | 0.47 ±0.7 | 0% | 18.7% | 0.45 |
-| vol_target_spy | 2024-12-12 | 742 | 11,502 | +15.0% | 0.33 ±0.7 | 0% | 11.4% | 4.97 |
-| crypto_mean_reversion | 2024-12-12 | 742 | 11,502 | +15.0% | 0.34 ±0.7 | 0% | 8.2% | 9.97 |
-| sixty_forty | 2024-12-12 | 742 | 11,347 | +13.5% | 0.25 ±0.7 | 0% | 11.2% | 0.82 |
-| own_vol_70 (fixed 70%) | 2024-12-12 | 742 | 10,948 | +9.5% | 0.13 ±0.7 | 0% | 4.4% | 1.11 |
-| preset_middle | 2024-12-12 | 742 | 10,871 | +8.7% | 0.06 ±0.7 | 0% | 7.9% | 4.19 |
-| ts_momentum | 2024-12-12 | 742 | 10,824 | +8.2% | 0.03 ±0.7 | 0% | 6.4% | 3.85 |
-| preset_careful | 2024-12-12 | 742 | 10,679 | +6.8% | -0.06 ±0.7 | 0% | 7.5% | 4.94 |
-| risk_parity | 2024-12-12 | 742 | 9,802 | -2.0% | -0.41 ±0.7 | 0% | 14.5% | 1.06 |
-| equal_weight | 2024-12-12 | 742 | 9,117 | -8.8% | -0.25 ±0.7 | 0% | 28.8% | 1.49 |
-| xs_momentum | 2024-12-12 | 742 | 6,968 | -30.3% | -0.87 ±0.7 | 0% | 41.6% | 2.29 |
-| buy_hold_btc | 2024-12-12 | 742 | 4,659 | -53.4% | -0.67 ±0.7 | 0% | 65.5% | 0.56 |
+| buy_hold_spy | 2024-12-12 | 743 | 12,506 | +25.1% | 0.49 ±0.7 | 0% | 18.7% | 0.45 |
+| vol_target_spy | 2024-12-12 | 743 | 11,543 | +15.4% | 0.35 ±0.7 | 0% | 11.4% | 5.02 |
+| crypto_mean_reversion | 2024-12-12 | 743 | 11,503 | +15.0% | 0.34 ±0.7 | 0% | 8.2% | 9.95 |
+| sixty_forty | 2024-12-12 | 743 | 11,389 | +13.9% | 0.27 ±0.7 | 0% | 11.2% | 0.82 |
+| own_vol_70 (fixed 70%) | 2024-12-12 | 743 | 10,966 | +9.7% | 0.15 ±0.7 | 0% | 4.4% | 1.11 |
+| preset_middle | 2024-12-12 | 743 | 10,901 | +9.0% | 0.08 ±0.7 | 0% | 7.9% | 4.19 |
+| ts_momentum | 2024-12-12 | 743 | 10,849 | +8.5% | 0.05 ±0.7 | 0% | 6.4% | 3.84 |
+| preset_careful | 2024-12-12 | 743 | 10,707 | +7.1% | -0.04 ±0.7 | 0% | 7.5% | 4.93 |
+| risk_parity | 2024-12-12 | 743 | 9,873 | -1.3% | -0.37 ±0.7 | 0% | 14.5% | 1.06 |
+| equal_weight | 2024-12-12 | 743 | 9,242 | -7.6% | -0.22 ±0.7 | 0% | 28.8% | 1.49 |
+| xs_momentum | 2024-12-12 | 743 | 7,027 | -29.7% | -0.85 ±0.7 | 0% | 41.6% | 2.29 |
+| buy_hold_btc | 2024-12-12 | 743 | 4,875 | -51.3% | -0.62 ±0.7 | 0% | 65.5% | 0.56 |
 
 ## Last 365 days
 
@@ -27,18 +27,18 @@ With under two years stored, a strategy needing a year of history may still star
 
 | Strategy | Since | Days | Equity (USD) | Return | Sharpe | Deflated Sharpe | Max drawdown | Turnover/yr |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| buy_hold_spy | 2025-12-24 | 365 | 10,753 | +7.5% | 0.30 ±1.0 | 0% | 11.5% | 0.96 |
-| own_vol_70 (fixed 70%) | 2025-12-24 | 365 | 10,407 | +4.1% | 0.07 ±1.0 | 0% | 4.4% | 2.18 |
-| vol_target_spy | 2025-12-24 | 365 | 10,342 | +3.4% | 0.02 ±1.0 | 0% | 7.4% | 5.86 |
-| ts_momentum | 2025-12-24 | 365 | 10,299 | +3.0% | -0.04 ±1.0 | 0% | 6.4% | 7.12 |
-| preset_middle | 2025-12-24 | 365 | 10,273 | +2.7% | -0.03 ±1.0 | 0% | 7.9% | 8.22 |
-| sixty_forty | 2025-12-24 | 365 | 10,265 | +2.6% | -0.05 ±1.0 | 0% | 6.8% | 1.26 |
-| crypto_mean_reversion | 2025-12-24 | 365 | 10,245 | +2.4% | -0.14 ±1.0 | 0% | 3.9% | 8.91 |
-| preset_careful | 2025-12-24 | 365 | 10,091 | +0.9% | -0.22 ±1.0 | 0% | 7.5% | 9.78 |
-| risk_parity | 2025-12-24 | 365 | 9,246 | -7.5% | -0.69 ±1.0 | 0% | 14.6% | 1.83 |
-| equal_weight | 2025-12-24 | 365 | 8,165 | -18.3% | -0.90 ±1.0 | 0% | 25.1% | 2.05 |
-| xs_momentum | 2025-12-24 | 365 | 7,503 | -25.0% | -1.04 ±1.0 | 0% | 34.6% | 4.83 |
-| buy_hold_btc | 2025-12-24 | 365 | 5,320 | -46.8% | -1.11 ±1.0 | 0% | 55.6% | 1.22 |
+| buy_hold_spy | 2025-12-25 | 365 | 10,837 | +8.4% | 0.35 ±1.0 | 0% | 11.5% | 0.96 |
+| own_vol_70 (fixed 70%) | 2025-12-25 | 365 | 10,423 | +4.2% | 0.09 ±1.0 | 0% | 4.4% | 2.18 |
+| vol_target_spy | 2025-12-25 | 365 | 10,378 | +3.8% | 0.05 ±1.0 | 0% | 7.4% | 5.96 |
+| ts_momentum | 2025-12-25 | 365 | 10,322 | +3.2% | -0.01 ±1.0 | 0% | 6.4% | 7.12 |
+| sixty_forty | 2025-12-25 | 365 | 10,301 | +3.0% | -0.02 ±1.0 | 0% | 6.8% | 1.26 |
+| preset_middle | 2025-12-25 | 365 | 10,300 | +3.0% | -0.01 ±1.0 | 0% | 7.9% | 8.22 |
+| crypto_mean_reversion | 2025-12-25 | 365 | 10,245 | +2.5% | -0.14 ±1.0 | 0% | 3.9% | 8.91 |
+| preset_careful | 2025-12-25 | 365 | 10,116 | +1.2% | -0.20 ±1.0 | 0% | 7.5% | 9.78 |
+| risk_parity | 2025-12-25 | 365 | 9,328 | -6.7% | -0.63 ±1.0 | 0% | 14.5% | 1.71 |
+| equal_weight | 2025-12-25 | 365 | 8,298 | -17.0% | -0.83 ±1.0 | 0% | 25.1% | 2.10 |
+| xs_momentum | 2025-12-25 | 365 | 7,605 | -24.0% | -0.99 ±1.0 | 0% | 34.6% | 4.87 |
+| buy_hold_btc | 2025-12-25 | 365 | 5,594 | -44.1% | -1.00 ±1.0 | 0% | 55.6% | 1.21 |
 
 Strategies tried so far (the record's plus the research lane's): 6114. Sharpe: daily, 365 days/yr, above what idle cash earned in the gym (the 13-week T-bill rate; zero before the first stored rate, and in the live record a rate counts only from the day after it was stored), with its standard error (±): the true value lies within about two of those, 19 times in 20. Deflated Sharpe: how confident we can be that the Sharpe beats the best that luck alone would give across all the strategies tried (Bailey & López de Prado 2014). Both are shown after 30 days; before that they mean nothing. The deflated Sharpe is strict: with 6114 strategies tried, 95% needs a Sharpe ratio (return for the risk taken) above about 7.7 after six months, 5.4 after one year, 3.1 after three and 2.4 after five; a very good strategy has about 1. A low number is not a verdict against a strategy; it says the record is still too short.
 

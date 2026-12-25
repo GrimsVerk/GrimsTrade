@@ -1,4 +1,4 @@
-# Weekly summary: the week to Thursday 24 December 2026
+# Weekly summary: the week to Friday 25 December 2026
 
 **In short:** 5 of 7 strategies are ahead of every yardstick so far; no strategy has shown real skill yet; keep watching.
 
@@ -10,23 +10,23 @@ Fake money on real prices. Every strategy started with 10,000 USD; all figures a
 
 | Yardstick | Now (USD) | This week | Since start |
 |---|---:|---:|---:|
-| Hold Bitcoin | 6,305 | +5.0% | -37.0% |
-| Hold the US stock market (SPY) | 9,770 | +2.5% | -2.3% |
-| 60% stocks, 40% bonds | 9,860 | +1.3% | -1.4% |
-| Equal parts of all six (also the Bold preset) | 8,723 | +2.1% | -12.8% |
+| Hold Bitcoin | 6,597 | +7.6% | -34.0% |
+| Hold the US stock market (SPY) | 9,847 | +1.8% | -1.5% |
+| 60% stocks, 40% bonds | 9,896 | +0.7% | -1.0% |
+| Equal parts of all six (also the Bold preset) | 8,843 | +1.9% | -11.6% |
 
 ## Strategies
 
 | Strategy | Now (USD) | This week | Since start | Beats yardsticks* | How sure** |
 |---|---:|---:|---:|---|---|
-| Buy sharp crypto dips in an uptrend | 10,033 | +0.1% | +0.3% | 4 of 4 | too early to tell |
-| Trend following: hold what rose over the last year | 9,996 | +0.8% | -0.0% | 4 of 4 | no sign of skill yet (0%) |
-| Middle preset: trend, 10% per coin | 9,947 | +0.9% | -0.5% | 4 of 4 | no sign of skill yet (0%) |
-| Careful preset: trend, calmed when wild, 5% per coin | 9,936 | +0.7% | -0.6% | 4 of 4 | no sign of skill yet (0%) |
-| Stocks, but less of them when markets are wild | 9,891 | +0.9% | -1.1% | 4 of 4 | no sign of skill yet (0%) |
-| Winners: hold the best risers of the last 6 months | 9,441 | +2.5% | -5.6% | 2 of 4 | no sign of skill yet (0%) |
-| Balanced risk: less of the wild assets, more of the calm | 9,366 | +1.0% | -6.3% | 2 of 4 | no sign of skill yet (0%) |
-| Trend at a fixed 70% (own-vol not active yet) | 10,196 | +0.5% | +2.0% | - | not judged: fixed 70%, not the rule |
+| Buy sharp crypto dips in an uptrend | 10,034 | +0.1% | +0.3% | 4 of 4 | too early to tell |
+| Trend following: hold what rose over the last year | 10,019 | +0.5% | +0.2% | 4 of 4 | no sign of skill yet (0%) |
+| Middle preset: trend, 10% per coin | 9,974 | +0.5% | -0.3% | 4 of 4 | no sign of skill yet (0%) |
+| Careful preset: trend, calmed when wild, 5% per coin | 9,962 | +0.6% | -0.4% | 4 of 4 | no sign of skill yet (0%) |
+| Stocks, but less of them when markets are wild | 9,926 | +0.8% | -0.7% | 4 of 4 | no sign of skill yet (0%) |
+| Winners: hold the best risers of the last 6 months | 9,520 | +1.3% | -4.8% | 2 of 4 | no sign of skill yet (0%) |
+| Balanced risk: less of the wild assets, more of the calm | 9,433 | +0.9% | -5.7% | 2 of 4 | no sign of skill yet (0%) |
+| Trend at a fixed 70% (own-vol not active yet) | 10,213 | +0.3% | +2.1% | - | not judged: fixed 70%, not the rule |
 
 **"Trend, sized by its own swings (aims at 70% in)" holds a fixed 70% until its own volatility estimate exists.** It holds `tsmom12` at 70% until 52 weeks of its own `tsmom12` returns give it a sigma (about 2027-01; DECISIONS 2026-11-24). The row "Trend at a fixed 70% (own-vol not active yet)" is that stretch (its whole record so far, since 2026-11-25), shown apart: it is not the own-vol rule, has no deflated Sharpe and is not judged against the yardsticks. The own-vol record (row "Trend, sized by its own swings (aims at 70% in)", restarted with fresh cash) has not started: it starts at the book's first decision with an active sigma (DECISIONS 2026-12-07).
 
