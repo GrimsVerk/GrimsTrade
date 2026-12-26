@@ -225,3 +225,5 @@
 {"first":"2026-12-24","last":"2026-12-24","rows":1,"seen":"2026-12-25T02:41:46Z","source":"yahoo","symbol":"GLD"}
 {"first":"2026-12-24","last":"2026-12-24","rows":1,"seen":"2026-12-25T02:41:46Z","source":"yahoo","symbol":"TLT"}
 {"first":"2026-12-24","last":"2026-12-24","rows":1,"seen":"2026-12-25T02:41:46Z","source":"treasury","symbol":"rates"}
+{"first":"2026-12-25","last":"2026-12-25","rows":1,"seen":"2026-12-26T02:29:50Z","source":"kraken","symbol":"BTC"}
+{"first":"2026-12-25","last":"2026-12-25","rows":1,"seen":"2026-12-26T02:29:50Z","source":"kraken","symbol":"ETH"}
